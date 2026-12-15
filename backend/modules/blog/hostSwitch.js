@@ -142,7 +142,7 @@ async function pageFor(req, origin) {
     tags.push(
         `<link rel="canonical" href="${escapeHtml(pageUrl)}">`,
         `<meta property="og:type" content="${type}">`,
-        `<meta property="og:site_name" content="tududi">`,
+        `<meta property="og:site_name" content="Tasks">`,
         `<meta property="og:title" content="${escapeHtml(title.replace(/ \| tududi$/, ''))}">`,
         `<meta property="og:url" content="${escapeHtml(pageUrl)}">`,
         `<meta name="twitter:card" content="${image ? 'summary_large_image' : 'summary'}">`

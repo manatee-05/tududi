@@ -19,6 +19,7 @@ import {
     BellIcon,
     CommandLineIcon,
     CpuChipIcon,
+    DevicePhoneMobileIcon,
     CalendarIcon,
     CalendarDaysIcon,
     SparklesIcon,
@@ -63,6 +64,7 @@ import TelegramTab from './tabs/TelegramTab';
 import NotificationsTab from './tabs/NotificationsTab';
 import KeyboardShortcutsTab from './tabs/KeyboardShortcutsTab';
 import McpTab from './tabs/McpTab';
+import AndroidAppTab from './tabs/AndroidAppTab';
 import CalDAVTab from './tabs/CalDAVTab';
 import CalendarFeedsTab from './tabs/CalendarFeedsTab';
 import AIAssistantTab from './tabs/AIAssistantTab';
@@ -124,6 +126,7 @@ const ProfileSettings: React.FC<ProfileSettingsProps> = ({
             'calendars',
             'planning',
             'mcp',
+            'android-app',
             'ai-assistant',
             'features',
             'billing',
@@ -1422,6 +1425,11 @@ const ProfileSettings: React.FC<ProfileSettingsProps> = ({
             icon: <LinkIcon className="w-5 h-5" />,
         },
         {
+            id: 'android-app',
+            name: t('profile.tabs.androidApp', 'Android app'),
+            icon: <DevicePhoneMobileIcon className="w-5 h-5" />,
+        },
+        {
             id: 'api-keys',
             name: t('profile.tabs.apiKeys', 'API Keys'),
             icon: <KeyIcon className="w-5 h-5" />,
@@ -1893,6 +1901,10 @@ const ProfileSettings: React.FC<ProfileSettingsProps> = ({
                                 />
 
                                 <McpTab isActive={activeTab === 'mcp'} />
+
+                                <AndroidAppTab
+                                    isActive={activeTab === 'android-app'}
+                                />
 
                                 <CalDAVTab isActive={activeTab === 'caldav'} />
 

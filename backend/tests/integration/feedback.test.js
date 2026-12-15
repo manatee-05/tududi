@@ -45,7 +45,7 @@ describe('Feedback', () => {
                 const mail = send.mock.calls[0][0];
                 expect(mail.to).toBe(admin.email);
                 expect(mail.replyTo).toContain(plain.email);
-                expect(mail.subject).toContain('[tududi feedback]');
+                expect(mail.subject).toContain('[Tasks feedback]');
                 expect(mail.text).toContain('The save button does nothing');
                 expect(mail.text).toContain('Page: /today');
                 expect(mail.text).toContain('/admin/feedback');

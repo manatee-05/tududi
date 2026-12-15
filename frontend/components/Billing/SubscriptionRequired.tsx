@@ -404,7 +404,7 @@ const SubscriptionRequired: React.FC = () => {
                             className="text-blue-500 hover:text-blue-600"
                             data-testid="subscription-back"
                         >
-                            {t('subscription.backToApp', 'Back to tududi')}
+                            {t('subscription.backToApp', 'Back to Tasks')}
                         </button>
                     )}
                     <button

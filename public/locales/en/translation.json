@@ -362,17 +362,17 @@
     "personalInfo": "Personal Information",
     "errorMessage": "Failed to update profile",
     "telegramIntegration": "Telegram Integration",
-    "telegramDescription": "Connect your tududi account to a Telegram bot to add items to your inbox via Telegram messages.",
+    "telegramDescription": "Connect your Tasks account to a Telegram bot to add items to your inbox via Telegram messages.",
     "telegramBotToken": "Telegram Bot Token",
     "telegramTokenDescription": "Create a bot with @BotFather on Telegram and paste the token here.",
-    "telegramConnected": "Your Telegram account is connected! Send messages to your bot to add items to your tududi inbox.",
+    "telegramConnected": "Your Telegram account is connected! Send messages to your bot to add items to your Tasks inbox.",
     "setupTelegram": "Setup Telegram",
     "setupTelegramLower": "setup telegram",
     "settingUp": "Setting up...",
     "telegramSetupSuccess": "Telegram bot \"{{botName}}\" configured successfully!",
     "telegramSetupFailed": "Failed to set up Telegram bot.",
     "invalidTelegramToken": "Invalid Telegram bot token format.",
-    "telegramInstructions": "Go to https://t.me/{{botUsername}} and start chatting with your bot to connect it to your tududi account.",
+    "telegramInstructions": "Go to https://t.me/{{botUsername}} and start chatting with your bot to connect it to your Tasks account.",
     "botConfigured": "Bot configured successfully!",
     "botUsername": "Bot Username:",
     "pollingStatus": "Polling Status:",
@@ -523,8 +523,8 @@
       "testRequired": "You must test the connection before proceeding",
       "syncDirection": "Sync direction",
       "bidirectional": "Bidirectional (sync both ways)",
-      "pullOnly": "Pull only (from server to Tududi)",
-      "pushOnly": "Push only (from Tududi to server)",
+      "pullOnly": "Pull only (from server to Tasks)",
+      "pushOnly": "Push only (from Tasks to server)",
       "syncInterval": "Sync interval (minutes)",
       "syncIntervalHelp": "How often to automatically sync (5-1440 minutes)",
       "conflictPolicy": "Conflict resolution",
@@ -543,7 +543,7 @@
     "conflictResolver": {
       "title": "Resolve Sync Conflicts",
       "chooseVersion": "Choose which version to keep for each field:",
-      "local": "Local (Tududi)",
+      "local": "Local (Tasks)",
       "remote": "Remote (CalDAV)",
       "useThis": "Use This",
       "useAllLocal": "Use all local",
@@ -626,7 +626,7 @@
       "addError": "Could not add that calendar",
       "deleteError": "Could not remove that calendar",
       "title": "Calendars",
-      "description": "Show your meetings next to your day plan and on the Calendar page. Tududi only reads these calendars; it never changes them.",
+      "description": "Show your meetings next to your day plan and on the Calendar page. Tasks only reads these calendars; it never changes them.",
       "showOnCalendar": "Show {{name}} on the Calendar page and Today",
       "showOnCalendarShort": "Show on Calendar and Today",
       "toggleError": "Could not update that calendar",
@@ -637,7 +637,7 @@
       "name": "Name",
       "namePlaceholder": "Work, Family…",
       "url": "Secret iCal address",
-      "googleHelp": "In Google Calendar: Settings → your calendar → Integrate calendar → \"Secret address in iCal format\". Apple Calendar and Outlook have similar links. Anyone with this address can read the calendar, so tududi stores it encrypted.",
+      "googleHelp": "In Google Calendar: Settings → your calendar → Integrate calendar → \"Secret address in iCal format\". Apple Calendar and Outlook have similar links. Anyone with this address can read the calendar, so Tasks stores it encrypted.",
       "color": "Color",
       "checking": "Checking the calendar…",
       "add": "Connect",
@@ -798,7 +798,7 @@
     "templatesDescription": "Enable Project Templates to save and reuse project structures.",
     "mcp": {
       "title": "MCP Integration",
-      "description": "Connect tududi with any MCP-compatible application using the Model Context Protocol. This enables AI assistants to interact with your tasks, projects, and notes - works with both local and remote tududi servers.",
+      "description": "Connect Tasks with any MCP-compatible application using the Model Context Protocol. This enables AI assistants to interact with your tasks, projects, and notes - works with both local and remote Tasks servers.",
       "step1": {
         "title": "1. Generate API Token",
         "description": "You need an API token to authenticate the MCP server. Go to the API Keys tab to generate one.",
@@ -806,7 +806,7 @@
       },
       "step2": {
         "title": "2. Configure Your MCP Client",
-        "description": "Add this configuration to your MCP client. Replace YOUR_API_TOKEN_HERE with the token you generated in step 1. This uses mcp-remote to connect to your tududi server via HTTP. Example shown for Claude Desktop:",
+        "description": "Add this configuration to your MCP client. Replace YOUR_API_TOKEN_HERE with the token you generated in step 1. This uses mcp-remote to connect to your Tasks server via HTTP. Example shown for Claude Desktop:",
         "copy": "Copy",
         "loading": "Loading...",
         "locationTitle": "Claude Desktop config file location:",
@@ -816,8 +816,8 @@
         "title": "Remote Access Enabled",
         "usesPrefix": "This configuration uses",
         "usesSuffix": "to connect via HTTP. This means you can:",
-        "local": "Access local tududi (localhost)",
-        "cloud": "Access remote tududi (cloud servers)",
+        "local": "Access local Tasks (localhost)",
+        "cloud": "Access remote Tasks (cloud servers)",
         "docker": "Use from Docker deployments",
         "tokens": "Connect securely with API tokens"
       },
@@ -827,7 +827,7 @@
       },
       "step4": {
         "title": "4. Start Using",
-        "description": "After adding the configuration, restart your MCP client. You can then use natural language to interact with tududi:",
+        "description": "After adding the configuration, restart your MCP client. You can then use natural language to interact with Tasks:",
         "examplesTitle": "Example prompts:"
       },
       "example1": "Show me my tasks for today",
@@ -839,13 +839,13 @@
         "title": "Troubleshooting",
         "intro": "If your MCP client can't connect, check that:",
         "token": "Your API token is valid and not expired",
-        "server": "The tududi server is running and accessible",
+        "server": "The Tasks server is running and accessible",
         "restart": "You've restarted your MCP client completely",
         "firewall": "For remote servers, check your firewall settings"
       },
       "oauth": {
         "title": "Connect by signing in",
-        "description": "Apps that support OAuth, such as Claude (web, desktop and mobile) and ChatGPT, only need this address. Add it as a custom connector, sign in to tududi and allow access. No API key needed.",
+        "description": "Apps that support OAuth, such as Claude (web, desktop and mobile) and ChatGPT, only need this address. Add it as a custom connector, sign in to Tasks and allow access. No API key needed.",
         "copied": "Server address copied",
         "connectedTitle": "Connected apps",
         "none": "No apps connected yet.",
@@ -2040,7 +2040,7 @@
     "time": "Time",
     "allDay": "All day",
     "manageCalendars": "Calendars",
-    "manageDescription": "Connect read-only calendars and choose which ones appear here. Tududi never changes them.",
+    "manageDescription": "Connect read-only calendars and choose which ones appear here. Tasks never changes them.",
     "hideCalendar": "Hide {{name}}",
     "showCalendar": "Show {{name}}",
     "feedError": "Could not load: {{names}}"
@@ -2052,7 +2052,7 @@
     }
   },
   "navbar": {
-    "appName": "tududi",
+    "appName": "Tasks",
     "quickInboxCapture": "Quick Inbox Capture",
     "userMenu": "User Menu",
     "collapseSidebar": "Collapse Sidebar",
@@ -2145,8 +2145,8 @@
     }
   },
   "telegram": {
-    "welcomeMessage": "🎉 Welcome to tududi!\n\nYour personal task management bot is now connected and ready to help!\n\n📝 Simply send me any message and I'll add it to your tududi inbox as an item.\n\n✨ Commands:\n• /help - Show help information\n• /start - Show welcome message\n• Just type any text - Add it as an inbox item\n\nLet's get organized! 🚀",
-    "helpMessage": "📋 tududi Bot Help\n\nSend me any text message and I'll add it to your tududi inbox as an inbox item.\n\nCommands:\n/start - Welcome message\n/help - Show this help message\n\nJust type your item and I'll take care of the rest!",
+    "welcomeMessage": "🎉 Welcome to Tasks!\n\nYour personal task management bot is now connected and ready to help!\n\n📝 Simply send me any message and I'll add it to your Tasks inbox as an item.\n\n✨ Commands:\n• /help - Show help information\n• /start - Show welcome message\n• Just type any text - Add it as an inbox item\n\nLet's get organized! 🚀",
+    "helpMessage": "📋 Tasks Bot Help\n\nSend me any text message and I'll add it to your Tasks inbox as an inbox item.\n\nCommands:\n/start - Welcome message\n/help - Show this help message\n\nJust type your item and I'll take care of the rest!",
     "commandProcessed": "Command processed successfully",
     "messageProcessed": "Message processed successfully",
     "failedToAddToInbox": "❌ Failed to add to inbox: {{error}}"
@@ -2159,7 +2159,9 @@
     "appreciation": "Thank you for using tududi! Your support helps keep this project alive and growing. If you find it useful, consider supporting the development.",
     "supportDevelopment": "Support Development",
     "community": "Community",
-    "viewOnGitHub": "View on GitHub",
+    "viewOnGitHub": "View tududi on GitHub",
+    "basedOn": "Based on",
+    "basedOnDetail": "by Chris Veleris and the Tududi Developers, MIT License.",
     "license": "Licensed for personal use",
     "builtBy": "Built by"
   },
@@ -2250,7 +2252,7 @@
     "confirmDeleteUser": "Are you sure you want to delete {{email}}? This action cannot be undone.",
     "dashboard": {
       "title": "Admin",
-      "subtitle": "tududi {{version}} · {{env}}",
+      "subtitle": "Tasks {{version}} · {{env}}",
       "users": "Users",
       "usersHint": "{{verified}} verified · {{admins}} admin · {{new}} today",
       "emptyAccounts": "Nothing created",
@@ -2900,11 +2902,11 @@
     },
     "push": {
       "title": "Push notifications on this device",
-      "prompt": "Get notifications on this device even when tududi is closed.",
+      "prompt": "Get notifications on this device even when Tasks is closed.",
       "subscribed": "This device receives push notifications. Choose which ones in the Push column below.",
-      "needsInstall": "To get notifications on iPhone or iPad, add tududi to your Home Screen first: tap Share, then Add to Home Screen, and open it from there.",
+      "needsInstall": "To get notifications on iPhone or iPad, add Tasks to your Home Screen first: tap Share, then Add to Home Screen, and open it from there.",
       "unsupported": "This browser does not support push notifications.",
-      "denied": "Notifications are blocked for tududi. Allow them in your browser or system settings, then come back here.",
+      "denied": "Notifications are blocked for Tasks. Allow them in your browser or system settings, then come back here.",
       "enable": "Turn on",
       "disable": "Turn off",
       "failed": "Something went wrong. Please try again."
@@ -3060,7 +3062,7 @@
     "notConfigured": "Subscriptions are not available on this instance yet. Please contact support.",
     "exportData": "Export your data",
     "subscribe": "Subscribe",
-    "readOnlyBanner": "Your trial has ended, so your data is read-only. Subscribe to keep using tududi, or export your data. The account will be deleted on {{date}}.",
+    "readOnlyBanner": "Your trial has ended, so your data is read-only. Subscribe to keep using Tasks, or export your data. The account will be deleted on {{date}}.",
     "lockedAi": "The AI assistant is part of the paid plan.",
     "lockedPublicNotes": "Public note links are part of the paid plan.",
     "lockedMembers": "Adding members is part of the paid plan.",
@@ -3068,7 +3070,7 @@
     "onTrial": "You are on the free trial",
     "readOnlyUntil": "Your data is read-only until {{date}}, then the account is deleted. Subscribe to keep using tududi Cloud.",
     "trialIncludes": "Your trial ends on {{date}}. The AI assistant, public notes and adding members unlock when you subscribe.",
-    "backToApp": "Back to tududi",
+    "backToApp": "Back to Tasks",
     "trialBanner_one": "You're on the free trial, {{count}} day left",
     "trialBanner_other": "You're on the free trial, {{count}} days left",
     "trialLock": {
@@ -3202,7 +3204,7 @@
   "publicNote": {
     "linkedNoteNotShared": "This note is not shared publicly.",
     "toggleTheme": "Toggle dark mode",
-    "openApp": "Open tududi",
+    "openApp": "Open Tasks",
     "updated": "Last updated {{date}}",
     "unavailableTitle": "This note is not available",
     "unavailableBody": "The link may be wrong, or the owner stopped sharing this note. Ask them for a new link.",
@@ -3551,7 +3553,7 @@
   "feedback": {
     "title": "Send feedback",
     "subtitle": "Found a bug or have an idea? Let us know.",
-    "placeholder": "What happened, or what would make tududi better?",
+    "placeholder": "What happened, or what would make Tasks better?",
     "contextNote": "The page you are on and the app version are sent along with your message.",
     "send": "Send",
     "sending": "Sending...",
@@ -3600,9 +3602,9 @@
   },
   "onboarding": {
     "starter": {
-      "kicker": "Welcome to tududi",
-      "welcomeTitle": "Take a look at what you can do with tududi in a minute",
-      "videoTitle": "A one minute tour of tududi",
+      "kicker": "Welcome to Tasks",
+      "welcomeTitle": "Take a look at what you can do with Tasks in a minute",
+      "videoTitle": "A one minute tour of Tasks",
       "letsStart": "I'm done, let's start",
       "settingUp": "Setting up..."
     }
@@ -3731,7 +3733,7 @@
       "exampleTag": "site",
       "exampleNote": "Anything longer goes here.",
       "instructionsSheet": "How to fill this in",
-      "instructionsTitle": "Filling in this sheet for tududi",
+      "instructionsTitle": "Filling in this sheet for Tasks",
       "instructionsName": "Name is the only column you must fill. One row is one task.",
       "instructionsProject": "Project: tasks with the same project name end up together. Projects that don't exist yet are created when you import.",
       "instructionsParent": "Parent: write the name of another task in the sheet to make this row its subtask. A WBS column (1, 1.1, 1.2) or indented rows work too.",
@@ -3772,7 +3774,7 @@
       "intoNewProject": "Into a new project",
       "byColumn": "Use the Project column, creating projects that do not exist yet",
       "noProject": "Not in a project",
-      "updateExisting": "Update tasks that are already in tududi (matched by UID). Empty cells leave a field as it is.",
+      "updateExisting": "Update tasks that already exist (matched by UID). Empty cells leave a field as it is.",
       "countCreate": "{{count}} new tasks",
       "countUpdate": "{{count}} updated",
       "countSkip": "{{count}} skipped",
@@ -3920,7 +3922,7 @@
     "legendProject": "Project summary"
   },
   "oauthConsent": {
-    "title": "{{app}} wants to use your tududi",
+    "title": "{{app}} wants to use your Tasks account",
     "returnsTo": "You will be sent back to {{host}}",
     "access": "It will be able to read and change your tasks, projects, notes, areas, habits and inbox through MCP, as you.",
     "revoke": "You can disconnect it at any time under Profile, MCP.",

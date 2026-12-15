@@ -20,6 +20,7 @@ This guide explains how to configure and use OpenID Connect (OIDC) Single Sign-O
   - [Google](#google)
   - [Okta](#okta)
   - [Keycloak](#keycloak)
+  - [Manatee ID (this fork's default)](#manatee-id-this-forks-default)
   - [Authentik](#authentik)
   - [PocketID](#pocketid)
   - [Azure AD](#azure-ad)
@@ -350,6 +351,29 @@ OIDC_AUTO_PROVISION=true
 ```
 
 ---
+
+### Manatee ID (this fork's default)
+
+This fork's sign-in provider is **Manatee ID**, an Authentik instance. Set it up as in [Authentik](#authentik) below, with these values:
+
+- In Authentik, create the application with the slug `tududi` (any slug works; it only appears in the issuer URL) and the redirect URI `https://your-domain.com/api/oidc/callback/manatee-id`. The last part is tududi's provider slug, not the Authentik application slug.
+- Under **Advanced protocol settings**, keep the `email`, `openid` and `profile` scope mappings selected.
+- Make sure the `email_verified` claim is `true` for your users. tududi only signs in or links accounts whose email the provider reports as verified. Recent Authentik versions send `email_verified: false` from the default email mapping, so either add a scope mapping that returns `"email_verified": True` for users you trust (see Authentik's [verify email address](https://docs.goauthentik.io/add-secure-apps/providers/oauth2/verify-email-address/) guide), or set `OIDC_TRUST_UNVERIFIED_EMAIL=true` if only people you control can have an account there.
+
+Then in `.env`:
+
+```bash
+OIDC_ENABLED=true
+OIDC_PROVIDER_NAME=Manatee ID
+OIDC_PROVIDER_SLUG=manatee-id
+OIDC_ISSUER_URL=https://{authentik-domain}/application/o/tududi/
+OIDC_CLIENT_ID=xxxxxxxxxxxxxxxxxxxx
+OIDC_CLIENT_SECRET=xxxxxxxxxxxxxxxxxxxx
+OIDC_SCOPE=openid profile email
+OIDC_AUTO_PROVISION=true
+```
+
+`OIDC_PROVIDER_NAME` and `OIDC_PROVIDER_SLUG` can be left out: with an issuer set and no name, they default to `Manatee ID` and `manatee-id`. The same values can be entered in the admin panel (Profile Settings, OIDC/SSO) instead. The login page then shows "Manatee ID", and the Android app's browser sign-in goes straight to it.
 
 ### Authentik
 

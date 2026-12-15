@@ -6,9 +6,9 @@
         "trialUntil": "Din gratis prøveperiode løber indtil {{date}}."
     },
     "verification": {
-        "subject": "Velkommen til Tududi: Bekræft din e-mail",
-        "welcome": "Velkommen til Tududi!",
-        "opening": "Tak for din tilmelding. For at fuldføre din registrering og komme i gang med Tududi skal du bekræfte din e-mailadresse ved at klikke på linket nedenfor:",
+        "subject": "Velkommen til Tasks: Bekræft din e-mail",
+        "welcome": "Velkommen til Tasks!",
+        "opening": "Tak for din tilmelding. For at fuldføre din registrering og komme i gang med Tasks skal du bekræfte din e-mailadresse ved at klikke på linket nedenfor:",
         "button": "Bekræft e-mailadresse",
         "expires_one": "Dette bekræftelseslink udløber om {{count}} time.",
         "expires_other": "Dette bekræftelseslink udløber om {{count}} timer.",
@@ -21,11 +21,11 @@
             "Oprette tilbagevendende opgaver",
             "Følge din produktivitet"
         ],
-        "ignore": "Hvis du ikke har oprettet en konto hos Tududi, kan du roligt se bort fra denne e-mail."
+        "ignore": "Hvis du ikke har oprettet en konto hos Tasks, kan du roligt se bort fra denne e-mail."
     },
     "verificationReminder": {
-        "subject": "Påmindelse: Bekræft din e-mail for at komme i gang med Tududi",
-        "opening": "Du tilmeldte dig Tududi for omkring en dag siden, men din e-mailadresse er endnu ikke bekræftet. Din konto (og din gratis prøveperiode) starter, så snart du bekræfter den."
+        "subject": "Påmindelse: Bekræft din e-mail for at komme i gang med Tasks",
+        "opening": "Du tilmeldte dig Tasks for omkring en dag siden, men din e-mailadresse er endnu ikke bekræftet. Din konto (og din gratis prøveperiode) starter, så snart du bekræfter den."
     },
     "passwordReset": {
         "subject": "Nulstil din Tududi-adgangskode",
@@ -66,7 +66,7 @@
         "final": "Hvis du ikke gør noget, slettes kontoen den {{date}}, og dette er den sidste e-mail, du får fra os om det."
     },
     "emptyAccount": {
-        "subject": "Din tududi er stadig tom",
+        "subject": "Din Tasks er stadig tom",
         "intro": "Du har haft en tududi-konto i et par dage, men der er ikke noget i den endnu. De fleste starter med en af disse, og hver tager under et minut:",
         "ideas": [
             "Skriv det ned, du har i hovedet, i Indbakken, og sorter det senere.",
@@ -78,7 +78,7 @@
     },
     "comeBack": {
         "subject": "Dine opgaver er, hvor du efterlod dem",
-        "intro": "Du har ikke været inde i tududi i et stykke tid. Alt, hvad du har tilføjet, er der stadig, præcis som du efterlod det.",
+        "intro": "Du har ikke været inde i Tasks i et stykke tid. Alt, hvad du har tilføjet, er der stadig, præcis som du efterlod det.",
         "tip": "Hvis listen er blevet for lang, så start i det små: åbn Plan, vælg tre ting til i dag, og gem resten til senere.",
         "button": "Planlæg i dag",
         "outro": "Vi sender ikke flere af disse, før du har været tilbage."

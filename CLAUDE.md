@@ -364,6 +364,11 @@ See [docs/architecture.md](docs/architecture.md) for full diagrams; the essentia
     - Project and area summary bars from earliest task start to latest task finish
     - `GET /api/roadmap` and which tasks, projects and goals count
 
+41. **[Android app pairing](docs/32-android-app.md)**
+    - How the Android app signs in: email and password, QR code from Profile, or SSO in the browser
+    - One-time pairing codes with PKCE, `POST /api/mobile/pairings` and `/redeem`
+    - The `/mobile/connect` page and the `tududi://` links
+
 ---
 
 ## Project Overview

@@ -105,7 +105,7 @@ async function buildCalendarResponse(username, userId, propfindRequest) {
             'C:calendar': '',
         },
         'D:displayname': 'Tududi Tasks',
-        'C:calendar-description': 'Tasks from Tududi',
+        'C:calendar-description': 'Tasks from the Tasks app',
         'C:supported-calendar-component-set': {
             'C:comp': {
                 $: { name: 'VTODO' },

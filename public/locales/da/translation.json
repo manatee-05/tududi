@@ -331,7 +331,7 @@
     "telegramDescription": "Forbind din tududi-konto til en Telegram-bot for at tilføje elementer til din indbakke via Telegram-beskeder.",
     "telegramBotToken": "Telegram-bottoken",
     "telegramTokenDescription": "Opret en bot med @BotFather på Telegram og indsæt token her.",
-    "telegramConnected": "Din Telegram-konto er tilsluttet! Send beskeder til din bot for at tilføje elementer til din tududi indbakke.",
+    "telegramConnected": "Din Telegram-konto er tilsluttet! Send beskeder til din bot for at tilføje elementer til din Tasks indbakke.",
     "setupTelegram": "Opsæt Telegram",
     "setupTelegramLower": "opsæt telegram",
     "settingUp": "Opsætter...",
@@ -540,8 +540,8 @@
       "testRequired": "Du skal teste forbindelsen, før du fortsætter",
       "syncDirection": "Synkroniseringsretning",
       "bidirectional": "Tovejs (synkroniser begge veje)",
-      "pullOnly": "Kun træk (fra server til Tududi)",
-      "pushOnly": "Kun skub (fra Tududi til server)",
+      "pullOnly": "Kun træk (fra server til Tasks)",
+      "pushOnly": "Kun skub (fra Tasks til server)",
       "syncInterval": "Synkroniseringsinterval (minutter)",
       "syncIntervalHelp": "Hvor ofte der automatisk skal synkroniseres (5-1440 minutter)",
       "conflictPolicy": "Konfliktløsning",
@@ -560,7 +560,7 @@
     "conflictResolver": {
       "title": "Løs synkroniseringskonflikter",
       "chooseVersion": "Vælg hvilken version der skal beholdes for hvert felt:",
-      "local": "Lokal (Tududi)",
+      "local": "Lokal (Tasks)",
       "remote": "Fjern (CalDAV)",
       "useThis": "Brug dette",
       "useAllLocal": "Brug alle lokale",
@@ -599,7 +599,7 @@
       "addError": "Kalenderen kunne ikke tilføjes",
       "deleteError": "Kalenderen kunne ikke fjernes",
       "title": "Kalendere i I dag",
-      "description": "Vis dine møder ved siden af dagens plan. Tududi læser kun disse kalendere og ændrer dem aldrig.",
+      "description": "Vis dine møder ved siden af dagens plan. Tasks læser kun disse kalendere og ændrer dem aldrig.",
       "empty": "Ingen kalendere forbundet endnu.",
       "lastSync": "opdateret {{time}}",
       "remove": "Fjern {{name}}",
@@ -607,7 +607,7 @@
       "name": "Navn",
       "namePlaceholder": "Arbejde, Familie…",
       "url": "Hemmelig iCal-adresse",
-      "googleHelp": "I Google Kalender: Indstillinger → din kalender → Integrer kalender → \"Hemmelig adresse i iCal-format\". Apple Kalender og Outlook har lignende links. Alle med adressen kan læse kalenderen, så tududi gemmer den krypteret.",
+      "googleHelp": "I Google Kalender: Indstillinger → din kalender → Integrer kalender → \"Hemmelig adresse i iCal-format\". Apple Kalender og Outlook har lignende links. Alle med adressen kan læse kalenderen, så Tasks gemmer den krypteret.",
       "color": "Farve",
       "checking": "Tjekker kalenderen…",
       "add": "Forbind",
@@ -764,16 +764,16 @@
     "habitsDescription": "Aktivér sektionen Vaner til at følge tilbagevendende adfærd og stimer.",
     "loading": "Indlæser...",
     "mcp": {
-      "description": "Forbind tududi med enhver MCP-kompatibel app via Model Context Protocol. Så kan AI-assistenter arbejde med dine opgaver, projekter og noter, både på lokale og eksterne tududi-servere.",
+      "description": "Forbind Tasks med enhver MCP-kompatibel app via Model Context Protocol. Så kan AI-assistenter arbejde med dine opgaver, projekter og noter, både på lokale og eksterne tududi-servere.",
       "example1": "Vis mig mine opgaver for i dag",
       "example2": "Opret en opgave om at gennemgå MCP-integrationen",
       "example3": "Hvilke projekter har jeg i gang?",
       "example4": "Tilføj en påmindelse i indbakken om at tjekke e-mails",
       "example5": "Søg efter opgaver om dokumentation",
       "remote": {
-        "cloud": "Adgang til ekstern tududi (cloud-servere)",
+        "cloud": "Adgang til ekstern Tasks (cloud-servere)",
         "docker": "Brug fra Docker-installationer",
-        "local": "Adgang til lokal tududi (localhost)",
+        "local": "Adgang til lokal Tasks (localhost)",
         "title": "Fjernadgang aktiveret",
         "tokens": "Forbind sikkert med API-tokens",
         "usesPrefix": "Denne konfiguration bruger",
@@ -797,7 +797,7 @@
         "title": "3. Tilgængelige handlinger"
       },
       "step4": {
-        "description": "Genstart din MCP-klient, når du har tilføjet konfigurationen. Derefter kan du bruge almindeligt sprog til at arbejde med tududi:",
+        "description": "Genstart din MCP-klient, når du har tilføjet konfigurationen. Derefter kan du bruge almindeligt sprog til at arbejde med Tasks:",
         "examplesTitle": "Eksempler på forespørgsler:",
         "title": "4. Kom i gang"
       },
@@ -1769,7 +1769,7 @@
     }
   },
   "navbar": {
-    "appName": "tududi",
+    "appName": "Tasks",
     "quickInboxCapture": "Hurtig indbakkeoptagelse",
     "userMenu": "Bruger-menu",
     "collapseSidebar": "Skjul sidepanel",
@@ -1862,8 +1862,8 @@
     }
   },
   "telegram": {
-    "welcomeMessage": "🎉 Velkommen til tududi!\n\nDin personlige opgavestyringsbot er nu tilsluttet og klar til at hjælpe!\n\n📝 Send mig blot en hvilken som helst besked, og jeg tilføjer den til din tududi indbakke som et punkt.\n\n✨ Kommandoer:\n• /help - Vis hjælpeinformation\n• /start - Vis velkomstbesked\n• Skriv blot en hvilken som helst tekst - Tilføj den som et indbakkeelement\n\nLad os blive organiseret! 🚀",
-    "helpMessage": "📋 tududi Bot Hjælp\n\nSend mig enhver tekstbesked, og jeg tilføjer den til din tududi indbakke som et indbakkeelement.\n\nKommandoer:\n/start - Velkomstbesked\n/help - Vis denne hjælpebesked\n\nSkriv blot dit punkt, så tager jeg mig af resten!",
+    "welcomeMessage": "🎉 Velkommen til Tasks!\n\nDin personlige opgavestyringsbot er nu tilsluttet og klar til at hjælpe!\n\n📝 Send mig blot en hvilken som helst besked, og jeg tilføjer den til din Tasks indbakke som et punkt.\n\n✨ Kommandoer:\n• /help - Vis hjælpeinformation\n• /start - Vis velkomstbesked\n• Skriv blot en hvilken som helst tekst - Tilføj den som et indbakkeelement\n\nLad os blive organiseret! 🚀",
+    "helpMessage": "📋 Tasks Bot Hjælp\n\nSend mig enhver tekstbesked, og jeg tilføjer den til din Tasks indbakke som et indbakkeelement.\n\nKommandoer:\n/start - Velkomstbesked\n/help - Vis denne hjælpebesked\n\nSkriv blot dit punkt, så tager jeg mig af resten!",
     "commandProcessed": "Kommando behandlet med succes",
     "messageProcessed": "Besked behandlet med succes",
     "failedToAddToInbox": "❌ Kunne ikke tilføje til indbakke: {{error}}"
@@ -1948,7 +1948,7 @@
     },
     "dashboard": {
       "title": "Admin",
-      "subtitle": "tududi {{version}} · {{env}}",
+      "subtitle": "Tasks {{version}} · {{env}}",
       "users": "Brugere",
       "usersHint": "{{verified}} verificerede · {{admins}} administratorer · {{new}} i dag",
       "paying": "Betalende",
@@ -2712,7 +2712,7 @@
     "notConfigured": "Abonnementer er endnu ikke tilgængelige på denne instans. Kontakt venligst support.",
     "exportData": "Eksporter dine data",
     "subscribe": "Abonnér",
-    "readOnlyBanner": "Din prøveperiode er slut, så dine data er skrivebeskyttede. Abonnér for at fortsætte med tududi, eller eksportér dine data. Kontoen slettes den {{date}}.",
+    "readOnlyBanner": "Din prøveperiode er slut, så dine data er skrivebeskyttede. Abonnér for at fortsætte med Tasks, eller eksportér dine data. Kontoen slettes den {{date}}.",
     "lockedAi": "AI-assistenten er en del af den betalte plan.",
     "lockedPublicNotes": "Offentlige notelinks er en del af den betalte plan.",
     "lockedMembers": "Tilføjelse af medlemmer er en del af den betalte plan.",
@@ -2720,7 +2720,7 @@
     "onTrial": "Du er på den gratis prøveperiode",
     "readOnlyUntil": "Dine data er skrivebeskyttede indtil {{date}}, derefter slettes kontoen. Abonnér for at fortsætte med tududi Cloud.",
     "trialIncludes": "Din prøveperiode slutter den {{date}}. AI-assistenten, offentlige noter og tilføjelse af medlemmer låses op, når du abonnerer.",
-    "backToApp": "Tilbage til tududi",
+    "backToApp": "Tilbage til Tasks",
     "trialBanner": "Gratis prøveperiode, dage tilbage: {{count}}",
     "trialLock": {
       "webhooks": "Webhooks er ikke en del af den gratis prøveperiode. Abonner for at sende hændelser til dine egne tjenester."
@@ -3299,7 +3299,7 @@
       "exampleTag": "byggeplads",
       "exampleNote": "Alt længere skrives her.",
       "instructionsSheet": "Sådan udfylder du arket",
-      "instructionsTitle": "Udfyldning af dette ark til tududi",
+      "instructionsTitle": "Udfyldning af dette ark til Tasks",
       "instructionsName": "Navn er den eneste kolonne, du skal udfylde. Én række er én opgave.",
       "instructionsProject": "Projekt: opgaver med samme projektnavn havner sammen. Projekter, der ikke findes endnu, oprettes ved import.",
       "instructionsParent": "Overordnet: skriv navnet på en anden opgave i arket for at gøre denne række til dens underopgave. En WBS-kolonne (1, 1.1, 1.2) eller indrykkede rækker virker også.",
@@ -3342,7 +3342,7 @@
       "intoNewProject": "Ind i et nyt projekt",
       "byColumn": "Brug kolonnen Projekt, og opret projekter, der ikke findes endnu",
       "noProject": "Ikke i et projekt",
-      "updateExisting": "Opdater opgaver, der allerede er i tududi (koblet via UID). Tomme celler lader feltet stå uændret.",
+      "updateExisting": "Opdater opgaver, der allerede er i Tasks (koblet via UID). Tomme celler lader feltet stå uændret.",
       "countCreate": "{{count}} nye opgaver",
       "countUpdate": "{{count}} opdateret",
       "countSkip": "{{count}} sprunget over",

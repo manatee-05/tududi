@@ -2,7 +2,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="public/wide-logo-light.png">
     <source media="(prefers-color-scheme: light)" srcset="public/wide-logo-dark.png">
-    <img src="public/wide-logo-light.png" alt="tududi" width="400">
+    <img src="public/wide-logo-light.png" alt="Tasks" width="400">
   </picture>
 </p>
 
@@ -15,7 +15,7 @@
 </p>
 
 > [!NOTE]
-> **This is a fork of [tududi](https://github.com/chrisvel/tududi)**, the self-hosted task manager created by [Chris Veleris](https://github.com/chrisvel) and the tududi contributors. This fork adds branding and appearance adjustments and support for a dedicated Android app ([tududi-android](https://github.com/manatee-05/tududi-android)). All credit for the original project goes to its authors. tududi is released under the [MIT License](LICENSE), and the original copyright notice (Copyright 2024, 2025 Tududi Developers) is kept intact in this fork. See [Credits](#-credits) below.
+> **Tasks is a rebranded fork of [tududi](https://github.com/chrisvel/tududi)** by Chris Veleris and the Tududi Developers, used under the MIT License. The name, logos and icons are changed; everything else is tududi. The original copyright notice is kept in [LICENSE](LICENSE). The rest of this README is tududi's own documentation.
 
 ![Light Mode Screenshot](screenshots/all-light.png)
 
@@ -339,12 +339,6 @@ Contributions to tududi are welcome! Whether it's bug fixes, new features, docum
 - Translation guidelines
 - Pull request checklist
 
-## 🙏 Credits
-
-This repository is a fork of **[tududi](https://github.com/chrisvel/tududi)** by [Chris Veleris](https://github.com/chrisvel) and the tududi contributors. The original project, its design and nearly all of its code are their work. This fork only adds branding and appearance adjustments and support for a dedicated Android app.
-
-If you find tududi useful, please consider supporting the original project through the links in [Enjoying tududi?](#-enjoying-tududi), and report issues that are not specific to this fork [upstream](https://github.com/chrisvel/tududi/issues).
-
 ## 📜 License
 
 This project is licensed under the [MIT License](LICENSE), the same license as the original [tududi](https://github.com/chrisvel/tududi) project. The original copyright notice and permission notice in [LICENSE](LICENSE) must be kept in all copies or substantial portions of the software, including this fork and anything distributed from it.
@@ -373,3 +367,9 @@ Join the tududi community:
 ---
 
 README created by [Chris Veleris](https://github.com/chrisvel) for `tududi`.
+
+## Credits
+
+Tasks is built on [tududi](https://github.com/chrisvel/tududi), created by [Chris Veleris](https://github.com/chrisvel) and the Tududi Developers and released under the MIT License. The original LICENSE and copyright notice are kept unchanged in this repository.
+
+If you find tududi useful, please consider supporting the original project through the links in [Enjoying tududi?](#-enjoying-tududi), and report issues that are not specific to this fork [upstream](https://github.com/chrisvel/tududi/issues).

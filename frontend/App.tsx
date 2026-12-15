@@ -22,6 +22,7 @@ import ResetPassword from './components/Auth/ResetPassword';
 import SignInLink from './components/Auth/SignInLink';
 import OIDCCallback from './components/Auth/OIDCCallback';
 import OAuthConsent from './components/OAuth/OAuthConsent';
+import MobileConnect from './components/Mobile/MobileConnect';
 import { pendingConsentPage } from './utils/oauthService';
 import NotFound from './components/Shared/NotFound';
 import ProjectDetails from './components/Project/ProjectDetails';
@@ -258,12 +259,18 @@ const App: React.FC = () => {
         navigate('/inbox', { replace: true });
     }, [currentUser, location.pathname, navigate]);
 
-    // An MCP app's consent link opened while signed out went through /login;
-    // go back to it once signed in, whichever way the sign-in happened.
+    // An MCP app's consent link (or the Android app's sign-in page) opened
+    // while signed out went through /login; go back to it once signed in,
+    // whichever way the sign-in happened.
     useEffect(() => {
         if (!currentUser) return;
         const consentPage = pendingConsentPage();
-        if (!consentPage || location.pathname === '/oauth/consent') return;
+        if (
+            !consentPage ||
+            location.pathname === '/oauth/consent' ||
+            location.pathname === '/mobile/connect'
+        )
+            return;
         navigate(consentPage, { replace: true });
     }, [currentUser, location.pathname, navigate]);
 
@@ -389,6 +396,17 @@ const App: React.FC = () => {
                     path="/oauth/consent"
                     element={
                         <OAuthConsent
+                            isSignedIn={!!currentUser}
+                            isDarkMode={isDarkMode}
+                        />
+                    }
+                />
+                {/* The Android app signing in through the browser (SSO
+                    accounts): same flow as the MCP consent page. */}
+                <Route
+                    path="/mobile/connect"
+                    element={
+                        <MobileConnect
                             isSignedIn={!!currentUser}
                             isDarkMode={isDarkMode}
                         />
