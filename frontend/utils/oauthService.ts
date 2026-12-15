@@ -116,7 +116,11 @@ export const rememberConsentPage = (path: string) => {
 export const pendingConsentPage = (): string | null => {
     try {
         const path = sessionStorage.getItem(RESUME_KEY);
-        return path && path.startsWith('/oauth/consent?') ? path : null;
+        return path &&
+            (path.startsWith('/oauth/consent?') ||
+                path.startsWith('/mobile/connect?'))
+            ? path
+            : null;
     } catch {
         return null;
     }

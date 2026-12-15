@@ -462,6 +462,7 @@ const appriseModule = require('./modules/apprise');
 const webhooksModule = require('./modules/webhooks');
 const spreadsheetsModule = require('./modules/spreadsheets');
 const mfaModule = require('./modules/mfa');
+const mobileModule = require('./modules/mobile');
 
 // Swagger documentation - enabled by default, protected by authentication
 // Mounted on /api-docs to avoid conflicts with API routes
@@ -550,6 +551,7 @@ if (API_VERSION && API_BASE_PATH !== '/api') {
 const registerApiRoutes = (basePath) => {
     app.use(basePath, authModule.routes);
     app.use(basePath, mfaModule.publicRoutes);
+    app.use(basePath, mobileModule.publicRoutes);
     app.use(basePath, featureFlagsModule.routes);
     app.use(basePath, demoModule.routes);
     app.use(`${basePath}/oidc`, oidcModule.routes);
@@ -604,6 +606,7 @@ const registerApiRoutes = (basePath) => {
     app.use(basePath, webhooksModule.routes);
     app.use(basePath, spreadsheetsModule.routes);
     app.use(basePath, mfaModule.routes);
+    app.use(basePath, mobileModule.routes);
 };
 
 // Register routes at both /api and /api/v1 (if versioned) to maintain backwards compatibility
