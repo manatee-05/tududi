@@ -6,6 +6,12 @@ function parseCommaSeparated(value) {
         .filter(Boolean);
 }
 
+// This fork signs in through Manatee ID, an Authentik OIDC provider. When the
+// single-provider variables give an issuer but no name or slug, these are
+// used, so OIDC_ISSUER_URL, OIDC_CLIENT_ID and OIDC_CLIENT_SECRET are enough.
+const DEFAULT_PROVIDER_NAME = 'Manatee ID';
+const DEFAULT_PROVIDER_SLUG = 'manatee-id';
+
 function isEnvTrue(value) {
     return (value || '').toLowerCase() === 'true';
 }
@@ -76,10 +82,16 @@ function loadProvidersFromEnv() {
         i++;
     }
 
-    if (providers.length === 0 && process.env.OIDC_PROVIDER_NAME) {
+    if (
+        providers.length === 0 &&
+        (process.env.OIDC_PROVIDER_NAME || process.env.OIDC_ISSUER_URL)
+    ) {
+        const named = !!process.env.OIDC_PROVIDER_NAME;
         const provider = {
-            slug: process.env.OIDC_PROVIDER_SLUG || 'default',
-            name: process.env.OIDC_PROVIDER_NAME,
+            slug:
+                process.env.OIDC_PROVIDER_SLUG ||
+                (named ? 'default' : DEFAULT_PROVIDER_SLUG),
+            name: process.env.OIDC_PROVIDER_NAME || DEFAULT_PROVIDER_NAME,
             issuer: process.env.OIDC_ISSUER_URL,
             clientId: process.env.OIDC_CLIENT_ID,
             clientSecret: process.env.OIDC_CLIENT_SECRET,

@@ -34,3 +34,9 @@ export async function createMobilePairing(
 
 // The only place the in-browser sign-in may send a code back to.
 export const ANDROID_REDIRECT_URI = 'tududi://auth';
+
+// Sends the browser straight to an OIDC provider's sign-in (the Android app
+// asks for provider=manatee-id), skipping the login page.
+export const startProviderSignIn = (slug: string) => {
+    window.location.assign(getApiPath(`oidc/auth/${encodeURIComponent(slug)}`));
+};

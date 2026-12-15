@@ -11,6 +11,7 @@ import {
 import {
     ANDROID_REDIRECT_URI,
     createMobilePairing,
+    startProviderSignIn,
 } from '../../utils/mobileService';
 import { useReverify } from '../Auth/useReverify';
 
@@ -20,6 +21,7 @@ interface MobileConnectProps {
 }
 
 const CHALLENGE = /^[A-Za-z0-9_-]{43}$/;
+const PROVIDER_SLUG = /^[a-z0-9][a-z0-9_-]{0,63}$/i;
 
 // The page the Android app opens in a browser tab when the person signs in
 // with SSO (or any way other than a password typed into the app). Once
@@ -40,6 +42,7 @@ const MobileConnect: React.FC<MobileConnectProps> = ({
     const state = searchParams.get('state') || '';
     const codeChallenge = searchParams.get('code_challenge') || '';
     const method = searchParams.get('code_challenge_method') || 'S256';
+    const provider = searchParams.get('provider') || '';
 
     const valid = useMemo(
         () =>
@@ -55,7 +58,20 @@ const MobileConnect: React.FC<MobileConnectProps> = ({
         if (isSignedIn) clearConsentPage();
     }, [isSignedIn]);
 
+    useEffect(() => {
+        if (isSignedIn || !valid || !PROVIDER_SLUG.test(provider)) return;
+        rememberConsentPage(`${location.pathname}${location.search}`);
+        startProviderSignIn(provider);
+    }, [isSignedIn, valid, provider, location.pathname, location.search]);
+
     if (!isSignedIn) {
+        if (valid && PROVIDER_SLUG.test(provider)) {
+            return (
+                <div className="bg-gray-100 dark:bg-gray-900 min-h-screen flex items-center justify-center text-gray-500 dark:text-gray-400">
+                    {t('common.loading', 'Loading...')}
+                </div>
+            );
+        }
         rememberConsentPage(`${location.pathname}${location.search}`);
         return <Navigate to="/login" replace />;
     }
