@@ -14,6 +14,9 @@
   </p>
 </p>
 
+> [!NOTE]
+> **This is a fork of [tududi](https://github.com/chrisvel/tududi)**, the self-hosted task manager created by [Chris Veleris](https://github.com/chrisvel) and the tududi contributors. This fork adds branding and appearance adjustments and support for a dedicated Android app ([tududi-android](https://github.com/manatee-05/tududi-android)). All credit for the original project goes to its authors. tududi is released under the [MIT License](LICENSE), and the original copyright notice (Copyright 2024, 2025 Tududi Developers) is kept intact in this fork. See [Credits](#-credits) below.
+
 ![Light Mode Screenshot](screenshots/all-light.png)
 
 More screenshots are [available here](#screenshots).
@@ -336,9 +339,15 @@ Contributions to tududi are welcome! Whether it's bug fixes, new features, docum
 - Translation guidelines
 - Pull request checklist
 
+## 🙏 Credits
+
+This repository is a fork of **[tududi](https://github.com/chrisvel/tududi)** by [Chris Veleris](https://github.com/chrisvel) and the tududi contributors. The original project, its design and nearly all of its code are their work. This fork only adds branding and appearance adjustments and support for a dedicated Android app.
+
+If you find tududi useful, please consider supporting the original project through the links in [Enjoying tududi?](#-enjoying-tududi), and report issues that are not specific to this fork [upstream](https://github.com/chrisvel/tududi/issues).
+
 ## 📜 License
 
-This project is licensed under the [MIT License](LICENSE).
+This project is licensed under the [MIT License](LICENSE), the same license as the original [tududi](https://github.com/chrisvel/tududi) project. The original copyright notice and permission notice in [LICENSE](LICENSE) must be kept in all copies or substantial portions of the software, including this fork and anything distributed from it.
 
 ## 📬 Contact
 
