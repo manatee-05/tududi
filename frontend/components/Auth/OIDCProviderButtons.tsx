@@ -39,6 +39,41 @@ const GoogleMark: React.FC = () => (
     </svg>
 );
 
+// Manatee ID (this fork's Authentik sign-in) mark, from Manatee Labs: the dark
+// mark on light backgrounds, the light mark in dark mode.
+const MANATEE_M =
+    'M0 0 L18 0 L49 58 L78 4 L78 44 L49 98 L18 42 L18 100 L0 100Z';
+const MANATEE_L = 'M82 0 L100 0 L100 82 L140 82 L140 100 L82 100Z';
+
+const ManateeMark: React.FC = () => (
+    <span className="inline-flex" data-testid="oidc-manatee-mark">
+        <svg
+            width="25"
+            height="18"
+            viewBox="0 0 140 100"
+            aria-hidden="true"
+            className="dark:hidden"
+        >
+            <path fill="#1a1c21" d={MANATEE_M} />
+            <path fill="#147091" d={MANATEE_L} />
+        </svg>
+        <svg
+            width="25"
+            height="18"
+            viewBox="0 0 140 100"
+            aria-hidden="true"
+            className="hidden dark:block"
+        >
+            <path fill="#f2f3f5" d={MANATEE_M} />
+            <path fill="#3fa9cf" d={MANATEE_L} />
+        </svg>
+    </span>
+);
+
+const isManateeId = (provider: OIDCProvider) =>
+    provider.slug === 'manatee-id' ||
+    provider.name.trim().toLowerCase() === 'manatee id';
+
 const OIDCProviderButtons: React.FC<OIDCProviderButtonsProps> = ({
     providers,
     mode = 'signIn',
@@ -64,6 +99,7 @@ const OIDCProviderButtons: React.FC<OIDCProviderButtonsProps> = ({
                     data-testid={`oidc-${provider.slug}`}
                 >
                     {provider.slug === 'google' && <GoogleMark />}
+                    {isManateeId(provider) && <ManateeMark />}
                     <span>
                         {mode === 'signUp'
                             ? t(

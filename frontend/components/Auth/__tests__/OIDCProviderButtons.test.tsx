@@ -35,6 +35,23 @@ describe('OIDCProviderButtons', () => {
         expect(screen.getAllByTestId('oidc-google-mark')).toHaveLength(1);
     });
 
+    it('shows the Manatee ID mark on the Manatee ID button only', () => {
+        render(
+            <OIDCProviderButtons
+                providers={[{ slug: 'manatee-id', name: 'Manatee ID' }, okta]}
+            />
+        );
+        expect(screen.getByTestId('oidc-manatee-id')).toHaveTextContent(
+            'Sign in with Manatee ID'
+        );
+        expect(screen.getAllByTestId('oidc-manatee-mark')).toHaveLength(1);
+        expect(
+            screen
+                .getByTestId('oidc-manatee-id')
+                .contains(screen.getByTestId('oidc-manatee-mark'))
+        ).toBe(true);
+    });
+
     it('says sign up on the register page', () => {
         render(<OIDCProviderButtons providers={[google]} mode="signUp" />);
         expect(screen.getByTestId('oidc-google')).toHaveTextContent(

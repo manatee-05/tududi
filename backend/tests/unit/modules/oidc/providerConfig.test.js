@@ -118,6 +118,41 @@ describe('OIDC Provider Configuration', () => {
             expect(provider.slug).toBe('default');
         });
 
+        it('should name an unnamed provider Manatee ID', async () => {
+            process.env.OIDC_ENABLED = 'true';
+            delete process.env.OIDC_PROVIDER_NAME;
+            delete process.env.OIDC_PROVIDER_SLUG;
+            process.env.OIDC_ISSUER_URL =
+                'https://auth.example.com/application/o/tududi/';
+            process.env.OIDC_CLIENT_ID = 'test-id';
+            process.env.OIDC_CLIENT_SECRET = 'test-secret';
+
+            providerConfig.reloadProviders();
+            const provider = await providerConfig.getProvider('manatee-id');
+
+            expect(provider).toBeDefined();
+            expect(provider.name).toBe('Manatee ID');
+            expect(provider.issuer).toBe(
+                'https://auth.example.com/application/o/tududi/'
+            );
+        });
+
+        it('should keep an explicit slug for an unnamed provider', async () => {
+            process.env.OIDC_ENABLED = 'true';
+            delete process.env.OIDC_PROVIDER_NAME;
+            process.env.OIDC_PROVIDER_SLUG = 'authentik';
+            process.env.OIDC_ISSUER_URL = 'https://auth.example.com';
+            process.env.OIDC_CLIENT_ID = 'test-id';
+            process.env.OIDC_CLIENT_SECRET = 'test-secret';
+
+            providerConfig.reloadProviders();
+            const providers = await providerConfig.getAllProviders();
+
+            expect(providers).toHaveLength(1);
+            expect(providers[0].slug).toBe('authentik');
+            expect(providers[0].name).toBe('Manatee ID');
+        });
+
         it('should parse custom scope', async () => {
             process.env.OIDC_ENABLED = 'true';
             process.env.OIDC_PROVIDER_NAME = 'Okta';

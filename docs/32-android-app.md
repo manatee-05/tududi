@@ -12,7 +12,7 @@ Profile, Android app, "Show QR code" calls `POST /api/mobile/pairings` with `ser
 
 ## SSO and other sign-ins in the browser
 
-For accounts that sign in with an outside identity provider (OIDC), the app opens `/mobile/connect` in a browser tab with `redirect_uri=tududi://auth`, a random `state`, and a PKCE `code_challenge` (S256). The page sends a signed-out visitor through `/login` (any sign-in method, SSO included) and back, asks "Connect the tududi Android app?", and on Connect calls `POST /api/mobile/pairings` with the challenge. The browser is then sent to `tududi://auth?code=...&state=...` and the app redeems the code with its `code_verifier`.
+For accounts that sign in with an outside identity provider (OIDC), the app opens `/mobile/connect` in a browser tab with `redirect_uri=tududi://auth`, a random `state`, a PKCE `code_challenge` (S256) and `provider=manatee-id`. A signed-out visitor goes straight to that provider's sign-in (`/api/oidc/auth/manatee-id`, this fork's Authentik provider, see `docs/10-oidc-sso.md`), or through `/login` when no provider is named, and comes back. The page then asks "Connect the tududi Android app?", and on Connect calls `POST /api/mobile/pairings` with the challenge. The browser is then sent to `tududi://auth?code=...&state=...` and the app redeems the code with its `code_verifier`.
 
 ## Rules
 

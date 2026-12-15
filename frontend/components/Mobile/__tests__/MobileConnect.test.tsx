@@ -22,6 +22,7 @@ jest.mock('../../../utils/oauthService', () => ({
 jest.mock('../../../utils/mobileService', () => ({
     ANDROID_REDIRECT_URI: 'tududi://auth',
     createMobilePairing: jest.fn(),
+    startProviderSignIn: jest.fn(),
 }));
 
 const oauth = oauthService as jest.Mocked<typeof oauthService>;
@@ -57,6 +58,21 @@ describe('MobileConnect', () => {
         renderPage(validUrl, false);
         expect(screen.getByText('Login page')).toBeInTheDocument();
         expect(oauth.rememberConsentPage).toHaveBeenCalledWith(validUrl);
+    });
+
+    it('goes straight to the named SSO provider when signed out', () => {
+        renderPage(`${validUrl}&provider=manatee-id`, false);
+        expect(oauth.rememberConsentPage).toHaveBeenCalledWith(
+            `${validUrl}&provider=manatee-id`
+        );
+        expect(mobile.startProviderSignIn).toHaveBeenCalledWith('manatee-id');
+        expect(screen.queryByText('Login page')).not.toBeInTheDocument();
+    });
+
+    it('ignores a provider name that is not a slug', () => {
+        renderPage(`${validUrl}&provider=${encodeURIComponent('../x')}`, false);
+        expect(mobile.startProviderSignIn).not.toHaveBeenCalled();
+        expect(screen.getByText('Login page')).toBeInTheDocument();
     });
 
     it('refuses any redirect other than the app', () => {
