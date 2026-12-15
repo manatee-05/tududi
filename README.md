@@ -2,7 +2,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="public/wide-logo-light.png">
     <source media="(prefers-color-scheme: light)" srcset="public/wide-logo-dark.png">
-    <img src="public/wide-logo-light.png" alt="tududi" width="400">
+    <img src="public/wide-logo-light.png" alt="Tasks" width="400">
   </picture>
 </p>
 
@@ -13,6 +13,9 @@
   Get focused, stay productive, and keep your data private.
   </p>
 </p>
+
+> [!NOTE]
+> **Tasks is a rebranded fork of [tududi](https://github.com/chrisvel/tududi)** by Chris Veleris and the Tududi Developers, used under the MIT License. The name, logos and icons are changed; everything else is tududi. The original copyright notice is kept in [LICENSE](LICENSE). The rest of this README is tududi's own documentation.
 
 ![Light Mode Screenshot](screenshots/all-light.png)
 
@@ -364,3 +367,7 @@ Join the tududi community:
 ---
 
 README created by [Chris Veleris](https://github.com/chrisvel) for `tududi`.
+
+## Credits
+
+Tasks is built on [tududi](https://github.com/chrisvel/tududi), created by [Chris Veleris](https://github.com/chrisvel) and the Tududi Developers and released under the MIT License. The original LICENSE and copyright notice are kept unchanged in this repository.

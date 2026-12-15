@@ -80,7 +80,7 @@ const OAuthConsent: React.FC<OAuthConsentProps> = ({
                 src={getAssetPath(
                     isDarkMode ? 'wide-logo-light.png' : 'wide-logo-dark.png'
                 )}
-                alt="tududi"
+                alt="Tasks"
                 className="h-9 w-auto mb-8"
             />
             <div className="w-full max-w-md bg-white dark:bg-gray-800 rounded-xl shadow-sm p-8">
@@ -103,7 +103,7 @@ const OAuthConsent: React.FC<OAuthConsentProps> = ({
                         <h1 className="text-center text-xl font-semibold text-gray-900 dark:text-white mb-2">
                             {t(
                                 'oauthConsent.title',
-                                '{{app}} wants to use your tududi',
+                                '{{app}} wants to use your Tasks account',
                                 { app: appName }
                             )}
                         </h1>

@@ -8,7 +8,7 @@
     "verification": {
         "subject": "Tervetuloa Tududiin: vahvista sähköpostiosoitteesi",
         "welcome": "Tervetuloa Tududiin!",
-        "opening": "Kiitos rekisteröitymisestä. Viimeistele rekisteröityminen ja ota Tududi käyttöön vahvistamalla sähköpostiosoitteesi alla olevasta linkistä:",
+        "opening": "Kiitos rekisteröitymisestä. Viimeistele rekisteröityminen ja ota Tasks käyttöön vahvistamalla sähköpostiosoitteesi alla olevasta linkistä:",
         "button": "Vahvista sähköpostiosoite",
         "expires_one": "Tämä vahvistuslinkki vanhenee {{count}} tunnissa.",
         "expires_other": "Tämä vahvistuslinkki vanhenee {{count}} tunnissa.",
@@ -24,7 +24,7 @@
         "ignore": "Jos et luonut tiliä Tududiin, voit jättää tämän viestin huomiotta."
     },
     "verificationReminder": {
-        "subject": "Muistutus: vahvista sähköpostiosoitteesi ja ota Tududi käyttöön",
+        "subject": "Muistutus: vahvista sähköpostiosoitteesi ja ota Tasks käyttöön",
         "opening": "Rekisteröidyit Tududiin noin päivä sitten, mutta sähköpostiosoitettasi ei ole vielä vahvistettu. Tilisi (ja ilmainen kokeilusi) alkaa heti, kun vahvistat sen."
     },
     "passwordReset": {

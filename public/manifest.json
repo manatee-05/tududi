@@ -1,12 +1,12 @@
 {
   "id": "/",
-  "name": "tududi",
-  "short_name": "tududi",
-  "description": "A simple and effective task management application",
+  "name": "Tasks",
+  "short_name": "Tasks",
+  "description": "A simple and effective task manager, based on tududi",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "theme_color": "#4a5568",
+  "theme_color": "#2F6BFF",
   "background_color": "#ffffff",
   "lang": "en",
   "orientation": "portrait-primary",
@@ -27,7 +27,7 @@
       "purpose": "any"
     },
     {
-      "src": "/icon-logo.png",
+      "src": "/icon-maskable.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"

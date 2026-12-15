@@ -56,12 +56,30 @@ const About: React.FC<AboutProps> = ({ isDarkMode = false }) => {
                                         ? '/wide-logo-light.png'
                                         : '/wide-logo-dark.png'
                                 }
-                                alt="tududi"
+                                alt="Tasks"
                                 className="h-16 w-auto"
                             />
                         </div>
                         <p className="text-lg text-gray-600 dark:text-gray-400">
                             {t('about.version', 'Version')} {version}
+                        </p>
+                        <p
+                            className="mt-2 text-sm text-gray-500 dark:text-gray-400"
+                            data-testid="about-upstream-credit"
+                        >
+                            {t('about.basedOn', 'Based on')}{' '}
+                            <a
+                                href="https://github.com/chrisvel/tududi"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300"
+                            >
+                                tududi
+                            </a>{' '}
+                            {t(
+                                'about.basedOnDetail',
+                                'by Chris Veleris and the Tududi Developers, MIT License.'
+                            )}
                         </p>
                     </div>
 
@@ -226,7 +244,10 @@ const About: React.FC<AboutProps> = ({ isDarkMode = false }) => {
                                 rel="noopener noreferrer"
                                 className="inline-flex items-center text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 transition-colors duration-200"
                             >
-                                {t('about.viewOnGitHub', 'View on GitHub')}
+                                {t(
+                                    'about.viewOnGitHub',
+                                    'View tududi on GitHub'
+                                )}
                                 <svg
                                     className="w-4 h-4 ml-1"
                                     fill="currentColor"

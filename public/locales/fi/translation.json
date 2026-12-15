@@ -560,7 +560,7 @@
     "conflictResolver": {
       "title": "Ratkaise synkronointikonfliktit",
       "chooseVersion": "Valitse, mikä versio säilytetään jokaiselle kentälle:",
-      "local": "Paikallinen (Tududi)",
+      "local": "Paikallinen (Tasks)",
       "remote": "Etäyhteys (CalDAV)",
       "useThis": "Käytä tätä",
       "useAllLocal": "Käytä kaikkia paikallisia",
@@ -599,7 +599,7 @@
       "addError": "Kalenteria ei voitu lisätä",
       "deleteError": "Kalenteria ei voitu poistaa",
       "title": "Kalenterit Tänään-näkymässä",
-      "description": "Näytä tapaamisesi päivän suunnitelman vieressä. Tududi vain lukee näitä kalentereita eikä koskaan muuta niitä.",
+      "description": "Näytä tapaamisesi päivän suunnitelman vieressä. Tasks vain lukee näitä kalentereita eikä koskaan muuta niitä.",
       "empty": "Kalentereita ei ole vielä yhdistetty.",
       "lastSync": "päivitetty {{time}}",
       "remove": "Poista {{name}}",
@@ -607,7 +607,7 @@
       "name": "Nimi",
       "namePlaceholder": "Työ, Perhe…",
       "url": "Salainen iCal-osoite",
-      "googleHelp": "Google Kalenterissa: Asetukset → kalenterisi → Kalenterin integrointi → ”Salainen osoite iCal-muodossa”. Apple Kalenterissa ja Outlookissa on vastaavat linkit. Kuka tahansa, jolla on osoite, voi lukea kalenterin, joten tududi tallentaa sen salattuna.",
+      "googleHelp": "Google Kalenterissa: Asetukset → kalenterisi → Kalenterin integrointi → ”Salainen osoite iCal-muodossa”. Apple Kalenterissa ja Outlookissa on vastaavat linkit. Kuka tahansa, jolla on osoite, voi lukea kalenterin, joten Tasks tallentaa sen salattuna.",
       "color": "Väri",
       "checking": "Tarkistetaan kalenteria…",
       "add": "Yhdistä",
@@ -764,7 +764,7 @@
     "habitsDescription": "Ota käyttöön Tavat-osio toistuvien tekojen ja putkien seuraamiseen.",
     "loading": "Ladataan...",
     "mcp": {
-      "description": "Yhdistä tududi mihin tahansa MCP-yhteensopivaan sovellukseen Model Context Protocolin avulla. Näin AI-avustajat voivat käsitellä tehtäviäsi, projektejasi ja muistiinpanojasi, niin paikallisella kuin etäpalvelimellakin.",
+      "description": "Yhdistä Tasks mihin tahansa MCP-yhteensopivaan sovellukseen Model Context Protocolin avulla. Näin AI-avustajat voivat käsitellä tehtäviäsi, projektejasi ja muistiinpanojasi, niin paikallisella kuin etäpalvelimellakin.",
       "example1": "Näytä tämän päivän tehtäväni",
       "example2": "Luo tehtävä MCP-integraation tarkistamisesta",
       "example3": "Mitkä projektini ovat käynnissä?",
@@ -1769,7 +1769,7 @@
     }
   },
   "navbar": {
-    "appName": "tududi",
+    "appName": "Tasks",
     "quickInboxCapture": "Nopea saapuvan postin tallennus",
     "userMenu": "Käyttäjävalikko",
     "collapseSidebar": "Pienennä sivupalkkia",
@@ -1863,7 +1863,7 @@
   },
   "telegram": {
     "welcomeMessage": "🎉 Tervetuloa tududiin!\n\nHenkilökohtainen tehtävienhallintabotisi on nyt yhdistetty ja valmis auttamaan!\n\n📝 Lähetä minulle vain viesti, niin lisään sen tududi-postilaatikkoosi kohteena.\n\n✨ Komennot:\n• /help - Näytä ohjeet\n• /start - Näytä tervetuloviesti\n• Kirjoita vain mitä tahansa tekstiä - Lisää se postilaatikkokohteeksi\n\nAletaan järjestää! 🚀",
-    "helpMessage": "📋 tududi Bot Ohjeet\n\nLähetä minulle mikä tahansa tekstiviesti, niin lisään sen tududi-postilaatikkoosi kohteena.\n\nKomennot:\n/start - Tervetuloviesti\n/help - Näytä tämä ohjeviesti\n\nKirjoita vain kohteesi, niin huolehdin lopusta!",
+    "helpMessage": "📋 Tasks Bot Ohjeet\n\nLähetä minulle mikä tahansa tekstiviesti, niin lisään sen tududi-postilaatikkoosi kohteena.\n\nKomennot:\n/start - Tervetuloviesti\n/help - Näytä tämä ohjeviesti\n\nKirjoita vain kohteesi, niin huolehdin lopusta!",
     "commandProcessed": "Komento käsitelty onnistuneesti",
     "messageProcessed": "Viesti käsitelty onnistuneesti",
     "failedToAddToInbox": "❌ Lisääminen postilaatikkoon epäonnistui: {{error}}"
@@ -1948,7 +1948,7 @@
     },
     "dashboard": {
       "title": "Ylläpito",
-      "subtitle": "tududi {{version}} · {{env}}",
+      "subtitle": "Tasks {{version}} · {{env}}",
       "users": "Käyttäjät",
       "usersHint": "{{verified}} vahvistettua · {{admins}} ylläpitäjää · {{new}} tänään",
       "paying": "Maksava",
