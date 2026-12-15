@@ -923,8 +923,8 @@
       "testRequired": "Sie müssen die Verbindung testen, bevor Sie fortfahren",
       "syncDirection": "Synchronisationsrichtung",
       "bidirectional": "Bidirektional (beidseitige Synchronisation)",
-      "pullOnly": "Nur abrufen (vom Server zu Tududi)",
-      "pushOnly": "Nur senden (von Tududi zum Server)",
+      "pullOnly": "Nur abrufen (vom Server zu Tasks)",
+      "pushOnly": "Nur senden (von Tasks zum Server)",
       "syncInterval": "Synchronisationsintervall (Minuten)",
       "syncIntervalHelp": "Wie oft automatisch synchronisieren (5-1440 Minuten)",
       "conflictPolicy": "Konfliktlösung",
@@ -943,7 +943,7 @@
     "conflictResolver": {
       "title": "Synchronisationskonflikte lösen",
       "chooseVersion": "Wählen Sie, welche Version für jedes Feld beibehalten werden soll:",
-      "local": "Lokal (Tududi)",
+      "local": "Lokal (Tasks)",
       "remote": "Entfernt (CalDAV)",
       "useThis": "Diese verwenden",
       "useAllLocal": "Alle lokal verwenden",
@@ -982,7 +982,7 @@
       "addError": "Dieser Kalender konnte nicht hinzugefügt werden",
       "deleteError": "Dieser Kalender konnte nicht entfernt werden",
       "title": "Kalender in Heute",
-      "description": "Zeige deine Termine neben deinem Tagesplan. Tududi liest diese Kalender nur und ändert sie nie.",
+      "description": "Zeige deine Termine neben deinem Tagesplan. Tasks liest diese Kalender nur und ändert sie nie.",
       "empty": "Noch keine Kalender verbunden.",
       "lastSync": "aktualisiert {{time}}",
       "remove": "{{name}} entfernen",
@@ -990,7 +990,7 @@
       "name": "Name",
       "namePlaceholder": "Arbeit, Familie…",
       "url": "Geheime iCal-Adresse",
-      "googleHelp": "In Google Kalender: Einstellungen → dein Kalender → Kalender integrieren → „Privatadresse im iCal-Format“. Apple Kalender und Outlook haben ähnliche Links. Wer diese Adresse kennt, kann den Kalender lesen, deshalb speichert tududi sie verschlüsselt.",
+      "googleHelp": "In Google Kalender: Einstellungen → dein Kalender → Kalender integrieren → „Privatadresse im iCal-Format“. Apple Kalender und Outlook haben ähnliche Links. Wer diese Adresse kennt, kann den Kalender lesen, deshalb speichert Tasks sie verschlüsselt.",
       "color": "Farbe",
       "checking": "Kalender wird geprüft…",
       "add": "Verbinden",
@@ -1152,7 +1152,7 @@
     "templatesDescription": "Aktiviert Projektvorlagen, um Projektstrukturen zu speichern und wiederzuverwenden.",
     "mcp": {
       "title": "MCP-Integration",
-      "description": "Verbinde tududi über das Model Context Protocol mit jeder MCP-fähigen Anwendung. So können KI-Assistenten mit deinen Aufgaben, Projekten und Notizen arbeiten, mit lokalen und entfernten tududi-Servern.",
+      "description": "Verbinde Tasks über das Model Context Protocol mit jeder MCP-fähigen Anwendung. So können KI-Assistenten mit deinen Aufgaben, Projekten und Notizen arbeiten, mit lokalen und entfernten tududi-Servern.",
       "step1": {
         "title": "1. API-Token erstellen",
         "description": "Du brauchst ein API-Token, um den MCP-Server zu authentifizieren. Erstelle eines im Tab API-Schlüssel.",
@@ -1170,8 +1170,8 @@
         "title": "Fernzugriff aktiviert",
         "usesPrefix": "Diese Konfiguration nutzt",
         "usesSuffix": "für die Verbindung per HTTP. Damit kannst du:",
-        "local": "Auf lokales tududi zugreifen (localhost)",
-        "cloud": "Auf entferntes tududi zugreifen (Cloud-Server)",
+        "local": "Auf lokales Tasks zugreifen (localhost)",
+        "cloud": "Auf entferntes Tasks zugreifen (Cloud-Server)",
         "docker": "Es aus Docker-Installationen nutzen",
         "tokens": "Dich sicher mit API-Token verbinden"
       },
@@ -1181,7 +1181,7 @@
       },
       "step4": {
         "title": "4. Loslegen",
-        "description": "Starte deinen MCP-Client nach dem Hinzufügen der Konfiguration neu. Dann kannst du in natürlicher Sprache mit tududi arbeiten:",
+        "description": "Starte deinen MCP-Client nach dem Hinzufügen der Konfiguration neu. Dann kannst du in natürlicher Sprache mit Tasks arbeiten:",
         "examplesTitle": "Beispiel-Anfragen:"
       },
       "example1": "Zeig mir meine Aufgaben für heute",
@@ -1778,7 +1778,7 @@
     }
   },
   "navbar": {
-    "appName": "tududi",
+    "appName": "Tasks",
     "quickInboxCapture": "Schnelle Inbox-Erfassung",
     "userMenu": "Benutzermenü",
     "collapseSidebar": "Seitenleiste einklappen",
@@ -1871,8 +1871,8 @@
     }
   },
   "telegram": {
-    "welcomeMessage": "🎉 Willkommen bei tududi!\n\nIhr persönlicher Aufgabenmanagement-Bot ist jetzt verbunden und bereit zu helfen!\n\n📝 Senden Sie mir einfach eine Nachricht und ich füge sie als Element zu Ihrem tududi-Posteingang hinzu.\n\n✨ Befehle:\n• /help - Hilfeinformationen anzeigen\n• /start - Willkommensnachricht anzeigen\n• Geben Sie einfach einen beliebigen Text ein - Fügen Sie ihn als Posteingangselement hinzu\n\nLass uns organisiert werden! 🚀",
-    "helpMessage": "📋 tududi Bot Hilfe\n\nSenden Sie mir eine beliebige Textnachricht und ich füge sie als Element zu Ihrem tududi-Posteingang hinzu.\n\nBefehle:\n/start - Willkommensnachricht\n/help - Diese Hilfenachricht anzeigen\n\nGeben Sie einfach Ihr Element ein und ich kümmere mich um den Rest!",
+    "welcomeMessage": "🎉 Willkommen bei Tasks!\n\nIhr persönlicher Aufgabenmanagement-Bot ist jetzt verbunden und bereit zu helfen!\n\n📝 Senden Sie mir einfach eine Nachricht und ich füge sie als Element zu Ihrem tududi-Posteingang hinzu.\n\n✨ Befehle:\n• /help - Hilfeinformationen anzeigen\n• /start - Willkommensnachricht anzeigen\n• Geben Sie einfach einen beliebigen Text ein - Fügen Sie ihn als Posteingangselement hinzu\n\nLass uns organisiert werden! 🚀",
+    "helpMessage": "📋 Tasks Bot Hilfe\n\nSenden Sie mir eine beliebige Textnachricht und ich füge sie als Element zu Ihrem tududi-Posteingang hinzu.\n\nBefehle:\n/start - Willkommensnachricht\n/help - Diese Hilfenachricht anzeigen\n\nGeben Sie einfach Ihr Element ein und ich kümmere mich um den Rest!",
     "commandProcessed": "Befehl erfolgreich verarbeitet",
     "messageProcessed": "Nachricht erfolgreich verarbeitet",
     "failedToAddToInbox": "❌ Hinzufügen zum Posteingang fehlgeschlagen: {{error}}"
@@ -1957,7 +1957,7 @@
     },
     "dashboard": {
       "title": "Admin",
-      "subtitle": "tududi {{version}} · {{env}}",
+      "subtitle": "Tasks {{version}} · {{env}}",
       "users": "Benutzer",
       "usersHint": "{{verified}} verifiziert · {{admins}} Admin · {{new}} heute",
       "paying": "Zahlend",
@@ -2721,7 +2721,7 @@
     "notConfigured": "Abonnements sind auf dieser Instanz noch nicht verfügbar. Bitte kontaktieren Sie den Support.",
     "exportData": "Exportieren Sie Ihre Daten",
     "subscribe": "Abonnieren",
-    "readOnlyBanner": "Ihre Testphase ist abgelaufen, Ihre Daten sind jetzt schreibgeschützt. Abonnieren Sie, um tududi weiter zu nutzen, oder exportieren Sie Ihre Daten. Das Konto wird am {{date}} gelöscht.",
+    "readOnlyBanner": "Ihre Testphase ist abgelaufen, Ihre Daten sind jetzt schreibgeschützt. Abonnieren Sie, um Tasks weiter zu nutzen, oder exportieren Sie Ihre Daten. Das Konto wird am {{date}} gelöscht.",
     "lockedAi": "Der KI-Assistent ist Teil des kostenpflichtigen Plans.",
     "lockedPublicNotes": "Öffentliche Notiz-Links sind Teil des kostenpflichtigen Plans.",
     "lockedMembers": "Das Hinzufügen von Mitgliedern ist Teil des kostenpflichtigen Plans.",
@@ -2729,7 +2729,7 @@
     "onTrial": "Sie nutzen die kostenlose Testphase",
     "readOnlyUntil": "Ihre Daten sind bis zum {{date}} schreibgeschützt, danach wird das Konto gelöscht. Abonnieren Sie, um tududi Cloud weiter zu nutzen.",
     "trialIncludes": "Ihre Testphase endet am {{date}}. KI-Assistent, öffentliche Notizen und das Hinzufügen von Mitgliedern werden mit einem Abonnement freigeschaltet.",
-    "backToApp": "Zurück zu tududi",
+    "backToApp": "Zurück zu Tasks",
     "trialBanner": "Kostenlose Testphase, verbleibende Tage: {{count}}",
     "trialLock": {
       "webhooks": "Webhooks sind nicht Teil der kostenlosen Testphase. Abonnieren Sie, um Ereignisse an Ihre eigenen Dienste zu senden."
@@ -3308,7 +3308,7 @@
       "exampleTag": "baustelle",
       "exampleNote": "Alles Längere kommt hierher.",
       "instructionsSheet": "So füllst du das aus",
-      "instructionsTitle": "Dieses Blatt für tududi ausfüllen",
+      "instructionsTitle": "Dieses Blatt für Tasks ausfüllen",
       "instructionsName": "Name ist die einzige Spalte, die du ausfüllen musst. Eine Zeile ist eine Aufgabe.",
       "instructionsProject": "Projekt: Aufgaben mit demselben Projektnamen landen zusammen. Projekte, die es noch nicht gibt, werden beim Import angelegt.",
       "instructionsParent": "Übergeordnet: Schreibe den Namen einer anderen Aufgabe im Blatt hinein, damit diese Zeile ihre Unteraufgabe wird. Eine WBS-Spalte (1, 1.1, 1.2) oder eingerückte Zeilen funktionieren auch.",
@@ -3351,7 +3351,7 @@
       "intoNewProject": "In ein neues Projekt",
       "byColumn": "Die Spalte Projekt verwenden und Projekte anlegen, die es noch nicht gibt",
       "noProject": "Nicht in einem Projekt",
-      "updateExisting": "Aufgaben aktualisieren, die schon in tududi sind (zugeordnet über UID). Leere Zellen lassen ein Feld unverändert.",
+      "updateExisting": "Aufgaben aktualisieren, die schon in Tasks sind (zugeordnet über UID). Leere Zellen lassen ein Feld unverändert.",
       "countCreate": "{{count}} neue Aufgaben",
       "countUpdate": "{{count}} aktualisiert",
       "countSkip": "{{count}} übersprungen",

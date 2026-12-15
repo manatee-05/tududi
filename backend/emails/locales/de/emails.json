@@ -6,9 +6,9 @@
         "trialUntil": "Ihre kostenlose Testphase läuft bis zum {{date}}."
     },
     "verification": {
-        "subject": "Willkommen bei Tududi: Bitte bestätigen Sie Ihre E-Mail-Adresse",
-        "welcome": "Willkommen bei Tududi!",
-        "opening": "Vielen Dank für Ihre Registrierung. Um die Registrierung abzuschließen und Tududi zu nutzen, bestätigen Sie bitte Ihre E-Mail-Adresse über den folgenden Link:",
+        "subject": "Willkommen bei Tasks: Bitte bestätigen Sie Ihre E-Mail-Adresse",
+        "welcome": "Willkommen bei Tasks!",
+        "opening": "Vielen Dank für Ihre Registrierung. Um die Registrierung abzuschließen und Tasks zu nutzen, bestätigen Sie bitte Ihre E-Mail-Adresse über den folgenden Link:",
         "button": "E-Mail-Adresse bestätigen",
         "expires_one": "Dieser Bestätigungslink läuft in {{count}} Stunde ab.",
         "expires_other": "Dieser Bestätigungslink läuft in {{count}} Stunden ab.",
@@ -21,11 +21,11 @@
             "Wiederkehrende Aufgaben einrichten",
             "Ihre Produktivität im Blick behalten"
         ],
-        "ignore": "Wenn Sie kein Konto bei Tududi erstellt haben, können Sie diese E-Mail einfach ignorieren."
+        "ignore": "Wenn Sie kein Konto bei Tasks erstellt haben, können Sie diese E-Mail einfach ignorieren."
     },
     "verificationReminder": {
-        "subject": "Erinnerung: Bestätigen Sie Ihre E-Mail-Adresse, um Tududi zu nutzen",
-        "opening": "Sie haben sich vor etwa einem Tag bei Tududi registriert, aber Ihre E-Mail-Adresse ist noch nicht bestätigt. Ihr Konto (und Ihre kostenlose Testphase) startet, sobald Sie sie bestätigen."
+        "subject": "Erinnerung: Bestätigen Sie Ihre E-Mail-Adresse, um Tasks zu nutzen",
+        "opening": "Sie haben sich vor etwa einem Tag bei Tasks registriert, aber Ihre E-Mail-Adresse ist noch nicht bestätigt. Ihr Konto (und Ihre kostenlose Testphase) startet, sobald Sie sie bestätigen."
     },
     "passwordReset": {
         "subject": "Ihr Tududi-Passwort zurücksetzen",
@@ -66,7 +66,7 @@
         "final": "Wenn Sie nichts unternehmen, wird das Konto am {{date}} gelöscht. Dies ist die letzte E-Mail, die Sie dazu von uns erhalten."
     },
     "emptyAccount": {
-        "subject": "Ihr tududi ist noch leer",
+        "subject": "Ihr Tasks ist noch leer",
         "intro": "Sie haben Ihr tududi-Konto seit ein paar Tagen, aber es ist noch nichts darin. Die meisten fangen mit einem dieser Schritte an, und jeder dauert weniger als eine Minute:",
         "ideas": [
             "Schreiben Sie alles, was Ihnen im Kopf herumgeht, in den Posteingang und sortieren Sie es später.",
@@ -78,7 +78,7 @@
     },
     "comeBack": {
         "subject": "Ihre Aufgaben sind noch da, wo Sie sie gelassen haben",
-        "intro": "Sie waren eine Weile nicht in tududi. Alles, was Sie angelegt haben, ist noch da, genau so, wie Sie es verlassen haben.",
+        "intro": "Sie waren eine Weile nicht in Tasks. Alles, was Sie angelegt haben, ist noch da, genau so, wie Sie es verlassen haben.",
         "tip": "Wenn die Liste zu lang geworden ist, fangen Sie klein an: Öffnen Sie Planen, wählen Sie drei Dinge für heute aus und heben Sie den Rest für später auf.",
         "button": "Heute planen",
         "outro": "Wir schicken Ihnen keine weitere E-Mail dieser Art, bis Sie wieder vorbeigeschaut haben."

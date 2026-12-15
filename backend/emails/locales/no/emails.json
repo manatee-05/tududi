@@ -6,9 +6,9 @@
         "trialUntil": "Den gratis prøveperioden din varer til {{date}}."
     },
     "verification": {
-        "subject": "Velkommen til Tududi - Bekreft e-postadressen din",
-        "welcome": "Velkommen til Tududi!",
-        "opening": "Takk for at du registrerte deg. For å fullføre registreringen og begynne å bruke Tududi, bekrefter du e-postadressen din ved å klikke på lenken nedenfor:",
+        "subject": "Velkommen til Tasks - Bekreft e-postadressen din",
+        "welcome": "Velkommen til Tasks!",
+        "opening": "Takk for at du registrerte deg. For å fullføre registreringen og begynne å bruke Tasks, bekrefter du e-postadressen din ved å klikke på lenken nedenfor:",
         "button": "Bekreft e-postadresse",
         "expires_one": "Denne bekreftelseslenken utløper om {{count}} time.",
         "expires_other": "Denne bekreftelseslenken utløper om {{count}} timer.",
@@ -21,11 +21,11 @@
             "Sette opp gjentakende oppgaver",
             "Følge med på produktiviteten din"
         ],
-        "ignore": "Hvis du ikke har opprettet en konto hos Tududi, kan du trygt se bort fra denne e-posten."
+        "ignore": "Hvis du ikke har opprettet en konto hos Tasks, kan du trygt se bort fra denne e-posten."
     },
     "verificationReminder": {
-        "subject": "Påminnelse: bekreft e-postadressen din for å begynne å bruke Tududi",
-        "opening": "Du registrerte deg hos Tududi for omtrent en dag siden, men e-postadressen din er ikke bekreftet ennå. Kontoen din (og den gratis prøveperioden) starter så snart du bekrefter den."
+        "subject": "Påminnelse: bekreft e-postadressen din for å begynne å bruke Tasks",
+        "opening": "Du registrerte deg hos Tasks for omtrent en dag siden, men e-postadressen din er ikke bekreftet ennå. Kontoen din (og den gratis prøveperioden) starter så snart du bekrefter den."
     },
     "passwordReset": {
         "subject": "Tilbakestill Tududi-passordet ditt",
@@ -44,9 +44,9 @@
         "expires_other": "Lenken utløper om {{count}} timer. Hvis du ikke ventet dette, kan du se bort fra denne e-posten."
     },
     "trialReminder": {
-        "subjectTomorrow": "Prøveperioden din for tududi slutter i morgen",
-        "subjectDays_one": "Prøveperioden din for tududi slutter om {{count}} dag",
-        "subjectDays_other": "Prøveperioden din for tududi slutter om {{count}} dager",
+        "subjectTomorrow": "Prøveperioden din for Tasks slutter i morgen",
+        "subjectDays_one": "Prøveperioden din for Tasks slutter om {{count}} dag",
+        "subjectDays_other": "Prøveperioden din for Tasks slutter om {{count}} dager",
         "endsTomorrow": "Prøveperioden din for tududi Cloud slutter i morgen, {{date}}.",
         "endsInDays_one": "Prøveperioden din for tududi Cloud slutter om {{count}} dag, {{date}}.",
         "endsInDays_other": "Prøveperioden din for tududi Cloud slutter om {{count}} dager, {{date}}.",
@@ -78,7 +78,7 @@
     },
     "comeBack": {
         "subject": "Oppgavene dine er der du forlot dem",
-        "intro": "Du har ikke vært innom tududi på en stund. Alt du la til er der fortsatt, akkurat slik du forlot det.",
+        "intro": "Du har ikke vært innom Tasks på en stund. Alt du la til er der fortsatt, akkurat slik du forlot det.",
         "tip": "Hvis listen har blitt for lang, start i det små: åpne Plan, velg tre ting for i dag, og spar resten til senere.",
         "button": "Planlegg i dag",
         "outro": "Vi sender ikke flere slike e-poster før du har vært tilbake."

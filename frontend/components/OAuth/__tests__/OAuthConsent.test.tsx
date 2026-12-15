@@ -71,7 +71,7 @@ describe('OAuthConsent', () => {
         renderPage(true);
 
         expect(
-            await screen.findByText('Claude wants to use your tududi')
+            await screen.findByText('Claude wants to use your Tasks account')
         ).toBeInTheDocument();
         expect(
             screen.getByText('You will be sent back to claude.ai')

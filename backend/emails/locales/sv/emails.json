@@ -6,9 +6,9 @@
         "trialUntil": "Din gratis provperiod pågår till {{date}}."
     },
     "verification": {
-        "subject": "Välkommen till Tududi - bekräfta din e-postadress",
-        "welcome": "Välkommen till Tududi!",
-        "opening": "Tack för att du registrerade dig. Bekräfta din e-postadress via länken nedan för att slutföra registreringen och börja använda Tududi:",
+        "subject": "Välkommen till Tasks - bekräfta din e-postadress",
+        "welcome": "Välkommen till Tasks!",
+        "opening": "Tack för att du registrerade dig. Bekräfta din e-postadress via länken nedan för att slutföra registreringen och börja använda Tasks:",
         "button": "Bekräfta e-postadress",
         "expires_one": "Den här bekräftelselänken slutar gälla om {{count}} timme.",
         "expires_other": "Den här bekräftelselänken slutar gälla om {{count}} timmar.",
@@ -21,14 +21,14 @@
             "Lägga upp återkommande uppgifter",
             "Följa din produktivitet"
         ],
-        "ignore": "Om du inte har skapat något konto hos Tududi kan du bortse från det här mejlet."
+        "ignore": "Om du inte har skapat något konto hos Tasks kan du bortse från det här mejlet."
     },
     "verificationReminder": {
-        "subject": "Påminnelse: bekräfta din e-postadress för att börja använda Tududi",
-        "opening": "Du registrerade dig på Tududi för ungefär en dag sedan, men din e-postadress är inte bekräftad än. Ditt konto (och din kostnadsfria provperiod) startar så fort du bekräftar den."
+        "subject": "Påminnelse: bekräfta din e-postadress för att börja använda Tasks",
+        "opening": "Du registrerade dig på Tasks för ungefär en dag sedan, men din e-postadress är inte bekräftad än. Ditt konto (och din kostnadsfria provperiod) startar så fort du bekräftar den."
     },
     "passwordReset": {
-        "subject": "Återställ ditt lösenord för Tududi",
+        "subject": "Återställ ditt lösenord för Tasks",
         "intro": "Någon har bett om att återställa lösenordet för ditt Tududi-konto.",
         "action": "Öppna den här länken för att välja ett nytt lösenord:",
         "button": "Välj ett nytt lösenord",
@@ -44,9 +44,9 @@
         "expires_other": "Länken slutar gälla om {{count}} timmar. Om du inte väntade dig detta kan du bortse från det här mejlet."
     },
     "trialReminder": {
-        "subjectTomorrow": "Din provperiod för tududi slutar i morgon",
-        "subjectDays_one": "Din provperiod för tududi slutar om {{count}} dag",
-        "subjectDays_other": "Din provperiod för tududi slutar om {{count}} dagar",
+        "subjectTomorrow": "Din provperiod för Tasks slutar i morgon",
+        "subjectDays_one": "Din provperiod för Tasks slutar om {{count}} dag",
+        "subjectDays_other": "Din provperiod för Tasks slutar om {{count}} dagar",
         "endsTomorrow": "Din provperiod för tududi Cloud slutar i morgon, {{date}}.",
         "endsInDays_one": "Din provperiod för tududi Cloud slutar om {{count}} dag, {{date}}.",
         "endsInDays_other": "Din provperiod för tududi Cloud slutar om {{count}} dagar, {{date}}.",
@@ -66,7 +66,7 @@
         "final": "Om du inte gör något raderas kontot {{date}}, och det här är det sista mejlet du får från oss om det."
     },
     "emptyAccount": {
-        "subject": "Din tududi är fortfarande tom",
+        "subject": "Din Tasks är fortfarande tom",
         "intro": "Du har haft ett tududi-konto i ett par dagar, men det finns inget i det än. De flesta börjar med något av det här, och varje sak tar under en minut:",
         "ideas": [
             "Skriv ner allt du har i huvudet i Inkorgen och sortera det senare.",
@@ -78,7 +78,7 @@
     },
     "comeBack": {
         "subject": "Dina uppgifter finns där du lämnade dem",
-        "intro": "Du har inte varit inne i tududi på ett tag. Allt du har lagt till finns kvar, precis som du lämnade det.",
+        "intro": "Du har inte varit inne i Tasks på ett tag. Allt du har lagt till finns kvar, precis som du lämnade det.",
         "tip": "Om listan har blivit för lång, börja i liten skala: öppna Planera, välj tre saker för i dag och spara resten till senare.",
         "button": "Planera i dag",
         "outro": "Vi skickar inget nytt mejl av det här slaget förrän du har varit tillbaka."

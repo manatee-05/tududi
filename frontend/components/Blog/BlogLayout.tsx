@@ -42,7 +42,7 @@ const BlogLayout: React.FC<BlogLayoutProps> = ({
                                         ? 'wide-logo-light.png'
                                         : 'wide-logo-dark.png'
                                 )}
-                                alt="tududi"
+                                alt="Tasks"
                                 className="h-8 w-auto"
                             />
                         </a>

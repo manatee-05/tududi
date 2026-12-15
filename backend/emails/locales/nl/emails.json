@@ -6,9 +6,9 @@
         "trialUntil": "Je gratis proefperiode loopt tot {{date}}."
     },
     "verification": {
-        "subject": "Welkom bij Tududi - Bevestig je e-mailadres",
-        "welcome": "Welkom bij Tududi!",
-        "opening": "Bedankt voor je registratie. Bevestig je e-mailadres via de link hieronder om je registratie af te ronden en Tududi te gaan gebruiken:",
+        "subject": "Welkom bij Tasks - Bevestig je e-mailadres",
+        "welcome": "Welkom bij Tasks!",
+        "opening": "Bedankt voor je registratie. Bevestig je e-mailadres via de link hieronder om je registratie af te ronden en Tasks te gaan gebruiken:",
         "button": "E-mailadres bevestigen",
         "expires_one": "Deze bevestigingslink verloopt over {{count}} uur.",
         "expires_other": "Deze bevestigingslink verloopt over {{count}} uur.",
@@ -21,11 +21,11 @@
             "Terugkerende taken instellen",
             "Je productiviteit bijhouden"
         ],
-        "ignore": "Heb je geen account bij Tududi aangemaakt? Dan kun je deze e-mail gerust negeren."
+        "ignore": "Heb je geen account bij Tasks aangemaakt? Dan kun je deze e-mail gerust negeren."
     },
     "verificationReminder": {
-        "subject": "Herinnering: bevestig je e-mailadres om Tududi te gaan gebruiken",
-        "opening": "Je hebt je ongeveer een dag geleden aangemeld bij Tududi, maar je e-mailadres is nog niet bevestigd. Je account (en je gratis proefperiode) start zodra je het bevestigt."
+        "subject": "Herinnering: bevestig je e-mailadres om Tasks te gaan gebruiken",
+        "opening": "Je hebt je ongeveer een dag geleden aangemeld bij Tasks, maar je e-mailadres is nog niet bevestigd. Je account (en je gratis proefperiode) start zodra je het bevestigt."
     },
     "passwordReset": {
         "subject": "Stel je Tududi-wachtwoord opnieuw in",
@@ -66,7 +66,7 @@
         "final": "Als je niets doet, wordt het account op {{date}} verwijderd en is dit de laatste e-mail die je hierover van ons krijgt."
     },
     "emptyAccount": {
-        "subject": "Je tududi is nog leeg",
+        "subject": "Je Tasks is nog leeg",
         "intro": "Je hebt al een paar dagen een tududi-account, maar er staat nog niets in. De meeste mensen beginnen met een van deze, en elk kost minder dan een minuut:",
         "ideas": [
             "Schrijf alles wat je bezighoudt op in je Inbox en zoek het later uit.",
@@ -78,7 +78,7 @@
     },
     "comeBack": {
         "subject": "Je taken staan nog waar je ze liet",
-        "intro": "Je bent al een tijdje niet in tududi geweest. Alles wat je hebt toegevoegd staat er nog, precies zoals je het achterliet.",
+        "intro": "Je bent al een tijdje niet in Tasks geweest. Alles wat je hebt toegevoegd staat er nog, precies zoals je het achterliet.",
         "tip": "Is de lijst te lang geworden? Begin klein: open Plannen, kies drie dingen voor vandaag en bewaar de rest voor later.",
         "button": "Plan vandaag",
         "outro": "We sturen je geen nieuwe e-mail als deze tot je weer bent langs geweest."
