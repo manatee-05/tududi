@@ -1,0 +1,24 @@
+{{- $baseUrl := include "tududi.baseUrl" . -}}
+tududi ("Tasks") is deploying. The first start creates the database schema, so
+give the pod a minute or two to turn ready:
+
+  kubectl -n {{ .Release.Namespace }} rollout status deploy/{{ include "tududi.fullname" . }}
+
+{{ if $baseUrl -}}
+Open {{ $baseUrl }}
+{{- else -}}
+Open it locally:
+
+  kubectl -n {{ .Release.Namespace }} port-forward svc/{{ include "tududi.fullname" . }} 3002:{{ .Values.service.port }}
+  # then http://localhost:3002
+{{- end }}
+
+Sign in as {{ .Values.auth.adminEmail }}.
+{{- if and (not .Values.auth.existingSecret) (not .Values.auth.adminPassword) }} The password was generated:
+
+  kubectl -n {{ .Release.Namespace }} get secret {{ include "tududi.authSecretName" . }} -o jsonpath='{.data.TUDUDI_USER_PASSWORD}' | base64 -d; echo
+{{- end }}
+
+Database: {{ if .Values.postgresql.enabled }}bundled PostgreSQL ({{ include "tududi.postgresql.fullname" . }}). Fine for trying it out; move to a managed or operator-run PostgreSQL for real data.{{ else }}external PostgreSQL{{ if .Values.database.host }} at {{ .Values.database.host }}{{ end }}.{{ end }}
+
+Based on tududi by Chris Veleris (MIT): https://github.com/chrisvel/tududi

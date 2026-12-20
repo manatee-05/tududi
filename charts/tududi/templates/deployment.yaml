@@ -1,0 +1,142 @@
+{{- include "tududi.validateDatabase" . }}
+{{- $baseUrl := include "tududi.baseUrl" . }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "tududi.fullname" . }}
+  labels:
+    {{- include "tududi.labels" . | nindent 4 }}
+spec:
+  replicas: {{ .Values.replicaCount }}
+  # The old pod stops before the new one starts: the uploads volume is
+  # ReadWriteOnce and only one scheduler should run.
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      {{- include "tududi.selectorLabels" . | nindent 6 }}
+  template:
+    metadata:
+      annotations:
+        checksum/secret: {{ include (print $.Template.BasePath "/secret.yaml") . | sha256sum }}
+        {{- with .Values.podAnnotations }}
+        {{- toYaml . | nindent 8 }}
+        {{- end }}
+      labels:
+        {{- include "tududi.selectorLabels" . | nindent 8 }}
+        {{- with .Values.podLabels }}
+        {{- toYaml . | nindent 8 }}
+        {{- end }}
+    spec:
+      {{- with .Values.imagePullSecrets }}
+      imagePullSecrets:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      serviceAccountName: {{ include "tududi.serviceAccountName" . }}
+      {{- with .Values.podSecurityContext }}
+      securityContext:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- if .Values.postgresql.enabled }}
+      initContainers:
+        - name: wait-for-postgresql
+          image: "{{ .Values.postgresql.image.repository }}:{{ .Values.postgresql.image.tag }}"
+          imagePullPolicy: {{ .Values.postgresql.image.pullPolicy }}
+          command:
+            - sh
+            - -c
+            - until pg_isready -h {{ include "tududi.postgresql.fullname" . }} -p 5432; do echo waiting for postgresql; sleep 2; done
+      {{- end }}
+      containers:
+        - name: tududi
+          image: {{ include "tududi.image" . | quote }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          {{- if not .Values.runAsRoot }}
+          # Start directly as uid 1001, skipping the entrypoint's chown.
+          command: ["dumb-init", "--", "/app/backend/cmd/start.sh"]
+          {{- end }}
+          {{- $sc := deepCopy .Values.securityContext }}
+          {{- if not .Values.runAsRoot }}
+          {{- $sc = merge $sc (dict "runAsUser" 1001 "runAsGroup" 1001 "runAsNonRoot" true) }}
+          {{- end }}
+          {{- with $sc }}
+          securityContext:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          ports:
+            - name: http
+              containerPort: 3002
+              protocol: TCP
+          env:
+            {{- include "tududi.databaseEnv" . | trim | nindent 12 }}
+            {{- if $baseUrl }}
+            - name: BASE_URL
+              value: {{ $baseUrl | quote }}
+            {{- end }}
+            - name: TUDUDI_ALLOWED_ORIGINS
+              value: {{ compact (list $baseUrl .Values.config.allowedOrigins) | join "," | default "http://localhost:3002" | quote }}
+            - name: TUDUDI_TRUST_PROXY
+              value: {{ .Values.config.trustProxy | quote }}
+            - name: FILE_UPLOAD_LIMIT_MB
+              value: {{ .Values.config.fileUploadLimitMb | quote }}
+            - name: DISABLE_TELEGRAM
+              value: {{ .Values.config.disableTelegram | quote }}
+            - name: DISABLE_SCHEDULER
+              value: {{ .Values.config.disableScheduler | quote }}
+            - name: SWAGGER_ENABLED
+              value: {{ .Values.config.swaggerEnabled | quote }}
+            - name: TUDUDI_UPLOAD_PATH
+              value: /app/uploads
+            {{- with .Values.extraEnv }}
+            {{- toYaml . | nindent 12 }}
+            {{- end }}
+          envFrom:
+            - secretRef:
+                name: {{ include "tududi.authSecretName" . }}
+            {{- with .Values.extraEnvFrom }}
+            {{- toYaml . | nindent 12 }}
+            {{- end }}
+          volumeMounts:
+            - name: uploads
+              mountPath: /app/uploads
+            - name: backups
+              mountPath: /app/backups
+          {{- with .Values.startupProbe }}
+          startupProbe:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- with .Values.livenessProbe }}
+          livenessProbe:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- with .Values.readinessProbe }}
+          readinessProbe:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- with .Values.resources }}
+          resources:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+      volumes:
+        - name: uploads
+          {{- if .Values.persistence.enabled }}
+          persistentVolumeClaim:
+            claimName: {{ .Values.persistence.existingClaim | default (printf "%s-uploads" (include "tududi.fullname" .)) }}
+          {{- else }}
+          emptyDir: {}
+          {{- end }}
+        # Per-user JSON exports land here before you download them.
+        - name: backups
+          emptyDir: {}
+      {{- with .Values.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.affinity }}
+      affinity:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.tolerations }}
+      tolerations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}

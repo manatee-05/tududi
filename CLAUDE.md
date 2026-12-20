@@ -316,8 +316,8 @@ See [docs/architecture.md](docs/architecture.md) for full diagrams; the essentia
     - Habit reminders and the habits API
 
 31. **[Kubernetes](docs/22-kubernetes.md)**
-    - Example manifests in `docs/examples/kubernetes`
-    - One replica, PostgreSQL via `DATABASE_URL`, ingress and backup notes
+    - Helm chart in `charts/tududi` (external PostgreSQL or a bundled one) and example manifests in `docs/examples/kubernetes`
+    - One replica, PostgreSQL via `DATABASE_URL` or `DB_*`, ingress and backup notes
 
 32. **[Onboarding](docs/24-onboarding.md)**
     - The welcome page at `/welcome`: the welcome video and one button, seen once by every account
