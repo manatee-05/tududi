@@ -58,6 +58,7 @@ const { handleCompletionStatus } = require('./operations/completion');
 const { captureOldValues, logTaskChanges } = require('./utils/logging');
 const { notifyAssignee } = require('./operations/assignment');
 const { destroyTaskRows } = require('./operations/deletion');
+const { isValidUid } = require('../../utils/uid');
 const {
     handleParentChildOnStatusChange,
 } = require('./operations/parent-child');
@@ -413,6 +414,25 @@ router.get('/tasks/metrics', async (req, res) => {
     }
 });
 
+// Answers a repeated create with the task it made. Returns true when it has
+// answered: 200 with the task when it is the caller's own, 409 when the uid
+// belongs to someone else's task.
+async function respondWithExistingTask(req, res, uid) {
+    const existing = await taskRepository.findByUid(uid, {
+        include: TASK_INCLUDES_WITH_SUBTASKS,
+    });
+    if (!existing) return false;
+    if (existing.user_id !== req.currentUser.id) {
+        res.status(409).json({ error: 'That uid is already taken.' });
+        return true;
+    }
+    const serialized = await serializeTask(existing, req.currentUser.timezone, {
+        skipDisplayNameTransform: true,
+    });
+    res.status(200).json(serialized);
+    return true;
+}
+
 router.post(
     '/task',
     requireQuota(
@@ -443,12 +463,31 @@ router.post(
                     .json({ error: 'Task name is required.' });
             }
 
+            // An offline client may pick the task's uid itself, so that
+            // sending the same create twice (a retry after a lost response)
+            // gives back the task made the first time instead of a copy.
+            const clientUid = req.body.uid;
+            if (clientUid !== undefined && clientUid !== null) {
+                if (!isValidUid(clientUid)) {
+                    return res.status(400).json({
+                        error: 'uid must be 15 characters from 0-9 and a-z without l and o.',
+                    });
+                }
+                const existing = await respondWithExistingTask(
+                    req,
+                    res,
+                    clientUid
+                );
+                if (existing) return;
+            }
+
             const timezone = getSafeTimezone(req.currentUser.timezone);
             const taskAttributes = buildTaskAttributes(
                 req.body,
                 req.currentUser.id,
                 timezone
             );
+            if (clientUid) taskAttributes.uid = clientUid;
 
             try {
                 // Fetch parent end date if this is a recurring instance
@@ -590,6 +629,15 @@ router.post(
 
             res.status(201).json(serializedTask);
         } catch (error) {
+            // Two copies of one create arrived together: the second lost the
+            // race on the uid, so answer it with the task the first made.
+            if (
+                error.name === 'SequelizeUniqueConstraintError' &&
+                isValidUid(req.body?.uid) &&
+                (await respondWithExistingTask(req, res, req.body.uid))
+            ) {
+                return;
+            }
             logError('Error creating task:', error);
             logError('Error stack:', error.stack);
             logError('Error name:', error.name);

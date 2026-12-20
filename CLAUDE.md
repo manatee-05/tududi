@@ -368,6 +368,7 @@ See [docs/architecture.md](docs/architecture.md) for full diagrams; the essentia
     - How the Android app signs in: email and password, QR code from Profile, or SSO in the browser
     - One-time pairing codes with PKCE, `POST /api/mobile/pairings` and `/redeem`
     - The `/mobile/connect` page and the `tududi://` links
+    - Offline sync: client-picked task uids on `POST /api/task` make retried creates idempotent
 
 ---
 
