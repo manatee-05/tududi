@@ -220,6 +220,10 @@
  *                 type: string
  *                 description: Task name
  *                 example: "Complete project documentation"
+ *               uid:
+ *                 type: string
+ *                 pattern: "^[0-9a-km-np-z]{15}$"
+ *                 description: Optional uid picked by the client (offline clients). Sending the same create again returns the first task with 200 instead of a copy; a uid taken by another user's task gives 409.
  *               priority:
  *                 type: string
  *                 enum: [low, medium, high]
