@@ -4,12 +4,41 @@
 
 ---
 
-Two ways to deploy, both using the same image and environment variables as the Docker setup, so everything in `.env.example` works here too:
+Two ways to deploy, both using this fork's own locally built image (see below) and the same environment variables as the Docker setup, so everything in `.env.example` works here too:
 
 - **Helm**: the chart in `charts/tududi`. It creates the Deployment, Service, uploads volume, Secrets and optional Ingress, generates the admin password and session secret for you, and can run a small PostgreSQL alongside for a quick try.
 - **Plain manifests**: `docs/examples/kubernetes/` has a Deployment, a Service, an Ingress, an uploads volume and a Secret to copy and adjust with `kubectl apply -k`.
 
 tududi runs on PostgreSQL only. Normally that database lives outside the app's pod: a managed service, a server on your network, or an operator-run cluster.
+
+## Building the image
+
+This fork runs its own image, built from this repository. It isn't published to Docker Hub or any public registry, and nothing pulls from the original tududi image. You build it on a machine with Docker and load it straight into the cluster.
+
+```bash
+git clone https://github.com/manatee-05/tududi.git
+cd tududi
+docker build -t tududi-fork:2.1.7 .
+```
+
+Use the version you are deploying as the tag (the chart's `appVersion`, or your own like `2.1.7-fork.3`), and a new tag for every build. Kubernetes keeps using an image it already has for a given tag, so rebuilding under the same tag won't roll out.
+
+Then put the image on the cluster's node:
+
+| Cluster | Load the image |
+|---------|----------------|
+| k3s | `docker save tududi-fork:2.1.7 \| sudo k3s ctr images import -` (on the node; copy the tar over with `scp` if you built elsewhere) |
+| MicroK8s | `docker save tududi-fork:2.1.7 \| microk8s images import` |
+| kind | `kind load docker-image tududi-fork:2.1.7` |
+| minikube | `minikube image load tududi-fork:2.1.7` |
+| Docker Desktop | Nothing to do: the cluster shares Docker's images |
+| containerd node (kubeadm) | `docker save tududi-fork:2.1.7 -o tududi.tar`, copy it over, then `sudo ctr -n k8s.io images import tududi.tar` |
+
+Both the chart and the plain manifests use `imagePullPolicy: IfNotPresent`, so the node uses the loaded image and never reaches out to a registry.
+
+**More than one node.** A loaded image only exists on the node you loaded it into, and the pod can be scheduled anywhere. Either load it on every node, pin the pod with `nodeSelector`, or run a private registry inside your network (the `registry:2` image, Harbor, Gitea's or GitLab's built-in registry) and push to it: `docker tag tududi-fork:2.1.7 registry.lan:5000/tududi-fork:2.1.7 && docker push registry.lan:5000/tududi-fork:2.1.7`, then set `image.repository=registry.lan:5000/tududi-fork`. That registry stays private to you, nothing is published. Add `imagePullSecrets` if it needs a login.
+
+**Different CPU.** Build on the same architecture as the nodes, or cross-build with `docker buildx build --platform linux/arm64 -t tududi-fork:2.1.7 --load .` for a Raspberry Pi cluster.
 
 ## Helm
 
@@ -79,8 +108,8 @@ config:
   trustProxy: "1"
 
 image:
-  repository: docker.io/chrisvel/tududi   # or your own build of this fork
-  tag: ""                                 # defaults to the chart's appVersion
+  repository: tududi-fork   # the locally built image, see "Building the image"
+  tag: ""                   # defaults to the chart's appVersion
 
 extraEnvFrom:              # OIDC, SMTP, LLM keys and anything else from .env.example
   - secretRef:
