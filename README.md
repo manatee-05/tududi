@@ -231,6 +231,23 @@ Connect Tududi to external CalDAV servers like Nextcloud, Baikal, or other CalDA
 
 tududi runs on PostgreSQL only. Set `DATABASE_URL` (for example `postgres://tududi:secret@db:5432/tududi`); the database may be empty, the schema is created on first start. Connection options, TLS, tuning and backups are in [docs/16-postgresql.md](docs/16-postgresql.md), and [docs/backups.md](docs/backups.md) covers the optional nightly `pg_dump` service in `docker-compose.yml`.
 
+### Kubernetes and Helm
+
+A Helm chart lives in [`charts/tududi`](charts/tududi). It runs the app against PostgreSQL outside the cluster (a managed database or one you already run) or, for a quick try, a small bundled PostgreSQL:
+
+```bash
+# External PostgreSQL
+helm install tasks ./charts/tududi -n tasks --create-namespace \
+  --set database.url='postgres://tududi:secret@db.example.com:5432/tududi?sslmode=require' \
+  --set ingress.enabled=true --set ingress.hosts[0].host=tasks.example.com \
+  --set ingress.hosts[0].paths[0].path=/ --set ingress.hosts[0].paths[0].pathType=Prefix
+
+# Try it out with an in-cluster database
+helm install tasks ./charts/tududi -n tasks --create-namespace --set postgresql.enabled=true
+```
+
+Plain manifests for `kubectl apply -k` are in [`docs/examples/kubernetes`](docs/examples/kubernetes). Both are covered in [docs/22-kubernetes.md](docs/22-kubernetes.md).
+
 ### Upgrading
 
 Pending migrations run on every start, and the container refuses to start if one fails. Take a database backup (`pg_dump`, see [docs/backups.md](docs/backups.md)) before you bump the image tag.

@@ -1,0 +1,26 @@
+apiVersion: v2
+name: tududi
+description: >-
+  Self-hosted task management (Areas, Goals, Projects, Tasks) on Kubernetes.
+  This fork ("Tasks") is based on tududi (github.com/chrisvel/tududi), MIT licensed.
+type: application
+# Version of the chart itself. Bump it on every chart change.
+version: 0.1.0
+# Version of the app the default image tag points at.
+appVersion: "2.1.7"
+home: https://github.com/manatee-05/tududi
+sources:
+  - https://github.com/manatee-05/tududi
+  - https://github.com/chrisvel/tududi
+keywords:
+  - tududi
+  - tasks
+  - productivity
+  - self-hosted
+maintainers:
+  - name: manatee-05
+    url: https://github.com/manatee-05
+annotations:
+  # The app is a fork of tududi (https://github.com/chrisvel/tududi),
+  # Copyright 2024, 2025 Tududi Developers, released under the MIT License.
+  licenses: MIT
