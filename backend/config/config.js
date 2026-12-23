@@ -60,6 +60,17 @@ function blogSiteUrl() {
     return host ? `https://${host.toLowerCase()}` : null;
 }
 
+// A web address from an environment variable, or null when unset or not
+// http(s), so a typo can't put a broken or script link on a public page.
+function webUrl(value) {
+    try {
+        const url = new URL((value || '').trim());
+        return ['http:', 'https:'].includes(url.protocol) ? url.href : null;
+    } catch {
+        return null;
+    }
+}
+
 // A JSON object from an environment variable, or {} when unset or invalid.
 function parseJsonEnv(value) {
     if (!value) return {};
@@ -268,6 +279,14 @@ const config = {
             .map((h) => h.trim().toLowerCase())
             .filter(Boolean),
         siteUrl: blogSiteUrl(),
+    },
+
+    // The operator's own policies, linked at the foot of the sign-in page. The
+    // /privacy and /terms of the landing module are tududi Cloud's, so there is
+    // no default: an unset address shows no link.
+    legal: {
+        privacyUrl: webUrl(process.env.TUDUDI_PRIVACY_URL),
+        termsUrl: webUrl(process.env.TUDUDI_TERMS_URL),
     },
 
     // Page views for the admin dashboard: marketing, blog and app loads. No

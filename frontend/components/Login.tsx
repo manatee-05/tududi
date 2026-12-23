@@ -8,6 +8,7 @@ import CaptchaWidget from './Auth/CaptchaWidget';
 import { fetchCaptchaConfig, CaptchaConfig } from '../utils/captcha';
 import { clearCsrfToken } from '../utils/csrfService';
 import MfaCodeForm from './Auth/MfaCodeForm';
+import LegalLinks from './Auth/LegalLinks';
 
 const Login: React.FC = () => {
     const [email, setEmail] = useState('');
@@ -283,8 +284,8 @@ const Login: React.FC = () => {
             </nav>
 
             {/* Main Content */}
-            <div className="bg-gray-100 dark:bg-gray-900 min-h-screen px-4 pt-16 flex items-center justify-center">
-                <div className="w-full max-w-7xl flex flex-col lg:flex-row items-center justify-center gap-12 lg:gap-16">
+            <div className="bg-gray-100 dark:bg-gray-900 min-h-screen px-4 pt-16 flex flex-col items-center justify-center">
+                <div className="w-full max-w-7xl flex-1 flex flex-col lg:flex-row items-center justify-center gap-12 lg:gap-16">
                     {/* Left side - Login Form */}
                     <div className="w-full lg:w-auto flex flex-col items-center">
                         <div className="p-10 rounded-lg w-full max-w-2xl">
@@ -499,6 +500,7 @@ const Login: React.FC = () => {
                         />
                     </div>
                 </div>
+                <LegalLinks />
             </div>
         </>
     );
