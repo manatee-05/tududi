@@ -305,6 +305,7 @@ async function exportOwnData(userId) {
             timezone: user.timezone,
             first_day_of_week: user.first_day_of_week,
             time_format: user.time_format,
+            birthday_reminder_days: user.birthday_reminder_days,
             avatar_image: user.avatar_image,
             telegram_bot_token: user.telegram_bot_token,
             telegram_chat_id: user.telegram_chat_id,
@@ -907,6 +908,8 @@ async function importOwnData(
                 timezone: bu.timezone,
                 first_day_of_week: bu.first_day_of_week,
                 time_format: bu.time_format,
+                // Missing from backups made before birthdays existed.
+                birthday_reminder_days: bu.birthday_reminder_days ?? 7,
                 telegram_bot_token: bu.telegram_bot_token,
                 telegram_chat_id: bu.telegram_chat_id,
                 telegram_allowed_users: bu.telegram_allowed_users,

@@ -378,6 +378,10 @@ See [docs/architecture.md](docs/architecture.md) for full diagrams; the essentia
     - Birthdays from Google Contacts (`contacts.readonly`, asked for separately on People)
     - Google events and birthdays never go to the AI features
 
+43. **[Weekly review](docs/34-weekly-review.md)**
+    - `/insights/weekly-review`: inbox, stalled projects, waiting, areas, the week ahead and goals, one step at a time
+    - `GET /api/reports/weekly-review`; no AI
+
 ---
 
 ## Project Overview

@@ -11,6 +11,7 @@ import {
     FlagIcon,
     FolderIcon,
     InboxIcon,
+    ClipboardDocumentCheckIcon,
     LightBulbIcon,
     ListBulletIcon,
     QueueListIcon,
@@ -222,6 +223,14 @@ const AppLauncherModal: React.FC<AppLauncherModalProps> = ({
                 path: '/boards/kanban',
                 title: t('sidebar.kanban', 'Kanban Board'),
                 Icon: ViewColumnsIcon,
+            },
+            {
+                id: 'weeklyReview',
+                group: 'sections',
+                orderKey: 'insights',
+                path: '/insights/weekly-review',
+                title: t('weeklyReview.title', 'Weekly review'),
+                Icon: ClipboardDocumentCheckIcon,
             },
             {
                 id: 'productivity',

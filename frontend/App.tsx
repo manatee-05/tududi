@@ -59,6 +59,7 @@ import EisenhowerMatrix from './components/Eisenhower/EisenhowerMatrix';
 import KanbanBoard from './components/Kanban/KanbanBoard';
 import ProductivityPage from './components/Insights/ProductivityPage';
 import ReportsPage from './components/Insights/ReportsPage';
+import WeeklyReviewPage from './components/Review/WeeklyReviewPage';
 import DailyBriefPage from './components/Insights/DailyBriefPage';
 import PeopleList from './components/People/PeopleList';
 import PersonDetails from './components/People/PersonDetails';
@@ -589,6 +590,10 @@ const App: React.FC = () => {
                             <Route
                                 path="/insights/productivity"
                                 element={<ProductivityPage />}
+                            />
+                            <Route
+                                path="/insights/weekly-review"
+                                element={<WeeklyReviewPage />}
                             />
                             <Route
                                 path="/insights/reports"

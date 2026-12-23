@@ -91,6 +91,11 @@ module.exports = (sequelize) => {
                 defaultValue: 7,
                 validate: { min: -1, max: 30 },
             },
+            // When the weekly review was last finished.
+            weekly_reviewed_at: {
+                type: DataTypes.DATE,
+                allowNull: true,
+            },
             first_day_of_week: {
                 type: DataTypes.INTEGER,
                 allowNull: false,

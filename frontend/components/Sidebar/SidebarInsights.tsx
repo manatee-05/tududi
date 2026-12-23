@@ -3,6 +3,7 @@ import { Location } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
     ChartBarIcon,
+    ClipboardDocumentCheckIcon,
     LightBulbIcon,
     ChevronRightIcon,
 } from '@heroicons/react/24/outline';
@@ -33,6 +34,13 @@ const SidebarInsights: React.FC<SidebarInsightsProps> = ({
             : 'text-gray-500 dark:text-gray-300';
 
     const links = [
+        {
+            path: '/insights/weekly-review',
+            title: t('weeklyReview.title', 'Weekly review'),
+            icon: (
+                <ClipboardDocumentCheckIcon className="h-4 w-4 flex-shrink-0" />
+            ),
+        },
         {
             path: '/insights/productivity',
             title: t('sidebar.productivityAssistant', 'Productivity Assistant'),

@@ -4074,5 +4074,67 @@
       "otherAccount": "Choose the same Google account your calendars come from."
     },
     "button": "Google birthdays"
+  },
+  "weeklyReview": {
+    "inbox": {
+      "empty": "Your inbox is empty.",
+      "more": "{{number}} more",
+      "open": "Sort them in the inbox",
+      "title": "Inbox",
+      "help": "Turn each item into a task or a note, or delete it."
+    },
+    "stalled": {
+      "nextTask": "Add the next task",
+      "nextTaskFor": "Next task for {{name}}",
+      "add": "Add",
+      "empty": "Every active project has open tasks and moved in the last two weeks.",
+      "noTasks": "No open tasks",
+      "quiet": "No change for {{days}} days",
+      "title": "Stalled projects",
+      "help": "Projects with no open task, or no change for two weeks. Add a next task, or close the project."
+    },
+    "waiting": {
+      "today": "Changed today",
+      "yesterday": "Changed yesterday",
+      "days": "No change for {{days}} days",
+      "empty": "No task or project has the status Waiting.",
+      "project": "Project",
+      "title": "Waiting",
+      "help": "Things that depend on someone else. Is there anyone to remind?"
+    },
+    "balance": {
+      "empty": "You have no areas yet.",
+      "addArea": "Add areas",
+      "counts": "{{done}} done, {{open}} open",
+      "title": "Areas",
+      "help": "Tasks finished in the last seven days, and what is still open."
+    },
+    "week": {
+      "overdue": "Overdue",
+      "next": "Next seven days",
+      "free": "Nothing yet",
+      "open": "Plan work time in the calendar",
+      "title": "Week ahead",
+      "help": "Due dates and calendar events, starting today."
+    },
+    "goals": {
+      "empty": "You have no active goals.",
+      "open": "Open goals",
+      "by": "by {{date}}",
+      "noTasks": "No open tasks",
+      "counts": "{{done}} done this week, {{open}} open",
+      "title": "Goals",
+      "help": "What moved, and what needs a task next week."
+    },
+    "addTaskError": "Could not add the task.",
+    "finished": "Review finished.",
+    "finishError": "Could not save the review.",
+    "title": "Weekly review",
+    "doneCount": "Tasks finished in the last seven days: {{number}}.",
+    "lastReview": "Last review: {{date}}.",
+    "steps": "Review steps",
+    "loadError": "Could not load the review.",
+    "nextStep": "Next: {{step}}",
+    "finish": "Finish review"
   }
 }
