@@ -305,6 +305,11 @@ module.exports = (sequelize) => {
                 allowNull: false,
                 defaultValue: true,
             },
+            // Set while an admin has suspended the account.
+            suspended_at: {
+                type: DataTypes.DATE,
+                allowNull: true,
+            },
             onboarded_at: {
                 type: DataTypes.DATE,
                 allowNull: true,

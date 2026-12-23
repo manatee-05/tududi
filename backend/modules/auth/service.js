@@ -23,6 +23,10 @@ const peopleService = require('../people/service');
 const mfaService = require('../mfa/service');
 const mfaSession = require('../mfa/session');
 const packageJson = require('../../../package.json');
+const {
+    isSuspended,
+    assertNotSuspended,
+} = require('../../services/accountSuspension');
 const { getRoleInfo } = require('../../services/rolesService');
 const {
     ValidationError,
@@ -192,9 +196,10 @@ class AuthService {
                     'sidebar_settings',
                     'onboarded_at',
                     'onboarding_starter',
+                    'suspended_at',
                 ],
             });
-            if (user) {
+            if (user && !isSuspended(user)) {
                 const admin = await isAdmin(user.uid);
                 const hasCollaborators =
                     (await getWorkspaceUserIds(session.userId)).length > 0;
@@ -308,6 +313,9 @@ class AuthService {
         if (!isValidPassword) {
             throw new UnauthorizedError('Invalid credentials');
         }
+
+        // Only said to someone who knows the password.
+        assertNotSuspended(user);
 
         if (!user.email_verified) {
             const error = new ForbiddenError(

@@ -16,6 +16,17 @@ const EVENT_TYPES = {
     MFA_FAILED: 'mfa_failed',
     MFA_RECOVERY_CODE_USED: 'mfa_recovery_code_used',
     MFA_RECOVERY_CODES_REGENERATED: 'mfa_recovery_codes_regenerated',
+    ADMIN_USER_CREATED: 'admin_user_created',
+    ADMIN_USER_UPDATED: 'admin_user_updated',
+    ADMIN_USER_DELETED: 'admin_user_deleted',
+    ADMIN_USER_SUSPENDED: 'admin_user_suspended',
+    ADMIN_USER_REACTIVATED: 'admin_user_reactivated',
+    ADMIN_USER_SIGNED_OUT: 'admin_user_signed_out',
+    ADMIN_KEY_REVOKED: 'admin_key_revoked',
+    ADMIN_APP_DISCONNECTED: 'admin_app_disconnected',
+    ADMIN_EMAIL_SENT: 'admin_email_sent',
+    ADMIN_REGISTRATION_CHANGED: 'admin_registration_changed',
+    ADMIN_SSO_CHANGED: 'admin_sso_changed',
 };
 
 const AUTH_METHODS = {
@@ -24,6 +35,7 @@ const AUTH_METHODS = {
     API_TOKEN: 'api_token',
     SIGN_IN_LINK: 'sign_in_link',
     MFA: 'mfa',
+    ADMIN: 'admin',
 };
 
 async function logEvent({
@@ -158,6 +170,19 @@ async function logSignInLinkUsed(memberId, issuedByUserId, req) {
     });
 }
 
+// Something an admin did. The event belongs to the account it was done to
+// (null for a setting); the admin is in the metadata.
+async function logAdminAction(eventType, actorId, req, targetId, details) {
+    return logEvent({
+        userId: targetId ?? null,
+        eventType,
+        authMethod: AUTH_METHODS.ADMIN,
+        ipAddress: req?.ip || null,
+        userAgent: req?.get?.('user-agent') || null,
+        metadata: { ...details, actor_id: actorId },
+    });
+}
+
 async function getRecentEvents(userId, limit = 50) {
     return AuthAuditLog.findAll({
         where: { user_id: userId },
@@ -194,6 +219,7 @@ module.exports = {
     logSignInLinkCreated,
     logSignInLinkRevoked,
     logSignInLinkUsed,
+    logAdminAction,
     getRecentEvents,
     cleanupOldLogs,
 };

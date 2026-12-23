@@ -14,7 +14,12 @@ const {
     validateSetAdminRole,
     validateToggleRegistration,
     validateOidcConfig,
+    validateId,
+    validateIssuerUrl,
+    validateActivityQuery,
 } = require('./validation');
+const accountControls = require('./accountControls');
+const { isPasswordAuthEnabled } = require('../../config/authConfig');
 const {
     NotFoundError,
     ValidationError,
@@ -28,6 +33,10 @@ const { isAdmin } = rolesService;
 const { sequelize } = require('../../models');
 const { destroyUserSessions } = require('../../services/sessionService');
 const { getConfig } = require('../../config/config');
+const { EVENT_TYPES, logAdminAction } = require('../oidc/auditService');
+
+const displayName = (user) =>
+    [user.name, user.surname].filter(Boolean).join(' ') || user.email || null;
 
 // A user id from the URL, as a positive integer.
 function parseUserId(value) {
@@ -95,7 +104,7 @@ class AdminService {
     /**
      * Set admin role for a user.
      */
-    async setAdminRole(requesterId, body) {
+    async setAdminRole(requesterId, body, req) {
         await this.verifyAdminOrBootstrap(requesterId);
 
         const { user_id, is_admin: makeAdmin } = validateSetAdminRole(body);
@@ -111,6 +120,13 @@ class AdminService {
         } else if (current.role === 'admin') {
             await rolesService.setRole(user_id, 'user');
         }
+        await logAdminAction(
+            EVENT_TYPES.ADMIN_USER_UPDATED,
+            requesterId,
+            req,
+            user_id,
+            { fields: ['role'], role: makeAdmin ? 'admin' : 'user' }
+        );
 
         return { user_id, is_admin: await isAdmin(user_id) };
     }
@@ -169,6 +185,7 @@ class AdminService {
         const identityUserIds =
             await adminRepository.findIdentityUserIds(userIds);
         const mfaUserIds = await adminRepository.findMfaUserIds(userIds);
+        const lastSignIns = await adminRepository.findLastSignIns(userIds);
         const hosted = accountsService.isHosted();
         const ownerIds = hosted
             ? await adminRepository.findAccountOwnerIds(
@@ -185,6 +202,10 @@ class AdminService {
             email_verified: !!u.email_verified,
             account_status: accountStatusOf(u, identityUserIds.has(u.id)),
             mfa_enabled: mfaUserIds.has(u.id),
+            suspended_at: u.suspended_at ?? null,
+            last_sign_in_at: lastSignIns.get(u.id) ?? null,
+            has_password: !!u.password_digest,
+            has_sso: identityUserIds.has(u.id),
             ...this.describeRole(userIdToRole.get(u.id)),
             ...(hosted ? { is_account_owner: ownerIds.has(u.id) } : {}),
         }));
@@ -224,9 +245,16 @@ class AdminService {
     /**
      * Create a new user.
      */
-    async createUser(requesterId, body) {
+    async createUser(requesterId, body, req) {
         await this.accessScope(requesterId);
-        return membersService.createMember(requesterId, body);
+        const created = await membersService.createMember(requesterId, body);
+        await logAdminAction(
+            EVENT_TYPES.ADMIN_USER_CREATED,
+            requesterId,
+            req,
+            created?.id
+        );
+        return created;
     }
 
     // What an admin of a hosted account may change on someone in its
@@ -271,7 +299,12 @@ class AdminService {
     /**
      * Update a user.
      */
-    async updateUser(requesterId, userId, body, { sessionId = null } = {}) {
+    async updateUser(
+        requesterId,
+        userId,
+        body,
+        { sessionId = null, req = null } = {}
+    ) {
         const scope = await this.accessScope(requesterId);
 
         const id = validateUserId(userId);
@@ -319,6 +352,17 @@ class AdminService {
             user.surname = validatePersonName(surname, 'Surname');
         }
 
+        const roleBefore = rolesService.effectiveRole(
+            await adminRepository.findRoleByUserId(user.id)
+        );
+        const fields = [
+            user.changed('email') && 'email',
+            changesPassword && 'password',
+            (user.changed('name') || user.changed('surname')) && 'name',
+            role !== undefined && role !== roleBefore && 'role',
+            capabilities !== undefined && 'permissions',
+        ].filter(Boolean);
+
         // The account, its role and its permissions change together or not at
         // all, so refusing a demotion (the last admin) cannot leave a rename
         // or a new password behind.
@@ -352,6 +396,19 @@ class AdminService {
 
         const userRole = await adminRepository.findRoleByUserId(user.id);
 
+        if (fields.length > 0) {
+            await logAdminAction(
+                EVENT_TYPES.ADMIN_USER_UPDATED,
+                requesterId,
+                req,
+                user.id,
+                {
+                    fields,
+                    ...(fields.includes('role') ? { role } : {}),
+                }
+            );
+        }
+
         const identityUserIds = await adminRepository.findIdentityUserIds([
             user.id,
         ]);
@@ -371,7 +428,7 @@ class AdminService {
     /**
      * Delete a user.
      */
-    async deleteUser(requesterId, userId) {
+    async deleteUser(requesterId, userId, req) {
         const scope = await this.accessScope(requesterId);
 
         const id = validateUserId(userId);
@@ -379,6 +436,18 @@ class AdminService {
         if (id === requesterId) {
             throw new ValidationError('Cannot delete your own account');
         }
+
+        // The account's own log goes with it, so this entry stands alone and
+        // names who it was.
+        const target = await adminRepository.findUserById(id);
+        const logDeletion = () =>
+            logAdminAction(
+                EVENT_TYPES.ADMIN_USER_DELETED,
+                requesterId,
+                req,
+                null,
+                { label: target ? displayName(target) : null }
+            );
 
         // An admin of a hosted account removes members of its account (never
         // its owner) the way the People page does, seat included.
@@ -390,6 +459,7 @@ class AdminService {
                 throw new NotFoundError('User not found');
             }
             await membersService.removeMember(requesterId, id);
+            await logDeletion();
             return null;
         }
 
@@ -401,6 +471,7 @@ class AdminService {
             }
             throw new ValidationError(result.error);
         }
+        await logDeletion();
 
         return null;
     }
@@ -424,13 +495,95 @@ class AdminService {
         return require('./userEmails').preview(parseUserId(userId), key);
     }
 
-    async sendUserEmail(requesterId, userId, key) {
+    async sendUserEmail(requesterId, userId, key, req) {
         await this.verifyAdmin(requesterId);
-        return require('./userEmails').send(
-            parseUserId(userId),
-            key,
-            requesterId
+        const id = parseUserId(userId);
+        const result = await require('./userEmails').send(id, key, requesterId);
+        if (result.sent) {
+            await logAdminAction(
+                EVENT_TYPES.ADMIN_EMAIL_SENT,
+                requesterId,
+                req,
+                id,
+                { name: key }
+            );
+        }
+        return result;
+    }
+
+    // Everything below about one account's access, the log, email and the
+    // server itself belongs to the instance admin alone, not to an admin of a
+    // hosted account.
+    async userAccess(requesterId, userId) {
+        await this.verifyAdmin(requesterId);
+        return accountControls.describeAccess(validateUserId(userId));
+    }
+
+    async suspendUser(requesterId, userId, req) {
+        await this.verifyAdmin(requesterId);
+        return accountControls.suspend(
+            requesterId,
+            validateUserId(userId),
+            req
         );
+    }
+
+    async reactivateUser(requesterId, userId, req) {
+        await this.verifyAdmin(requesterId);
+        return accountControls.reactivate(
+            requesterId,
+            validateUserId(userId),
+            req
+        );
+    }
+
+    async signOutUser(requesterId, userId, req) {
+        await this.verifyAdmin(requesterId);
+        return accountControls.signOut(
+            requesterId,
+            validateUserId(userId),
+            req
+        );
+    }
+
+    async revokeUserKey(requesterId, userId, keyId, req) {
+        await this.verifyAdmin(requesterId);
+        return accountControls.revokeKey(
+            requesterId,
+            validateUserId(userId),
+            validateId(keyId, 'key'),
+            req
+        );
+    }
+
+    async disconnectUserApp(requesterId, userId, uid, req) {
+        await this.verifyAdmin(requesterId);
+        return accountControls.disconnectApp(
+            requesterId,
+            validateUserId(userId),
+            uid,
+            req
+        );
+    }
+
+    async activity(requesterId, query) {
+        await this.verifyAdmin(requesterId);
+        return require('./activity').list(validateActivityQuery(query));
+    }
+
+    async systemStatus(requesterId) {
+        await this.verifyAdmin(requesterId);
+        return require('./system').status();
+    }
+
+    async emailStatus(requesterId) {
+        await this.verifyAdmin(requesterId);
+        return require('./email').status();
+    }
+
+    async sendTestEmail(requesterId) {
+        await this.verifyAdmin(requesterId);
+        return require('./email').sendTest(requesterId);
     }
 
     async userStatuses(requesterId) {
@@ -1042,7 +1195,7 @@ class AdminService {
         }
     }
 
-    async toggleRegistration(requesterId, body) {
+    async toggleRegistration(requesterId, body, req) {
         await this.verifyAdmin(requesterId);
 
         const { enabled } = validateToggleRegistration(body);
@@ -1051,31 +1204,74 @@ class AdminService {
             setRegistrationEnabled,
         } = require('../auth/registrationService');
         await setRegistrationEnabled(enabled);
+        await logAdminAction(
+            EVENT_TYPES.ADMIN_REGISTRATION_CHANGED,
+            requesterId,
+            req,
+            null,
+            { enabled }
+        );
 
         return { enabled };
     }
 
     /**
      * Get the current OIDC/SSO provider configuration (masked secrets),
-     * for the admin panel in Profile Settings -> OIDC/SSO.
+     * for the Sign-In page of the admin area.
      */
     async getOidcConfig(requesterId) {
         await this.verifyAdmin(requesterId);
 
         const oidcConfigService = require('../oidc/configService');
-        return oidcConfigService.getMaskedConfig();
+        return this.describeOidcConfig(
+            await oidcConfigService.getMaskedConfig()
+        );
     }
 
     /**
      * Replace the OIDC/SSO provider configuration.
      */
-    async updateOidcConfig(requesterId, body) {
+    async updateOidcConfig(requesterId, body, req) {
         await this.verifyAdmin(requesterId);
 
         const validated = validateOidcConfig(body);
 
+        // With password sign-in off, single sign-on is the only way in.
+        const usable = validated.enabled && validated.providers.length > 0;
+        if (!usable && !isPasswordAuthEnabled()) {
+            throw new ValidationError(
+                'Password sign-in is off on this server, so at least one single sign-on provider has to stay on'
+            );
+        }
+
         const oidcConfigService = require('../oidc/configService');
-        return oidcConfigService.saveConfig(validated);
+        const saved = await oidcConfigService.saveConfig(validated);
+        await logAdminAction(
+            EVENT_TYPES.ADMIN_SSO_CHANGED,
+            requesterId,
+            req,
+            null,
+            { enabled: validated.enabled }
+        );
+        return this.describeOidcConfig(saved);
+    }
+
+    // The saved providers, plus what the Sign-In page needs around them.
+    describeOidcConfig(config) {
+        return {
+            ...config,
+            password_enabled: isPasswordAuthEnabled(),
+            // The provider's slug completes it.
+            callback_base: require('../oidc/service').getRedirectUri(''),
+        };
+    }
+
+    // Reads the provider's published settings, the same first step a sign-in
+    // takes, so a wrong issuer shows up here and not on the sign-in page.
+    async testOidcIssuer(requesterId, body) {
+        await this.verifyAdmin(requesterId);
+        const issuer = validateIssuerUrl(body?.issuer);
+        return require('../oidc/service').testIssuer(issuer);
     }
 
     // The blog is the instance's own, so only the superadmin runs it.

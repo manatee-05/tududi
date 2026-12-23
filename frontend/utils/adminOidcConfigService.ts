@@ -9,6 +9,7 @@ export interface AdminOidcProvider {
     scope?: string;
     autoProvision: boolean;
     adminEmailDomains: string[];
+    requireVerifiedEmail?: boolean;
     client_secret_set: boolean;
     client_secret_last4: string | null;
 }
@@ -17,6 +18,9 @@ export interface AdminOidcConfig {
     source: 'db' | 'env';
     enabled: boolean;
     providers: AdminOidcProvider[];
+    // The address a provider sends people back to, without its slug.
+    callback_base?: string;
+    password_enabled?: boolean;
 }
 
 // A provider sent to the PUT endpoint. clientSecret is omitted to mean
@@ -30,6 +34,7 @@ export interface AdminOidcProviderInput {
     clientSecret?: string;
     scope?: string;
     autoProvision: boolean;
+    requireVerifiedEmail?: boolean;
     adminEmailDomains: string[];
 }
 
@@ -38,7 +43,10 @@ export const fetchAdminOidcConfig = async (): Promise<AdminOidcConfig> => {
         method: 'GET',
         credentials: 'include',
     });
-    await handleAuthResponse(response, 'Failed to load OIDC configuration.');
+    await handleAuthResponse(
+        response,
+        'Single sign-on settings could not be loaded.'
+    );
     return response.json();
 };
 
@@ -52,6 +60,27 @@ export const saveAdminOidcConfig = async (payload: {
         headers: await getPostHeadersWithCsrf(),
         body: JSON.stringify(payload),
     });
-    await handleAuthResponse(response, 'Failed to save OIDC configuration.');
+    await handleAuthResponse(
+        response,
+        'Single sign-on settings were not saved.'
+    );
+    return response.json();
+};
+
+// Asks the server whether a provider answers at this issuer URL.
+export const testOidcIssuer = async (
+    issuer: string
+): Promise<{
+    ok: boolean;
+    issuer: string | null;
+    reason: 'incomplete' | 'unreachable' | null;
+}> => {
+    const response = await fetch(getApiPath('admin/oidc-config/test'), {
+        method: 'POST',
+        credentials: 'include',
+        headers: await getPostHeadersWithCsrf(),
+        body: JSON.stringify({ issuer }),
+    });
+    await handleAuthResponse(response, 'The provider was not tested.');
     return response.json();
 };

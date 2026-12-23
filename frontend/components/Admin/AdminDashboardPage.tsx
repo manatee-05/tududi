@@ -1,18 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import {
-    UsersIcon,
-    CreditCardIcon,
-    EnvelopeIcon,
-    RectangleStackIcon,
-    SparklesIcon,
-    BugAntIcon,
-    NewspaperIcon,
-} from '@heroicons/react/24/outline';
 import { getApiPath } from '../../config/paths';
 import { handleAuthResponse } from '../../utils/authUtils';
-import AdminBlogSettings from './AdminBlogSettings';
 import AdminUserStatusTable from './AdminUserStatusTable';
 import AdminTrends, { Delta, Trends, percentOf } from './AdminTrends';
 import AdminFunnel, { Funnel } from './AdminFunnel';
@@ -62,14 +51,11 @@ const Stat: React.FC<{
     </div>
 );
 
-// What an operator wants on opening the admin area: the few numbers that
-// say how the instance is doing, what stands out this week in plain words,
-// and the weekly figures behind both.
+// Signups, activity and billing figures for whoever runs a hosted instance.
 const AdminDashboardPage: React.FC = () => {
     const { t } = useTranslation();
     const [data, setData] = useState<Overview | null>(null);
     const [error, setError] = useState<string | null>(null);
-    const [blogOpen, setBlogOpen] = useState(false);
 
     useEffect(() => {
         const load = async () => {
@@ -124,7 +110,7 @@ const AdminDashboardPage: React.FC = () => {
     return (
         <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
             <h1 className="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-1">
-                {t('admin.dashboard.title', 'Admin')}
+                {t('adminArea.nav.usage', 'Usage')}
             </h1>
             <p className="text-sm text-gray-500 dark:text-gray-400 mb-6">
                 {t(
@@ -245,74 +231,7 @@ const AdminDashboardPage: React.FC = () => {
             {funnel && <AdminFunnel funnel={funnel} />}
             {trends && <AdminTrends trends={trends} />}
 
-            <div className="flex flex-wrap gap-3 mb-6">
-                <Link
-                    to="/admin/users"
-                    className="inline-flex items-center px-4 py-2 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700"
-                >
-                    <UsersIcon className="w-4 h-4 mr-2" />
-                    {t('admin.users.title', 'Users')}
-                </Link>
-                {data.billing.hosted && (
-                    <>
-                        <Link
-                            to="/admin/billing"
-                            className="inline-flex items-center px-4 py-2 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700"
-                        >
-                            <CreditCardIcon className="w-4 h-4 mr-2" />
-                            {t('admin.billing.title', 'Billing')}
-                        </Link>
-                        <Link
-                            to="/admin/ai-usage"
-                            className="inline-flex items-center px-4 py-2 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700"
-                        >
-                            <SparklesIcon className="w-4 h-4 mr-2" />
-                            {t('admin.aiUsage.title', 'AI Usage')}
-                        </Link>
-                    </>
-                )}
-                <Link
-                    to="/admin/waitlist"
-                    className="inline-flex items-center px-4 py-2 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700"
-                >
-                    <EnvelopeIcon className="w-4 h-4 mr-2" />
-                    {t('admin.waitlist.title', 'Waitlist')}
-                </Link>
-                <Link
-                    to="/admin/feedback"
-                    className="inline-flex items-center px-4 py-2 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700"
-                    data-testid="admin-dashboard-feedback-link"
-                >
-                    <BugAntIcon className="w-4 h-4 mr-2" />
-                    {t('admin.feedback.title', 'Feedback')}
-                    {data.feedback?.open > 0 && (
-                        <span className="ml-2 px-1.5 rounded-full bg-rose-100 dark:bg-rose-500/20 text-rose-600 dark:text-rose-300 text-xs">
-                            {data.feedback.open}
-                        </span>
-                    )}
-                </Link>
-                <button
-                    type="button"
-                    onClick={() => setBlogOpen(true)}
-                    className="inline-flex items-center px-4 py-2 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700"
-                    data-testid="admin-dashboard-blog-button"
-                >
-                    <NewspaperIcon className="w-4 h-4 mr-2" />
-                    {t('admin.blog.title', 'Blog')}
-                </button>
-                <span className="inline-flex items-center px-4 py-2 rounded-lg text-sm text-gray-500 dark:text-gray-400">
-                    <RectangleStackIcon className="w-4 h-4 mr-2" />
-                    {data.instance.registration_enabled
-                        ? t('admin.dashboard.regOpen', 'Registration open')
-                        : t('admin.dashboard.regClosed', 'Registration closed')}
-                </span>
-            </div>
-
             <AdminUserStatusTable />
-
-            {blogOpen && (
-                <AdminBlogSettings onClose={() => setBlogOpen(false)} />
-            )}
         </div>
     );
 };

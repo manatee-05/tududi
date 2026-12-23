@@ -241,7 +241,8 @@ async function eraseUserAccount(userId, { beforeErase } = {}) {
         if (targetRole?.is_admin) {
             await assertAnotherAdminRemains(
                 transaction,
-                'Cannot delete the last remaining admin'
+                'Cannot delete the last remaining admin',
+                userId
             );
         }
 

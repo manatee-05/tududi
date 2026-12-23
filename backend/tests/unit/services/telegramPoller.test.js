@@ -5,6 +5,7 @@ const https = require('https');
 // Mock the database models
 jest.mock('../../../models', () => ({
     User: {
+        count: jest.fn().mockResolvedValue(0),
         update: jest.fn(),
         findAll: jest.fn(),
         findOne: jest.fn(),

@@ -59,16 +59,16 @@ const SidebarAdmin: React.FC<SidebarAdminProps> = ({
             )}
             {accessVisible && (
                 <li
-                    className={linkClass('/admin/users')}
+                    className={linkClass('/admin')}
                     onClick={() =>
                         handleNavClick(
-                            '/admin/users',
-                            t('admin.access.title', 'Access')
+                            '/admin',
+                            t('adminArea.title', 'Administration')
                         )
                     }
                 >
                     <UsersIcon className="h-[14px] w-[14px] mr-[6px] shrink-0" />
-                    {t('admin.access.title', 'Access')}
+                    {t('adminArea.title', 'Administration')}
                 </li>
             )}
         </ul>

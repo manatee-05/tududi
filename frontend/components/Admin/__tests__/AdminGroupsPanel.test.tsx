@@ -111,7 +111,7 @@ describe('Admin groups panel', () => {
         renderPage();
 
         expect(await screen.findByTestId('groups-empty')).toHaveTextContent(
-            'No groups yet'
+            'No groups.'
         );
     });
 
@@ -140,7 +140,9 @@ describe('Admin groups panel', () => {
             fireEvent.change(within(modal).getByLabelText('Description'), {
                 target: { value: 'Weekend crew' },
             });
-            fireEvent.click(within(modal).getByText('Save'));
+            fireEvent.click(
+                within(modal).getByText(/^(Save Changes|Create Group)$/)
+            );
 
             await waitFor(() =>
                 expect(createAdminGroup).toHaveBeenCalledWith({
@@ -160,7 +162,9 @@ describe('Admin groups panel', () => {
         it('rejects a blank name without calling the server', async () => {
             const modal = await openModal();
 
-            fireEvent.click(within(modal).getByText('Save'));
+            fireEvent.click(
+                within(modal).getByText(/^(Save Changes|Create Group)$/)
+            );
 
             expect(await within(modal).findByRole('alert')).toHaveTextContent(
                 'Enter a group name'
@@ -177,7 +181,9 @@ describe('Admin groups panel', () => {
             fireEvent.change(within(modal).getByLabelText('Name'), {
                 target: { value: 'Family' },
             });
-            fireEvent.click(within(modal).getByText('Save'));
+            fireEvent.click(
+                within(modal).getByText(/^(Save Changes|Create Group)$/)
+            );
 
             expect(await within(modal).findByRole('alert')).toHaveTextContent(
                 'A group with this name already exists'
@@ -192,14 +198,16 @@ describe('Admin groups panel', () => {
             renderPage();
             const row = await screen.findByTestId('group-row-g1');
 
-            fireEvent.click(within(row).getByTitle('Edit'));
+            fireEvent.click(within(row).getByText('Edit'));
             const modal = await screen.findByTestId('group-modal');
             expect(within(modal).getByLabelText('Name')).toHaveValue('Family');
 
             fireEvent.change(within(modal).getByLabelText('Name'), {
                 target: { value: 'Household' },
             });
-            fireEvent.click(within(modal).getByText('Save'));
+            fireEvent.click(
+                within(modal).getByText(/^(Save Changes|Create Group)$/)
+            );
 
             await waitFor(() =>
                 expect(updateAdminGroup).toHaveBeenCalledWith('g1', {
@@ -220,11 +228,9 @@ describe('Admin groups panel', () => {
             renderPage();
             const row = await screen.findByTestId('group-row-g1');
 
-            fireEvent.click(within(row).getByTitle('Delete'));
+            fireEvent.click(within(row).getByText('Delete'));
             expect(deleteAdminGroup).not.toHaveBeenCalled();
-            fireEvent.click(
-                await screen.findByTestId('confirm-dialog-confirm')
-            );
+            fireEvent.click(await screen.findByTestId('admin-confirm-action'));
 
             await waitFor(() =>
                 expect(deleteAdminGroup).toHaveBeenCalledWith('g1')
@@ -238,12 +244,12 @@ describe('Admin groups panel', () => {
             renderPage();
             const row = await screen.findByTestId('group-row-g1');
 
-            fireEvent.click(within(row).getByTitle('Delete'));
-            fireEvent.click(await screen.findByTestId('confirm-dialog-cancel'));
+            fireEvent.click(within(row).getByText('Delete'));
+            fireEvent.click(await screen.findByText('Keep Group'));
 
             expect(deleteAdminGroup).not.toHaveBeenCalled();
             expect(
-                screen.queryByTestId('confirm-dialog-confirm')
+                screen.queryByTestId('admin-confirm-action')
             ).not.toBeInTheDocument();
         });
 
@@ -252,10 +258,8 @@ describe('Admin groups panel', () => {
             renderPage();
             const row = await screen.findByTestId('group-row-g1');
 
-            fireEvent.click(within(row).getByTitle('Delete'));
-            fireEvent.click(
-                await screen.findByTestId('confirm-dialog-confirm')
-            );
+            fireEvent.click(within(row).getByText('Delete'));
+            fireEvent.click(await screen.findByTestId('admin-confirm-action'));
 
             await waitFor(() =>
                 expect(showErrorToast).toHaveBeenCalledWith('Nope')
@@ -267,7 +271,7 @@ describe('Admin groups panel', () => {
         const openMembers = async () => {
             renderPage();
             const row = await screen.findByTestId('group-row-g1');
-            fireEvent.click(within(row).getByTitle('Manage members'));
+            fireEvent.click(within(row).getByText('Members'));
             return screen.findByTestId('group-members-modal');
         };
 

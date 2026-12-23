@@ -75,6 +75,10 @@ class SyncScheduler {
             if (!(await hasFeature(calendar.user_id, 'caldav'))) {
                 return;
             }
+            const {
+                isUserIdSuspended,
+            } = require('../../../services/accountSuspension');
+            if (await isUserIdSuspended(calendar.user_id)) return;
             logger.logInfo(
                 `Syncing calendar ${calendar.id} for user ${calendar.user_id}`
             );

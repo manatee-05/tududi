@@ -11,6 +11,7 @@ const {
 const { findValidTokenByValue } = require('../users/apiTokenService');
 const { User } = require('../../models');
 const { registerAllTools } = require('./toolRegistry');
+const { assertNotSuspended } = require('../../services/accountSuspension');
 
 /**
  * Start the MCP server
@@ -40,6 +41,7 @@ async function startMcpServer() {
         if (!user) {
             throw new Error('User not found for the provided token.');
         }
+        assertNotSuspended(user);
 
         // Create context for all tools
         const context = {

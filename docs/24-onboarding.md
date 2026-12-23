@@ -40,4 +40,4 @@ The admin overview's trends block carries an `onboarding` object:
 | `cohort`     | Signups 7 to 14 days ago                                                                 |
 | `three_days` | Of those, how many planned on three different days within seven days of signing up       |
 
-Shown on Admin → Overview as **Planned a first day** and **Kept planning**.
+Shown on Admin > Usage as **Planned a first day** and **Kept planning**.

@@ -5,8 +5,30 @@ Notable changes to tududi. Versions match the git tags and the
 
 ## Unreleased
 
+### Added
+
+- The admin pages are an area of their own, with their own navigation and a
+  way back to the app. It opens on what needs attention. See
+  [docs/33-admin-area.md](docs/33-admin-area.md).
+- Suspend and reactivate an account. A suspended account keeps its data and
+  cannot sign in or use an API key, and gets no notifications.
+- An account page with its sign-in methods, open sessions, API keys, connected
+  apps and recent activity. An admin can sign it out everywhere, revoke a key
+  or disconnect an app.
+- An activity log of sign-ins, failed sign-ins, security changes and what
+  admins did.
+- System and email pages: database, migrations, disk space, background jobs,
+  a test email and the emails that failed.
+- The registration switch is back in the app, under Admin, Sign-In.
+
 ### Changed
 
+- Single sign-on settings moved from Profile to Admin, Sign-In, and can check
+  a provider's address before saving. Saving is refused when it would leave
+  nobody a way to sign in.
+- Usage figures, billing, AI usage and the waitlist show only on a hosted
+  instance. `/admin/users?tab=groups` and `?tab=roles` open `/admin/groups` and
+  `/admin/roles`.
 - SSO sign-in no longer needs the provider to report the email as verified.
   Set `OIDC_REQUIRE_VERIFIED_EMAIL=true` (or
   `OIDC_PROVIDER_<n>_REQUIRE_VERIFIED_EMAIL`) to require it; this replaces

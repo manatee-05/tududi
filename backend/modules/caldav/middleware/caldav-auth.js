@@ -4,10 +4,19 @@ const { findValidTokenByValue } = require('../../users/apiTokenService');
 const { caldavAuthLimiter } = require('../../../middleware/rateLimiter');
 const { hasFeature } = require('../../../services/entitlementsService');
 const { isEnabled: isMfaEnabled } = require('../../mfa/service');
+const {
+    isSuspended,
+    SUSPENDED_MESSAGE,
+} = require('../../../services/accountSuspension');
 
-// CalDAV is a plan feature on hosted instances. Checked once the account
-// is known, whichever way it authenticated.
-async function planAllows(user, res) {
+// A suspended account gets no calendars, and CalDAV is a plan feature on
+// hosted instances. Checked once the account is known, whichever way it
+// authenticated.
+async function accountAllows(user, res) {
+    if (isSuspended(user)) {
+        res.status(403).json({ error: SUSPENDED_MESSAGE });
+        return false;
+    }
     if (await hasFeature(user.id, 'caldav')) return true;
     res.status(403).json({ error: 'CalDAV is not included in your plan' });
     return false;
@@ -18,7 +27,7 @@ async function caldavAuth(req, res, next) {
         if (req.session?.userId) {
             const user = await User.findByPk(req.session.userId);
             if (user) {
-                if (!(await planAllows(user, res))) return;
+                if (!(await accountAllows(user, res))) return;
                 req.currentUser = user;
                 return next();
             }
@@ -30,7 +39,7 @@ async function caldavAuth(req, res, next) {
             if (tokenRecord) {
                 const user = await User.findByPk(tokenRecord.user_id);
                 if (user) {
-                    if (!(await planAllows(user, res))) return;
+                    if (!(await accountAllows(user, res))) return;
                     req.currentUser = user;
                     return next();
                 }
@@ -96,7 +105,7 @@ async function caldavAuth(req, res, next) {
                 .json({ error: 'Invalid credentials' });
         }
 
-        if (!(await planAllows(user, res))) return;
+        if (!(await accountAllows(user, res))) return;
         req.currentUser = user;
 
         if (req.params.username && req.params.username !== user.email) {

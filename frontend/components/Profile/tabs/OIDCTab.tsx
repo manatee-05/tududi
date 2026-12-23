@@ -1,8 +1,8 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router-dom';
 import { LinkIcon } from '@heroicons/react/24/outline';
 import ConnectedAccounts from './ConnectedAccounts';
-import OidcProviderConfig from './OidcProviderConfig';
 
 interface OIDCTabProps {
     isActive: boolean;
@@ -26,7 +26,20 @@ const OIDCTab: React.FC<OIDCTabProps> = ({
                 {t('profile.tabs.oidc', 'OIDC/SSO')}
             </h3>
 
-            {isAdmin && <OidcProviderConfig />}
+            {isAdmin && (
+                <p className="mb-6 text-sm text-gray-600 dark:text-gray-400">
+                    {t(
+                        'adminArea.sso.moved',
+                        'Sign-in providers for the whole server are set up in the admin area.'
+                    )}{' '}
+                    <Link
+                        to="/admin/sign-in"
+                        className="font-medium text-blue-700 hover:underline dark:text-blue-400"
+                    >
+                        {t('adminArea.attention.openSignIn', 'Open Sign-In')}
+                    </Link>
+                </p>
+            )}
 
             <ConnectedAccounts hasPassword={hasPassword} />
         </div>

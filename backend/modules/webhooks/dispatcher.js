@@ -7,6 +7,7 @@ const secretCipher = require('../../shared/crypto/secretCipher');
 const { safeRequest } = require('../caldav/services/safe-request');
 const { hasFeature } = require('../../services/entitlementsService');
 const { logError } = require('../../services/logService');
+const { isUserIdSuspended } = require('../../services/accountSuspension');
 const { uid } = require('../../utils/uid');
 
 const TIMEOUT_MS = 10000;
@@ -216,6 +217,15 @@ async function deliver(deliveryId) {
         await delivery.update({
             status: 'failed',
             error: 'The webhook is turned off',
+            next_attempt_at: null,
+        });
+        return delivery;
+    }
+
+    if (await isUserIdSuspended(webhook.user_id)) {
+        await delivery.update({
+            status: 'failed',
+            error: 'The account is suspended',
             next_attempt_at: null,
         });
         return delivery;
