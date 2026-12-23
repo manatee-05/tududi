@@ -1,4 +1,5 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
     format,
     startOfWeek,
@@ -11,15 +12,13 @@ import {
     getFirstDayOfWeek,
     getLocaleFirstDayOfWeek,
 } from '../../utils/profileService';
-
-interface CalendarEvent {
-    id: string;
-    title: string;
-    start: Date;
-    end: Date;
-    type: 'task' | 'event';
-    color?: string;
-}
+import {
+    CalendarEvent,
+    isAllDay,
+    isOnDay,
+    overlapColumns,
+    useScrollToDayStart,
+} from './calendarLayout';
 
 interface CalendarWeekViewProps {
     currentDate: Date;
@@ -27,7 +26,7 @@ interface CalendarWeekViewProps {
     onDateClick?: (date: Date) => void;
     onEventClick?: (event: CalendarEvent) => void;
     onTimeSlotClick?: (date: Date, hour: number) => void;
-    onEventDrop?: (eventId: string, newDate: Date, newHour: number) => void;
+    onEventDrop?: (eventId: string, newDate: Date, newHour: number | null) => void;
 }
 
 const WEEK_HOUR_HEIGHT = 72;
@@ -39,6 +38,9 @@ const CalendarWeekView: React.FC<CalendarWeekViewProps> = ({
     onTimeSlotClick,
     onEventDrop,
 }) => {
+    const { t } = useTranslation();
+    const gridRef = useRef<HTMLDivElement>(null);
+    useScrollToDayStart(gridRef, WEEK_HOUR_HEIGHT);
     const [firstDayOfWeek, setFirstDayOfWeek] = useState(1);
     const [draggedEventId, setDraggedEventId] = useState<string | null>(null);
 
@@ -62,11 +64,18 @@ const CalendarWeekView: React.FC<CalendarWeekViewProps> = ({
     const weekDays = eachDayOfInterval({ start: weekStart, end: weekEnd });
     const hours = Array.from({ length: 24 }, (_, i) => i);
 
+    const allDayEvents = events.filter(isAllDay);
+    const timedEvents = events.filter((event) => !isAllDay(event));
+    const columnsByDay = weekDays.map((day) =>
+        overlapColumns(timedEvents.filter((event) => isOnDay(event, day)))
+    );
+    const showAllDayRow = weekDays.some((day) =>
+        allDayEvents.some((event) => isOnDay(event, day))
+    );
+
     const getEventsForTimeSlot = (day: Date, hour: number) =>
-        events.filter(
-            (event) =>
-                format(event.start, 'yyyy-MM-dd') === format(day, 'yyyy-MM-dd') &&
-                event.start.getHours() === hour
+        timedEvents.filter(
+            (event) => isOnDay(event, day) && event.start.getHours() === hour
         );
 
     const handleDragStart = (event: CalendarEvent, e: React.DragEvent) => {
@@ -78,7 +87,7 @@ const CalendarWeekView: React.FC<CalendarWeekViewProps> = ({
 
     const handleDragEnd = () => setDraggedEventId(null);
 
-    const handleDrop = (day: Date, hour: number, e: React.DragEvent) => {
+    const handleDrop = (day: Date, hour: number | null, e: React.DragEvent) => {
         e.preventDefault();
         e.stopPropagation();
         const eventId = e.dataTransfer.getData('text/plain');
@@ -124,8 +133,45 @@ const CalendarWeekView: React.FC<CalendarWeekViewProps> = ({
                 ))}
             </div>
 
+            {/* All-day events */}
+            {showAllDayRow && (
+                <div className="grid grid-cols-8 shrink-0 max-h-40 overflow-y-auto border-b border-gray-200 dark:border-gray-600">
+                    <div className="py-2 px-2 text-xs font-medium text-gray-500 dark:text-gray-400 text-center border-r border-gray-200 dark:border-gray-600 bg-gray-50 dark:bg-gray-800">
+                        {t('dailyPlan.allDay', 'All day')}
+                    </div>
+                    {weekDays.map((day) => (
+                        <div
+                            key={day.toString()}
+                            data-testid={`all-day-${format(day, 'yyyy-MM-dd')}`}
+                            onDragOver={(e) => { e.preventDefault(); e.dataTransfer.dropEffect = 'move'; }}
+                            onDrop={(e) => handleDrop(day, null, e)}
+                            className="min-w-0 p-1 space-y-1 border-l border-gray-100 dark:border-gray-600"
+                        >
+                            {allDayEvents
+                                .filter((event) => isOnDay(event, day))
+                                .map((event) => (
+                                    <div
+                                        key={event.id}
+                                        draggable={event.type === 'task'}
+                                        onDragStart={(e) => handleDragStart(event, e)}
+                                        onDragEnd={handleDragEnd}
+                                        onClick={() => onEventClick?.(event)}
+                                        className={`text-xs px-2 py-1 rounded text-white font-medium truncate hover:opacity-90 transition-opacity ${
+                                            event.type === 'task' ? 'cursor-move' : 'cursor-pointer'
+                                        } ${draggedEventId === event.id ? 'opacity-40' : ''}`}
+                                        style={{ backgroundColor: event.color || '#3b82f6' }}
+                                        title={event.title}
+                                    >
+                                        {event.title}
+                                    </div>
+                                ))}
+                        </div>
+                    ))}
+                </div>
+            )}
+
             {/* Time slots */}
-            <div className="flex-1 overflow-y-auto">
+            <div ref={gridRef} className="flex-1 overflow-y-auto">
                 {hours.map((hour) => (
                     <div
                         key={hour}
@@ -134,9 +180,8 @@ const CalendarWeekView: React.FC<CalendarWeekViewProps> = ({
                         <div className="py-3 px-2 text-xs font-medium text-gray-400 dark:text-gray-500 text-center border-r border-gray-200 dark:border-gray-600 bg-gray-50 dark:bg-gray-800">
                             {format(addHours(new Date().setHours(hour, 0, 0, 0), 0), 'HH:mm')}
                         </div>
-                        {weekDays.map((day) => {
+                        {weekDays.map((day, dayIndex) => {
                             const timeSlotEvents = getEventsForTimeSlot(day, hour);
-                            const eventCount = timeSlotEvents.length;
 
                             return (
                                 <div
@@ -148,7 +193,11 @@ const CalendarWeekView: React.FC<CalendarWeekViewProps> = ({
                                         isToday(day) ? 'bg-blue-50/10 dark:bg-blue-900/5' : ''
                                     }`}
                                 >
-                                    {timeSlotEvents.map((event, index) => (
+                                    {timeSlotEvents.map((event) => {
+                                        const { index, count } = columnsByDay[
+                                            dayIndex
+                                        ].get(event.id) ?? { index: 0, count: 1 };
+                                        return (
                                         <div
                                             key={event.id}
                                             draggable={event.type === 'task'}
@@ -163,8 +212,8 @@ const CalendarWeekView: React.FC<CalendarWeekViewProps> = ({
                                             } ${draggedEventId === event.id ? 'opacity-40' : ''}`}
                                             style={{
                                                 backgroundColor: event.color || '#3b82f6',
-                                                left: `${(100 / eventCount) * index}%`,
-                                                width: `${eventCount > 1 ? 100 / eventCount - 1 : 100}%`,
+                                                left: `${(100 / count) * index}%`,
+                                                width: `${count > 1 ? 100 / count - 1 : 100}%`,
                                                 top: `calc(0.25rem + ${(event.start.getMinutes() / 60) * WEEK_HOUR_HEIGHT}px)`,
                                                 height: Math.max(
                                                     ((event.end.getTime() - event.start.getTime()) /
@@ -183,7 +232,8 @@ const CalendarWeekView: React.FC<CalendarWeekViewProps> = ({
                                                 {format(event.start, 'HH:mm')}
                                             </div>
                                         </div>
-                                    ))}
+                                        );
+                                    })}
                                 </div>
                             );
                         })}
