@@ -1,5 +1,6 @@
 'use strict';
 
+const contacts = require('./contacts');
 const events = require('./events');
 const link = require('./link');
 const service = require('./service');
@@ -19,8 +20,10 @@ const forUser = (handler) => async (req, res, next) => {
     }
 };
 
-const settingsUrl = (outcome) =>
-    `${getConfig().frontendUrl.replace(/\/+$/, '')}/profile?section=calendars&google=${outcome}`;
+const outcomeUrl = (outcome, forContacts) =>
+    `${getConfig().frontendUrl.replace(/\/+$/, '')}${
+        forContacts ? '/people?' : '/profile?section=calendars&'
+    }google=${outcome}`;
 
 module.exports = {
     overview: forUser(async (req, res, user) => {
@@ -28,24 +31,47 @@ module.exports = {
     }),
 
     link: forUser(async (req, res, user) => {
-        res.json({ url: await link.start(user.id) });
+        res.json({
+            url: await link.start(user.id, {
+                contacts: req.body?.contacts === true,
+            }),
+        });
     }),
 
     // Google sends the browser here, so every outcome ends on a page.
     callback: forUser(async (req, res, user) => {
         try {
-            await link.finish(user.id, req.query);
-            res.redirect(settingsUrl('linked'));
+            const done = await link.finish(user.id, req.query);
+            res.redirect(outcomeUrl('linked', done.contacts));
         } catch (err) {
             if (!(err instanceof link.LinkError)) {
                 logError('Linking Google Calendar failed', err);
             }
-            res.redirect(settingsUrl(err.reason || 'failed'));
+            res.redirect(outcomeUrl(err.reason || 'failed', err.contacts));
         }
     }),
 
     unlink: forUser(async (req, res, user) => {
         await link.unlink(user.id);
+        res.status(204).end();
+    }),
+
+    contactsStatus: forUser(async (req, res, user) => {
+        res.json(await contacts.status(user.id));
+    }),
+
+    contacts: forUser(async (req, res, user) => {
+        res.json({ contacts: await contacts.list(user.id) });
+    }),
+
+    chooseContacts: forUser(async (req, res, user) => {
+        res.json({
+            contacts: await contacts.choose(user.id, req.body?.contacts),
+        });
+    }),
+
+    stopContacts: forUser(async (req, res, user) => {
+        await contacts.stop(user.id);
         res.status(204).end();
     }),
 

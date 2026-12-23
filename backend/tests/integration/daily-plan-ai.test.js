@@ -292,6 +292,56 @@ describe('Daily plan AI routes', () => {
         expect(system).toContain('{"estimates": [{"task_uid"');
     });
 
+    it('never sends Google events or birthdays to the AI', async () => {
+        await User.update(
+            {
+                features: {
+                    ai_assistant_enabled: true,
+                    calendar_enabled: true,
+                },
+            },
+            { where: { id: user.id } }
+        );
+        const event = (title, source) => ({
+            uid: title,
+            title,
+            source,
+            all_day: false,
+            busy: true,
+            start_minute: 600,
+            end_minute: 660,
+        });
+        const spy = jest
+            .spyOn(calendarFeedsService, 'eventsForDay')
+            .mockResolvedValue({
+                date: today,
+                events: [
+                    event('Team call'),
+                    event('Dentist', 'google'),
+                    event('Sam: birthday', 'birthday'),
+                ],
+            });
+        const task = await dueToday('Write report');
+        await agent
+            .put(`/api/daily-plan/${today}`)
+            .send({ items: [{ task_uid: task.uid }] });
+        mockCreate.mockResolvedValue(
+            reply({ summary: 'ok', carry_over: [], items: [], skipped: [] })
+        );
+
+        await agent.post(`/api/daily-plan/${today}/ai/wrap-up`);
+        await agent.post(`/api/daily-plan/ai/draft`).send({ mode: 'replace' });
+        spy.mockRestore();
+
+        expect(mockCreate).toHaveBeenCalledTimes(2);
+        for (const [body] of mockCreate.mock.calls) {
+            const sent = JSON.stringify(body.messages);
+            expect(sent).toContain('Team call');
+            expect(sent).not.toContain('Dentist');
+            expect(sent).not.toContain('birthday');
+        }
+    });
+
     it('stores the wrap-up with the plan and carries tasks to tomorrow', async () => {
         const done = await dueToday('Done thing', { status: 2 });
         const open = await dueToday('Open thing');

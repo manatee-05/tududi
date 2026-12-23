@@ -11,6 +11,7 @@ class FakeGoogle {
     constructor() {
         this.calendars = [];
         this.events = new Map();
+        this.contacts = [];
         this.log = [];
         this.requests = [];
         this.version = 0;
@@ -31,6 +32,18 @@ class FakeGoogle {
             ...fields,
         });
         this.events.set(id, new Map());
+    }
+
+    addContact(id, displayName, date) {
+        const contact = {
+            resourceName: `people/${id}`,
+            names: [{ metadata: { primary: true }, displayName }],
+            ...(date ? { birthdays: [{ date }] } : {}),
+        };
+        this.contacts = this.contacts.filter(
+            (other) => other.resourceName !== contact.resourceName
+        );
+        this.contacts.push(contact);
     }
 
     // Saves an event as if someone changed it in Google itself.
@@ -146,6 +159,9 @@ class FakeGoogle {
         if (url.endsWith('/revoke')) return ok({});
         if (this.expiredTokens) fail(401);
 
+        if (url === 'https://people.googleapis.com/v1/people/me/connections') {
+            return ok({ connections: this.contacts });
+        }
         const path = url.replace('https://www.googleapis.com/calendar/v3', '');
         if (path === '/users/me/calendarList') {
             return ok({ items: this.calendars });

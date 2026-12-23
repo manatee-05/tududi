@@ -111,6 +111,13 @@ export interface NotificationPreferences {
         telegram: boolean;
         apprise: boolean;
     };
+    birthdays: {
+        inApp: boolean;
+        email: boolean;
+        push: boolean;
+        telegram: boolean;
+        apprise: boolean;
+    };
     habitReminders: {
         inApp: boolean;
         email: boolean;
@@ -137,6 +144,8 @@ export interface Profile {
     timezone: string;
     first_day_of_week: number;
     time_format: '12' | '24' | null;
+    // Days ahead of a birthday to be reminded. -1 is never.
+    birthday_reminder_days: number;
     avatar_image: string | null;
     has_password: boolean;
     telegram_bot_token: string | null;

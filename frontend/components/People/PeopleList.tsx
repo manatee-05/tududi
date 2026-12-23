@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { PlusIcon } from '@heroicons/react/24/outline';
+import { useSearchParams } from 'react-router-dom';
+import { CakeIcon, PlusIcon } from '@heroicons/react/24/outline';
 import PersonModal from './PersonModal';
 import PersonRow from './PersonRow';
 import { TASK_SHEET_CLASS } from '../Task/taskSheet';
@@ -9,11 +10,17 @@ import {
     createPerson,
     updatePerson,
 } from '../../utils/peopleService';
+import Button from '../Shared/Button';
 import { useToast } from '../Shared/ToastContext';
 import { useTranslation } from 'react-i18next';
 import { useCan } from '../../hooks/useCan';
 import { useStore } from '../../store/useStore';
 import MemberModal from './MemberModal';
+import GoogleContactsDialog from './GoogleContactsDialog';
+import {
+    fetchGoogleContactsStatus,
+    GoogleContactsStatus,
+} from '../../utils/googleCalendarService';
 import TrialLockNotice from '../Billing/TrialLockNotice';
 import { useTrialLock } from '../../hooks/useTrialStatus';
 import { CreatedMember } from '../../utils/membersService';
@@ -38,6 +45,60 @@ const PeopleList: React.FC = () => {
         open: false,
         person: null,
     });
+
+    const [searchParams, setSearchParams] = useSearchParams();
+    const [contacts, setContacts] = useState<GoogleContactsStatus | null>(null);
+    const [contactsOpen, setContactsOpen] = useState(false);
+
+    // Not offered while the server has no Google client.
+    const loadContactsStatus = () =>
+        fetchGoogleContactsStatus()
+            .then((status) => setContacts(status?.configured ? status : null))
+            .catch(() => setContacts(null));
+
+    useEffect(() => {
+        void loadContactsStatus();
+    }, []);
+
+    // Google sends people back here with how it went.
+    const outcome = searchParams.get('google');
+    useEffect(() => {
+        if (!outcome) return;
+        const problems: Record<string, string> = {
+            declined: t(
+                'googleContacts.outcome.declined',
+                'Google Contacts was not linked.'
+            ),
+            permission: t(
+                'googleContacts.outcome.permission',
+                'Tick the contacts permission on the Google page to use birthdays.'
+            ),
+            other_account: t(
+                'googleContacts.outcome.otherAccount',
+                'Choose the same Google account your calendars come from.'
+            ),
+            expired: t(
+                'google.outcome.expired',
+                'That took too long. Try linking again.'
+            ),
+            failed: t(
+                'google.outcome.failed',
+                'Google did not complete the link. Try again.'
+            ),
+        };
+        if (outcome === 'linked') {
+            setContactsOpen(true);
+        } else if (problems[outcome]) {
+            showErrorToast(problems[outcome]);
+        }
+        setSearchParams(
+            (params) => {
+                params.delete('google');
+                return params;
+            },
+            { replace: true }
+        );
+    }, [outcome]);
 
     const load = async () => {
         setIsLoading(true);
@@ -128,11 +189,23 @@ const PeopleList: React.FC = () => {
         <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-8">
             <div className="w-full">
                 {/* Header */}
-                <div className="flex items-center justify-between mb-8">
+                <div className="flex flex-wrap items-center justify-between gap-3 mb-8">
                     <h2 className="text-2xl font-normal">
                         {t('people.title', 'People')}
                     </h2>
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
+                        {contacts && canCreatePeople && (
+                            <Button
+                                variant="ghost"
+                                onClick={() => setContactsOpen(true)}
+                            >
+                                <CakeIcon
+                                    className="h-4 w-4"
+                                    aria-hidden="true"
+                                />
+                                {t('googleContacts.button', 'Google birthdays')}
+                            </Button>
+                        )}
                         {canInvite && (
                             <button
                                 onClick={() => openMember()}
@@ -243,6 +316,20 @@ const PeopleList: React.FC = () => {
                         person={editingPerson}
                         onSave={handleSave}
                         onClose={() => setModalOpen(false)}
+                    />
+                )}
+
+                {contactsOpen && contacts && (
+                    <GoogleContactsDialog
+                        status={contacts}
+                        onChanged={() => {
+                            void load();
+                            void loadContactsStatus();
+                            void useStore
+                                .getState()
+                                .peopleStore.loadPeople(true);
+                        }}
+                        onClose={() => setContactsOpen(false)}
                     />
                 )}
 

@@ -1,8 +1,9 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { UserIcon } from '@heroicons/react/24/outline';
+import { CakeIcon, UserIcon } from '@heroicons/react/24/outline';
 import { Person } from '../../entities/Person';
+import { formatBirthday } from '../../utils/birthday';
 import { memberRoleLabel } from './memberRoleLabel';
 
 const RELATIONSHIP_LABELS: Record<string, string> = {
@@ -62,7 +63,13 @@ const PersonRow: React.FC<PersonRowProps> = ({ person }) => {
                 )}
             </Link>
 
-            <div className="hidden md:flex items-center text-xs text-gray-500 dark:text-gray-400 flex-shrink-0">
+            <div className="hidden md:flex items-center text-xs text-gray-500 dark:text-gray-400 flex-shrink-0 gap-4">
+                {person.birthday && (
+                    <span className="flex items-center gap-1">
+                        <CakeIcon className="h-3.5 w-3.5" aria-hidden="true" />
+                        {formatBirthday(person.birthday)}
+                    </span>
+                )}
                 <span>{kindLabel}</span>
             </div>
         </div>

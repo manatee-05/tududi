@@ -156,6 +156,7 @@ const ProfileSettings: React.FC<ProfileSettingsProps> = ({
         timezone: 'UTC',
         first_day_of_week: 1,
         time_format: null,
+        birthday_reminder_days: 7,
         avatar_image: '',
         telegram_bot_token: '',
         telegram_allowed_users: '',
@@ -565,6 +566,7 @@ const ProfileSettings: React.FC<ProfileSettingsProps> = ({
                     language: data.language || 'en',
                     timezone: data.timezone || 'UTC',
                     time_format: data.time_format ?? null,
+                    birthday_reminder_days: data.birthday_reminder_days ?? 7,
                     first_day_of_week:
                         data.first_day_of_week !== undefined
                             ? data.first_day_of_week
@@ -1848,6 +1850,15 @@ const ProfileSettings: React.FC<ProfileSettingsProps> = ({
 
                                 <NotificationsTab
                                     isActive={activeTab === 'notifications'}
+                                    birthdayReminderDays={
+                                        formData.birthday_reminder_days ?? 7
+                                    }
+                                    onBirthdayReminderDaysChange={(days) =>
+                                        setFormData((prev) => ({
+                                            ...prev,
+                                            birthday_reminder_days: days,
+                                        }))
+                                    }
                                     showTelegram={featureFlags.telegram}
                                     notificationPreferences={
                                         formData.notification_preferences

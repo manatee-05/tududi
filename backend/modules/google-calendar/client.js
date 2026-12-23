@@ -12,6 +12,7 @@ const AUTH_URL = 'https://accounts.google.com/o/oauth2/v2/auth';
 const TOKEN_URL = 'https://oauth2.googleapis.com/token';
 const REVOKE_URL = 'https://oauth2.googleapis.com/revoke';
 const API_URL = 'https://www.googleapis.com/calendar/v3';
+const PEOPLE_URL = 'https://people.googleapis.com/v1';
 const TIMEOUT_MS = 20000;
 // Renew a little early, so a token cannot run out halfway through a sync.
 const EXPIRY_MARGIN_MS = 60 * 1000;
@@ -19,6 +20,7 @@ const EXPIRY_MARGIN_MS = 60 * 1000;
 const EVENTS_SCOPE = 'https://www.googleapis.com/auth/calendar.events';
 const LIST_SCOPE =
     'https://www.googleapis.com/auth/calendar.calendarlist.readonly';
+const CONTACTS_SCOPE = 'https://www.googleapis.com/auth/contacts.readonly';
 const SCOPES = ['openid', 'email', EVENTS_SCOPE, LIST_SCOPE];
 
 // `googleStatus` is the HTTP status Google answered with, when it did.
@@ -45,12 +47,14 @@ const isConfigured = () => credentials() !== null;
 const redirectUri = () =>
     `${getConfig().backendUrl.replace(/\/+$/, '')}/api/google-calendar/callback`;
 
-function authorizationUrl({ state, codeChallenge }) {
+// `contacts` asks for reading contacts on top; `email` suggests the account.
+function authorizationUrl({ state, codeChallenge, contacts, email }) {
     const params = new URLSearchParams({
         client_id: credentials().clientId,
         redirect_uri: redirectUri(),
         response_type: 'code',
-        scope: SCOPES.join(' '),
+        scope: [...SCOPES, ...(contacts ? [CONTACTS_SCOPE] : [])].join(' '),
+        ...(email ? { login_hint: email } : {}),
         state,
         code_challenge: codeChallenge,
         code_challenge_method: 'S256',
@@ -150,15 +154,15 @@ async function accessToken(account) {
         : renewAccessToken(account);
 }
 
-// Calls the Calendar API. A token Google turned down early is renewed once.
+// Calls the Calendar API, or another Google address given as `url`. A token Google turned down early is renewed once.
 async function request(
     account,
-    { method = 'GET', path, params, data, headers }
+    { method = 'GET', path, url = `${API_URL}${path}`, params, data, headers }
 ) {
     const send = (token) =>
         axios.request({
             method,
-            url: `${API_URL}${path}`,
+            url,
             params,
             data,
             timeout: TIMEOUT_MS,
@@ -208,6 +212,8 @@ async function revoke(account) {
 module.exports = {
     EVENTS_SCOPE,
     LIST_SCOPE,
+    CONTACTS_SCOPE,
+    PEOPLE_URL,
     GoogleError,
     NeedsRelinkError,
     isConfigured,

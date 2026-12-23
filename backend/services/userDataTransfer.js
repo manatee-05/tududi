@@ -347,6 +347,8 @@ async function exportOwnData(userId) {
                         ? userUidById[person.linked_user_id] || null
                         : null,
                 linked_user_id: undefined,
+                google_contact_id: undefined,
+                birthday_reminded_for: undefined,
             })),
             ...(await exportLinkedRecords(userId)),
         },
@@ -1037,6 +1039,7 @@ async function importOwnData(
                     notes: person.notes,
                     archived: !!person.archived,
                     color: person.color,
+                    birthday: person.birthday || null,
                     linked_user_id:
                         (person.linked_user_uid &&
                             ctx.userIdByUid?.[person.linked_user_uid]) ||

@@ -42,6 +42,18 @@ function validateTimeFormat(value) {
 }
 
 /**
+ * Validate how many days before a birthday to remind (-1 for never).
+ */
+function validateBirthdayReminderDays(value) {
+    if (!Number.isInteger(value) || value < -1 || value > 30) {
+        throw new ValidationError(
+            'Birthday reminder must be a whole number from -1 to 30',
+            'birthday_reminder_days'
+        );
+    }
+}
+
+/**
  * Validate password.
  */
 function validatePassword(password, field = 'password') {
@@ -226,5 +238,6 @@ module.exports = {
     validateApiKeyName,
     validateExpiresAt,
     validateSidebarSettings,
+    validateBirthdayReminderDays,
     validateAiSettings,
 };

@@ -63,6 +63,21 @@ module.exports = (sequelize) => {
                 type: DataTypes.STRING(20),
                 allowNull: true,
             },
+            // YYYY-MM-DD, or --MM-DD when the year is not known.
+            birthday: {
+                type: DataTypes.STRING(10),
+                allowNull: true,
+            },
+            // The birthday the last reminder was about.
+            birthday_reminded_for: {
+                type: DataTypes.DATEONLY,
+                allowNull: true,
+            },
+            // Set while the birthday is kept up to date from this contact.
+            google_contact_id: {
+                type: DataTypes.STRING,
+                allowNull: true,
+            },
         },
         {
             tableName: 'people',

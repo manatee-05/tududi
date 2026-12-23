@@ -8,6 +8,8 @@ const { expandEvents } = require('./expand');
 const secretCipher = require('../../shared/crypto/secretCipher');
 const { NotFoundError, ValidationError } = require('../../shared/errors');
 
+// Where Google used to put the birthdays of contacts.
+const CONTACTS_CALENDAR = 'addressbook#contacts@';
 const WRITER_ROLES = ['owner', 'writer'];
 // All-day events are stored at midnight UTC, so a day either way covers
 // every timezone.
@@ -217,6 +219,9 @@ async function eventsBetween(
             feed_uid: calendar.uid,
             feed_name: calendar.name,
             color: calendar.color,
+            is_birthday:
+                event.event_type === 'birthday' ||
+                calendar.google_id.startsWith(CONTACTS_CALENDAR),
         }))
     );
     const errors = calendars

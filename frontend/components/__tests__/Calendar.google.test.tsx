@@ -138,6 +138,7 @@ const open = async (events: unknown[], overview: unknown = linked) => {
         );
     });
     fireEvent.click(screen.getByText('calendar.week'));
+    (fetchCalendarEventsRange as jest.Mock).mockClear();
 };
 
 const block = () => view.events.find((e: any) => e.type === 'event');
@@ -162,7 +163,7 @@ describe('Google events on the calendar', () => {
             'one',
             false
         );
-        expect(fetchCalendarEventsRange).toHaveBeenCalledTimes(2);
+        expect(fetchCalendarEventsRange).toHaveBeenCalledTimes(1);
     });
 
     it('makes an event longer from its bottom edge', async () => {
@@ -230,7 +231,7 @@ describe('Google events on the calendar', () => {
         );
         await act(async () => view.onEventResize(block().id, 15));
         expect(mockToast).toHaveBeenCalledWith('Changed in Google');
-        expect(fetchCalendarEventsRange).toHaveBeenCalledTimes(2);
+        expect(fetchCalendarEventsRange).toHaveBeenCalledTimes(1);
     });
 
     it('only shows an event that cannot be edited', async () => {

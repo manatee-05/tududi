@@ -2089,7 +2089,8 @@
     "workTimeLoadError": "Could not load your work time",
     "workTimeSaveError": "Could not save the work time",
     "dayFull": "There is no room for that after this time. Pick an earlier time or a shorter length.",
-    "createError": "Could not add the task"
+    "createError": "Could not add the task",
+    "birthdays": "Birthdays"
   },
   "pages": {
     "notFound": {
@@ -2916,7 +2917,8 @@
       "overdueProjects": "Overdue Projects",
       "taskAssigned": "Task Assigned",
       "habitReminders": "Habit Reminders",
-      "comments": "Comments & Mentions"
+      "comments": "Comments & Mentions",
+      "birthdays": "Birthdays"
     },
     "descriptions": {
       "dueTasks": "Tasks that are due within 24 hours",
@@ -2926,7 +2928,8 @@
       "overdueProjects": "Projects that have passed their due date",
       "taskAssigned": "A task was assigned to you by someone else",
       "habitReminders": "At the reminder time set on a habit, while it is still open",
-      "comments": "Replies, comments on your tasks, and @mentions"
+      "comments": "Replies, comments on your tasks, and @mentions",
+      "birthdays": "Birthdays of the people on your People page"
     },
     "telegram": {
       "notConfigured": {
@@ -3016,6 +3019,15 @@
       "history": "History",
       "confirmDelete": "Delete it?",
       "delete": "Delete"
+    },
+    "birthdayLead": {
+      "label": "Remind me about birthdays",
+      "never": "Never",
+      "sameDay": "On the day",
+      "oneDay": "1 day before",
+      "threeDays": "3 days before",
+      "oneWeek": "1 week before",
+      "twoWeeks": "2 weeks before"
     }
   },
   "aiAssistant": {
@@ -3188,7 +3200,15 @@
     "linkedAccount": "Linked to a user account",
     "archivedBadge": "archived",
     "deletePerson": "Delete Person",
-    "deleteConfirm": "Are you sure you want to delete \"{{name}}\"? This cannot be undone."
+    "deleteConfirm": "Are you sure you want to delete \"{{name}}\"? This cannot be undone.",
+    "birthday": "Birthday",
+    "birthMonth": "Month",
+    "birthDay": "Day",
+    "birthYear": "Year (optional)",
+    "birthYearLabel": "Year of birth, optional",
+    "birthdayInvalid": "Enter a birthday with a month and a day, or leave it empty.",
+    "birthdayFromGoogle": "Comes from Google Contacts. Changing it here stops the daily update.",
+    "age": "age {{age}}"
   },
   "members": {
     "addTitle": "Add member",
@@ -4034,5 +4054,25 @@
     "default": "New events go to",
     "unlinkTitle": "Unlink Google Calendar?",
     "unlinkMessage": "Your Google events will no longer show here. Nothing in Google Calendar changes."
+  },
+  "googleContacts": {
+    "error": "Could not reach Google Contacts. Try again.",
+    "title": "Birthdays from Google Contacts",
+    "linkCalendarFirst": "Link your Google account first, then come back here.",
+    "allow": "Continue to Google",
+    "intro": "Google asks if Tasks may see your contacts. You then choose whose birthdays to add. Tasks keeps their names and birthdays, and never changes your contacts.",
+    "help": "Tick whose birthdays to use. They are added to People and updated once a day.",
+    "stop": "Stop using contacts",
+    "none": "None of your Google contacts has a birthday.",
+    "search": "Find a contact",
+    "chosen": "{{chosen}} of {{total}} chosen",
+    "clearAll": "Clear all",
+    "chooseAll": "Choose all",
+    "outcome": {
+      "declined": "Google Contacts was not linked.",
+      "permission": "Tick the contacts permission on the Google page to use birthdays.",
+      "otherAccount": "Choose the same Google account your calendars come from."
+    },
+    "button": "Google birthdays"
   }
 }

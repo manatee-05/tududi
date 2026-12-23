@@ -84,6 +84,13 @@ module.exports = (sequelize) => {
                 allowNull: true,
                 validate: { isIn: [['12', '24']] },
             },
+            // How long before a birthday to remind; -1 never does.
+            birthday_reminder_days: {
+                type: DataTypes.INTEGER,
+                allowNull: false,
+                defaultValue: 7,
+                validate: { min: -1, max: 30 },
+            },
             first_day_of_week: {
                 type: DataTypes.INTEGER,
                 allowNull: false,
@@ -233,6 +240,12 @@ module.exports = (sequelize) => {
                         telegram: false,
                     },
                     taskAssigned: {
+                        inApp: true,
+                        email: false,
+                        push: false,
+                        telegram: false,
+                    },
+                    birthdays: {
                         inApp: true,
                         email: false,
                         push: false,

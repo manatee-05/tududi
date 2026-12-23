@@ -37,7 +37,9 @@ describe('Remove member dialog', () => {
         });
         const onConfirm = renderDialog();
 
-        expect(await screen.findByTestId('member-remove-handoff')).toBeVisible();
+        expect(
+            await screen.findByTestId('member-remove-handoff')
+        ).toBeVisible();
         expect(screen.getByText(/Open tasks assigned to/)).toBeVisible();
         const select = screen.getByTestId(
             'member-remove-handoff-select'
@@ -54,7 +56,9 @@ describe('Remove member dialog', () => {
             candidates,
         });
         const onConfirm = renderDialog();
-        const select = await screen.findByTestId('member-remove-handoff-select');
+        const select = await screen.findByTestId(
+            'member-remove-handoff-select'
+        );
 
         fireEvent.change(select, { target: { value: '3' } });
         fireEvent.click(screen.getByTestId('confirm-dialog-confirm'));

@@ -34,7 +34,9 @@ jest.mock('../../utils/tasksService', () => ({
 jest.mock('../../utils/areasService', () => ({ fetchAreas: jest.fn() }));
 jest.mock('../../utils/calendarFeedsService', () => ({
     fetchCalendarFeeds: jest.fn().mockResolvedValue([]),
-    fetchCalendarEventsRange: jest.fn(),
+    fetchCalendarEventsRange: jest
+        .fn()
+        .mockResolvedValue({ events: [], errors: [] }),
 }));
 jest.mock('../CalendarFeeds/CalendarFeedsManager', () => () => null);
 jest.mock('../../utils/workTimeService', () => ({

@@ -14,6 +14,7 @@ const {
     dayNumber,
     eventsForRange,
 } = require('./icsEvents');
+const birthdayEvents = require('../people/birthdayEvents');
 const googleCalendar = require('../google-calendar/service');
 const moment = require('moment-timezone');
 
@@ -260,7 +261,15 @@ async function eventsBetween(
         timezone,
         { shownOnly }
     );
-    events.push(...google.events);
+    const birthdays = await birthdayEvents.eventsBetween(
+        user.id,
+        startDate,
+        endDate
+    );
+    events.push(
+        ...birthdays,
+        ...birthdayEvents.withoutDuplicates(google.events, birthdays)
+    );
     errors.push(...google.errors);
 
     events.sort((a, b) => {

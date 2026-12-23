@@ -31,7 +31,9 @@ export interface CalendarEvent {
     feed_name: string;
     color: string | null;
     // The rest is only sent for a linked Google calendar.
-    source?: 'google';
+    source?: 'google' | 'birthday';
+    // Whose birthday it is.
+    person_uid?: string;
     can_edit?: boolean;
     event_id?: string;
     series_id?: string | null;
@@ -60,33 +62,41 @@ export interface CalendarEventsResponse {
     errors: { feed_uid: string; message: string }[];
 }
 
-export const fetchCalendarFeeds = async (): Promise<CalendarFeed[]> => {
+const fetchFeedList = async (): Promise<{
+    feeds: CalendarFeed[];
+    has_birthdays?: boolean;
+}> => {
     const response = await fetch(getApiPath('calendar-feeds'), {
         credentials: 'include',
         headers: getDefaultHeaders(),
     });
     await handleAuthResponse(response, 'Failed to load calendars.');
-    const data = await response.json();
-    return data.feeds;
+    return response.json();
 };
 
-// Whether any calendar is connected, and whether any of them is switched on.
-// Counts read-only links and linked Google calendars alike.
+export const fetchCalendarFeeds = async (): Promise<CalendarFeed[]> =>
+    (await fetchFeedList()).feeds;
+
+// Whether any calendar is connected, and whether there are events to show.
+// Counts read-only links and linked Google calendars alike. Birthdays from
+// People are shown even without a calendar.
 export const fetchCalendarStatus = async (): Promise<{
     connected: boolean;
     shown: boolean;
 }> => {
-    const [feeds, google] = await Promise.all([
-        fetchCalendarFeeds().catch(() => []),
+    const [list, google] = await Promise.all([
+        fetchFeedList().catch(() => ({ feeds: [], has_birthdays: false })),
         fetchGoogleOverview().catch(() => NO_GOOGLE),
     ]);
     const calendars = [
-        ...feeds,
+        ...list.feeds,
         ...google.calendars.filter((calendar) => calendar.selected),
     ];
     return {
         connected: calendars.length > 0 || google.account !== null,
-        shown: calendars.some((calendar) => calendar.show_on_calendar),
+        shown:
+            !!list.has_birthdays ||
+            calendars.some((calendar) => calendar.show_on_calendar),
     };
 };
 

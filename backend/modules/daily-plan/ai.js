@@ -236,12 +236,13 @@ const hhmm = (minute) =>
     `${String(Math.floor(minute / 60)).padStart(2, '0')}:${String(minute % 60).padStart(2, '0')}`;
 
 // Calendar feeds are part of the Calendar feature (Profile -> Features);
-// when it is off the AI plans as if the day had no events.
+// when it is off the AI plans as if the day had no events. Birthdays take no
+// time and are other people's details, so the AI never gets them.
 async function loadDayEvents(user, date) {
     if (readFeatures(user).calendar_enabled !== true) return [];
     try {
         const day = await calendarFeedsService.eventsForDay(user, date);
-        return day.events;
+        return day.events.filter((event) => event.source !== 'birthday');
     } catch {
         return [];
     }
@@ -572,6 +573,8 @@ Plain text, no markdown. Return only the JSON object, in exactly this shape:
             'Calendar events:',
             ...events
                 .filter((e) => !e.all_day && e.start_minute !== null)
+                // Google's events never go to the AI.
+                .filter((e) => e.source !== 'google')
                 .map(
                     (e) =>
                         `- ${hhmm(e.start_minute)}-${hhmm(e.end_minute ?? e.start_minute)} ${e.title}`

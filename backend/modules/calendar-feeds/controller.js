@@ -1,6 +1,7 @@
 'use strict';
 
 const calendarFeedsService = require('./service');
+const birthdayEvents = require('../people/birthdayEvents');
 const { UnauthorizedError } = require('../../shared/errors');
 
 function requireUser(req) {
@@ -13,7 +14,10 @@ const calendarFeedsController = {
     async list(req, res, next) {
         try {
             const user = requireUser(req);
-            res.json({ feeds: await calendarFeedsService.list(user.id) });
+            res.json({
+                feeds: await calendarFeedsService.list(user.id),
+                has_birthdays: await birthdayEvents.hasAny(user.id),
+            });
         } catch (err) {
             next(err);
         }

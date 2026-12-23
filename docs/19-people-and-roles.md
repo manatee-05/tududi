@@ -45,6 +45,16 @@ For sign-up, login, profiles and API tokens see [User Management](08-user-manage
 
 6. **Contacts stay private.** What another member gets to see of your account in an assignee list is its name and color, never the email, phone number or notes.
 
+### Birthdays
+
+A person can have a birthday, with or without the year. Type it on the person's form, or bring it over from [Google Contacts](33-google-calendar.md#birthdays-from-google-contacts). The age shows only when the year is known.
+
+- Birthdays show as all-day events on the Calendar page, on Today and in the Android app. They never count as busy. The **Birthdays** button on the Calendar page hides them in that browser.
+- A reminder arrives a week ahead, from 8 in the morning. Profile → **Notifications** changes how far ahead, turns it off, and picks the channels.
+- Birthdays are private to whoever typed them. Other members do not see them.
+- February 29 is kept on the 28th in other years.
+- They are not sent to the AI features and not returned by the MCP tools. Names on People, including those of chosen contacts, are.
+
 ### Assigning a task
 
 7. **The assignee list depends on where the task is.**

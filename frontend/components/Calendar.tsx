@@ -70,7 +70,7 @@ import WorkTimeDialog from './Calendar/WorkTimeDialog';
 import { useWorkTime } from './Calendar/useWorkTime';
 import { CalendarEvent, minuteToTime } from './Calendar/calendarLayout';
 import { getApiPath } from '../config/paths';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { parseDateString } from '../utils/dateUtils';
 import { getStatusString, TaskStatusString } from '../constants/taskStatus';
 import {
@@ -176,9 +176,47 @@ const VIEWS = ['month', 'week', 'day', 'agenda'] as const;
 type CalendarViewType = (typeof VIEWS)[number];
 
 const SHOW_UNSCHEDULED_KEY = 'calendar.showUnscheduled';
+const SHOW_BIRTHDAYS_KEY = 'calendar.showBirthdays';
+
+const CalendarChip: React.FC<{
+    name: string;
+    color: string | null;
+    shown: boolean;
+    onToggle: () => void;
+}> = ({ name, color, shown, onToggle }) => {
+    const { t } = useTranslation();
+    return (
+        <button
+            type="button"
+            role="switch"
+            aria-checked={shown}
+            onClick={onToggle}
+            title={
+                shown
+                    ? t('calendar.hideCalendar', 'Hide {{name}}', { name })
+                    : t('calendar.showCalendar', 'Show {{name}}', { name })
+            }
+            className={`inline-flex items-center gap-2 rounded-full px-3 py-1 text-sm transition-colors ${
+                shown
+                    ? 'bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-100'
+                    : 'bg-transparent text-gray-400 line-through hover:bg-gray-100 dark:text-gray-500 dark:hover:bg-gray-800'
+            }`}
+        >
+            <span
+                className="h-2.5 w-2.5 rounded-full"
+                style={{
+                    backgroundColor: shown ? color || '#525a69' : 'transparent',
+                    boxShadow: `inset 0 0 0 2px ${color || '#525a69'}`,
+                }}
+            />
+            {name}
+        </button>
+    );
+};
 
 const Calendar: React.FC = () => {
     const { t, i18n } = useTranslation();
+    const navigate = useNavigate();
     const { showErrorToast } = useToast();
     const [currentDate, setCurrentDate] = useState(new Date());
     const [view, setView] = useState<CalendarViewType>('month');
@@ -198,6 +236,9 @@ const Calendar: React.FC = () => {
     const [areaUid, setAreaUid] = useState('');
     const [showUnscheduled, setShowUnscheduled] = useState(
         () => localStorage.getItem(SHOW_UNSCHEDULED_KEY) !== 'false'
+    );
+    const [showBirthdays, setShowBirthdays] = useState(
+        () => localStorage.getItem(SHOW_BIRTHDAYS_KEY) !== 'false'
     );
     const [slot, setSlot] = useState<{
         day: Date;
@@ -272,6 +313,11 @@ const Calendar: React.FC = () => {
         setShowUnscheduled(!showUnscheduled);
     };
 
+    const toggleBirthdays = () => {
+        localStorage.setItem(SHOW_BIRTHDAYS_KEY, String(!showBirthdays));
+        setShowBirthdays(!showBirthdays);
+    };
+
     useEffect(() => {
         fetchCalendarFeeds()
             .then(setFeeds)
@@ -322,11 +368,7 @@ const Calendar: React.FC = () => {
         .join(',');
 
     useEffect(() => {
-        if (!feedUidsKey) {
-            setFeedEvents([]);
-            setFeedErrors([]);
-            return;
-        }
+        if (feedsLoading) return;
         let cancelled = false;
         fetchCalendarEventsRange(
             format(subDays(monthStart, 7), 'yyyy-MM-dd'),
@@ -340,12 +382,12 @@ const Calendar: React.FC = () => {
             .catch(() => {
                 if (cancelled) return;
                 setFeedEvents([]);
-                setFeedErrors(feedUidsKey.split(','));
+                setFeedErrors(feedUidsKey.split(',').filter(Boolean));
             });
         return () => {
             cancelled = true;
         };
-    }, [visibleMonth, feedUidsKey, eventsVersion]);
+    }, [visibleMonth, feedUidsKey, eventsVersion, feedsLoading]);
 
     const connectedCalendars = [...feeds, ...googleCalendars];
     const shownFeedUids = new Set(
@@ -361,9 +403,14 @@ const Calendar: React.FC = () => {
         // it for the hours.
         ...(view === 'month' ? [] : blocks.map(workBlockToCalendarEvent)),
         ...feedEvents
-            .filter((event) => shownFeedUids.has(event.feed_uid))
+            .filter((event) =>
+                event.source === 'birthday'
+                    ? showBirthdays
+                    : shownFeedUids.has(event.feed_uid)
+            )
             .map(feedEventToCalendarEvent),
     ];
+    const birthday = feedEvents.find((event) => event.source === 'birthday');
     const failedFeedNames = connectedCalendars
         .filter(
             (feed) => feed.show_on_calendar && feedErrors.includes(feed.uid)
@@ -598,9 +645,13 @@ const Calendar: React.FC = () => {
             return;
         }
         if (event.type === 'event') {
-            setOpenEvent(
-                feedEvents.find((e) => feedEventId(e) === event.id) ?? null
-            );
+            const clicked =
+                feedEvents.find((e) => feedEventId(e) === event.id) ?? null;
+            if (clicked?.source === 'birthday') {
+                navigate(`/person/${clicked.person_uid}`);
+            } else {
+                setOpenEvent(clicked);
+            }
             return;
         }
         if (event.type === 'task') {
@@ -892,12 +943,12 @@ const Calendar: React.FC = () => {
                         </select>
                     )}
                     {connectedCalendars.map((feed) => (
-                        <button
+                        <CalendarChip
                             key={feed.uid}
-                            type="button"
-                            role="switch"
-                            aria-checked={feed.show_on_calendar}
-                            onClick={() =>
+                            name={feed.name}
+                            color={feed.color}
+                            shown={feed.show_on_calendar}
+                            onToggle={() =>
                                 void ('selected' in feed
                                     ? toggleGoogleCalendar(
                                           feed.uid,
@@ -905,41 +956,16 @@ const Calendar: React.FC = () => {
                                       )
                                     : toggleFeed(feed))
                             }
-                            title={
-                                feed.show_on_calendar
-                                    ? t(
-                                          'calendar.hideCalendar',
-                                          'Hide {{name}}',
-                                          {
-                                              name: feed.name,
-                                          }
-                                      )
-                                    : t(
-                                          'calendar.showCalendar',
-                                          'Show {{name}}',
-                                          {
-                                              name: feed.name,
-                                          }
-                                      )
-                            }
-                            className={`inline-flex items-center gap-2 rounded-full px-3 py-1 text-sm transition-colors ${
-                                feed.show_on_calendar
-                                    ? 'bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-100'
-                                    : 'bg-transparent text-gray-400 line-through hover:bg-gray-100 dark:text-gray-500 dark:hover:bg-gray-800'
-                            }`}
-                        >
-                            <span
-                                className="h-2.5 w-2.5 rounded-full"
-                                style={{
-                                    backgroundColor: feed.show_on_calendar
-                                        ? feed.color || '#525a69'
-                                        : 'transparent',
-                                    boxShadow: `inset 0 0 0 2px ${feed.color || '#525a69'}`,
-                                }}
-                            />
-                            {feed.name}
-                        </button>
+                        />
                     ))}
+                    {birthday && (
+                        <CalendarChip
+                            name={t('calendar.birthdays', 'Birthdays')}
+                            color={birthday.color}
+                            shown={showBirthdays}
+                            onToggle={toggleBirthdays}
+                        />
+                    )}
                     <button
                         type="button"
                         onClick={() => setIsManagerOpen(true)}

@@ -7,6 +7,10 @@ import { useStore } from '../../../store/useStore';
 import { fetchPeople } from '../../../utils/peopleService';
 import { createMember } from '../../../utils/membersService';
 
+jest.mock('../../../i18n', () => ({
+    __esModule: true,
+    default: { language: 'en' },
+}));
 jest.mock('react-i18next', () => ({
     useTranslation: () => ({
         t: (key: string, fallback?: any, options?: any) => {

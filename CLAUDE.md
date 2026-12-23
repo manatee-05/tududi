@@ -302,6 +302,7 @@ See [docs/architecture.md](docs/architecture.md) for full diagrams; the essentia
     - Members without an email (no sign-in yet), adding members from the People page, and turning a contact into a member
     - The Everyone board
     - Admin, user and guest roles with capabilities, and the admin Access page
+    - Birthdays on the calendar, with a reminder ahead
 
 29. **[Daily Plan](docs/20-daily-plan.md)**
     - Today in two modes: planning (`/today/plan`) and doing (`/today`); `/today_legacy` redirects to `/today`
@@ -373,7 +374,9 @@ See [docs/architecture.md](docs/architecture.md) for full diagrams; the essentia
 42. **[Google Calendar](docs/33-google-calendar.md)**
     - Each person links their own Google account and picks calendars; events are added, changed and deleted from the Calendar page
     - `TUDUDI_GOOGLE_CLIENT_ID` / `TUDUDI_GOOGLE_CLIENT_SECRET`, Google Cloud setup steps
-    - Sync every 5 minutes, conflicts, repeating events and guests; Google events never go to the AI features
+    - Sync every 5 minutes, conflicts, repeating events and guests
+    - Birthdays from Google Contacts (`contacts.readonly`, asked for separately on People)
+    - Google events and birthdays never go to the AI features
 
 ---
 

@@ -10,6 +10,10 @@ export interface Person {
     email?: string | null;
     phone?: string | null;
     notes?: string | null;
+    // YYYY-MM-DD, or --MM-DD when the year is not known.
+    birthday?: string | null;
+    // Kept up to date from Google Contacts.
+    birthday_from_google?: boolean;
     archived?: boolean;
     color?: string | null;
     is_self?: boolean;

@@ -82,6 +82,20 @@ export interface EventTarget {
     from_start: string;
 }
 
+export interface GoogleContactsStatus {
+    configured: boolean;
+    linked: boolean;
+    // Whether Google lets Tasks read the contacts.
+    allowed: boolean;
+}
+
+export interface GoogleContact {
+    id: string;
+    name: string;
+    birthday: string;
+    selected: boolean;
+}
+
 export const NO_GOOGLE: GoogleOverview = {
     configured: false,
     account: null,
@@ -113,8 +127,9 @@ const eventPath = ({ calendar_uid, event_id }: EventTarget) =>
 export const fetchGoogleOverview = (): Promise<GoogleOverview> =>
     send('GET', '');
 
-export const startGoogleLink = async (): Promise<string> =>
-    (await send('POST', '/link')).url;
+export const startGoogleLink = async (
+    options: { contacts?: boolean } = {}
+): Promise<string> => (await send('POST', '/link', options)).url;
 
 export const unlinkGoogle = (): Promise<void> => send('DELETE', '');
 
@@ -170,3 +185,18 @@ export const deleteGoogleEvent = (
         scope,
         notify_guests: notifyGuests,
     });
+
+const CONTACTS_ERROR = 'Could not reach Google Contacts. Try again.';
+
+export const fetchGoogleContactsStatus = (): Promise<GoogleContactsStatus> =>
+    send('GET', '/contacts/status', undefined, CONTACTS_ERROR);
+
+// Only the contacts that have a birthday.
+export const fetchGoogleContacts = async (): Promise<GoogleContact[]> =>
+    (await send('GET', '/contacts', undefined, CONTACTS_ERROR)).contacts;
+
+export const chooseGoogleContacts = (contacts: string[]): Promise<void> =>
+    send('PUT', '/contacts', { contacts }, CONTACTS_ERROR);
+
+export const stopGoogleContacts = (): Promise<void> =>
+    send('DELETE', '/contacts', undefined, CONTACTS_ERROR);
