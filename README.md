@@ -358,7 +358,7 @@ Contributions to tududi are welcome! Whether it's bug fixes, new features, docum
 
 ## 📜 License
 
-This project is licensed under the [MIT License](LICENSE).
+This project is licensed under the [MIT License](LICENSE), the same license as the original [tududi](https://github.com/chrisvel/tududi) project. The original copyright notice and permission notice in [LICENSE](LICENSE) must be kept in all copies or substantial portions of the software, including this fork and anything distributed from it.
 
 ## 📬 Contact
 
@@ -388,3 +388,5 @@ README created by [Chris Veleris](https://github.com/chrisvel) for `tududi`.
 ## Credits
 
 Tasks is built on [tududi](https://github.com/chrisvel/tududi), created by [Chris Veleris](https://github.com/chrisvel) and the Tududi Developers and released under the MIT License. The original LICENSE and copyright notice are kept unchanged in this repository.
+
+If you find tududi useful, please consider supporting the original project through the links in [Enjoying tududi?](#-enjoying-tududi), and report issues that are not specific to this fork [upstream](https://github.com/chrisvel/tududi/issues).
