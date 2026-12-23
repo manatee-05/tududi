@@ -13,7 +13,10 @@ import {
 } from '../../utils/profileService';
 import {
     CalendarEvent,
+    dropMinute,
+    eventLook,
     isAllDay,
+    isDraggable,
     isOnDay,
     overlapColumns,
     useScrollToDayStart,
@@ -29,7 +32,8 @@ interface CalendarWeekViewProps {
     onEventDrop?: (
         eventId: string,
         newDate: Date,
-        newHour: number | null
+        newHour: number | null,
+        newMinute?: number
     ) => void;
 }
 
@@ -47,6 +51,7 @@ const CalendarWeekView: React.FC<CalendarWeekViewProps> = ({
     useScrollToDayStart(gridRef, WEEK_HOUR_HEIGHT);
     const [firstDayOfWeek, setFirstDayOfWeek] = useState(1);
     const [draggedEventId, setDraggedEventId] = useState<string | null>(null);
+    const grabbedAt = useRef(0);
 
     useEffect(() => {
         const loadFirstDayOfWeek = async () => {
@@ -85,18 +90,36 @@ const CalendarWeekView: React.FC<CalendarWeekViewProps> = ({
     const handleDragStart = (event: CalendarEvent, e: React.DragEvent) => {
         e.stopPropagation();
         setDraggedEventId(event.id);
+        grabbedAt.current = isAllDay(event)
+            ? 0
+            : (e.clientY || 0) - e.currentTarget.getBoundingClientRect().top;
         e.dataTransfer.effectAllowed = 'move';
         e.dataTransfer.setData('text/plain', event.id);
     };
 
-    const handleDragEnd = () => setDraggedEventId(null);
+    const handleDragEnd = () => {
+        setDraggedEventId(null);
+        grabbedAt.current = 0;
+    };
 
     const handleDrop = (day: Date, hour: number | null, e: React.DragEvent) => {
         e.preventDefault();
         e.stopPropagation();
         const eventId = e.dataTransfer.getData('text/plain');
-        if (eventId && onEventDrop) onEventDrop(eventId, day, hour);
-        setDraggedEventId(null);
+        if (eventId && onEventDrop) {
+            if (hour === null) {
+                onEventDrop(eventId, day, null);
+            } else {
+                const minute = dropMinute(
+                    e,
+                    hour,
+                    WEEK_HOUR_HEIGHT,
+                    grabbedAt.current
+                );
+                onEventDrop(eventId, day, Math.floor(minute / 60), minute % 60);
+            }
+        }
+        handleDragEnd();
     };
 
     return (
@@ -159,20 +182,20 @@ const CalendarWeekView: React.FC<CalendarWeekViewProps> = ({
                                 .map((event) => (
                                     <div
                                         key={event.id}
-                                        draggable={event.type === 'task'}
+                                        draggable={isDraggable(event)}
                                         onDragStart={(e) =>
                                             handleDragStart(event, e)
                                         }
                                         onDragEnd={handleDragEnd}
                                         onClick={() => onEventClick?.(event)}
-                                        className={`text-xs px-2 py-1 rounded text-white font-medium truncate hover:opacity-90 transition-opacity ${
-                                            event.type === 'task'
+                                        className={`text-xs px-2 py-1 rounded font-medium ${eventLook(event).className} truncate hover:opacity-90 transition-opacity ${
+                                            isDraggable(event)
                                                 ? 'cursor-move'
                                                 : 'cursor-pointer'
                                         } ${draggedEventId === event.id ? 'opacity-40' : ''}`}
                                         style={{
                                             backgroundColor:
-                                                event.color || '#1f58e6',
+                                                eventLook(event).color,
                                         }}
                                         title={event.title}
                                     >
@@ -222,12 +245,18 @@ const CalendarWeekView: React.FC<CalendarWeekViewProps> = ({
                                             index: 0,
                                             count: 1,
                                         };
+                                        const height = Math.max(
+                                            ((event.end.getTime() -
+                                                event.start.getTime()) /
+                                                (1000 * 60 * 60)) *
+                                                WEEK_HOUR_HEIGHT -
+                                                8,
+                                            24
+                                        );
                                         return (
                                             <div
                                                 key={event.id}
-                                                draggable={
-                                                    event.type === 'task'
-                                                }
+                                                draggable={isDraggable(event)}
                                                 onDragStart={(e) =>
                                                     handleDragStart(event, e)
                                                 }
@@ -236,37 +265,33 @@ const CalendarWeekView: React.FC<CalendarWeekViewProps> = ({
                                                     e.stopPropagation();
                                                     onEventClick?.(event);
                                                 }}
-                                                className={`text-xs px-2 py-1.5 rounded-lg text-white absolute z-10 font-medium overflow-hidden cursor-pointer hover:opacity-90 transition-opacity ${
-                                                    event.type === 'task'
+                                                className={`text-xs px-2 ${height < 44 ? 'py-0.5' : 'py-1.5'} rounded-lg ${eventLook(event).className} absolute z-10 font-medium overflow-hidden cursor-pointer hover:opacity-90 transition-opacity ${
+                                                    isDraggable(event)
                                                         ? 'cursor-move'
                                                         : ''
                                                 } ${draggedEventId === event.id ? 'opacity-40' : ''}`}
                                                 style={{
                                                     backgroundColor:
-                                                        event.color ||
-                                                        '#1f58e6',
+                                                        eventLook(event).color,
                                                     left: `${(100 / count) * index}%`,
                                                     width: `${count > 1 ? 100 / count - 1 : 100}%`,
                                                     top: `calc(0.25rem + ${(event.start.getMinutes() / 60) * WEEK_HOUR_HEIGHT}px)`,
-                                                    height: Math.max(
-                                                        ((event.end.getTime() -
-                                                            event.start.getTime()) /
-                                                            (1000 * 60 * 60)) *
-                                                            WEEK_HOUR_HEIGHT -
-                                                            8,
-                                                        24
-                                                    ),
+                                                    height,
                                                 }}
-                                                title={event.title}
+                                                title={`${event.title}, ${formatTimeOfDay(event.start)}`}
                                             >
-                                                <div className="line-clamp-2 leading-tight">
+                                                <div
+                                                    className={`leading-tight ${height < 60 ? 'line-clamp-1' : 'line-clamp-2'}`}
+                                                >
                                                     {event.title}
                                                 </div>
-                                                <div className="text-[12px] mt-0.5">
-                                                    {formatTimeOfDay(
-                                                        event.start
-                                                    )}
-                                                </div>
+                                                {height >= 44 && (
+                                                    <div className="text-[12px] mt-0.5">
+                                                        {formatTimeOfDay(
+                                                            event.start
+                                                        )}
+                                                    </div>
+                                                )}
                                             </div>
                                         );
                                     })}

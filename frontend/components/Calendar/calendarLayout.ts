@@ -1,16 +1,23 @@
-import { RefObject, useEffect } from 'react';
+import React, { RefObject, useEffect } from 'react';
 import { format } from 'date-fns';
+import type { TFunction } from 'i18next';
 import { fetchDayHours } from '../../utils/dailyPlanService';
+import { parseDateString } from '../../utils/dateUtils';
+import { intlLocale } from '../DailyPlan/planUtils';
+import type { CalendarTask } from '../../utils/workTimeService';
 
 export interface CalendarEvent {
     id: string;
     title: string;
     start: Date;
     end: Date;
-    type: 'task' | 'event';
+    // 'work' is time set aside for a task; 'task' is when one is due or
+    // deferred to.
+    type: 'task' | 'event' | 'work';
     color?: string;
     // No time of day: drawn in the "All day" row, not on the hour grid.
     allDay?: boolean;
+    done?: boolean;
 }
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -21,6 +28,66 @@ export const isOnDay = (event: CalendarEvent, day: Date) =>
 
 export const isAllDay = (event: CalendarEvent) =>
     !!event.allDay || event.end.getTime() - event.start.getTime() >= DAY_MS;
+
+export const isDraggable = (event: CalendarEvent) => event.type !== 'event';
+
+// Work time is tinted, so it never looks like a due date or a meeting.
+export const eventLook = (
+    event: CalendarEvent
+): { className: string; color?: string } =>
+    event.type === 'work'
+        ? {
+              className: `border border-blue-300 bg-blue-50 text-blue-900 dark:border-blue-500/60 dark:bg-blue-950 dark:text-blue-100 ${
+                  event.done ? 'line-through opacity-60' : ''
+              }`,
+          }
+        : { className: 'text-white', color: event.color || '#1f58e6' };
+
+export const minuteToTime = (minute: number): string =>
+    `${String(Math.floor(minute / 60)).padStart(2, '0')}:${String(minute % 60).padStart(2, '0')}`;
+
+export const timeToMinute = (time: string): number | null => {
+    if (!time) return null;
+    const [hours, minutes] = time.split(':').map(Number);
+    return hours * 60 + minutes;
+};
+
+const SLOT_MINUTES = 15;
+
+// Where in the day a drop landed, to the quarter hour. `grabbedAt` is how
+// far below the top of the block the pointer took hold of it.
+export const dropMinute = (
+    e: React.DragEvent,
+    hour: number,
+    hourHeight: number,
+    grabbedAt: number
+): number => {
+    const top = e.currentTarget.getBoundingClientRect().top;
+    const offset = ((e.clientY || 0) - top - grabbedAt) / hourHeight;
+    const minute =
+        hour * 60 + Math.round((offset * 60) / SLOT_MINUTES) * SLOT_MINUTES;
+    return Math.max(0, Math.min(24 * 60 - SLOT_MINUTES, minute));
+};
+
+// The project and due date of a task, for the line under its name.
+export const taskDetails = (
+    task: CalendarTask,
+    t: TFunction,
+    language?: string
+): string[] => {
+    const due = task.due_date ? parseDateString(task.due_date) : null;
+    return [
+        task.project?.name ?? '',
+        due
+            ? t('calendar.dueOn', 'Due {{date}}', {
+                  date: new Intl.DateTimeFormat(intlLocale(language), {
+                      month: 'short',
+                      day: 'numeric',
+                  }).format(due),
+              })
+            : '',
+    ].filter(Boolean);
+};
 
 // Places overlapping events side by side. Every event in a run of overlaps
 // gets the same column count, so no two of them can cover each other.

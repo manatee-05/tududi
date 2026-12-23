@@ -1,6 +1,7 @@
 'use strict';
 
 const dailyPlanService = require('./service');
+const schedule = require('./schedule');
 const dailyPlanAi = require('./ai');
 const { UnauthorizedError } = require('../../shared/errors');
 
@@ -89,6 +90,46 @@ const dailyPlanController = {
         try {
             const user = requireUser(req);
             res.json(await dailyPlanService.saveDayHours(user, req.body));
+        } catch (err) {
+            next(err);
+        }
+    },
+
+    async workBlocks(req, res, next) {
+        try {
+            const user = requireUser(req);
+            res.json(await schedule.getWorkBlocks(user, req.query));
+        } catch (err) {
+            next(err);
+        }
+    },
+
+    async unscheduled(req, res, next) {
+        try {
+            const user = requireUser(req);
+            res.json(await schedule.getUnscheduled(user, req.query));
+        } catch (err) {
+            next(err);
+        }
+    },
+
+    async setWorkBlock(req, res, next) {
+        try {
+            const user = requireUser(req);
+            const { date, taskUid } = req.params;
+            res.json(
+                await schedule.setWorkBlock(user, date, taskUid, req.body)
+            );
+        } catch (err) {
+            next(err);
+        }
+    },
+
+    async removeWorkBlock(req, res, next) {
+        try {
+            const user = requireUser(req);
+            const { date, taskUid } = req.params;
+            res.json(await schedule.removeWorkBlock(user, date, taskUid));
         } catch (err) {
             next(err);
         }

@@ -15,6 +15,18 @@ The classic Today page was removed; `/today_legacy` now redirects to `/today`. I
 
 ---
 
+## Work time on the calendar (`/calendar`)
+
+A planned task with a start time is a block of work time. The week and day views of the calendar show the blocks of every day, tinted so they do not look like due dates or meetings, and the Today planner shows the same ones.
+
+- Clicking an empty slot opens a dialog that adds a new task there (as work time, or due at that time) or gives an existing task work time.
+- A list beside the week and day views holds the open tasks with no work time from today on. Dragging one onto the grid sets when to work on it; its due date does not change. Its estimate gives the length, or 30 minutes.
+- Drops land on the quarter hour. Two blocks cannot overlap, so a block dropped on another one starts right after it. Blocks may overlap events and due dates.
+- Clicking a block changes its start and length, or removes it. The month view does not show blocks.
+- The area menu narrows tasks, work time and the list to one area. Connected calendars stay visible. When a Focus is set the calendar follows it and the menu is hidden.
+
+---
+
 ## Today (`/today`)
 
 | State                                     | What you see                                                                                                                                                           |
@@ -117,6 +129,9 @@ Plans and feeds are not included in backups: plans are short-lived, and feed add
 | GET                   | `/api/daily-plan/suggestions`            | `{ settings, defaults, options }` for the suggested group (see above)                                                                                                                        |
 | PUT                   | `/api/daily-plan/suggestions`            | Body with any of the settings; unknown keys or values, and projects the user cannot see, give 400                                                                                            |
 | PUT                   | `/api/daily-plan/hours`                  | Body `{ start, end }`, 30-minute steps, start before end, end at most 1440; 400 otherwise                                                                                                    |
+| GET                   | `/api/daily-plan/work-time?from=&to=`    | `{ blocks, busy }` for up to 62 days: every planned item with a start time, with a short form of its task and `done`. `area_uid`, `project_uid` and `tags` narrow `blocks`; `busy` always lists every slot taken |
+| GET                   | `/api/daily-plan/unscheduled`            | `{ tasks }`: up to 200 open tasks of the user with no work time from today on, soonest due first. Takes the same scope parameters |
+| PUT, DELETE           | `/api/daily-plan/:date/work-time/:taskUid` | Adds or changes one block (`{ start_minute, duration_minutes, from_date }`, where `from_date` moves it off another day), or takes the task off that day. The rest of the day and the task's due date stay as they are |
 | PUT                   | `/api/daily-plan/:date`                  | Replaces all items: `{ items: [{ task_uid, start_minute, duration_minutes }] }`, in order. Rejects overlaps, slots past midnight, duplicates and tasks the user cannot see                   |
 | POST                  | `/api/daily-plan/:date/start`            | Marks the day started                                                                                                                                                                        |
 | POST                  | `/api/daily-plan/:date/carry-over`       | Appends `{ task_uids }` to that day's plan without a time, skipping tasks already there                                                                                                      |

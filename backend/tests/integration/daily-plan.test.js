@@ -2,6 +2,7 @@ const request = require('supertest');
 const moment = require('moment-timezone');
 const app = require('../../app');
 const {
+    Area,
     Task,
     Tag,
     Project,
@@ -476,6 +477,139 @@ describe('Daily plan routes', () => {
             .send({ order: ['overdue:project', 'overdue:project'] });
 
         expect(res.status).toBe(400);
+    });
+
+    describe('work time on the calendar', () => {
+        const day = (offset) =>
+            moment.tz('Europe/Athens').add(offset, 'days').format('YYYY-MM-DD');
+        const setBlock = (date, uid, body) =>
+            agent.put(`/api/daily-plan/${date}/work-time/${uid}`).send(body);
+        const blocks = async (query = '') =>
+            (
+                await agent.get(
+                    `/api/daily-plan/work-time?from=${day(0)}&to=${day(6)}${query}`
+                )
+            ).body;
+
+        it('adds a block, moves it to another day and removes it', async () => {
+            const task = await makeTask({ estimated_minutes: 45 });
+            const added = await setBlock(day(1), task.uid, {
+                start_minute: 540,
+            });
+            expect(added.status).toBe(200);
+            expect(added.body.duration_minutes).toBe(45);
+
+            const moved = await setBlock(day(2), task.uid, {
+                start_minute: 600,
+                duration_minutes: 60,
+                from_date: day(1),
+            });
+            expect(moved.status).toBe(200);
+            const after = await blocks();
+            expect(after.blocks).toHaveLength(1);
+            expect(after.blocks[0]).toMatchObject({
+                date: day(2),
+                task_uid: task.uid,
+                start_minute: 600,
+                duration_minutes: 60,
+                done: false,
+            });
+
+            await agent.delete(
+                `/api/daily-plan/${day(2)}/work-time/${task.uid}`
+            );
+            expect((await blocks()).blocks).toHaveLength(0);
+        });
+
+        it('keeps the rest of the day and refuses an overlap', async () => {
+            const [untimed, timed, late] = await Promise.all([
+                makeTask(),
+                makeTask(),
+                makeTask(),
+            ]);
+            await agent.put(`/api/daily-plan/${day(1)}`).send({
+                items: [
+                    { task_uid: untimed.uid },
+                    { task_uid: timed.uid, start_minute: 600 },
+                ],
+            });
+
+            const clash = await setBlock(day(1), late.uid, {
+                start_minute: 615,
+            });
+            expect(clash.status).toBe(400);
+            await setBlock(day(1), late.uid, { start_minute: 630 });
+
+            const plan = await agent.get(`/api/daily-plan?date=${day(1)}`);
+            expect(plan.body.plan.items.map((i) => i.task_uid)).toEqual([
+                untimed.uid,
+                timed.uid,
+                late.uid,
+            ]);
+        });
+
+        it('leaves the due date alone', async () => {
+            const task = await makeTask({ due_date: new Date() });
+            const before = (await Task.findByPk(task.id)).due_date;
+            await setBlock(day(3), task.uid, { start_minute: 540 });
+            expect((await Task.findByPk(task.id)).due_date).toEqual(before);
+        });
+
+        it('filters by area but still reports the hours taken', async () => {
+            const area = await Area.create({
+                name: 'School',
+                user_id: user.id,
+            });
+            const project = await Project.create({
+                name: 'Thesis',
+                user_id: user.id,
+                area_id: area.id,
+            });
+            const inside = await makeTask({ project_id: project.id });
+            const outside = await makeTask();
+            await setBlock(day(1), inside.uid, { start_minute: 540 });
+            await setBlock(day(1), outside.uid, { start_minute: 600 });
+
+            const res = await blocks(`&area_uid=${area.uid}`);
+            expect(res.blocks.map((b) => b.task_uid)).toEqual([inside.uid]);
+            expect(res.busy).toHaveLength(2);
+        });
+
+        it('lists open tasks without work time from today on', async () => {
+            const [waiting, soon, scheduled, past] = await Promise.all([
+                makeTask({ name: 'No date' }),
+                makeTask({ name: 'Due soon', due_date: new Date() }),
+                makeTask({ name: 'Scheduled' }),
+                makeTask({ name: 'Planned last week' }),
+                makeTask({ name: 'Finished', status: Task.STATUS.DONE }),
+            ]);
+            await setBlock(day(1), scheduled.uid, { start_minute: 540 });
+            await setBlock(day(-7), past.uid, { start_minute: 540 });
+
+            const res = await agent.get('/api/daily-plan/unscheduled');
+            const uids = res.body.tasks.map((task) => task.uid);
+            expect(uids[0]).toBe(soon.uid);
+            expect(res.body.tasks[0].due_date).toBe(today);
+            expect(uids.slice(1).sort()).toEqual(
+                [waiting.uid, past.uid].sort()
+            );
+        });
+
+        it("rejects a bad range and someone else's task", async () => {
+            const bad = await agent.get(
+                `/api/daily-plan/work-time?from=${day(3)}&to=${day(1)}`
+            );
+            expect(bad.status).toBe(400);
+            const other = await createTestUser({ email: 'other@example.com' });
+            const theirs = await Task.create({
+                name: 'Private',
+                user_id: other.id,
+            });
+            const res = await setBlock(day(1), theirs.uid, {
+                start_minute: 540,
+            });
+            expect(res.status).toBe(404);
+        });
     });
 });
 

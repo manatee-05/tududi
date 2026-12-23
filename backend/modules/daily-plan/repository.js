@@ -66,6 +66,113 @@ class DailyPlanRepository {
         return new Set(rows.map((row) => row.task_id));
     }
 
+    // Items with a start time on any day from one date to another, both
+    // included, each with its plan's date.
+    async findTimedItemsBetween(userId, from, to) {
+        const plans = await DailyPlan.findAll({
+            where: {
+                user_id: userId,
+                plan_date: { [Op.between]: [from, to] },
+            },
+            include: [
+                {
+                    model: DailyPlanItem,
+                    as: 'Items',
+                    where: { start_minute: { [Op.ne]: null } },
+                },
+            ],
+            order: [
+                ['plan_date', 'ASC'],
+                [{ model: DailyPlanItem, as: 'Items' }, 'start_minute', 'ASC'],
+            ],
+        });
+        return plans.flatMap((plan) =>
+            plan.Items.map((item) => ({
+                date: plan.plan_date,
+                task_id: item.task_id,
+                start_minute: item.start_minute,
+                duration_minutes: item.duration_minutes,
+            }))
+        );
+    }
+
+    async findTasksForCalendar(where, ...conditions) {
+        return Task.findAll({
+            where: { [Op.and]: [where, ...conditions] },
+            include: [
+                {
+                    model: Project,
+                    attributes: ['uid', 'name'],
+                    required: false,
+                },
+            ],
+        });
+    }
+
+    async findCompletionsBetween(taskIds, start, end) {
+        if (taskIds.length === 0) return [];
+        return RecurringCompletion.findAll({
+            where: {
+                task_id: { [Op.in]: taskIds },
+                skipped: false,
+                completed_at: { [Op.between]: [start, end] },
+            },
+            attributes: ['task_id', 'completed_at'],
+            raw: true,
+        });
+    }
+
+    async findTaskIdsWithTimeFrom(userId, from) {
+        const rows = await DailyPlanItem.findAll({
+            where: { start_minute: { [Op.ne]: null } },
+            attributes: ['task_id'],
+            include: [
+                {
+                    model: DailyPlan,
+                    as: 'DailyPlan',
+                    attributes: [],
+                    required: true,
+                    where: {
+                        user_id: userId,
+                        plan_date: { [Op.gte]: from },
+                    },
+                },
+            ],
+            raw: true,
+        });
+        return [...new Set(rows.map((row) => row.task_id))];
+    }
+
+    async findUnscheduledTasks(conditions, excludedIds, limit) {
+        return Task.findAll({
+            where: {
+                [Op.and]: [
+                    ...conditions,
+                    {
+                        id: { [Op.notIn]: excludedIds },
+                        status: { [Op.notIn]: OPEN_STATUSES_EXCLUDED },
+                        parent_task_id: null,
+                        recurring_parent_id: null,
+                        habit_mode: { [Op.not]: true },
+                    },
+                ],
+            },
+            include: [
+                {
+                    model: Project,
+                    attributes: ['uid', 'name'],
+                    required: false,
+                },
+            ],
+            order: [
+                sequelize.literal('"Task"."due_date" ASC NULLS LAST'),
+                sequelize.literal('"Task"."priority" DESC NULLS LAST'),
+                ['created_at', 'DESC'],
+            ],
+            limit,
+        });
+    }
+
     async findVisibleProjectIds(visibleWhere, ids) {
         if (ids.length === 0) return [];
         const projects = await Project.findAll({

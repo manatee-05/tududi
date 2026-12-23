@@ -1,8 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Task } from '../entities/Task';
+import { Area } from '../entities/Area';
 import { Project } from '../entities/Project';
-import { updateTask } from '../utils/tasksService';
+import { createTask, updateTask } from '../utils/tasksService';
+import { fetchAreas } from '../utils/areasService';
+import { focusKey, focusScopeParams, useFocus } from '../utils/focus';
 import {
     CalendarFeed,
     CalendarRangeEvent,
@@ -36,12 +39,26 @@ import { el, enUS, es, ja, uk, de } from 'date-fns/locale';
 import CalendarMonthView from './Calendar/CalendarMonthView';
 import CalendarWeekView from './Calendar/CalendarWeekView';
 import CalendarDayView from './Calendar/CalendarDayView';
-import { CalendarEvent } from './Calendar/calendarLayout';
+import AddToCalendarDialog, {
+    NewCalendarTask,
+} from './Calendar/AddToCalendarDialog';
+import UnscheduledTasks, {
+    UNSCHEDULED_PREFIX,
+} from './Calendar/UnscheduledTasks';
+import WorkTimeDialog from './Calendar/WorkTimeDialog';
+import { useWorkTime } from './Calendar/useWorkTime';
+import { CalendarEvent, minuteToTime } from './Calendar/calendarLayout';
 import { getApiPath } from '../config/paths';
 import { Link } from 'react-router-dom';
 import { parseDateString } from '../utils/dateUtils';
 import { getStatusString, TaskStatusString } from '../constants/taskStatus';
-import { openTaskPanel } from '../store/taskPanelStore';
+import {
+    TASK_PANEL_DELETED_EVENT,
+    TASK_PANEL_SAVED_EVENT,
+    openTaskPanel,
+} from '../store/taskPanelStore';
+import { WorkBlock } from '../utils/workTimeService';
+import { FORM } from '../constants/formClasses';
 import { formatClock } from '../utils/timeFormat';
 
 const getLocale = (language: string) => {
@@ -114,6 +131,21 @@ const feedEventToCalendarEvent = (event: CalendarRangeEvent): CalendarEvent => {
     };
 };
 
+const workBlockId = (block: WorkBlock) =>
+    `work-${block.date}-${block.task_uid}`;
+
+const workBlockToCalendarEvent = (block: WorkBlock): CalendarEvent => ({
+    id: workBlockId(block),
+    title: block.task.name,
+    start: localDate(block.date, block.start_minute),
+    end: localDate(block.date, block.start_minute + block.duration_minutes),
+    type: 'work',
+    allDay: false,
+    done: block.done,
+});
+
+const SHOW_UNSCHEDULED_KEY = 'calendar.showUnscheduled';
+
 const Calendar: React.FC = () => {
     const { t, i18n } = useTranslation();
     const { showErrorToast } = useToast();
@@ -123,7 +155,7 @@ const Calendar: React.FC = () => {
     const [isLoadingTasks, setIsLoadingTasks] = useState(false);
     const [selectedTask, setSelectedTask] = useState<Task | null>(null);
     const [allTasks, setAllTasks] = useState<any[]>([]);
-    const [, setProjects] = useState<Project[]>([]);
+    const [projects, setProjects] = useState<Project[]>([]);
     const [isEventDetailModalOpen, setIsEventDetailModalOpen] = useState(false);
     const [feeds, setFeeds] = useState<CalendarFeed[]>([]);
     const [feedsLoading, setFeedsLoading] = useState(true);
@@ -131,12 +163,71 @@ const Calendar: React.FC = () => {
     const [feedErrors, setFeedErrors] = useState<string[]>([]);
     const [isManagerOpen, setIsManagerOpen] = useState(false);
 
+    const [areas, setAreas] = useState<Area[]>([]);
+    const [areaUid, setAreaUid] = useState('');
+    const [showUnscheduled, setShowUnscheduled] = useState(
+        () => localStorage.getItem(SHOW_UNSCHEDULED_KEY) !== 'false'
+    );
+    const [slot, setSlot] = useState<{
+        day: Date;
+        minute: number | null;
+    } | null>(null);
+    const [openBlock, setOpenBlock] = useState<WorkBlock | null>(null);
+
     const locale = getLocale(i18n.language);
+
+    // A Focus already narrows the whole app, so the area menu steps aside.
+    const focus = useFocus();
+    const scope = focus
+        ? focusScopeParams(focus)
+        : areaUid
+          ? { area_uid: areaUid }
+          : {};
+    const scopeKey = focus ? focusKey(focus) : areaUid;
+
+    const monthStart = startOfMonth(currentDate);
+    const {
+        blocks,
+        unscheduled,
+        place,
+        remove,
+        reload: reloadWorkTime,
+    } = useWorkTime(
+        format(subDays(monthStart, 7), 'yyyy-MM-dd'),
+        format(addDays(endOfMonth(monthStart), 7), 'yyyy-MM-dd'),
+        scope,
+        scopeKey
+    );
+
+    useEffect(() => {
+        loadProjects();
+        fetchAreas()
+            .then((data) => setAreas(Array.isArray(data) ? data : []))
+            .catch(() => setAreas([]));
+    }, []);
 
     useEffect(() => {
         loadTasks();
-        loadProjects();
-    }, []);
+    }, [scopeKey]);
+
+    // The task panel opens over the calendar, so pick up what it changed.
+    useEffect(() => {
+        const refresh = () => {
+            void loadTasks();
+            void reloadWorkTime();
+        };
+        window.addEventListener(TASK_PANEL_SAVED_EVENT, refresh);
+        window.addEventListener(TASK_PANEL_DELETED_EVENT, refresh);
+        return () => {
+            window.removeEventListener(TASK_PANEL_SAVED_EVENT, refresh);
+            window.removeEventListener(TASK_PANEL_DELETED_EVENT, refresh);
+        };
+    }, [scopeKey, reloadWorkTime]);
+
+    const toggleUnscheduled = () => {
+        localStorage.setItem(SHOW_UNSCHEDULED_KEY, String(!showUnscheduled));
+        setShowUnscheduled(!showUnscheduled);
+    };
 
     useEffect(() => {
         fetchCalendarFeeds()
@@ -161,7 +252,6 @@ const Calendar: React.FC = () => {
             return;
         }
         let cancelled = false;
-        const monthStart = startOfMonth(currentDate);
         fetchCalendarEventsRange(
             format(subDays(monthStart, 7), 'yyyy-MM-dd'),
             format(addDays(endOfMonth(monthStart), 7), 'yyyy-MM-dd')
@@ -186,6 +276,9 @@ const Calendar: React.FC = () => {
     );
     const calendarEvents = [
         ...events,
+        // The month view keeps to due dates and events; there is no room in
+        // it for the hours.
+        ...(view === 'month' ? [] : blocks.map(workBlockToCalendarEvent)),
         ...feedEvents
             .filter((event) => shownFeedUids.has(event.feed_uid))
             .map(feedEventToCalendarEvent),
@@ -222,7 +315,13 @@ const Calendar: React.FC = () => {
         setIsLoadingTasks(true);
         try {
             const response = await fetch(
-                getApiPath('tasks?type=calendar&status=active'),
+                getApiPath(
+                    `tasks?${new URLSearchParams({
+                        type: 'calendar',
+                        status: 'active',
+                        ...scope,
+                    })}`
+                ),
                 {
                     credentials: 'include',
                 }
@@ -294,7 +393,11 @@ const Calendar: React.FC = () => {
             });
             if (response.ok) {
                 const projectsData = await response.json();
-                setProjects(Array.isArray(projectsData) ? projectsData : []);
+                setProjects(
+                    Array.isArray(projectsData)
+                        ? projectsData
+                        : (projectsData?.projects ?? [])
+                );
             }
         } catch (error) {
             console.error('Error loading projects:', error);
@@ -321,9 +424,15 @@ const Calendar: React.FC = () => {
 
     const goToToday = () => setCurrentDate(new Date());
 
-    const handleDateClick = () => {};
+    const handleDateClick = (day: Date) => setSlot({ day, minute: null });
 
     const handleEventClick = (event: CalendarEvent) => {
+        if (event.type === 'work') {
+            setOpenBlock(
+                blocks.find((block) => workBlockId(block) === event.id) ?? null
+            );
+            return;
+        }
         if (event.type === 'task') {
             const taskId = event.id.replace(
                 /^task(-defer|-created|-fallback)?-/,
@@ -353,7 +462,47 @@ const Calendar: React.FC = () => {
         }
     };
 
-    const handleTimeSlotClick = () => {};
+    const handleTimeSlotClick = (day: Date, hour: number) =>
+        setSlot({ day, minute: hour * 60 });
+
+    const handleCreateTask = async ({
+        name,
+        projectUid,
+        minute,
+        duration,
+    }: NewCalendarTask): Promise<boolean> => {
+        if (!slot) return false;
+        const date = format(slot.day, 'yyyy-MM-dd');
+        const project = projects.find((p) => p.uid === projectUid);
+        try {
+            const created = await createTask({
+                name,
+                status: 'not_started',
+                project_id: project?.id,
+                // Without a project the task would fall outside the area
+                // being shown and vanish as soon as it was added.
+                ...(!project && scope.area_uid
+                    ? { area_uid: scope.area_uid }
+                    : {}),
+                ...(duration === null
+                    ? {
+                          due_date: date,
+                          due_time:
+                              minute === null ? null : minuteToTime(minute),
+                      }
+                    : { estimated_minutes: duration }),
+            } as Task);
+            if (duration !== null && minute !== null && created.uid) {
+                await place({ taskUid: created.uid, date, minute, duration });
+            } else {
+                await loadTasks();
+            }
+            return true;
+        } catch {
+            showErrorToast(t('calendar.createError', 'Could not add the task'));
+            return false;
+        }
+    };
 
     const handleEditTask = () => {
         if (selectedTask?.uid) {
@@ -369,8 +518,34 @@ const Calendar: React.FC = () => {
     const handleEventDrop = async (
         eventId: string,
         newDate: Date,
-        newHour?: number | null
+        newHour?: number | null,
+        newMinute = 0
     ) => {
+        if (eventId.startsWith(UNSCHEDULED_PREFIX)) {
+            if (typeof newHour !== 'number') return;
+            const taskUid = eventId.slice(UNSCHEDULED_PREFIX.length);
+            await place({
+                taskUid,
+                date: format(newDate, 'yyyy-MM-dd'),
+                minute: newHour * 60 + newMinute,
+                duration: unscheduled.find((task) => task.uid === taskUid)
+                    ?.estimated_minutes,
+            });
+            return;
+        }
+        if (eventId.startsWith('work-')) {
+            const block = blocks.find((b) => workBlockId(b) === eventId);
+            if (!block || typeof newHour !== 'number') return;
+            await place({
+                taskUid: block.task_uid,
+                date: format(newDate, 'yyyy-MM-dd'),
+                minute: newHour * 60 + newMinute,
+                duration: block.duration_minutes,
+                fromDate: block.date,
+            });
+            return;
+        }
+
         const taskId = eventId.replace(
             /^task(-defer|-created|-fallback)?-/,
             ''
@@ -386,7 +561,7 @@ const Calendar: React.FC = () => {
                 const current = new Date(task.defer_until);
                 start.setHours(current.getHours(), current.getMinutes(), 0, 0);
             } else {
-                start.setHours(newHour ?? 0, 0, 0, 0);
+                start.setHours(newHour ?? 0, newMinute, 0, 0);
             }
             changes = { defer_until: start.toISOString() };
             span = deferSpan(start);
@@ -395,7 +570,7 @@ const Calendar: React.FC = () => {
             let dueTime: string | null = task.due_time ?? null;
             if (newHour === null) dueTime = null;
             else if (newHour !== undefined) {
-                dueTime = `${String(newHour).padStart(2, '0')}:00`;
+                dueTime = minuteToTime(newHour * 60 + newMinute);
             }
             // The server drops the time unless it is sent with the date.
             changes = { due_date: dueDate, due_time: dueTime };
@@ -479,8 +654,25 @@ const Calendar: React.FC = () => {
                     </div>
                 </div>
 
-                {/* Calendars: show or hide each connected calendar */}
+                {/* Area, and which connected calendars show */}
                 <div className="flex flex-wrap items-center gap-2 mb-4">
+                    {!focus && areas.length > 0 && (
+                        <select
+                            value={areaUid}
+                            onChange={(e) => setAreaUid(e.target.value)}
+                            aria-label={t('calendar.areaFilter', 'Area')}
+                            className={FORM.select}
+                        >
+                            <option value="">
+                                {t('calendar.allAreas', 'All areas')}
+                            </option>
+                            {areas.map((area) => (
+                                <option key={area.uid} value={area.uid}>
+                                    {area.name}
+                                </option>
+                            ))}
+                        </select>
+                    )}
                     {feeds.map((feed) => (
                         <button
                             key={feed.uid}
@@ -531,6 +723,24 @@ const Calendar: React.FC = () => {
                         <Cog6ToothIcon className="h-4 w-4" />
                         {t('calendar.manageCalendars', 'Calendars')}
                     </button>
+                    {view !== 'month' && (
+                        <button
+                            type="button"
+                            aria-pressed={showUnscheduled}
+                            onClick={toggleUnscheduled}
+                            className="ml-auto hidden rounded-full px-3 py-1 text-sm text-gray-600 transition-colors hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800 lg:block"
+                        >
+                            {showUnscheduled
+                                ? t(
+                                      'calendar.hideUnscheduled',
+                                      'Hide task list'
+                                  )
+                                : t(
+                                      'calendar.showUnscheduled',
+                                      'Show task list'
+                                  )}
+                        </button>
+                    )}
                     {failedFeedNames.length > 0 && (
                         <span className="text-xs text-amber-600 dark:text-amber-400">
                             {t(
@@ -552,36 +762,88 @@ const Calendar: React.FC = () => {
                 )}
 
                 {/* Calendar view */}
-                <div className="flex-1 overflow-hidden min-h-0">
-                    {view === 'month' && (
-                        <CalendarMonthView
-                            currentDate={currentDate}
-                            events={calendarEvents}
-                            onDateClick={handleDateClick}
-                            onEventClick={handleEventClick}
-                            onEventDrop={handleEventDrop}
-                        />
-                    )}
-                    {view === 'week' && (
-                        <CalendarWeekView
-                            currentDate={currentDate}
-                            events={calendarEvents}
-                            onDateClick={handleDateClick}
-                            onEventClick={handleEventClick}
-                            onTimeSlotClick={handleTimeSlotClick}
-                            onEventDrop={handleEventDrop}
-                        />
-                    )}
-                    {view === 'day' && (
-                        <CalendarDayView
-                            currentDate={currentDate}
-                            events={calendarEvents}
-                            onEventClick={handleEventClick}
-                            onTimeSlotClick={handleTimeSlotClick}
-                            onEventDrop={handleEventDrop}
+                <div className="flex flex-1 gap-4 overflow-hidden min-h-0">
+                    <div className="h-full min-w-0 flex-1">
+                        {view === 'month' && (
+                            <CalendarMonthView
+                                currentDate={currentDate}
+                                events={calendarEvents}
+                                onDateClick={handleDateClick}
+                                onEventClick={handleEventClick}
+                                onEventDrop={handleEventDrop}
+                            />
+                        )}
+                        {view === 'week' && (
+                            <CalendarWeekView
+                                currentDate={currentDate}
+                                events={calendarEvents}
+                                onDateClick={handleDateClick}
+                                onEventClick={handleEventClick}
+                                onTimeSlotClick={handleTimeSlotClick}
+                                onEventDrop={handleEventDrop}
+                            />
+                        )}
+                        {view === 'day' && (
+                            <CalendarDayView
+                                currentDate={currentDate}
+                                events={calendarEvents}
+                                onEventClick={handleEventClick}
+                                onTimeSlotClick={handleTimeSlotClick}
+                                onEventDrop={handleEventDrop}
+                            />
+                        )}
+                    </div>
+                    {view !== 'month' && showUnscheduled && (
+                        <UnscheduledTasks
+                            tasks={unscheduled}
+                            onOpen={openTaskPanel}
                         />
                     )}
                 </div>
+
+                {slot && (
+                    <AddToCalendarDialog
+                        day={slot.day}
+                        minute={slot.minute}
+                        locale={locale}
+                        projects={projects}
+                        unscheduled={unscheduled}
+                        onCreate={handleCreateTask}
+                        onSchedule={(taskUid, minute, duration) =>
+                            place({
+                                taskUid,
+                                date: format(slot.day, 'yyyy-MM-dd'),
+                                minute,
+                                duration,
+                            })
+                        }
+                        onClose={() => setSlot(null)}
+                    />
+                )}
+
+                {openBlock && (
+                    <WorkTimeDialog
+                        block={openBlock}
+                        locale={locale}
+                        onSave={(minute, duration) =>
+                            place({
+                                taskUid: openBlock.task_uid,
+                                date: openBlock.date,
+                                minute,
+                                duration,
+                                fromDate: openBlock.date,
+                            })
+                        }
+                        onRemove={() =>
+                            remove(openBlock.date, openBlock.task_uid)
+                        }
+                        onOpenTask={() => {
+                            setOpenBlock(null);
+                            openTaskPanel(openBlock.task_uid);
+                        }}
+                        onClose={() => setOpenBlock(null)}
+                    />
+                )}
 
                 {isManagerOpen && (
                     <CalendarsModal
