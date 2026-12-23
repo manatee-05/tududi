@@ -364,7 +364,7 @@ const TaskRowCollapsed: React.FC<TaskRowCollapsedProps> = ({
                             data-testid="task-blocked-badge"
                         >
                             <NoSymbolIcon className="h-3.5 w-3.5" />
-                            <span className="text-[11px] font-medium">
+                            <span className="text-[12px] font-medium">
                                 {t('relations.blocked', 'Blocked')}
                             </span>
                         </span>
@@ -377,7 +377,7 @@ const TaskRowCollapsed: React.FC<TaskRowCollapsedProps> = ({
                             })}
                         >
                             <ChatBubbleLeftIcon className="h-3.5 w-3.5" />
-                            <span className="text-[11px] font-medium">
+                            <span className="text-[12px] font-medium">
                                 {commentCount}
                             </span>
                         </span>
@@ -469,7 +469,7 @@ const TaskRowCollapsed: React.FC<TaskRowCollapsedProps> = ({
                                         key={tag.uid || tag.name}
                                         to={`/tag/${tag.uid ? `${tag.uid}-` : ''}${slug(tag.name)}`}
                                         onClick={stop}
-                                        className="inline-flex items-center gap-1 px-2 py-px rounded-full text-[10px] font-medium bg-gray-100 dark:bg-gray-800 text-gray-500 dark:text-gray-400 [.task-sheet_&]:!bg-transparent [.task-sheet_&]:!px-0 [.task-sheet_&]:text-[11px] [.task-sheet_&]:font-normal [.task-sheet_&]:!text-gray-500 dark:[.task-sheet_&]:!text-gray-400"
+                                        className="inline-flex items-center gap-1 px-2 py-px rounded-full text-[12px] font-medium bg-gray-100 dark:bg-gray-800 text-gray-500 dark:text-gray-400 [.task-sheet_&]:!bg-transparent [.task-sheet_&]:!px-0 [.task-sheet_&]:text-[12px] [.task-sheet_&]:font-normal [.task-sheet_&]:!text-gray-500 dark:[.task-sheet_&]:!text-gray-400"
                                         style={tagColorStyle(tag.color)}
                                     >
                                         <span

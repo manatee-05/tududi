@@ -44,19 +44,24 @@ const SidebarPeople: React.FC<SidebarPeopleProps> = ({
     );
 
     useEffect(() => {
-        if (sortedPeople.some((person) => getPersonPath(person) === location.pathname)) {
+        if (
+            sortedPeople.some(
+                (person) => getPersonPath(person) === location.pathname
+            )
+        ) {
             setIsExpanded(true);
         }
     }, [location.pathname, sortedPeople.length]);
 
     const isPeoplePageActive =
-        location.pathname === '/people' || location.pathname.startsWith('/person/');
+        location.pathname === '/people' ||
+        location.pathname.startsWith('/person/');
 
     const isActive = (path: string) => location.pathname === path;
 
     const itemClass = (path: string) =>
-        `group flex justify-between items-center rounded-[8px] pl-[30px] pr-[10px] py-[4px] max-sm:min-h-[44px] text-[13.5px] max-sm:text-[16px] cursor-pointer text-gray-500 dark:text-[oklch(82%_0.006_95)] hover:bg-gray-100 dark:hover:bg-[oklch(24%_0.015_250)] ${
-            isActive(path) ? 'bg-gray-100 dark:bg-[oklch(24%_0.015_250)]' : ''
+        `group flex justify-between items-center rounded-[8px] pl-[30px] pr-[10px] py-[4px] max-sm:min-h-[44px] text-[13.5px] max-sm:text-[16px] cursor-pointer text-gray-500 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 ${
+            isActive(path) ? 'bg-gray-100 dark:bg-gray-700' : ''
         }`;
 
     const navigate = (person: Person) =>
@@ -77,10 +82,10 @@ const SidebarPeople: React.FC<SidebarPeopleProps> = ({
                 }}
             >
                 <span
-                    className={`flex items-center gap-[6px] text-[10.5px] max-sm:text-[13px] tracking-[0.01em] font-semibold uppercase cursor-pointer hover:text-black dark:hover:text-white ${
+                    className={`flex items-center gap-[6px] text-[12px] max-sm:text-[13px] tracking-[0.01em] font-semibold uppercase cursor-pointer hover:text-black dark:hover:text-white ${
                         isPeoplePageActive
                             ? 'text-black dark:text-white'
-                            : 'text-gray-400 dark:text-[oklch(58%_0.006_95)]'
+                            : 'text-gray-400 dark:text-gray-500'
                     }`}
                     onClick={(e) => {
                         e.stopPropagation();
@@ -110,7 +115,7 @@ const SidebarPeople: React.FC<SidebarPeopleProps> = ({
                     )}
                     {sortedPeople.length > 0 && (
                         <>
-                            <span className="text-[10.5px] max-sm:text-[13px] text-gray-400 dark:text-gray-500 tabular-nums">
+                            <span className="text-[12px] max-sm:text-[13px] text-gray-400 dark:text-gray-500 tabular-nums">
                                 {sortedPeople.length}
                             </span>
                             <button
@@ -123,7 +128,11 @@ const SidebarPeople: React.FC<SidebarPeopleProps> = ({
                             >
                                 <ChevronRightIcon
                                     className="h-3 w-3 transition-transform duration-150"
-                                    style={{ transform: isExpanded ? 'rotate(90deg)' : 'none' }}
+                                    style={{
+                                        transform: isExpanded
+                                            ? 'rotate(90deg)'
+                                            : 'none',
+                                    }}
                                 />
                             </button>
                         </>

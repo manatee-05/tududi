@@ -41,7 +41,7 @@ const Welcome: React.FC<WelcomeProps> = ({ onDone }) => {
                 </p>
                 <h1
                     id="welcome-title"
-                    className="text-2xl font-light text-gray-900 sm:text-3xl dark:text-gray-100"
+                    className="text-2xl font-normal text-gray-900 sm:text-3xl dark:text-gray-100"
                 >
                     {t(
                         'onboarding.starter.welcomeTitle',

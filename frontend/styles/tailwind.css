@@ -2,6 +2,52 @@
 @tailwind components;
 @tailwind utilities;
 
+/* The app's gray and blue scales. They are theme variables, so one class such
+   as text-gray-500 keeps enough contrast in both modes. Gray 400 and 500 are
+   the faint and secondary text colors: at least 4.5 to 1 on the page, card and
+   sidebar. The dark scale is not in lightness order at 800 and 900, because
+   the page (800) sits below the cards (900). Values are RGB channels so that
+   opacity modifiers work. */
+@layer base {
+  :root {
+    --gray-50: 248 249 252;
+    --gray-100: 242 244 249;
+    --gray-200: 230 234 241;
+    --gray-300: 201 207 219;
+    --gray-400: 95 103 119;
+    --gray-500: 82 90 105;
+    --gray-600: 67 74 88;
+    --gray-700: 51 57 69;
+    --gray-800: 34 38 47;
+    --gray-900: 22 24 29;
+    --gray-950: 15 17 21;
+    --blue-400: 91 138 255;
+    --blue-500: 44 99 234;
+    --blue-600: 31 88 230;
+    --blue-700: 24 70 189;
+    --blue-text: 31 88 230;
+  }
+
+  .dark {
+    --gray-50: 240 242 246;
+    --gray-100: 230 233 240;
+    --gray-200: 223 227 235;
+    --gray-300: 205 210 220;
+    --gray-400: 171 178 193;
+    --gray-500: 150 158 175;
+    --gray-600: 71 77 92;
+    --gray-700: 47 52 64;
+    --gray-800: 20 22 27;
+    --gray-900: 30 33 40;
+    --gray-950: 15 17 21;
+    --blue-400: 143 176 255;
+    --blue-500: 52 103 228;
+    --blue-600: 47 98 224;
+    --blue-700: 40 83 196;
+    --blue-text: 127 163 255;
+  }
+}
+
 @layer base {
   html {
     /* Scale down everything by 10% by setting base font-size to 90% */
@@ -131,7 +177,7 @@
 
   select {
     @apply appearance-none rounded-lg bg-white py-2 pl-3 pr-9 text-sm text-gray-900;
-    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%23525a69' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
     background-position: right 0.6rem center;
     background-repeat: no-repeat;
     background-size: 1.25em 1.25em;
@@ -141,7 +187,7 @@
     @apply bg-gray-900 text-gray-100;
     /* Native option lists follow the theme. */
     color-scheme: dark;
-    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%239ca3af' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%23abb2c1' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
   }
 }
 
@@ -212,12 +258,12 @@ html.sidebar-resizing * {
     box-shadow 300ms ease-out;
 }
 .dark .task-sheet > * {
-  background-color: #111827;
+  background-color: rgb(var(--gray-900));
 }
 /* A soft line between rows. It drops away on either side of an open task,
    which already sits apart from its neighbours. */
 .task-sheet > * + * {
-  border-top: 1px solid #f3f4f6;
+  border-top: 1px solid rgb(var(--gray-100));
 }
 .dark .task-sheet > * + * {
   border-top-color: rgb(255 255 255 / 0.05);
@@ -247,10 +293,10 @@ html.sidebar-resizing * {
 /* Hover tints the whole row band, edge to edge, so it reads as a line in
    a list rather than a rounded pill floating inside it. */
 .task-sheet > *:not(:has([data-task-expanded])):hover {
-  background-color: #f9fafb;
+  background-color: rgb(var(--gray-50));
 }
 .dark .task-sheet > *:not(:has([data-task-expanded])):hover {
-  background-color: #151d2e;
+  background-color: rgb(var(--gray-700) / 0.6);
 }
 .task-sheet > *:has([data-task-expanded]),
 .task-sheet > *:has([data-task-expanded]) + * {

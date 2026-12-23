@@ -62,10 +62,10 @@ const SidebarNotes: React.FC<SidebarNotesProps> = ({
                 }}
             >
                 <span
-                    className={`flex items-center gap-[6px] text-[10.5px] max-sm:text-[13px] tracking-[0.01em] font-semibold uppercase cursor-pointer hover:text-black dark:hover:text-white ${
+                    className={`flex items-center gap-[6px] text-[12px] max-sm:text-[13px] tracking-[0.01em] font-semibold uppercase cursor-pointer hover:text-black dark:hover:text-white ${
                         location.pathname.startsWith('/notes')
                             ? 'text-black dark:text-white'
-                            : 'text-gray-400 dark:text-[oklch(58%_0.006_95)]'
+                            : 'text-gray-400 dark:text-gray-500'
                     }`}
                     onClick={(e) => {
                         e.stopPropagation();
@@ -93,7 +93,7 @@ const SidebarNotes: React.FC<SidebarNotesProps> = ({
                     </button>
                     {notes.length > 0 && (
                         <>
-                            <span className="text-[10.5px] max-sm:text-[13px] text-gray-400 dark:text-gray-500 tabular-nums">
+                            <span className="text-[12px] max-sm:text-[13px] text-gray-400 dark:text-gray-500 tabular-nums">
                                 {notes.length}
                             </span>
                             <button

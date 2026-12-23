@@ -118,7 +118,7 @@ const StatTile: React.FC<StatTileProps> = ({
                 </span>
                 {children}
             </div>
-            <span className="text-[10px] text-gray-500 dark:text-gray-400 text-center leading-tight">
+            <span className="text-[12px] text-gray-500 dark:text-gray-400 text-center leading-tight">
                 {label}
             </span>
         </div>

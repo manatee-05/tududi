@@ -801,7 +801,7 @@ const TaskDetailsHeader: React.FC<TaskDetailsHeaderProps> = ({
                                                                     "This task was in your plan yesterday and wasn't completed."
                                                                 )}
                                                             </p>
-                                                            <p className="mt-1 text-[11px] text-amber-700 dark:text-amber-200">
+                                                            <p className="mt-1 text-[12px] text-amber-700 dark:text-amber-200">
                                                                 {t(
                                                                     'task.overdueYesterday',
                                                                     'Consider prioritizing this task or breaking it into smaller steps.'

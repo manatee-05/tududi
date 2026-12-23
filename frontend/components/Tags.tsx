@@ -133,7 +133,7 @@ const Tags: React.FC = () => {
             <div className="w-full max-w-7xl mx-auto">
                 {/* Header */}
                 <div className="flex items-center justify-between gap-2 mb-8">
-                    <h2 className="text-2xl font-light">
+                    <h2 className="text-2xl font-normal">
                         {t('tags.title', 'Tags')}
                     </h2>
                     <div className="flex items-center gap-2">

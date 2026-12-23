@@ -1,10 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Location } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import {
-    QueueListIcon,
-    ChevronRightIcon,
-} from '@heroicons/react/24/outline';
+import { QueueListIcon, ChevronRightIcon } from '@heroicons/react/24/outline';
 import { StarIcon as StarIconSolid } from '@heroicons/react/24/solid';
 import {
     DndContext,
@@ -80,8 +77,8 @@ const SortableViewItem: React.FC<SortableViewItemProps> = ({
         <li
             ref={setNodeRef}
             style={style}
-            className={`group flex justify-between items-center rounded-[8px] pl-[30px] pr-[10px] py-[4px] max-sm:min-h-[44px] text-[13.5px] max-sm:text-[16px] cursor-pointer text-gray-500 dark:text-[oklch(82%_0.006_95)] hover:bg-gray-100 dark:hover:bg-[oklch(24%_0.015_250)] ${
-                isActive ? 'bg-gray-100 dark:bg-[oklch(24%_0.015_250)]' : ''
+            className={`group flex justify-between items-center rounded-[8px] pl-[30px] pr-[10px] py-[4px] max-sm:min-h-[44px] text-[13.5px] max-sm:text-[16px] cursor-pointer text-gray-500 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 ${
+                isActive ? 'bg-gray-100 dark:bg-gray-700' : ''
             } ${isDragging ? 'opacity-50' : ''}`}
             onClick={handleClick}
             {...listeners}
@@ -275,10 +272,10 @@ const SidebarViews: React.FC<SidebarViewsProps> = ({
                 }}
             >
                 <span
-                    className={`flex items-center gap-[6px] text-[10.5px] max-sm:text-[13px] tracking-[0.01em] font-semibold uppercase cursor-pointer hover:text-black dark:hover:text-white ${
+                    className={`flex items-center gap-[6px] text-[12px] max-sm:text-[13px] tracking-[0.01em] font-semibold uppercase cursor-pointer hover:text-black dark:hover:text-white ${
                         isActiveView('/views')
                             ? 'text-black dark:text-white'
-                            : 'text-gray-400 dark:text-[oklch(58%_0.006_95)]'
+                            : 'text-gray-400 dark:text-gray-500'
                     }`}
                     onClick={(e) => {
                         e.stopPropagation();
@@ -301,12 +298,26 @@ const SidebarViews: React.FC<SidebarViewsProps> = ({
                                 setIsExpanded((v) => !v);
                             }}
                             aria-expanded={isExpanded}
-                                className="p-2 -m-2 text-gray-400 dark:text-gray-500 hover:text-black dark:hover:text-white focus:outline-none"
-                            aria-label={isExpanded ? t('sidebar.collapseViews', 'Collapse views list') : t('sidebar.expandViews', 'Expand views list')}
+                            className="p-2 -m-2 text-gray-400 dark:text-gray-500 hover:text-black dark:hover:text-white focus:outline-none"
+                            aria-label={
+                                isExpanded
+                                    ? t(
+                                          'sidebar.collapseViews',
+                                          'Collapse views list'
+                                      )
+                                    : t(
+                                          'sidebar.expandViews',
+                                          'Expand views list'
+                                      )
+                            }
                         >
                             <ChevronRightIcon
                                 className="h-3 w-3 transition-transform duration-150"
-                                style={{ transform: isExpanded ? 'rotate(90deg)' : 'none' }}
+                                style={{
+                                    transform: isExpanded
+                                        ? 'rotate(90deg)'
+                                        : 'none',
+                                }}
                             />
                         </button>
                     </div>
@@ -339,9 +350,7 @@ const SidebarViews: React.FC<SidebarViewsProps> = ({
                                                 <QueueListIcon className="h-5 w-5 mr-2" />
                                             )
                                         }
-                                        onTogglePin={(e) =>
-                                            togglePin(view, e)
-                                        }
+                                        onTogglePin={(e) => togglePin(view, e)}
                                     />
                                 ))}
                             </SortableContext>

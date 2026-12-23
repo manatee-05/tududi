@@ -96,7 +96,7 @@ const ProjectInsightsPanel: React.FC<ProjectInsightsPanelProps> = ({
                             <span className="text-lg font-bold text-gray-900 dark:text-gray-100">
                                 {taskStats.completionRate}%
                             </span>
-                            <span className="text-[11px] text-gray-500 dark:text-gray-400">
+                            <span className="text-[12px] text-gray-500 dark:text-gray-400">
                                 {t('common.done', 'done')}
                             </span>
                         </div>
@@ -177,10 +177,10 @@ const ProjectInsightsPanel: React.FC<ProjectInsightsPanelProps> = ({
                                                 backgroundColor: `rgba(251, 191, 36, ${intensity})`,
                                             }}
                                         ></div>
-                                        <span className="mt-1 text-[10px] text-gray-500 dark:text-gray-400">
+                                        <span className="mt-1 text-[12px] text-gray-500 dark:text-gray-400">
                                             {d.label}
                                         </span>
-                                        <span className="text-[10px] text-gray-600 dark:text-gray-300">
+                                        <span className="text-[12px] text-gray-600 dark:text-gray-300">
                                             {d.count}
                                         </span>
                                     </div>
@@ -235,7 +235,7 @@ const ProjectInsightsPanel: React.FC<ProjectInsightsPanelProps> = ({
                             <p className="text-2xl font-bold text-gray-900 dark:text-gray-100">
                                 {weeklyPace.lastWeek}
                             </p>
-                            <p className="text-[11px] text-gray-500 dark:text-gray-400">
+                            <p className="text-[12px] text-gray-500 dark:text-gray-400">
                                 {t(
                                     'projects.prevWeekCompleted',
                                     '{{count}} prior week',
@@ -247,7 +247,7 @@ const ProjectInsightsPanel: React.FC<ProjectInsightsPanelProps> = ({
                         </div>
                         <div className="flex items-center gap-3 flex-shrink-0">
                             <div
-                                className={`px-2 py-1 rounded-full text-[11px] font-semibold ${
+                                className={`px-2 py-1 rounded-full text-[12px] font-semibold ${
                                     weeklyPace.delta > 0
                                         ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-200'
                                         : weeklyPace.delta === 0
@@ -292,7 +292,7 @@ const ProjectInsightsPanel: React.FC<ProjectInsightsPanelProps> = ({
                             <p className="text-2xl font-bold text-gray-900 dark:text-gray-100">
                                 {monthlyCompleted}
                             </p>
-                            <p className="text-[11px] text-gray-500 dark:text-gray-400">
+                            <p className="text-[12px] text-gray-500 dark:text-gray-400">
                                 {t('projects.last30Days', 'Last 30 days')}
                             </p>
                         </div>
@@ -319,7 +319,7 @@ const ProjectInsightsPanel: React.FC<ProjectInsightsPanelProps> = ({
                         </h3>
                     </div>
                     {nextBestAction && (
-                        <span className="px-2 py-1 text-[11px] rounded-full bg-blue-50 text-blue-700 dark:bg-blue-900/30 dark:text-blue-200">
+                        <span className="px-2 py-1 text-[12px] rounded-full bg-blue-50 text-blue-700 dark:bg-blue-900/30 dark:text-blue-200">
                             {getDueDescriptor(nextBestAction)}
                         </span>
                     )}

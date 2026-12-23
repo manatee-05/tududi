@@ -174,7 +174,7 @@ const ProjectHistory: React.FC = () => {
                 </Link>
                 <div className="mb-8 flex flex-wrap items-end justify-between gap-3">
                     <div>
-                        <h2 className="text-2xl font-light">
+                        <h2 className="text-2xl font-normal">
                             {t('projects.historyTitle', 'Completed projects')}
                         </h2>
                         <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">

@@ -747,7 +747,7 @@ const Projects: React.FC = () => {
     const tableHeader =
         viewMode === 'list' ? (
             <div
-                className={`${PROJECT_TABLE_GRID} px-4 py-2.5 mb-1 rounded-md bg-gray-100 dark:bg-gray-800/60 text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400`}
+                className={`${PROJECT_TABLE_GRID} px-4 py-2.5 mb-1 rounded-md bg-gray-100 dark:bg-gray-800/60 text-[12px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400`}
                 role="row"
             >
                 {sortHeader(t('projects.table.name', 'Name'), 'name:asc')}
@@ -795,7 +795,7 @@ const Projects: React.FC = () => {
         <div className="w-full px-4 sm:px-6 lg:px-8 pt-4 pb-8">
             <div className="w-full max-w-7xl mx-auto">
                 <div className="flex items-center justify-between gap-3 mb-8">
-                    <h2 className="text-2xl font-light">
+                    <h2 className="text-2xl font-normal">
                         {t('projects.title')}
                     </h2>
                     <div className="flex items-center gap-3">

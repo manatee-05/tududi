@@ -63,7 +63,7 @@ const DiscardChangesDialog: React.FC<DiscardChangesDialogProps> = ({
                     </button>
                     <button
                         onClick={onDiscard}
-                        className="px-4 py-2 bg-red-500 text-white rounded hover:bg-red-600 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2"
+                        className="px-4 py-2 bg-red-600 text-white rounded hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2"
                         data-testid="discard-dialog-confirm"
                     >
                         {t('common.yesDiscard', 'Yes, discard')}

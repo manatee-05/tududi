@@ -15,7 +15,7 @@ const DailyBriefPage: React.FC = () => {
         <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-8">
             <div className="w-full">
                 <div className="flex items-center gap-3 mb-8">
-                    <h2 className="text-2xl font-light">
+                    <h2 className="text-2xl font-normal">
                         {t('aiAssistant.title', 'Daily Brief')}
                     </h2>
                     <span className="text-xs font-medium px-2 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-900/40 text-indigo-500 dark:text-indigo-400">

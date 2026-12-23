@@ -351,7 +351,7 @@ const InboxSelectedChips: React.FC<InboxSelectedChipsProps> = ({
                                     key={`${tagName}-${index}`}
                                     data-testid={`selected-tag-${tagName}`}
                                     data-tag-exists={String(!!tag)}
-                                    className={`inline-flex items-center px-2 py-px rounded-full text-[10px] font-medium bg-gray-100 dark:bg-gray-800 ${tag ? 'text-gray-500 dark:text-gray-400' : newItemClass}`}
+                                    className={`inline-flex items-center px-2 py-px rounded-full text-[12px] font-medium bg-gray-100 dark:bg-gray-800 ${tag ? 'text-gray-500 dark:text-gray-400' : newItemClass}`}
                                     style={
                                         tag
                                             ? tagColorStyle(tag.color)

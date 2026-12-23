@@ -271,7 +271,7 @@ const InboxItemDetail: React.FC<InboxItemDetailProps> = ({
                 nodes.push(
                     <span
                         key={`tag-${idx}`}
-                        className="inline-flex items-center gap-0.5 mx-0.5 align-middle text-[11px] font-semibold leading-none text-blue-700 dark:text-blue-300 bg-blue-100/70 dark:bg-blue-400/10 rounded-full px-2 py-[3px]"
+                        className="inline-flex items-center gap-0.5 mx-0.5 align-middle text-[12px] font-semibold leading-none text-blue-700 dark:text-blue-300 bg-blue-100/70 dark:bg-blue-400/10 rounded-full px-2 py-[3px]"
                     >
                         #{tagName}
                         <button
@@ -293,7 +293,7 @@ const InboxItemDetail: React.FC<InboxItemDetailProps> = ({
                 nodes.push(
                     <span
                         key={`person-${idx}`}
-                        className="inline-flex items-center gap-0.5 mx-0.5 align-middle text-[11px] font-semibold leading-none text-indigo-700 dark:text-indigo-300 bg-indigo-100/70 dark:bg-indigo-400/10 rounded-full px-2 py-[3px]"
+                        className="inline-flex items-center gap-0.5 mx-0.5 align-middle text-[12px] font-semibold leading-none text-indigo-700 dark:text-indigo-300 bg-indigo-100/70 dark:bg-indigo-400/10 rounded-full px-2 py-[3px]"
                     >
                         @{personName}
                         <button
@@ -315,7 +315,7 @@ const InboxItemDetail: React.FC<InboxItemDetailProps> = ({
                 nodes.push(
                     <span
                         key={`area-${idx}`}
-                        className="inline-flex items-center gap-0.5 mx-0.5 align-middle text-[11px] font-semibold leading-none text-purple-700 dark:text-purple-300 bg-purple-100/70 dark:bg-purple-400/10 rounded-full px-2 py-[3px]"
+                        className="inline-flex items-center gap-0.5 mx-0.5 align-middle text-[12px] font-semibold leading-none text-purple-700 dark:text-purple-300 bg-purple-100/70 dark:bg-purple-400/10 rounded-full px-2 py-[3px]"
                     >
                         ~{areaName}
                         <button
@@ -337,7 +337,7 @@ const InboxItemDetail: React.FC<InboxItemDetailProps> = ({
                 nodes.push(
                     <span
                         key={`proj-${idx}`}
-                        className="inline-flex items-center gap-0.5 mx-0.5 align-middle text-[11px] font-semibold leading-none text-green-700 dark:text-green-300 bg-green-100/70 dark:bg-green-400/10 rounded-full px-2 py-[3px]"
+                        className="inline-flex items-center gap-0.5 mx-0.5 align-middle text-[12px] font-semibold leading-none text-green-700 dark:text-green-300 bg-green-100/70 dark:bg-green-400/10 rounded-full px-2 py-[3px]"
                     >
                         +{projectName}
                         <button
@@ -582,7 +582,7 @@ const InboxItemDetail: React.FC<InboxItemDetailProps> = ({
                     {loading && (
                         <div className="h-3.5 w-3.5 border-2 border-gray-300 border-t-blue-500 rounded-full animate-spin" />
                     )}
-                    <span className="text-[11px] text-gray-400 dark:text-gray-500">
+                    <span className="text-[12px] text-gray-400 dark:text-gray-500">
                         {t('inbox.saveAs', 'Save as')}
                     </span>
                     <button

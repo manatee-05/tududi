@@ -310,7 +310,7 @@ const Navbar: React.FC<NavbarProps> = ({
                                             <ShieldCheckIcon className="h-4 w-4 max-md:h-5 max-md:w-5 mr-2 shrink-0" />
                                             {t('navigation.admin', 'Admin')}
                                         </span>
-                                        <span className="ml-3 px-1.5 py-0.5 rounded text-[10px] font-semibold tracking-wide uppercase bg-amber-100 text-amber-800 dark:bg-amber-900 dark:text-amber-200">
+                                        <span className="ml-3 px-1.5 py-0.5 rounded text-[12px] font-semibold tracking-wide uppercase bg-amber-100 text-amber-800 dark:bg-amber-900 dark:text-amber-200">
                                             {featureFlags.hosted
                                                 ? t(
                                                       'admin.roles.names.superadmin',

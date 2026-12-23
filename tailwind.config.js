@@ -1,3 +1,8 @@
+// Theme colors are defined as RGB channels in frontend/styles/tailwind.css.
+const themeColor = (name) => `rgb(var(--${name}) / <alpha-value>)`;
+const scale = (name, steps) =>
+  Object.fromEntries(steps.map((step) => [step, themeColor(`${name}-${step}`)]));
+
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   darkMode: 'class',
@@ -7,6 +12,19 @@ module.exports = {
   ],
   theme: {
     extend: {
+      colors: {
+        gray: scale('gray', [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950]),
+        blue: scale('blue', [400, 500, 600, 700]),
+      },
+      // Button blue is too dark to read as text on dark cards.
+      textColor: {
+        blue: { 500: themeColor('blue-text'), 600: themeColor('blue-text') },
+      },
+      // Desktop scales rem down to 90%, so these keep a floor in pixels.
+      fontSize: {
+        xs: ['max(0.75rem, 12px)', { lineHeight: '1.2rem' }],
+        sm: ['max(0.875rem, 14px)', { lineHeight: '1.4rem' }],
+      },
       spacing: {
         sidebar: 'var(--sidebar-width, 22rem)',
         rail: '3.5rem',
@@ -39,29 +57,4 @@ module.exports = {
     },
   },
   plugins: [],
-  // theme: {
-  //   extend: {
-  //     colors: {
-  //       // Override the default colors in dark mode
-  //       gray: {
-  //         50: '#f9f9f9',  // Lightest gray (near white)
-  //         100: '#f0f0f0', // Lighter gray
-  //         200: '#e0e0e0', // Lighter gray
-  //         300: '#c0c0c0', // Light gray
-  //         400: '#a0a0a0', // Gray
-  //         500: '#808080', // Neutral gray
-  //         600: '#606060', // Darker gray
-  //         700: '#404040', // Even darker gray
-  //         800: '#202020', // Near black
-  //         900: '#101010', // Darkest gray (almost black)
-  //       },
-  //       background: {
-  //         DEFAULT: '#000000', // Black background in dark mode
-  //       },
-  //       text: {
-  //         DEFAULT: '#ffffff', // White text in dark mode
-  //       },
-  //     },
-  //   },
-  // },
 }

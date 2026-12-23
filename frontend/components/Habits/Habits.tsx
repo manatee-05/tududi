@@ -195,7 +195,7 @@ const Habits: React.FC = () => {
     return (
         <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-8">
             <div className="flex items-center justify-between gap-2 mb-8">
-                <h2 className="text-2xl font-light dark:text-white">
+                <h2 className="text-2xl font-normal dark:text-white">
                     {t('habits.title', 'Habits')}
                 </h2>
                 <div className="flex items-center gap-2">

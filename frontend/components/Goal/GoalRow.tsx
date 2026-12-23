@@ -84,13 +84,13 @@ const GoalRow: React.FC<GoalRowProps> = ({
 
             <div className="hidden sm:flex items-center gap-2 flex-shrink-0">
                 <span
-                    className={`inline-flex items-center px-2 py-px rounded-full text-[10px] font-medium ${
+                    className={`inline-flex items-center px-2 py-px rounded-full text-[12px] font-medium ${
                         STATUS_COLORS[goal.status] ?? ''
                     }`}
                 >
                     {t(`goals.status.${goal.status}`, goal.status)}
                 </span>
-                <span className="inline-flex items-center px-2 py-px rounded-full text-[10px] font-medium bg-gray-100 dark:bg-gray-800 text-gray-500 dark:text-gray-400">
+                <span className="inline-flex items-center px-2 py-px rounded-full text-[12px] font-medium bg-gray-100 dark:bg-gray-800 text-gray-500 dark:text-gray-400">
                     {t(`goals.horizon.${goal.horizon}`, goal.horizon)}
                 </span>
             </div>

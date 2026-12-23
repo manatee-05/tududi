@@ -41,7 +41,7 @@ const About: React.FC<AboutProps> = ({ isDarkMode = false }) => {
         <div className="w-full px-2 sm:px-4 lg:px-6 pt-4 pb-8">
             <div className="w-full">
                 <div className="flex items-center mb-4">
-                    <h2 className="text-2xl font-light">
+                    <h2 className="text-2xl font-normal">
                         {t('about.title', 'About')}
                     </h2>
                 </div>

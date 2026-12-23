@@ -237,7 +237,7 @@ const HabitDayPanel: React.FC<HabitDayPanelProps> = ({
                             }
                             className={`flex items-center gap-1 px-3 py-1.5 text-sm rounded-lg text-white disabled:opacity-40 ${
                                 quit
-                                    ? 'bg-red-500 hover:bg-red-600'
+                                    ? 'bg-red-600 hover:bg-red-700'
                                     : ACCENT.solid
                             }`}
                         >

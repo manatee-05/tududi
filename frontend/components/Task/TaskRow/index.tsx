@@ -598,14 +598,14 @@ const TaskRow: React.FC<TaskRowProps> = ({
                         );
                     return (
                         <div
-                            className="flex items-center gap-2 ml-4 px-3 py-1.5 rounded-b-lg text-[11px] select-none"
+                            className="flex items-center gap-2 ml-4 px-3 py-1.5 rounded-b-lg text-[12px] select-none"
                             style={{
                                 backgroundColor: `${reasonColor}12`,
                                 color: `${reasonColor}cc`,
                             }}
                         >
                             {icon}
-                            <span className="font-light leading-tight">
+                            <span className="font-normal leading-tight">
                                 {reasonLabel}
                             </span>
                         </div>

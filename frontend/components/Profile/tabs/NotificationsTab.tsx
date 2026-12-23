@@ -369,7 +369,7 @@ const NotificationsTab: React.FC<NotificationsTabProps> = ({
                             <th className="py-3 px-4 text-center text-sm font-semibold text-gray-700 dark:text-gray-300">
                                 <div className="flex items-center justify-center gap-1">
                                     {t('notifications.channels.email', 'Email')}
-                                    <span className="text-[10px] text-gray-500 dark:text-gray-500 font-normal">
+                                    <span className="text-[12px] text-gray-500 dark:text-gray-500 font-normal">
                                         ({t('common.comingSoon', 'Coming Soon')}
                                         )
                                     </span>

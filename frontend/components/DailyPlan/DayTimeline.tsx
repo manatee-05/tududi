@@ -275,7 +275,7 @@ const DayTimeline: React.FC<DayTimelineProps> = ({
                         freeGaps(items, events, range).map((gap) => (
                             <div
                                 key={`gap-${gap.start}`}
-                                className="pointer-events-none absolute left-1 right-1 flex items-center justify-center text-[11px] text-gray-400 dark:text-gray-500"
+                                className="pointer-events-none absolute left-1 right-1 flex items-center justify-center text-[12px] text-gray-400 dark:text-gray-500"
                                 style={{
                                     top:
                                         (gap.start - range.start) *

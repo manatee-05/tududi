@@ -38,8 +38,8 @@ const SidebarGoals: React.FC<SidebarGoalsProps> = ({
     const isActive = (path: string) => location.pathname === path;
 
     const itemClass = (path: string) =>
-        `group flex justify-between items-center rounded-[8px] pl-[30px] pr-[10px] py-[4px] max-sm:min-h-[44px] text-[13.5px] max-sm:text-[16px] cursor-pointer text-gray-500 dark:text-[oklch(82%_0.006_95)] hover:bg-gray-100 dark:hover:bg-[oklch(24%_0.015_250)] ${
-            isActive(path) ? 'bg-gray-100 dark:bg-[oklch(24%_0.015_250)]' : ''
+        `group flex justify-between items-center rounded-[8px] pl-[30px] pr-[10px] py-[4px] max-sm:min-h-[44px] text-[13.5px] max-sm:text-[16px] cursor-pointer text-gray-500 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 ${
+            isActive(path) ? 'bg-gray-100 dark:bg-gray-700' : ''
         }`;
 
     const activeGoals = goals.filter((g: Goal) => g.status === 'active');
@@ -70,10 +70,10 @@ const SidebarGoals: React.FC<SidebarGoalsProps> = ({
                 }}
             >
                 <span
-                    className={`flex items-center gap-[6px] text-[10.5px] max-sm:text-[13px] tracking-[0.01em] font-semibold uppercase cursor-pointer hover:text-black dark:hover:text-white ${
+                    className={`flex items-center gap-[6px] text-[12px] max-sm:text-[13px] tracking-[0.01em] font-semibold uppercase cursor-pointer hover:text-black dark:hover:text-white ${
                         location.pathname === '/goals'
                             ? 'text-black dark:text-white'
-                            : 'text-gray-400 dark:text-[oklch(58%_0.006_95)]'
+                            : 'text-gray-400 dark:text-gray-500'
                     }`}
                     onClick={(e) => {
                         e.stopPropagation();
@@ -103,7 +103,7 @@ const SidebarGoals: React.FC<SidebarGoalsProps> = ({
                     )}
                     {activeGoals.length > 0 && (
                         <>
-                            <span className="text-[10.5px] max-sm:text-[13px] text-gray-400 dark:text-gray-500 tabular-nums">
+                            <span className="text-[12px] max-sm:text-[13px] text-gray-400 dark:text-gray-500 tabular-nums">
                                 {activeGoals.length}
                             </span>
                             <button

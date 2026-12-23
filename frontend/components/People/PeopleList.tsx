@@ -129,7 +129,7 @@ const PeopleList: React.FC = () => {
             <div className="w-full">
                 {/* Header */}
                 <div className="flex items-center justify-between mb-8">
-                    <h2 className="text-2xl font-light">
+                    <h2 className="text-2xl font-normal">
                         {t('people.title', 'People')}
                     </h2>
                     <div className="flex items-center gap-2">

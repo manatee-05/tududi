@@ -245,7 +245,7 @@ const CommentRow: React.FC<CommentRowProps> = ({
             <span
                 // Same person, same color: drawn from the shared palette.
                 className={`flex-shrink-0 rounded-full flex items-center justify-center font-semibold text-white ${
-                    isReply ? 'h-8 w-8 text-[10px]' : 'h-10 w-10 text-xs'
+                    isReply ? 'h-8 w-8 text-[12px]' : 'h-10 w-10 text-xs'
                 }`}
                 style={{ backgroundColor: hashColor(authorName).value }}
                 title={authorName}

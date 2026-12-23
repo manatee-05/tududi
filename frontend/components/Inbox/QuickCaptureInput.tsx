@@ -2589,12 +2589,12 @@ const QuickCaptureInput = React.forwardRef<
             (openTaskModal || openProjectModal || openNoteModal) ? (
                 <div className="mt-2 flex items-center gap-3.5 h-5 overflow-hidden">
                     {!inputText.trim() ? (
-                        <span className="text-[10px] text-gray-300 dark:text-gray-600">
+                        <span className="text-[12px] text-gray-300 dark:text-gray-600">
                             {t('inbox.shiftEnterHint')}
                         </span>
                     ) : (
                         <>
-                            <span className="text-[11px] text-gray-400 dark:text-gray-500">
+                            <span className="text-[12px] text-gray-400 dark:text-gray-500">
                                 {t('inbox.saveAs')}
                             </span>
                             {openTaskModal && (
@@ -3129,7 +3129,7 @@ const QuickCaptureInput = React.forwardRef<
                         strokeWidth="0.9"
                         strokeLinecap="round"
                         strokeLinejoin="round"
-                        className="absolute right-6 top-5 pointer-events-none opacity-[0.09] dark:opacity-[0.08] text-gray-400 dark:text-[oklch(55%_0.006_95)]"
+                        className="absolute right-6 top-5 pointer-events-none opacity-[0.09] dark:opacity-[0.08] text-gray-400 dark:text-gray-500"
                         aria-hidden="true"
                     >
                         <path d="M2.25 13.5h3.86a2.25 2.25 0 012.012 1.244l.256.512a2.25 2.25 0 002.013 1.244h3.218a2.25 2.25 0 002.013-1.244l.256-.512a2.25 2.25 0 012.013-1.244h3.859M2.25 13.5V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18v-4.5M2.25 13.5V9.75A2.25 2.25 0 014.5 7.5h15a2.25 2.25 0 012.25 2.25v3.75" />

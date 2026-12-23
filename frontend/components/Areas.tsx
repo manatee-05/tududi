@@ -342,7 +342,7 @@ const Areas: React.FC = () => {
             <div className="w-full max-w-7xl mx-auto">
                 {/* Areas Header */}
                 <div className="flex items-center justify-between gap-2 mb-8">
-                    <h2 className="text-2xl font-light">{t('areas.title')}</h2>
+                    <h2 className="text-2xl font-normal">{t('areas.title')}</h2>
                     {canCreateAreas && (
                         <NewItemButton
                             label={t('areas.new', 'New Area')}

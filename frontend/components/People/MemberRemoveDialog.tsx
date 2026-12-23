@@ -1,9 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import {
-    fetchMemberHandoff,
-    MemberHandoff,
-} from '../../utils/membersService';
+import { fetchMemberHandoff, MemberHandoff } from '../../utils/membersService';
 import { sidePanelInputClass } from '../SidePanel/SidePanelParts';
 
 interface MemberRemoveDialogProps {
@@ -148,7 +145,7 @@ const MemberRemoveDialog: React.FC<MemberRemoveDialogProps> = ({
                         type="button"
                         onClick={handleConfirm}
                         disabled={loading}
-                        className="px-4 py-2 bg-red-500 text-white rounded hover:bg-red-600 focus:outline-none disabled:opacity-50"
+                        className="px-4 py-2 bg-red-600 text-white rounded hover:bg-red-700 focus:outline-none disabled:opacity-50"
                         data-testid="confirm-dialog-confirm"
                     >
                         {t('members.remove', 'Remove member')}

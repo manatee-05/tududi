@@ -432,14 +432,14 @@ const TodayPage: React.FC = () => {
             <div className="mx-auto flex w-full max-w-7xl flex-col gap-5">
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
                     <div className="flex flex-1 items-baseline gap-2">
-                        <h2 className="text-2xl font-light">
+                        <h2 className="text-2xl font-normal">
                             {t('tasks.today', 'Today')},
                         </h2>
-                        <span className="text-lg font-light text-gray-500 dark:text-gray-400">
+                        <span className="text-lg font-normal text-gray-500 dark:text-gray-400">
                             {dateLabel}
                         </span>
                         <span
-                            className="self-center rounded-full border border-blue-300/50 bg-blue-50 px-2 py-0.5 dark:border-blue-500/30 text-[11px] font-semibold uppercase tracking-wide text-blue-700 dark:bg-blue-900/30 dark:text-blue-300"
+                            className="self-center rounded-full border border-blue-300/50 bg-blue-50 px-2 py-0.5 dark:border-blue-500/30 text-[12px] font-semibold uppercase tracking-wide text-blue-700 dark:bg-blue-900/30 dark:text-blue-300"
                             title={t(
                                 'dailyPlan.betaHint',
                                 'The planned Today page is new. The classic page is still at the bottom of this page.'
@@ -496,7 +496,7 @@ const TodayPage: React.FC = () => {
                         </div>
                     )}
                     {quote && (
-                        <p className="text-gray-400 font-light dark:text-gray-500">
+                        <p className="text-gray-400 font-normal dark:text-gray-500">
                             {quote}
                         </p>
                     )}

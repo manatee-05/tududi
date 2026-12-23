@@ -82,7 +82,7 @@ const HabitCheckIn: React.FC<HabitCheckInProps> = ({
                             type="button"
                             disabled={busy}
                             onClick={() => run()}
-                            className="px-2.5 py-1 text-xs rounded-lg bg-red-500 text-white hover:bg-red-600"
+                            className="px-2.5 py-1 text-xs rounded-lg bg-red-600 text-white hover:bg-red-700"
                         >
                             {t('habits.confirmSlip', 'Log slip')}
                         </button>

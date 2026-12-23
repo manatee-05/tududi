@@ -607,7 +607,7 @@ const ShareModal: React.FC<ShareModalProps> = ({
                                                         r.access_level
                                                     )}
                                                     {r.status === 'pending' && (
-                                                        <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-medium leading-none bg-amber-100 text-amber-800 dark:bg-amber-500/15 dark:text-amber-300">
+                                                        <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[12px] font-medium leading-none bg-amber-100 text-amber-800 dark:bg-amber-500/15 dark:text-amber-300">
                                                             {t(
                                                                 'shares.pending',
                                                                 'Pending'

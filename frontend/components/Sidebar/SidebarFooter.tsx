@@ -217,7 +217,7 @@ const SidebarFooter: React.FC<SidebarFooterProps> = ({
         <div className="flex-shrink-0" ref={dropdownRef}>
             {/* Version */}
             <div className="px-[14px] pt-[10px] flex justify-end">
-                <span className="text-[11px] text-gray-400 dark:text-gray-600 font-light italic opacity-60">
+                <span className="text-[12px] text-gray-400 dark:text-gray-500">
                     {version || '\u00a0'}
                 </span>
             </div>

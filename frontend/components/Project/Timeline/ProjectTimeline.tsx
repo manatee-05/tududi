@@ -483,7 +483,7 @@ const ProjectTimeline: React.FC<ProjectTimelineProps> = ({
                             {ticks.map((tick) => (
                                 <div
                                     key={`t-${tick.x}`}
-                                    className={`absolute bottom-2 whitespace-nowrap text-center text-[11px] ${
+                                    className={`absolute bottom-2 whitespace-nowrap text-center text-[12px] ${
                                         tick.strong
                                             ? 'font-bold text-blue-700 dark:text-blue-400'
                                             : 'text-gray-500 dark:text-gray-400'
@@ -603,7 +603,7 @@ const ProjectTimeline: React.FC<ProjectTimelineProps> = ({
                                     return (
                                         <div
                                             key={`s-${item.task.uid}`}
-                                            className="absolute flex items-center overflow-hidden whitespace-nowrap rounded px-1.5 text-[10px] font-medium text-gray-600 dark:text-gray-300"
+                                            className="absolute flex items-center overflow-hidden whitespace-nowrap rounded px-1.5 text-[12px] font-medium text-gray-600 dark:text-gray-300"
                                             style={{
                                                 left: x(item.to + 1) + 2,
                                                 width: days * dayW - 4,
@@ -760,7 +760,7 @@ const ProjectTimeline: React.FC<ProjectTimelineProps> = ({
                                             onPointerUp={() =>
                                                 handlePointerUp(item)
                                             }
-                                            className={`min-w-0 flex-1 truncate px-1 text-left text-[11px] font-medium ${barText(item)} ${
+                                            className={`min-w-0 flex-1 truncate px-1 text-left text-[12px] font-medium ${barText(item)} ${
                                                 dragging
                                                     ? 'cursor-grabbing'
                                                     : 'cursor-grab'

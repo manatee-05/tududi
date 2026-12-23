@@ -534,7 +534,7 @@ const RoadmapChart: React.FC<RoadmapChartProps> = ({ areaUid }) => {
                                 {weeks.map((week) => (
                                     <span
                                         key={week.day}
-                                        className="absolute bottom-2 whitespace-nowrap pl-1 text-[11px] text-gray-500 dark:text-gray-400"
+                                        className="absolute bottom-2 whitespace-nowrap pl-1 text-[12px] text-gray-500 dark:text-gray-400"
                                         style={{ left: `${week.left}%` }}
                                     >
                                         {format(dateOf(week.day), 'd')}
@@ -583,7 +583,7 @@ const RoadmapChart: React.FC<RoadmapChartProps> = ({ areaUid }) => {
                                                     <span className="truncate text-xs font-semibold text-violet-900 dark:text-violet-100">
                                                         {goal.title}
                                                     </span>
-                                                    <span className="text-[11px] text-violet-700 dark:text-violet-300">
+                                                    <span className="text-[12px] text-violet-700 dark:text-violet-300">
                                                         {formatDay(day)}
                                                     </span>
                                                 </span>
