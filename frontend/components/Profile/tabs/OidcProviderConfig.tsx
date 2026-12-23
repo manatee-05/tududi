@@ -310,7 +310,7 @@ const OidcProviderConfig: React.FC = () => {
                                         provider.client_secret_set
                                             ? t(
                                                   'profile.oidcSecretSet',
-                                                  'Set (••••{{last4}}). Leave blank to keep it.',
+                                                  'Set (••••{{last4}}) — leave blank to keep',
                                                   {
                                                       last4:
                                                           provider.client_secret_last4 ||
