@@ -137,7 +137,7 @@ describe('TodayPage', () => {
         render(<TodayPage />);
 
         expect(
-            await screen.findByText("You haven't planned today yet")
+            await screen.findByText('No plan for today')
         ).toBeInTheDocument();
         expect(screen.getByTestId('plan-your-day')).toHaveAttribute(
             'href',

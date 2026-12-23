@@ -170,7 +170,7 @@ async function checkDeferredTasks() {
 
 async function sendBatchedDeferredTelegramMessage(user, items) {
     try {
-        const lines = ['✅ Tasks Now Active:'];
+        const lines = ['Tasks Now Active:'];
         for (const { task } of items) {
             lines.push(`• ${task.name}`);
         }

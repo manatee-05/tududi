@@ -90,7 +90,7 @@ const CalendarDayView: React.FC<CalendarDayViewProps> = ({
                 className={`p-5 border-b border-gray-200 dark:border-gray-600 text-center ${todayClass ? 'bg-blue-50 dark:bg-blue-900/15' : 'bg-gray-50 dark:bg-gray-800'}`}
             >
                 <div
-                    className={`text-xs font-semibold tracking-widest uppercase mb-2 ${
+                    className={`text-xs font-semibold mb-2 ${
                         todayClass
                             ? 'text-blue-500 dark:text-blue-400'
                             : 'text-gray-400 dark:text-gray-500'
@@ -124,7 +124,7 @@ const CalendarDayView: React.FC<CalendarDayViewProps> = ({
                     onDrop={(e) => handleDrop(null, e)}
                     className="px-4 py-2 border-b border-gray-100 dark:border-gray-600 bg-gray-50 dark:bg-gray-800"
                 >
-                    <div className="text-xs font-semibold tracking-widest uppercase text-gray-400 dark:text-gray-500 mb-2">
+                    <div className="text-xs font-semibold text-gray-400 dark:text-gray-500 mb-2">
                         {t('dailyPlan.allDay', 'All day')}
                     </div>
                     <div className="space-y-1">

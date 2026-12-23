@@ -86,7 +86,7 @@ describe('MarkdownEditor linked notes', () => {
         typeText(view, '[[Packing list]]');
 
         expect(
-            screen.getByText('No note called "Packing list" yet. Create it?')
+            screen.getByText('No note is called "Packing list". Create it?')
         ).toBeInTheDocument();
 
         await act(async () => {

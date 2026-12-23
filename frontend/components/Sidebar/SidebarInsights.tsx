@@ -49,11 +49,11 @@ const SidebarInsights: React.FC<SidebarInsightsProps> = ({
         <ul className="flex flex-col">
             <li className="flex justify-between items-center px-[10px] py-[4px] max-sm:min-h-[44px] rounded-md">
                 <span
-                    className="flex items-center gap-[6px] text-[12px] max-sm:text-[13px] tracking-[0.01em] font-semibold uppercase cursor-pointer hover:text-gray-900 dark:hover:text-white text-gray-400 dark:text-gray-500"
+                    className="flex items-center gap-[6px] text-[12px] max-sm:text-[13px] font-semibold cursor-pointer hover:text-gray-900 dark:hover:text-white text-gray-400 dark:text-gray-500"
                     onClick={toggleCollapsed}
                 >
                     <ChartBarIcon className="h-[14px] w-[14px]" />
-                    {t('sidebar.insights', 'Insights')}
+                    {t('sidebar.insights', 'Reports')}
                 </span>
                 <div className="flex items-center gap-1">
                     <span className="h-3.5 w-3.5" aria-hidden="true" />

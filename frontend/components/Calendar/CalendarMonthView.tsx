@@ -103,7 +103,7 @@ const CalendarMonthView: React.FC<CalendarMonthViewProps> = ({
                 {getWeekDays().map((day) => (
                     <div
                         key={day}
-                        className="py-3 text-center text-xs font-semibold tracking-widest uppercase text-gray-400 dark:text-gray-500"
+                        className="py-3 text-center text-xs font-semibold text-gray-400 dark:text-gray-500"
                     >
                         {day}
                     </div>

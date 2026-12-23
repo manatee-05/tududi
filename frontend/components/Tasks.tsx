@@ -401,7 +401,7 @@ const Tasks: React.FC = () => {
                     >
                         {newTask.name}
                     </button>{' '}
-                    {t('task.createdSuccessfully', 'created successfully!')}
+                    {t('task.createdSuccessfully', 'created')}
                 </span>
             );
             showSuccessToast(taskLink);

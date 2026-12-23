@@ -43,7 +43,7 @@ const MfaCodeForm: React.FC<MfaCodeFormProps> = ({ onSuccess, onExpired }) => {
                 response.status === 429
                     ? t(
                           'mfa.tooManyAttempts',
-                          'Too many incorrect codes. Please try again in 15 minutes.'
+                          'Too many incorrect codes. Try again in 15 minutes.'
                       )
                     : t('mfa.wrongCode', 'That code is not right. Try again.')
             );

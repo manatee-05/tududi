@@ -152,7 +152,7 @@ const ConflictResolver: React.FC<ConflictResolverProps> = ({
                 showErrorToast(
                     t(
                         'profile.conflictResolver.mixedResolutionError',
-                        'Please choose "Use all local" or "Use all remote" for each conflict. Mixed field selections are not yet supported.'
+                        'Choose "Use all local" or "Use all remote" for each conflict. Mixed field selections are not yet supported.'
                     )
                 );
                 return;
@@ -174,7 +174,7 @@ const ConflictResolver: React.FC<ConflictResolverProps> = ({
             showSuccessToast(
                 t(
                     'profile.conflictResolver.resolveSuccess',
-                    'All conflicts resolved successfully'
+                    'All conflicts resolved'
                 )
             );
             onResolved();
@@ -232,7 +232,7 @@ const ConflictResolver: React.FC<ConflictResolverProps> = ({
 
     if (isLoading) {
         return createPortal(
-            <div className="fixed inset-0 bg-gray-900 bg-opacity-80 z-50 flex items-center justify-center">
+            <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center">
                 <div className="bg-white dark:bg-gray-900 rounded-lg p-8">
                     <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto"></div>
                     <p className="mt-4 text-gray-600 dark:text-gray-400">
@@ -246,7 +246,7 @@ const ConflictResolver: React.FC<ConflictResolverProps> = ({
 
     if (conflicts.length === 0) {
         return createPortal(
-            <div className="fixed inset-0 bg-gray-900 bg-opacity-80 z-50 flex items-center justify-center p-4">
+            <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
                 <div className="bg-white dark:bg-gray-900 rounded-lg p-8 max-w-md">
                     <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
                         {t(
@@ -278,7 +278,7 @@ const ConflictResolver: React.FC<ConflictResolverProps> = ({
     const changedFields = getChangedFields(currentConflict);
 
     return createPortal(
-        <div className="fixed inset-0 bg-gray-900 bg-opacity-80 z-50 flex items-center justify-center p-4">
+        <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
             <div className="bg-white dark:bg-gray-900 rounded-lg shadow-xl max-w-4xl w-full max-h-[90vh] flex flex-col">
                 <div className="flex items-center justify-between p-6 border-b border-gray-200 dark:border-gray-700">
                     <div>
@@ -494,10 +494,7 @@ const ConflictResolver: React.FC<ConflictResolverProps> = ({
                                     : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800'
                             }`}
                         >
-                            {t(
-                                'profile.conflictResolver.nextConflict',
-                                'Next'
-                            )}
+                            {t('profile.conflictResolver.nextConflict', 'Next')}
                             <ChevronRightIcon className="w-5 h-5 ml-1" />
                         </button>
                     </div>

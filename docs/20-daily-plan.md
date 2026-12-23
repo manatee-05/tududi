@@ -147,7 +147,7 @@ Everything in this section appears only while the **AI assistant** is switched o
 - **Length guesses:** when the planner opens, one request estimates up to 40 candidates without an estimate. The guess is pre-selected on the card's chips (marked with a dot) and saved as the task's estimate only when the task is added. Guesses are cached per server process for 24 hours.
 - **Day wrap-up** (Today):
     - Offered once the last timed block has ended, or when everything is done.
-    - Returns a short summary, wins, a pattern and the unfinished tasks worth carrying over.
+    - Returns a short summary and the unfinished tasks worth carrying over.
     - **Add to tomorrow** appends the selected ones, untimed, to the next day's plan (`POST /api/daily-plan/:date/carry-over`).
     - Stored in `daily_plans.ai_wrap_up`, so it is not regenerated on every visit.
 

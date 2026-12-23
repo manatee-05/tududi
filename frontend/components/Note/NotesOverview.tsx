@@ -330,7 +330,7 @@ const NotesOverview: React.FC<NotesOverviewProps> = ({ onNewNote }) => {
                     <button
                         type="button"
                         onClick={() => toggleSort(id)}
-                        className={`inline-flex max-w-full items-center gap-1 uppercase tracking-wide hover:text-black dark:hover:text-white ${
+                        className={`inline-flex max-w-full items-center gap-1 hover:text-black dark:hover:text-white ${
                             isSorted ? 'text-gray-900 dark:text-gray-100' : ''
                         }`}
                     >
@@ -642,7 +642,7 @@ const NotesOverview: React.FC<NotesOverviewProps> = ({ onNewNote }) => {
                                     {!flexColumn && <col />}
                                 </colgroup>
                                 <thead>
-                                    <tr className="text-left text-[12px] uppercase tracking-wide text-gray-500 dark:text-gray-400 [&>th:first-child]:rounded-l-md [&>th:last-child]:rounded-r-md">
+                                    <tr className="text-left text-[12px] text-gray-500 dark:text-gray-400 [&>th:first-child]:rounded-l-md [&>th:last-child]:rounded-r-md">
                                         {columns.map(renderHeader)}
                                         {!flexColumn && (
                                             <th

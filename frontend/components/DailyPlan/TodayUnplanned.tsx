@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ClockIcon } from '@heroicons/react/24/outline';
+import { buttonClass } from '../../constants/formClasses';
 import { CalendarEvent } from '../../utils/calendarFeedsService';
 import { PlanCandidates } from '../../utils/dailyPlanService';
 import { formatDuration, formatMinute } from './planUtils';
@@ -55,35 +55,24 @@ const TodayUnplanned: React.FC<TodayUnplannedProps> = ({
 
     return (
         <section
-            className="mx-auto mt-6 sm:mt-12 w-full max-w-2xl rounded-3xl bg-white p-6 sm:p-12 flex flex-col gap-8 dark:bg-gray-900"
+            className="mx-auto mt-6 sm:mt-12 w-full max-w-2xl rounded-xl bg-white p-6 sm:p-10 flex flex-col gap-8 dark:bg-gray-900"
             data-testid="today-unplanned"
         >
             <div className="flex flex-col gap-3">
-                <p className="text-xs font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400">
-                    {hasDraft
-                        ? t('dailyPlan.draftKicker', 'Almost there')
-                        : t('dailyPlan.morningKicker', 'Good morning')}
-                </p>
                 <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-gray-900 dark:text-gray-100">
                     {hasDraft
-                        ? t(
-                              'dailyPlan.draftTitle',
-                              "Your plan for today isn't started yet"
-                          )
-                        : t(
-                              'dailyPlan.unplannedTitle',
-                              "You haven't planned today yet"
-                          )}
+                        ? t('dailyPlan.draftTitle', 'Draft')
+                        : t('dailyPlan.unplannedTitle', 'No plan for today')}
                 </h2>
                 <p className="max-w-xl text-[15px] leading-relaxed text-gray-600 dark:text-gray-400">
                     {t(
                         'dailyPlan.unplannedBody',
-                        "Pick what you'll actually do, give each a rough length, and fit it around your meetings. Everything else stays out of sight until you need it."
+                        'Choose tasks and set times around your calendar.'
                     )}
                 </p>
             </div>
 
-            <div className="grid grid-cols-2 gap-x-6 gap-y-5 rounded-2xl bg-gray-50 px-5 py-4 sm:grid-cols-4 dark:bg-gray-800/60">
+            <div className="grid grid-cols-2 gap-x-6 gap-y-5 rounded-lg bg-gray-50 px-5 py-4 sm:grid-cols-4 dark:bg-gray-800/60">
                 <Stat
                     value={candidates?.overdue.length ?? '·'}
                     label={t('dailyPlan.overdue', 'Overdue')}
@@ -119,7 +108,10 @@ const TodayUnplanned: React.FC<TodayUnplannedProps> = ({
                     ))}
                     {timedEvents.length === 0 && allDay.length === 0 && (
                         <p className="text-sm text-gray-600 dark:text-gray-400">
-                            {t('dailyPlan.noMeetings', 'No meetings today.')}
+                            {t(
+                                'dailyPlan.noMeetings',
+                                'Nothing on the calendar.'
+                            )}
                         </p>
                     )}
                     {timedEvents.map((event) => (
@@ -147,7 +139,7 @@ const TodayUnplanned: React.FC<TodayUnplannedProps> = ({
                 <p className="text-sm text-gray-600 dark:text-gray-400">
                     {t(
                         'dailyPlan.connectCalendarHint',
-                        'Want your meetings here too?'
+                        'Show your calendar here.'
                     )}{' '}
                     <Link
                         to="/profile?section=calendars"
@@ -161,13 +153,12 @@ const TodayUnplanned: React.FC<TodayUnplannedProps> = ({
             <div className="flex flex-wrap items-center gap-5">
                 <Link
                     to="/today/plan"
-                    className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-gray-900 px-6 text-sm font-semibold text-white transition-colors hover:bg-blue-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 dark:bg-gray-100 dark:text-gray-900 dark:hover:bg-blue-400"
+                    className={buttonClass()}
                     data-testid="plan-your-day"
                 >
-                    <ClockIcon className="h-4 w-4" />
                     {hasDraft
                         ? t('dailyPlan.continuePlanning', 'Continue planning')
-                        : t('dailyPlan.planYourDay', 'Plan your day')}
+                        : t('dailyPlan.planYourDay', 'Plan today')}
                 </Link>
             </div>
         </section>

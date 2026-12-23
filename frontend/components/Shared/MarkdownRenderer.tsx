@@ -59,7 +59,7 @@ const CodeBlock: React.FC<React.HTMLAttributes<HTMLPreElement>> = ({
             <button
                 type="button"
                 onClick={handleCopy}
-                className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity bg-gray-700 dark:bg-gray-600 text-white text-xs px-2 py-1 rounded"
+                className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 touch:opacity-100 transition-opacity bg-gray-700 dark:bg-gray-600 text-white text-xs px-2 py-1 rounded"
                 aria-label="Copy code"
             >
                 {copied ? 'Copied!' : 'Copy'}
@@ -76,7 +76,7 @@ const NoteBadge: React.FC<{ title: string; locked?: boolean }> = ({
     locked = false,
 }) => (
     <span className="inline-flex items-baseline align-baseline rounded overflow-hidden mx-0.5 leading-snug">
-        <span className="self-stretch flex items-center px-1.5 text-[0.72em] font-bold uppercase tracking-wide text-gray-500 dark:text-gray-400 bg-gray-200/80 dark:bg-gray-700/80">
+        <span className="self-stretch flex items-center px-1.5 text-[0.72em] font-bold text-gray-500 dark:text-gray-400 bg-gray-200/80 dark:bg-gray-700/80">
             NOTE:
         </span>
         <span className="inline-flex items-baseline gap-1 px-1.5 py-px text-[0.9em] text-gray-800 dark:text-gray-200 bg-gray-100 dark:bg-gray-800">

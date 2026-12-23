@@ -63,7 +63,7 @@ const Login: React.FC = () => {
                 setError(
                     t(
                         'auth.verification_expired',
-                        'Verification link has expired. Please register again.'
+                        'Verification link has expired. Register again.'
                     )
                 );
             } else if (verifyError === 'already_verified') {
@@ -77,7 +77,7 @@ const Login: React.FC = () => {
                 setError(
                     t(
                         'auth.verification_failed',
-                        'Email verification failed. Please try again.'
+                        'Email verification failed. Try again.'
                     )
                 );
             }
@@ -209,7 +209,7 @@ const Login: React.FC = () => {
         setError(
             t(
                 'mfa.expired',
-                'Sign-in timed out or had too many wrong codes. Please sign in again.'
+                'Sign-in timed out or had too many wrong codes. Sign in again.'
             )
         );
     };
@@ -243,7 +243,7 @@ const Login: React.FC = () => {
                     setError(
                         t(
                             'auth.email_not_verified',
-                            'Please verify your email address before logging in.'
+                            'Verify your email address before logging in.'
                         )
                     );
                 } else {
@@ -466,7 +466,7 @@ const Login: React.FC = () => {
                                     <div className="text-center text-gray-600 dark:text-gray-400">
                                         {t(
                                             'auth.no_auth_methods',
-                                            'No authentication methods available. Please contact your administrator.'
+                                            'No authentication methods available. Contact your administrator.'
                                         )}
                                     </div>
                                 )}

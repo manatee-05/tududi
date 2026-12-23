@@ -36,7 +36,6 @@ import TodayUnplanned from './TodayUnplanned';
 import TodayPlanned from './TodayPlanned';
 import { mergeVisibleOrder } from '../Shared/sortableList';
 import { buildTips, rescheduleMissed } from './tips';
-import { useDailyQuote } from './useDailyQuote';
 import {
     DEFAULT_DURATION,
     busyMinutes,
@@ -72,7 +71,6 @@ const TodayPage: React.FC = () => {
     const focusId = focusKey(focus);
     const { showErrorToast, showUndoToast } = useToast();
     const setProgress = useDailyPlanProgress((s) => s.setProgress);
-    const quote = useDailyQuote(i18n.language);
     const projects = useStore((state) => state.projectsStore.projects);
     const calendarEnabled = useStore(
         (state) => state.userSettingsStore.calendarEnabled
@@ -439,7 +437,7 @@ const TodayPage: React.FC = () => {
                             {dateLabel}
                         </span>
                         <span
-                            className="self-center rounded-full border border-blue-300/50 bg-blue-50 px-2 py-0.5 dark:border-blue-500/30 text-[12px] font-semibold uppercase tracking-wide text-blue-700 dark:bg-blue-900/30 dark:text-blue-300"
+                            className="self-center rounded-full border border-blue-300/50 bg-blue-50 px-2 py-0.5 dark:border-blue-500/30 text-[12px] font-semibold text-blue-700 dark:bg-blue-900/30 dark:text-blue-300"
                             title={t(
                                 'dailyPlan.betaHint',
                                 'The planned Today page is new. The classic page is still at the bottom of this page.'
@@ -494,11 +492,6 @@ const TodayPage: React.FC = () => {
                                 style={{ width: `${progress}%` }}
                             />
                         </div>
-                    )}
-                    {quote && (
-                        <p className="text-gray-400 font-normal dark:text-gray-500">
-                            {quote}
-                        </p>
                     )}
                 </div>
 

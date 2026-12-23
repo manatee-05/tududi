@@ -135,7 +135,7 @@ const Row: React.FC<{
     children: React.ReactNode;
 }> = ({ label, hint, children }) => (
     <div className="flex flex-col gap-1.5">
-        <span className="text-xs font-medium uppercase tracking-wide text-gray-500 dark:text-gray-400">
+        <span className="text-xs font-medium text-gray-500 dark:text-gray-400">
             {label}
         </span>
         <div className="flex flex-wrap items-center gap-2">{children}</div>

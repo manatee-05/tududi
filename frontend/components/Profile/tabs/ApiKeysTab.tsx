@@ -5,6 +5,7 @@ import {
     KeyIcon,
     TrashIcon,
 } from '@heroicons/react/24/outline';
+import { FORM } from '../../../constants/formClasses';
 import type { ApiKeySummary } from '../../../utils/apiKeysService';
 
 interface ApiKeysTabProps {
@@ -58,7 +59,7 @@ const ApiKeysTab: React.FC<ApiKeysTabProps> = ({
     return (
         <div>
             <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-6 flex items-center">
-                <KeyIcon className="w-6 h-6 mr-3 text-indigo-500" />
+                <KeyIcon className="w-6 h-6 mr-3 text-blue-500" />
                 {t('profile.apiKeys.title', 'API Keys')}
             </h3>
 
@@ -86,7 +87,7 @@ const ApiKeysTab: React.FC<ApiKeysTabProps> = ({
                                 onCreateApiKey();
                             }
                         }}
-                        className="block w-full border border-gray-300 dark:border-gray-600 rounded-md shadow-sm px-3 py-2 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                        className={`${FORM.input} w-full block`}
                         placeholder={t(
                             'profile.apiKeys.namePlaceholder',
                             'e.g. Personal laptop'
@@ -112,7 +113,7 @@ const ApiKeysTab: React.FC<ApiKeysTabProps> = ({
                                 onCreateApiKey();
                             }
                         }}
-                        className="block w-full border border-gray-300 dark:border-gray-600 rounded-md shadow-sm px-3 py-2 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                        className={`${FORM.input} w-full block`}
                     />
                 </div>
                 <div className="flex items-end">
@@ -169,10 +170,7 @@ const ApiKeysTab: React.FC<ApiKeysTabProps> = ({
 
                 {!apiKeysLoading && apiKeys.length === 0 && (
                     <p className="text-sm text-gray-600 dark:text-gray-300">
-                        {t(
-                            'profile.apiKeys.empty',
-                            'No API keys yet. Generate one to begin.'
-                        )}
+                        {t('profile.apiKeys.empty', 'No API keys.')}
                     </p>
                 )}
 
@@ -181,37 +179,37 @@ const ApiKeysTab: React.FC<ApiKeysTabProps> = ({
                         <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-600">
                             <thead className="bg-gray-100 dark:bg-gray-800">
                                 <tr>
-                                    <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
+                                    <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 dark:text-gray-300 ">
                                         {t(
                                             'profile.apiKeys.table.name',
                                             'Name'
                                         )}
                                     </th>
-                                    <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
+                                    <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 dark:text-gray-300 ">
                                         {t(
                                             'profile.apiKeys.table.prefix',
                                             'Prefix'
                                         )}
                                     </th>
-                                    <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
+                                    <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 dark:text-gray-300 ">
                                         {t(
                                             'profile.apiKeys.table.status',
                                             'Status'
                                         )}
                                     </th>
-                                    <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
+                                    <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 dark:text-gray-300 ">
                                         {t(
                                             'profile.apiKeys.table.lastUsed',
                                             'Last used'
                                         )}
                                     </th>
-                                    <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
+                                    <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 dark:text-gray-300 ">
                                         {t(
                                             'profile.apiKeys.table.expires',
                                             'Expires'
                                         )}
                                     </th>
-                                    <th className="px-4 py-2 text-right text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
+                                    <th className="px-4 py-2 text-right text-xs font-medium text-gray-500 dark:text-gray-300 ">
                                         {t(
                                             'profile.apiKeys.table.actions',
                                             'Actions'
@@ -307,7 +305,7 @@ const ApiKeysTab: React.FC<ApiKeysTabProps> = ({
                                                                 key.id ||
                                                             Boolean(
                                                                 pendingDeleteId ===
-                                                                    key.id
+                                                                key.id
                                                             )
                                                         }
                                                         className={`inline-flex items-center justify-center px-3 py-1.5 rounded-md border text-xs font-medium ${

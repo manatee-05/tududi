@@ -25,7 +25,7 @@ const SidebarHabits: React.FC<SidebarHabitsProps> = ({
         <>
             <ul className="flex flex-col">
                 <li
-                    className={`group flex items-center rounded-[8px] px-[10px] py-[4px] max-sm:min-h-[44px] text-[12px] max-sm:text-[13px] tracking-[0.01em] font-semibold uppercase cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-900 dark:hover:text-white ${isActiveHabit(
+                    className={`group flex items-center rounded-[8px] px-[10px] py-[4px] max-sm:min-h-[44px] text-[12px] max-sm:text-[13px] font-semibold cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-900 dark:hover:text-white ${isActiveHabit(
                         '/habits'
                     )}`}
                     onClick={() =>

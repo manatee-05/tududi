@@ -1624,10 +1624,7 @@ const QuickCaptureInput = React.forwardRef<
                         try {
                             await onNoteCreate(newNote);
                             showSuccessToast(
-                                t(
-                                    'note.createSuccess',
-                                    'Note created successfully'
-                                )
+                                t('note.createSuccess', 'Note created')
                             );
                             setInputText('');
                             setAnalysisResult(null);

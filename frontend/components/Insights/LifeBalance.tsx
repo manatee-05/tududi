@@ -58,7 +58,7 @@ function generateConclusion(areas: AreaStats[]): string {
     }
 
     if (lightAreas.length > 0 && lightPct > 0) {
-        text += ` ${formatList(lightAreas.map((a) => a.name))} ${lightAreas.length === 1 ? 'has' : 'together have'} only ${lightPct}%.`;
+        text += ` ${formatList(lightAreas.map((a) => a.name))} ${lightAreas.length === 1 ? 'has' : 'have'} ${lightPct}%.`;
     }
 
     return text;
@@ -145,7 +145,7 @@ const LifeBalance: React.FC<Props> = ({ projects }) => {
     return (
         <div className="bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 rounded-xl p-4 shadow-sm h-full">
             <div>
-                <h3 className="text-xs font-semibold uppercase tracking-wider text-gray-400 dark:text-gray-500 mb-3">
+                <h3 className="text-xs font-semibold text-gray-400 dark:text-gray-500 mb-3">
                     Area Balance
                 </h3>
                 <div className="space-y-2">
@@ -180,7 +180,7 @@ const LifeBalance: React.FC<Props> = ({ projects }) => {
                             </div>
                             <div className="flex-1 relative h-3.5 bg-gray-100 dark:bg-gray-800 rounded-full overflow-hidden">
                                 <div
-                                    className="absolute inset-y-0 left-0 rounded-full transition-all duration-500"
+                                    className="absolute inset-y-0 left-0 rounded-full transition-all duration-200"
                                     style={{
                                         width: `${area.share}%`,
                                         backgroundColor: area.color,
@@ -188,7 +188,7 @@ const LifeBalance: React.FC<Props> = ({ projects }) => {
                                     }}
                                 />
                                 <div
-                                    className="absolute inset-y-0 left-0 rounded-full transition-all duration-500"
+                                    className="absolute inset-y-0 left-0 rounded-full transition-all duration-200"
                                     style={{
                                         width: `${area.total > 0 ? (area.done / area.total) * area.share : 0}%`,
                                         backgroundColor: area.color,
@@ -205,7 +205,7 @@ const LifeBalance: React.FC<Props> = ({ projects }) => {
                     ))}
                 </div>
                 {conclusion && (
-                    <p className="text-xs text-gray-500 dark:text-gray-400 mt-3 leading-relaxed italic border-t border-gray-100 dark:border-gray-800 pt-3">
+                    <p className="text-xs text-gray-500 dark:text-gray-400 mt-3 leading-relaxed">
                         {conclusion}
                     </p>
                 )}

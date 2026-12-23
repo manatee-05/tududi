@@ -377,7 +377,7 @@ const NotificationsDropdown: React.FC<NotificationsDropdownProps> = ({
                                 <p className="text-sm text-gray-500 dark:text-gray-400">
                                     {t(
                                         'notifications.noNotifications',
-                                        'No notifications yet'
+                                        'No notifications'
                                     )}
                                 </p>
                             </div>

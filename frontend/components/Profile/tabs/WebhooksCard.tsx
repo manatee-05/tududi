@@ -203,7 +203,7 @@ const WebhookForm: React.FC<WebhookFormProps> = ({
 
             {WEBHOOK_EVENT_GROUPS.map((group) => (
                 <fieldset key={group.key}>
-                    <legend className="text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400 mb-2">
+                    <legend className="text-xs font-semibold text-gray-500 dark:text-gray-400 mb-2">
                         {groupLabel(t, group.key)}
                     </legend>
                     <div className="flex flex-wrap gap-2">
@@ -305,7 +305,7 @@ const DeliveryList: React.FC<{ uid: string }> = ({ uid }) => {
     if (rows.length === 0) {
         return (
             <p className="mt-2 text-xs text-gray-500 dark:text-gray-400">
-                {t('notifications.webhooks.noDeliveries', 'Nothing sent yet.')}
+                {t('notifications.webhooks.noDeliveries', 'Nothing sent.')}
             </p>
         );
     }
@@ -488,7 +488,7 @@ const WebhooksCard: React.FC = () => {
                 }
             );
         }
-        return t('notifications.webhooks.notUsed', 'Nothing sent yet.');
+        return t('notifications.webhooks.notUsed', 'Nothing sent.');
     };
 
     const formFor = (webhook?: Webhook): FormState =>

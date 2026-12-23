@@ -272,7 +272,7 @@ const InboxItems: React.FC = () => {
                     >
                         {createdTask.name}
                     </button>{' '}
-                    {t('task.createdSuccessfully', 'created successfully!')}
+                    {t('task.createdSuccessfully', 'created')}
                 </span>
             );
             showSuccessToast(taskLink);
@@ -530,7 +530,7 @@ const InboxItems: React.FC = () => {
                         <div className="text-[13.5px] text-gray-600 dark:text-gray-300 leading-relaxed">
                             {t(
                                 'inbox.infoShort',
-                                'Inbox is where uncategorized thoughts land — jot things down, sort them later.'
+                                'Things you captured and have not sorted into a task, note or project.'
                             )}{' '}
                             <span className="text-blue-600 dark:text-blue-400 font-semibold">
                                 #tag
@@ -585,7 +585,7 @@ const InboxItems: React.FC = () => {
                                 }
                                 className="flex items-center gap-2.5 w-full px-4 py-2.5 rounded-lg text-left hover:bg-gray-100/60 dark:hover:bg-white/[0.04] transition-colors"
                             >
-                                <span className="text-[12px] font-semibold uppercase tracking-widest text-gray-400 dark:text-gray-500">
+                                <span className="text-[12px] font-semibold text-gray-400 dark:text-gray-500">
                                     {t(
                                         'inbox.recentlyCaptured',
                                         'Recently captured'

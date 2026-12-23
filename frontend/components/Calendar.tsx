@@ -768,7 +768,7 @@ const TaskEventModal: React.FC<TaskEventModalProps> = ({
                 {/* Header */}
                 <div className="shrink-0 flex items-start justify-between p-5 pb-4">
                     <div className="flex-1 min-w-0 pr-3">
-                        <p className="text-xs font-semibold tracking-widest uppercase text-gray-400 dark:text-gray-500 mb-1.5">
+                        <p className="text-xs font-semibold text-gray-400 dark:text-gray-500 mb-1.5">
                             {t('calendar.task', 'Task')}
                         </p>
                         <h3 className="text-base font-semibold text-gray-900 dark:text-gray-100 leading-snug break-words line-clamp-4">

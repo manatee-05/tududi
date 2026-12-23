@@ -106,9 +106,6 @@ describe('Functional Services', () => {
 
         it('should have pure helper functions for testing', () => {
             expect(typeof taskSummaryService._escapeMarkdown).toBe('function');
-            expect(typeof taskSummaryService._getPriorityEmoji).toBe(
-                'function'
-            );
             expect(typeof taskSummaryService._buildTaskSection).toBe(
                 'function'
             );
@@ -120,11 +117,17 @@ describe('Functional Services', () => {
             expect(escaped).toBe('Task with \\*bold\\* and \\_italic\\_ text');
         });
 
-        it('should return correct priority emojis', () => {
-            expect(taskSummaryService._getPriorityEmoji(0)).toBe('🟢'); // low
-            expect(taskSummaryService._getPriorityEmoji(1)).toBe('🟠'); // medium
-            expect(taskSummaryService._getPriorityEmoji(2)).toBe('🔴'); // high
-            expect(taskSummaryService._getPriorityEmoji(99)).toBe('⚪'); // unknown
+        it('should mark only high priority tasks', () => {
+            const section = taskSummaryService._buildTaskSection(
+                [
+                    { name: 'Low', priority: 0 },
+                    { name: 'High', priority: 2 },
+                ],
+                '*Tasks*'
+            );
+            expect(section).toBe(
+                '*Tasks*\n1\\. Low\n2\\. High \\(high priority\\)\n\n'
+            );
         });
     });
 });

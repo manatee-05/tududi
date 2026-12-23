@@ -7,11 +7,7 @@ import {
     verticalListSortingStrategy,
 } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
-import {
-    Bars3Icon,
-    SparklesIcon,
-    XMarkIcon,
-} from '@heroicons/react/24/outline';
+import { Bars3Icon, XMarkIcon } from '@heroicons/react/24/outline';
 import { DailyPlanItem } from '../../utils/dailyPlanService';
 import DurationChips from './DurationChips';
 import { formatMinute } from './planUtils';
@@ -84,15 +80,6 @@ const PlanRow: React.FC<{
                     className="flex min-w-0 flex-1 items-center gap-1.5 text-sm text-gray-900 dark:text-gray-100"
                     title={aiReason || undefined}
                 >
-                    {aiReason !== undefined && (
-                        <SparklesIcon
-                            className="h-4 w-4 shrink-0 text-violet-600 dark:text-violet-300"
-                            aria-label={t(
-                                'dailyPlan.ai.suggested',
-                                'Suggested by AI'
-                            )}
-                        />
-                    )}
                     <button
                         type="button"
                         onClick={() => openTaskPanel(item.task_uid)}

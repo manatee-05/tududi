@@ -99,7 +99,7 @@ const Register: React.FC = () => {
             setError(
                 t(
                     'auth.captcha_required',
-                    'Please complete the verification and try again.'
+                    'Complete the verification, then try again.'
                 )
             );
             return;
@@ -131,14 +131,12 @@ const Register: React.FC = () => {
                     data.error ||
                         t(
                             'auth.registration_failed',
-                            'Registration failed. Please try again.'
+                            'Registration failed. Try again.'
                         )
                 );
             }
         } catch (err) {
-            setError(
-                t('auth.error_occurred', 'An error occurred. Please try again.')
-            );
+            setError(t('auth.error_occurred', 'An error occurred. Try again.'));
             console.error('Error during registration:', err);
         }
     };
@@ -182,7 +180,7 @@ const Register: React.FC = () => {
                         <p className="text-gray-600 dark:text-gray-400 mb-6">
                             {t(
                                 'auth.password_registration_disabled_message',
-                                'Password-based registration is not available. Please use SSO to sign in.'
+                                'Password-based registration is not available. Use SSO to sign in.'
                             )}
                         </p>
                         <Link

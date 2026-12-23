@@ -1,5 +1,16 @@
 import React, { useEffect, useRef, useState } from 'react';
 import ReactDOM from 'react-dom';
+import {
+    CalendarDaysIcon,
+    ExclamationCircleIcon,
+    ExclamationTriangleIcon,
+    InformationCircleIcon,
+    LightBulbIcon,
+    LinkIcon,
+    ShareIcon,
+    ShieldExclamationIcon,
+    TableCellsIcon,
+} from '@heroicons/react/24/outline';
 import { EditorView } from '@codemirror/view';
 import { formatLongDate } from '../../utils/dateUtils';
 
@@ -8,7 +19,7 @@ export interface SlashCommand {
     label: string;
     description: string;
     keywords: string[];
-    icon: string;
+    icon: React.ReactNode;
     insert: (view: EditorView, from: number, to: number) => void;
 }
 
@@ -132,7 +143,7 @@ export const SLASH_COMMANDS: SlashCommand[] = [
         label: 'Link',
         description: 'Hyperlink',
         keywords: ['link', 'url', 'href', 'a'],
-        icon: '🔗',
+        icon: <LinkIcon className="h-4 w-4" />,
         insert: makeInserter('[](url)', -4),
     },
     {
@@ -148,7 +159,7 @@ export const SLASH_COMMANDS: SlashCommand[] = [
         label: 'Callout: Note',
         description: 'Informational callout',
         keywords: ['callout', 'note', 'info'],
-        icon: 'ℹ',
+        icon: <InformationCircleIcon className="h-4 w-4" />,
         insert: makeInserter('> [!NOTE]\n> '),
     },
     {
@@ -156,7 +167,7 @@ export const SLASH_COMMANDS: SlashCommand[] = [
         label: 'Callout: Tip',
         description: 'Tip callout',
         keywords: ['callout', 'tip'],
-        icon: '💡',
+        icon: <LightBulbIcon className="h-4 w-4" />,
         insert: makeInserter('> [!TIP]\n> '),
     },
     {
@@ -164,7 +175,7 @@ export const SLASH_COMMANDS: SlashCommand[] = [
         label: 'Callout: Warning',
         description: 'Warning callout',
         keywords: ['callout', 'warning', 'warn'],
-        icon: '⚠',
+        icon: <ExclamationTriangleIcon className="h-4 w-4" />,
         insert: makeInserter('> [!WARNING]\n> '),
     },
     {
@@ -172,7 +183,7 @@ export const SLASH_COMMANDS: SlashCommand[] = [
         label: 'Callout: Important',
         description: 'Important callout',
         keywords: ['callout', 'important'],
-        icon: '❗',
+        icon: <ExclamationCircleIcon className="h-4 w-4" />,
         insert: makeInserter('> [!IMPORTANT]\n> '),
     },
     {
@@ -180,7 +191,7 @@ export const SLASH_COMMANDS: SlashCommand[] = [
         label: 'Callout: Danger',
         description: 'Danger callout',
         keywords: ['callout', 'danger', 'error'],
-        icon: '🚨',
+        icon: <ShieldExclamationIcon className="h-4 w-4" />,
         insert: makeInserter('> [!DANGER]\n> '),
     },
     {
@@ -188,7 +199,7 @@ export const SLASH_COMMANDS: SlashCommand[] = [
         label: 'Table',
         description: '3x3 table',
         keywords: ['table', 'grid'],
-        icon: '▦',
+        icon: <TableCellsIcon className="h-4 w-4" />,
         insert: makeInserter(
             '| Column 1 | Column 2 | Column 3 |\n| --- | --- | --- |\n|  |  |  |\n|  |  |  |\n'
         ),
@@ -198,7 +209,7 @@ export const SLASH_COMMANDS: SlashCommand[] = [
         label: 'Diagram',
         description: 'Mermaid flowchart',
         keywords: ['mermaid', 'diagram', 'flowchart', 'chart'],
-        icon: '◇',
+        icon: <ShareIcon className="h-4 w-4" />,
         insert: makeInserter('```mermaid\ngraph TD\n    A --> B\n```', -4),
     },
     {
@@ -206,7 +217,7 @@ export const SLASH_COMMANDS: SlashCommand[] = [
         label: "Today's Date",
         description: 'Insert the current date',
         keywords: ['date', 'today', 'now'],
-        icon: '📅',
+        icon: <CalendarDaysIcon className="h-4 w-4" />,
         insert: (view, from, to) => {
             const text = formatLongDate(new Date());
             view.dispatch({

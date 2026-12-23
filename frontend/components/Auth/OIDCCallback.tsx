@@ -58,7 +58,7 @@ const OIDCCallback: React.FC = () => {
                         <p className="text-gray-600 dark:text-gray-400">
                             {t(
                                 'auth.oidc.authenticating_with_provider',
-                                'Authenticating with provider. Please wait...'
+                                'Signing in...'
                             )}
                         </p>
                     </div>

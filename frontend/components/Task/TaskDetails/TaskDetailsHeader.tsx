@@ -10,7 +10,7 @@ import {
     FireIcon,
     ArrowUpIcon,
     ArrowDownIcon,
-    SparklesIcon,
+    ChatBubbleBottomCenterTextIcon,
 } from '@heroicons/react/24/outline';
 import { Link } from 'react-router-dom';
 import Tooltip from '../../Shared/Tooltip';
@@ -685,7 +685,7 @@ const TaskDetailsHeader: React.FC<TaskDetailsHeaderProps> = ({
                                             <span className="flex sm:hidden items-center px-1.5 text-blue-800 dark:text-blue-200 bg-blue-200/70 dark:bg-blue-700/60 select-none flex-shrink-0">
                                                 <ArrowUpIcon className="h-3 w-3" />
                                             </span>
-                                            <span className="hidden sm:flex items-center px-1.5 text-[0.72em] font-bold uppercase tracking-wide text-blue-800 dark:text-blue-200 bg-blue-200/70 dark:bg-blue-700/60 select-none whitespace-nowrap flex-shrink-0">
+                                            <span className="hidden sm:flex items-center px-1.5 text-[0.72em] font-bold text-blue-800 dark:text-blue-200 bg-blue-200/70 dark:bg-blue-700/60 select-none whitespace-nowrap flex-shrink-0">
                                                 PARENT TASK:
                                             </span>
                                             <span className="flex items-center gap-1 px-1.5 bg-blue-50/80 dark:bg-blue-900/30 overflow-hidden min-w-0">
@@ -718,25 +718,25 @@ const TaskDetailsHeader: React.FC<TaskDetailsHeaderProps> = ({
                         {onAiInsightsClick && (
                             <button
                                 onClick={onAiInsightsClick}
-                                className={`flex items-center h-7 flex-shrink-0 transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-lg px-1.5 ${
+                                className={`flex items-center h-7 flex-shrink-0 transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-lg px-1.5 ${
                                     aiInsightsActive
-                                        ? 'bg-indigo-100 dark:bg-indigo-900/40'
-                                        : 'bg-gray-100 dark:bg-gray-800 hover:bg-indigo-50 dark:hover:bg-indigo-900/30'
+                                        ? 'bg-gray-50 dark:bg-gray-800/60'
+                                        : 'bg-gray-100 dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-blue-900/30'
                                 }`}
                                 aria-pressed={aiInsightsActive}
                                 aria-label={t(
                                     'aiAssistant.taskInsightsTitle',
-                                    'AI Insights'
+                                    'Suggestions'
                                 )}
                                 title={t(
                                     'aiAssistant.taskInsightsTitle',
-                                    'AI Insights'
+                                    'Suggestions'
                                 )}
                             >
-                                <SparklesIcon
+                                <ChatBubbleBottomCenterTextIcon
                                     className={`h-4 w-4 ${
                                         aiInsightsActive
-                                            ? 'text-indigo-600 dark:text-indigo-300'
+                                            ? 'text-blue-600 dark:text-blue-400'
                                             : 'text-gray-600 dark:text-gray-200'
                                     }`}
                                 />

@@ -84,7 +84,7 @@ const SidebarProjects: React.FC<SidebarProjectsProps> = ({
                 }}
             >
                 <span
-                    className={`flex items-center gap-[6px] text-[12px] max-sm:text-[13px] tracking-[0.01em] font-semibold uppercase cursor-pointer hover:text-black dark:hover:text-white ${
+                    className={`flex items-center gap-[6px] text-[12px] max-sm:text-[13px] font-semibold cursor-pointer hover:text-black dark:hover:text-white ${
                         location.pathname === '/projects'
                             ? 'text-black dark:text-white'
                             : 'text-gray-400 dark:text-gray-500'
@@ -108,7 +108,7 @@ const SidebarProjects: React.FC<SidebarProjectsProps> = ({
                                 e.stopPropagation();
                                 openProjectModal();
                             }}
-                            className="opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity text-gray-400 dark:text-gray-500 hover:text-black dark:hover:text-white focus:outline-none"
+                            className="opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 touch:opacity-100 group-focus-within:opacity-100 transition-opacity text-gray-400 dark:text-gray-500 hover:text-black dark:hover:text-white focus:outline-none"
                             aria-label={t('projects.addProject', 'Add Project')}
                             title={t('projects.addProject', 'Add Project')}
                         >

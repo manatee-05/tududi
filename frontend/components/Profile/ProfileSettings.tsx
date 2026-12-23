@@ -22,7 +22,7 @@ import {
     DevicePhoneMobileIcon,
     CalendarIcon,
     CalendarDaysIcon,
-    SparklesIcon,
+    ChatBubbleBottomCenterTextIcon,
     SwatchIcon,
     CreditCardIcon,
     ViewColumnsIcon,
@@ -426,9 +426,7 @@ const ProfileSettings: React.FC<ProfileSettingsProps> = ({
             setApiKeys((prev) => [response.apiKey, ...prev]);
             setNewApiKeyName('');
             setNewApiKeyExpiration('');
-            showSuccessToast(
-                t('profile.apiKeys.created', 'API key created successfully.')
-            );
+            showSuccessToast(t('profile.apiKeys.created', 'API key created'));
         } catch (error) {
             showErrorToast((error as Error).message);
         } finally {
@@ -806,7 +804,7 @@ const ProfileSettings: React.FC<ProfileSettingsProps> = ({
             showSuccessToast(
                 t(
                     'profile.telegramSetupSuccess',
-                    'Telegram bot "{{botName}}" configured successfully!',
+                    'Telegram bot "{{botName}}" connected',
                     { botName: botDisplayName }
                 )
             );
@@ -955,7 +953,7 @@ const ProfileSettings: React.FC<ProfileSettingsProps> = ({
 
         if (!file.type.startsWith('image/')) {
             showErrorToast(
-                t('profile.avatarUploadError', 'Please upload an image file')
+                t('profile.avatarUploadError', 'Upload an image file')
             );
             return;
         }
@@ -1370,11 +1368,8 @@ const ProfileSettings: React.FC<ProfileSettingsProps> = ({
             }
 
             const successMessage = isPasswordChange
-                ? t(
-                      'profile.passwordChangeSuccess',
-                      'Password changed successfully!'
-                  )
-                : t('profile.successMessage', 'Profile updated successfully!');
+                ? t('profile.passwordChangeSuccess', 'Password changed')
+                : t('profile.successMessage', 'Profile updated');
             showSuccessToast(successMessage);
 
             if (avatarFile || removeAvatar) {
@@ -1467,7 +1462,7 @@ const ProfileSettings: React.FC<ProfileSettingsProps> = ({
         {
             id: 'ai-assistant',
             name: t('profile.tabs.aiAssistant', 'AI Assistant'),
-            icon: <SparklesIcon className="w-5 h-5" />,
+            icon: <ChatBubbleBottomCenterTextIcon className="w-5 h-5" />,
         },
         {
             id: 'billing',

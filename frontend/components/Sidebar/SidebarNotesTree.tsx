@@ -65,7 +65,7 @@ const SidebarNotesTree: React.FC<SidebarNotesTreeProps> = ({
         }`;
 
     const sectionLabelClass =
-        'pt-2 pb-0.5 pr-[10px] text-[12px] font-semibold uppercase tracking-[0.04em] text-gray-400 dark:text-gray-500';
+        'pt-2 pb-0.5 pr-[10px] text-[12px] font-semibold text-gray-400 dark:text-gray-500';
 
     const renderNoteRow = (note: Note) => {
         const path = getNotePath(note);

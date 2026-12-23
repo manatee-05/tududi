@@ -14,7 +14,7 @@ import {
     ClockIcon,
     ScaleIcon,
     ArrowRightCircleIcon,
-    SparklesIcon,
+    ChatBubbleBottomCenterTextIcon,
 } from '@heroicons/react/24/outline';
 import { Task } from '../../../entities/Task';
 import { Project } from '../../../entities/Project';
@@ -592,7 +592,7 @@ const TaskRow: React.FC<TaskRowProps> = ({
                         ) : reason === 'area_balance' ? (
                             <ScaleIcon {...iconProps} />
                         ) : reason === 'fits_now' ? (
-                            <SparklesIcon {...iconProps} />
+                            <ChatBubbleBottomCenterTextIcon {...iconProps} />
                         ) : (
                             <ArrowRightCircleIcon {...iconProps} />
                         );

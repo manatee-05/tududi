@@ -103,12 +103,9 @@ export class CalloutTitleWidget extends WidgetType {
         const config = CALLOUT_CONFIG[this.type] ?? CALLOUT_CONFIG.NOTE;
         const el = document.createElement('span');
         el.className = 'cm-md-callout-label';
-        const icon = document.createElement('span');
-        icon.setAttribute('aria-hidden', 'true');
-        icon.textContent = config.icon;
         const label = document.createElement('span');
         label.textContent = this.title || config.defaultLabel;
-        el.append(icon, label);
+        el.append(label);
         return el;
     }
 }

@@ -176,10 +176,10 @@ const Views: React.FC = () => {
                 {filteredViews.length === 0 ? (
                     views.length === 0 ? (
                         <BlankSlate
-                            title={t('views.noViewsYet', 'No smart views yet.')}
+                            title={t('views.noViewsYet', 'No saved views.')}
                             hint={t(
                                 'views.blankSlateHint',
-                                'A smart view is a saved search, like high priority tasks due this week or notes tagged ideas. Search, set your filters and choose Save as Smart View. Pin a view to keep it in the sidebar.'
+                                'A view is a saved search, like high priority tasks due this week or notes tagged ideas. Search, set your filters and choose Save as view. Pin a view to keep it in the sidebar.'
                             )}
                             actions={[
                                 {

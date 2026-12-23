@@ -301,12 +301,10 @@ describe('Daily plan AI routes', () => {
         mockCreate.mockResolvedValue(
             reply({
                 summary: 'Half done',
-                wins: ['Done thing'],
                 carry_over: [
                     { task_uid: open.uid, reason: 'Still needed' },
                     { task_uid: done.uid, reason: 'Already done' },
                 ],
-                pattern: '',
             })
         );
 

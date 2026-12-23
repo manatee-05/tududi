@@ -58,9 +58,7 @@ const ResetPassword: React.FC = () => {
                 );
             }
         } catch (err) {
-            setError(
-                t('auth.error_occurred', 'An error occurred. Please try again.')
-            );
+            setError(t('auth.error_occurred', 'An error occurred. Try again.'));
             console.error('Error resetting password:', err);
         } finally {
             setSubmitting(false);

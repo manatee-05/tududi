@@ -125,7 +125,7 @@ describe('People page', () => {
 
             expect(screen.getAllByText('Member')).toHaveLength(2);
             expect(
-                screen.getByText("Member, can't sign in yet")
+                screen.getByText('Member, no sign-in set up')
             ).toBeInTheDocument();
         });
 

@@ -1,15 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import {
-    ClipboardDocumentListIcon,
-    ArrowPathIcon,
-    FolderIcon,
-    CheckCircleIcon,
-    ArrowUpIcon,
-    ArrowDownIcon,
-    CalendarDaysIcon,
-    ExclamationTriangleIcon,
-} from '@heroicons/react/24/outline';
+import { ArrowUpIcon, ArrowDownIcon } from '@heroicons/react/24/outline';
 import { getApiPath } from '../../config/paths';
 import { getDefaultHeaders } from '../../utils/authUtils';
 import { fetchProjects } from '../../utils/projectsService';
@@ -17,7 +8,6 @@ import { Metrics } from '../../entities/Metrics';
 import { Project } from '../../entities/Project';
 import BurndownChart from './BurndownChart';
 import LifeBalance from './LifeBalance';
-import AreaDonut from './AreaDonut';
 
 type OverviewMetrics = Metrics & { tasks_overdue?: unknown[] };
 
@@ -50,87 +40,43 @@ const getCompletionTrend = (todayCount: number, metrics: OverviewMetrics) => {
 };
 
 interface StatTileProps {
-    icon: React.ComponentType<{ className?: string }>;
     value: number;
     label: string;
-    active: boolean;
-    tone: string;
+    alert?: boolean;
     children?: React.ReactNode;
 }
 
-const TONES: Record<string, { bg: string; icon: string; text: string }> = {
-    blue: {
-        bg: 'bg-blue-50 dark:bg-blue-900/20',
-        icon: 'text-blue-400 dark:text-blue-500',
-        text: 'text-blue-600 dark:text-blue-400',
-    },
-    green: {
-        bg: 'bg-green-50 dark:bg-green-900/20',
-        icon: 'text-green-400 dark:text-green-500',
-        text: 'text-green-600 dark:text-green-400',
-    },
-    purple: {
-        bg: 'bg-purple-50 dark:bg-purple-900/20',
-        icon: 'text-purple-400 dark:text-purple-500',
-        text: 'text-purple-600 dark:text-purple-400',
-    },
-    red: {
-        bg: 'bg-red-50 dark:bg-red-900/20',
-        icon: 'text-red-400 dark:text-red-500',
-        text: 'text-red-600 dark:text-red-400',
-    },
-    orange: {
-        bg: 'bg-orange-50 dark:bg-orange-900/20',
-        icon: 'text-orange-400 dark:text-orange-500',
-        text: 'text-orange-600 dark:text-orange-400',
-    },
-    emerald: {
-        bg: 'bg-emerald-50 dark:bg-emerald-900/20',
-        icon: 'text-emerald-400 dark:text-emerald-500',
-        text: 'text-emerald-600 dark:text-emerald-400',
-    },
-    muted: {
-        bg: 'bg-gray-50 dark:bg-gray-800/40',
-        icon: 'text-gray-400 dark:text-gray-500',
-        text: 'text-gray-600 dark:text-gray-400',
-    },
-};
-
 const StatTile: React.FC<StatTileProps> = ({
-    icon: Icon,
     value,
     label,
-    active,
-    tone,
+    alert = false,
     children,
-}) => {
-    const colors = TONES[active ? tone : 'muted'];
-    return (
-        <div
-            className={`flex flex-col items-center justify-center rounded-lg p-2.5 gap-1 ${colors.bg}`}
-        >
-            <div className="flex items-center gap-1.5 leading-none">
-                <Icon className={`h-4 w-4 flex-shrink-0 ${colors.icon}`} />
-                <span
-                    className={`text-2xl font-bold leading-none ${colors.text}`}
-                >
-                    {value}
-                </span>
-                {children}
-            </div>
-            <span className="text-[12px] text-gray-500 dark:text-gray-400 text-center leading-tight">
-                {label}
+}) => (
+    <div className="flex flex-col justify-center rounded-lg bg-gray-50 p-3 dark:bg-gray-800">
+        <div className="flex items-center gap-1.5">
+            <span
+                className={`text-2xl font-semibold leading-none tabular-nums ${
+                    alert
+                        ? 'text-red-600 dark:text-red-400'
+                        : 'text-gray-900 dark:text-white'
+                }`}
+            >
+                {value}
             </span>
+            {children}
         </div>
-    );
-};
+        <span className="mt-1.5 text-xs leading-tight text-gray-600 dark:text-gray-300">
+            {label}
+        </span>
+    </div>
+);
 
 const TrendTip: React.FC<{ up: boolean; text: string }> = ({ up, text }) => (
     <div className="relative group/tip">
         {up ? (
-            <ArrowUpIcon className="h-3 w-3 text-emerald-500" />
+            <ArrowUpIcon className="h-3 w-3 text-gray-500 dark:text-gray-400" />
         ) : (
-            <ArrowDownIcon className="h-3 w-3 text-red-400" />
+            <ArrowDownIcon className="h-3 w-3 text-gray-500 dark:text-gray-400" />
         )}
         <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2 py-1 text-xs text-white bg-gray-900 dark:bg-gray-700 rounded opacity-0 group-hover/tip:opacity-100 transition-opacity pointer-events-none whitespace-nowrap z-10">
             {text}
@@ -175,51 +121,34 @@ const ReportsOverview: React.FC = () => {
         <div className="space-y-4">
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 items-stretch">
                 <div className="bg-white dark:bg-gray-900 rounded-lg shadow p-4 flex flex-col">
-                    <h3 className="text-xs font-semibold uppercase tracking-wider text-gray-400 dark:text-gray-500 mb-3">
+                    <h3 className="text-sm font-semibold text-gray-900 dark:text-white mb-3">
                         {t('dashboard.overview')}
                     </h3>
                     <div className="grid grid-cols-3 gap-2 flex-1 auto-rows-fr">
                         <StatTile
-                            icon={ClipboardDocumentListIcon}
                             value={metrics?.total_open_tasks ?? 0}
                             label={t('tasks.total')}
-                            active
-                            tone="blue"
                         />
                         <StatTile
-                            icon={ArrowPathIcon}
                             value={metrics?.tasks_in_progress_count ?? 0}
                             label={t('tasks.inProgress')}
-                            active
-                            tone="green"
                         />
                         <StatTile
-                            icon={FolderIcon}
                             value={activeProjects}
                             label={t('projects.active')}
-                            active
-                            tone="purple"
                         />
                         <StatTile
-                            icon={CalendarDaysIcon}
                             value={dueToday}
                             label={t('tasks.dueToday')}
-                            active={dueToday > 0}
-                            tone="red"
                         />
                         <StatTile
-                            icon={ExclamationTriangleIcon}
                             value={overdue}
                             label={t('tasks.overdue', 'Overdue')}
-                            active={overdue > 0}
-                            tone="orange"
+                            alert={overdue > 0}
                         />
                         <StatTile
-                            icon={CheckCircleIcon}
                             value={completedToday}
                             label={t('tasks.completedToday', 'Completed Today')}
-                            active={completedToday > 0}
-                            tone="emerald"
                         >
                             {trend.direction === 'up' && (
                                 <TrendTip
@@ -249,14 +178,7 @@ const ReportsOverview: React.FC = () => {
                 </div>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-4 gap-4 items-stretch">
-                <div className="lg:col-span-3">
-                    <LifeBalance projects={projects} />
-                </div>
-                <div className="lg:col-span-1">
-                    <AreaDonut projects={projects} />
-                </div>
-            </div>
+            <LifeBalance projects={projects} />
         </div>
     );
 };

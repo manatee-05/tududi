@@ -43,10 +43,7 @@ const Welcome: React.FC<WelcomeProps> = ({ onDone }) => {
                     id="welcome-title"
                     className="text-2xl font-normal text-gray-900 sm:text-3xl dark:text-gray-100"
                 >
-                    {t(
-                        'onboarding.starter.welcomeTitle',
-                        'Take a look at what you can do with tududi in a minute'
-                    )}
+                    {t('onboarding.starter.welcomeTitle', 'A one minute tour')}
                 </h1>
                 <div className="mt-6 w-full overflow-hidden rounded-2xl bg-gray-900 shadow-sm aspect-video">
                     <iframe
@@ -82,10 +79,7 @@ const Welcome: React.FC<WelcomeProps> = ({ onDone }) => {
                 >
                     {busy
                         ? t('onboarding.starter.settingUp', 'Setting up...')
-                        : t(
-                              'onboarding.starter.letsStart',
-                              "I'm done, let's start"
-                          )}
+                        : t('onboarding.starter.letsStart', 'Start')}
                 </button>
             </section>
         </div>

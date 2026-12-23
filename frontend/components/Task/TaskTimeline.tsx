@@ -9,9 +9,13 @@ import {
 import {
     ClockIcon,
     ExclamationTriangleIcon,
-    SparklesIcon,
+    ChatBubbleBottomCenterTextIcon,
 } from '@heroicons/react/24/outline';
-import { getTodayDateString, getTomorrowDateString, getYesterdayDateString } from '../../utils/dateUtils';
+import {
+    getTodayDateString,
+    getTomorrowDateString,
+    getYesterdayDateString,
+} from '../../utils/dateUtils';
 
 interface TaskTimelineProps {
     taskUid: string | undefined;
@@ -88,7 +92,7 @@ const TaskTimeline: React.FC<TaskTimelineProps> = ({ taskUid, refreshKey }) => {
                 const oldStatus = old_value?.status;
                 const newStatus = new_value?.status;
                 if (oldStatus !== undefined && newStatus !== undefined) {
-                    return `${t('timeline.events.status')}: ${getTranslatedStatusLabel(oldStatus)} → ${getTranslatedStatusLabel(newStatus)}`;
+                    return `${t('timeline.events.status')}: ${getTranslatedStatusLabel(oldStatus)} to ${getTranslatedStatusLabel(newStatus)}`;
                 }
                 return t('timeline.events.statusChanged');
             }
@@ -96,7 +100,7 @@ const TaskTimeline: React.FC<TaskTimelineProps> = ({ taskUid, refreshKey }) => {
                 const oldPriority = old_value?.priority;
                 const newPriority = new_value?.priority;
                 if (oldPriority !== undefined && newPriority !== undefined) {
-                    return `${t('timeline.events.priority')}: ${getPriorityLabel(oldPriority)} → ${getPriorityLabel(newPriority)}`;
+                    return `${t('timeline.events.priority')}: ${getPriorityLabel(oldPriority)} to ${getPriorityLabel(newPriority)}`;
                 }
                 return t('timeline.events.priorityChanged');
             }
@@ -104,7 +108,7 @@ const TaskTimeline: React.FC<TaskTimelineProps> = ({ taskUid, refreshKey }) => {
                 const oldDate = old_value?.due_date;
                 const newDate = new_value?.due_date;
                 if (oldDate || newDate) {
-                    return `${t('timeline.events.dueDate')}: ${formatDate(oldDate)} → ${formatDate(newDate)}`;
+                    return `${t('timeline.events.dueDate')}: ${formatDate(oldDate)} to ${formatDate(newDate)}`;
                 }
                 return t('timeline.events.dueDateChanged');
             }
@@ -112,7 +116,7 @@ const TaskTimeline: React.FC<TaskTimelineProps> = ({ taskUid, refreshKey }) => {
                 const oldDeferDate = old_value?.defer_until;
                 const newDeferDate = new_value?.defer_until;
                 if (oldDeferDate || newDeferDate) {
-                    return `${t('timeline.events.deferUntil')}: ${formatDate(oldDeferDate)} → ${formatDate(newDeferDate)}`;
+                    return `${t('timeline.events.deferUntil')}: ${formatDate(oldDeferDate)} to ${formatDate(newDeferDate)}`;
                 }
                 return t('timeline.events.deferUntilChanged');
             }
@@ -120,7 +124,7 @@ const TaskTimeline: React.FC<TaskTimelineProps> = ({ taskUid, refreshKey }) => {
                 const oldDate = old_value?.recurrence_end_date;
                 const newDate = new_value?.recurrence_end_date;
                 if (oldDate || newDate) {
-                    return `${t('timeline.events.recurrenceEndDate')}: ${formatDate(oldDate)} → ${formatDate(newDate)}`;
+                    return `${t('timeline.events.recurrenceEndDate')}: ${formatDate(oldDate)} to ${formatDate(newDate)}`;
                 }
                 return t('timeline.events.recurrenceEndDateChanged');
             }
@@ -145,7 +149,7 @@ const TaskTimeline: React.FC<TaskTimelineProps> = ({ taskUid, refreshKey }) => {
                         };
                         return typeMap[type] || type;
                     };
-                    return `${t('timeline.events.recurrenceType')}: ${formatRecurrenceType(oldType)} → ${formatRecurrenceType(newType)}`;
+                    return `${t('timeline.events.recurrenceType')}: ${formatRecurrenceType(oldType)} to ${formatRecurrenceType(newType)}`;
                 }
                 return t('timeline.events.recurrenceTypeChanged');
             }
@@ -233,7 +237,7 @@ const TaskTimeline: React.FC<TaskTimelineProps> = ({ taskUid, refreshKey }) => {
     if (!taskUid) {
         return (
             <div className="flex flex-col items-center justify-center h-32 text-gray-500 dark:text-gray-400">
-                <SparklesIcon className="h-6 w-6 mb-2" />
+                <ChatBubbleBottomCenterTextIcon className="h-6 w-6 mb-2" />
                 <span className="text-sm text-center">
                     Timeline will appear after saving
                 </span>
@@ -246,7 +250,7 @@ const TaskTimeline: React.FC<TaskTimelineProps> = ({ taskUid, refreshKey }) => {
             <div className="flex flex-col items-center justify-center py-8 text-gray-500 dark:text-gray-400">
                 <ClockIcon className="h-12 w-12 mb-3 opacity-50" />
                 <span className="text-sm text-center">
-                    {t('task.noActivityYet', 'No activity yet')}
+                    {t('task.noActivityYet', 'No activity')}
                 </span>
             </div>
         );

@@ -428,10 +428,10 @@ const EisenhowerMatrix: React.FC = () => {
                     {/* Column axis labels */}
                     <div className="grid grid-cols-[36px_minmax(0,1fr)_minmax(0,1fr)] mb-1 flex-shrink-0">
                         <div />
-                        <div className="text-center text-xs font-semibold text-gray-500 dark:text-gray-400 pb-1 tracking-wide uppercase">
+                        <div className="text-center text-xs font-semibold text-gray-500 dark:text-gray-400 pb-1">
                             {t('tasks.eisenhower.urgent', 'Urgent')}
                         </div>
-                        <div className="text-center text-xs font-semibold text-gray-500 dark:text-gray-400 pb-1 tracking-wide uppercase">
+                        <div className="text-center text-xs font-semibold text-gray-500 dark:text-gray-400 pb-1">
                             {t('tasks.eisenhower.notUrgent', 'Not Urgent')}
                         </div>
                     </div>
@@ -442,7 +442,7 @@ const EisenhowerMatrix: React.FC = () => {
                         <div className="flex items-center justify-center bg-white dark:bg-gray-900 border-r border-b border-gray-200 dark:border-gray-700 min-h-0">
                             <span
                                 style={axisLabelStyle}
-                                className="text-xs font-semibold text-gray-500 dark:text-gray-400 tracking-wide uppercase"
+                                className="text-xs font-semibold text-gray-500 dark:text-gray-400"
                             >
                                 {t('tasks.eisenhower.important', 'Important')}
                             </span>
@@ -455,7 +455,7 @@ const EisenhowerMatrix: React.FC = () => {
                         <div className="flex items-center justify-center bg-white dark:bg-gray-900 border-r border-gray-200 dark:border-gray-700 min-h-0">
                             <span
                                 style={axisLabelStyle}
-                                className="text-xs font-semibold text-gray-500 dark:text-gray-400 tracking-wide uppercase"
+                                className="text-xs font-semibold text-gray-500 dark:text-gray-400"
                             >
                                 {t(
                                     'tasks.eisenhower.notImportant',

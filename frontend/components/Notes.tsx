@@ -634,7 +634,7 @@ const Notes: React.FC = () => {
                                         <BlankSlate
                                             title={t(
                                                 'notes.noNotesYet',
-                                                'No notes yet.'
+                                                'No notes.'
                                             )}
                                             hint={t(
                                                 'notes.blankSlateHint',

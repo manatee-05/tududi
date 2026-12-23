@@ -66,7 +66,7 @@ function languageInstruction(language) {
     } catch {
         // Keep the code; the model understands it.
     }
-    return `\nWrite every text field (summary, reasons, wins, pattern) in ${name}.`;
+    return `\nWrite every text field (summary, reasons) in ${name}.`;
 }
 
 async function chargeForCall(userId) {
@@ -318,7 +318,7 @@ async function draftDay(userId, { date, mode = 'fill' } = {}) {
         name: 'day_plan_draft',
         maxTokens: ai.getMaxTokens('LLM_MAX_TOKENS_DAY_PLAN', 6000),
         schema: DRAFT_SCHEMA,
-        system: `You plan one person's day in Tududi. Pick a realistic set of tasks for the free time and place them.
+        system: `You plan one person's day in Tasks. Pick a realistic set of tasks for the free time and place them. ${ai.PLAIN_WRITING}
 
 Return a JSON object with exactly this shape:
 {"summary": "...", "items": [{"task_uid": "...", "start_minute": 540, "duration_minutes": 30, "reason": "..."}], "skipped": [{"task_uid": "...", "reason": "..."}]}
@@ -488,7 +488,6 @@ const WRAP_UP_SCHEMA = {
     type: 'object',
     properties: {
         summary: { type: 'string' },
-        wins: { type: 'array', items: { type: 'string' } },
         carry_over: {
             type: 'array',
             items: {
@@ -501,9 +500,8 @@ const WRAP_UP_SCHEMA = {
                 additionalProperties: false,
             },
         },
-        pattern: { type: 'string' },
     },
-    required: ['summary', 'wins', 'carry_over', 'pattern'],
+    required: ['summary', 'carry_over'],
     additionalProperties: false,
 };
 
@@ -553,17 +551,15 @@ async function wrapUpDay(userId, date) {
         name: 'day_wrap_up',
         maxTokens: ai.getMaxTokens('LLM_MAX_TOKENS_WRAP_UP', 3000),
         schema: WRAP_UP_SCHEMA,
-        system: `You close out someone's day in Tududi, kindly and honestly.
-- summary: at most 25 words on how the day went against the plan.
-- wins: 0 to 3 short items (at most 8 words each) naming what got done.
+        system: `You report how one person's day went against their plan. ${ai.PLAIN_WRITING}
+- summary: at most 25 words. State what was done and what was not.
 - carry_over: unfinished tasks worth doing tomorrow, using task_uid values from the list, each with a reason of at most 8 words. Leave out tasks that look optional.
-- pattern: at most 20 words on one useful pattern (e.g. morning blocks slipped, overplanned by 2h), or an empty string.
 Plain text, no markdown. Return only the JSON object, in exactly this shape:
-{"summary": "...", "wins": ["..."], "carry_over": [{"task_uid": "...", "reason": "..."}], "pattern": "..."}${languageInstruction(user.language)}`,
+{"summary": "...", "carry_over": [{"task_uid": "...", "reason": "..."}]}${languageInstruction(user.language)}`,
         user: [
             `Date: ${planDate}.`,
             user.ai_profile ? `About the user: ${user.ai_profile}` : '',
-            'Meetings:',
+            'Calendar events:',
             ...events
                 .filter((e) => !e.all_day && e.start_minute !== null)
                 .map(
@@ -585,9 +581,6 @@ Plain text, no markdown. Return only the JSON object, in exactly this shape:
     );
     const wrapUp = {
         summary: typeof parsed.summary === 'string' ? parsed.summary : '',
-        wins: (Array.isArray(parsed.wins) ? parsed.wins : [])
-            .filter((w) => typeof w === 'string')
-            .slice(0, 3),
         carry_over: (Array.isArray(parsed.carry_over) ? parsed.carry_over : [])
             .filter((c) => c && openUids.has(c.task_uid))
             .map((c) => ({
@@ -595,7 +588,6 @@ Plain text, no markdown. Return only the JSON object, in exactly this shape:
                 name: nameByUid.get(c.task_uid),
                 reason: typeof c.reason === 'string' ? c.reason : '',
             })),
-        pattern: typeof parsed.pattern === 'string' ? parsed.pattern : '',
         generated_at: new Date().toISOString(),
     };
 

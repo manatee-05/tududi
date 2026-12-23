@@ -4,6 +4,7 @@ import { TrashIcon } from '@heroicons/react/24/outline';
 import { useToast } from '../Shared/ToastContext';
 import ConfirmDialog from '../Shared/ConfirmDialog';
 import ColorPicker from '../Shared/ColorPicker';
+import { FORM } from '../../constants/formClasses';
 import {
     CalendarFeed,
     createCalendarFeed,
@@ -126,7 +127,7 @@ const CalendarFeedsManager: React.FC<CalendarFeedsManagerProps> = ({
                     <p className="rounded-lg border-2 border-dashed border-gray-300 bg-gray-50 px-4 py-6 text-center text-sm text-gray-600 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-400">
                         {t(
                             'profile.calendars.empty',
-                            'No calendars connected yet.'
+                            'No calendars connected.'
                         )}
                     </p>
                 )}
@@ -238,7 +239,7 @@ const CalendarFeedsManager: React.FC<CalendarFeedsManagerProps> = ({
                             'Work, Family…'
                         )}
                         maxLength={100}
-                        className="w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 dark:border-gray-600 dark:bg-gray-800 dark:text-white"
+                        className={`${FORM.input} w-full`}
                     />
                 </div>
                 <div>
@@ -256,7 +257,7 @@ const CalendarFeedsManager: React.FC<CalendarFeedsManagerProps> = ({
                         value={url}
                         onChange={(e) => setUrl(e.target.value)}
                         placeholder="https://calendar.google.com/calendar/ical/…/basic.ics"
-                        className="w-full rounded-md border border-gray-300 bg-white px-3 py-2 font-mono text-sm text-gray-900 dark:border-gray-600 dark:bg-gray-800 dark:text-white"
+                        className={`${FORM.input} w-full font-mono`}
                         aria-describedby="calendar-feed-url-help"
                     />
                     <p
@@ -265,7 +266,7 @@ const CalendarFeedsManager: React.FC<CalendarFeedsManagerProps> = ({
                     >
                         {t(
                             'profile.calendars.googleHelp',
-                            'In Google Calendar: Settings → your calendar → Integrate calendar → "Secret address in iCal format". Apple Calendar and Outlook have similar links. Anyone with this address can read the calendar, so tududi stores it encrypted.'
+                            'In Google Calendar, open Settings, choose your calendar, then Integrate calendar, and copy "Secret address in iCal format". Apple Calendar and Outlook have similar links. Anyone with this address can read the calendar, so Tasks stores it encrypted.'
                         )}
                     </p>
                 </div>

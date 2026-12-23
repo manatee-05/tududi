@@ -136,7 +136,7 @@ const PreviewRow = React.forwardRef<
                         checked ? '' : 'opacity-40'
                     } ${
                         isSection
-                            ? 'text-[12px] font-semibold uppercase tracking-[0.01em] text-gray-400 dark:text-gray-500'
+                            ? 'text-[12px] font-semibold text-gray-400 dark:text-gray-500'
                             : 'text-[13.5px] text-gray-700 dark:text-gray-300'
                     }`}
                 >
@@ -404,7 +404,7 @@ const SidebarLayoutEditor: React.FC<SidebarLayoutEditorProps> = ({
         },
         {
             id: 'insights',
-            label: t('sidebar.insights', 'Insights'),
+            label: t('sidebar.insights', 'Reports'),
             Icon: ChartBarIcon,
         },
     ];

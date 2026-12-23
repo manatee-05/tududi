@@ -264,7 +264,7 @@ const PersonColumn: React.FC<PersonColumnProps> = ({
                             <div key={b}>
                                 <div className="flex items-center gap-1.5 px-2.5 pt-1 pb-0.5">
                                     <span
-                                        className={`text-[12px] font-medium uppercase tracking-wide ${meta.tone}`}
+                                        className={`text-[12px] font-medium ${meta.tone}`}
                                     >
                                         {t(meta.key, meta.fallback)}
                                     </span>

@@ -166,7 +166,7 @@ function BarChart({ weeks }: { weeks: WeekData[] }) {
                                 rx={2}
                                 className={
                                     isRecent
-                                        ? 'fill-indigo-500 dark:fill-indigo-400'
+                                        ? 'fill-blue-500 dark:fill-blue-400'
                                         : 'fill-gray-200 dark:fill-gray-700'
                                 }
                                 opacity={barH === 0 ? 0.3 : 1}
@@ -181,7 +181,7 @@ function BarChart({ weeks }: { weeks: WeekData[] }) {
                                     fill="currentColor"
                                     className={
                                         isRecent
-                                            ? 'text-indigo-600 dark:text-indigo-300'
+                                            ? 'text-blue-600 dark:text-blue-400'
                                             : 'text-gray-400 dark:text-gray-500'
                                     }
                                 >
@@ -225,14 +225,12 @@ function AreaBalanceChart({ areas }: { areas: AreaBalance[] }) {
 
     return (
         <div className="space-y-4">
-            {sorted.map((area, idx) => {
+            {sorted.map((area) => {
                 const total = area.completed + area.open;
                 const completedPct = (area.completed / maxTotal) * 100;
                 const openPct = (area.open / maxTotal) * 100;
                 const rate =
                     total > 0 ? Math.round((area.completed / total) * 100) : 0;
-                const isTop = idx === 0 && area.completed > 0;
-                const isBottom = idx === sorted.length - 1 && sorted.length > 1;
                 return (
                     <div key={area.id}>
                         <div className="flex justify-between items-center mb-1">
@@ -240,19 +238,6 @@ function AreaBalanceChart({ areas }: { areas: AreaBalance[] }) {
                                 <span className="text-sm text-gray-700 dark:text-gray-300 truncate">
                                     {area.name}
                                 </span>
-                                {isTop && (
-                                    <span className="text-[12px] text-emerald-500 dark:text-emerald-400 font-medium whitespace-nowrap">
-                                        {t('reports.mostActive', 'most active')}
-                                    </span>
-                                )}
-                                {isBottom && rate < 20 && (
-                                    <span className="text-[12px] text-orange-400 font-medium whitespace-nowrap">
-                                        {t(
-                                            'reports.needsAttention',
-                                            'needs attention'
-                                        )}
-                                    </span>
-                                )}
                             </div>
                             <div className="flex items-center gap-3 ml-2 flex-shrink-0">
                                 <span className="text-xs text-gray-400 dark:text-gray-500 whitespace-nowrap">
@@ -263,26 +248,18 @@ function AreaBalanceChart({ areas }: { areas: AreaBalance[] }) {
                                             '{{done}} done · {{open}} open',
                                     })}
                                 </span>
-                                <span
-                                    className={`text-xs font-medium whitespace-nowrap ${
-                                        rate >= 50
-                                            ? 'text-emerald-500'
-                                            : rate >= 25
-                                              ? 'text-amber-500'
-                                              : 'text-red-400'
-                                    }`}
-                                >
+                                <span className="text-xs font-medium whitespace-nowrap text-gray-700 dark:text-gray-200">
                                     {rate}%
                                 </span>
                             </div>
                         </div>
                         <div className="flex h-2 rounded overflow-hidden bg-gray-100 dark:bg-gray-800">
                             <div
-                                className="bg-emerald-400 dark:bg-emerald-500 transition-all"
+                                className="bg-blue-600 dark:bg-blue-500 transition-all"
                                 style={{ width: `${completedPct}%` }}
                             />
                             <div
-                                className="bg-indigo-200 dark:bg-indigo-800 transition-all"
+                                className="bg-blue-200 dark:bg-blue-800 transition-all"
                                 style={{ width: `${openPct}%` }}
                             />
                         </div>
@@ -315,7 +292,7 @@ const ReportsPage: React.FC = () => {
     if (loading) {
         return (
             <div className="flex items-center justify-center py-24">
-                <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-indigo-500" />
+                <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500" />
             </div>
         );
     }
@@ -363,7 +340,7 @@ const ReportsPage: React.FC = () => {
                 <h2 className="text-2xl font-normal">
                     {t('sidebar.reports', 'Reports')}
                 </h2>
-                <span className="text-xs font-medium px-2 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-900/40 text-indigo-500 dark:text-indigo-400">
+                <span className="text-xs font-medium px-2 py-0.5 rounded-full bg-gray-50 dark:bg-gray-800/60 text-blue-500 dark:text-blue-400">
                     {t('common.beta', 'beta')}
                 </span>
             </div>
@@ -375,7 +352,7 @@ const ReportsPage: React.FC = () => {
                         onClick={() => setActiveTab(tab.id)}
                         className={`px-4 py-2 text-sm font-medium border-b-2 -mb-px transition-colors ${
                             activeTab === tab.id
-                                ? 'border-indigo-500 text-indigo-600 dark:text-indigo-400'
+                                ? 'border-blue-500 text-blue-600 dark:text-blue-400'
                                 : 'border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200'
                         }`}
                     >
@@ -391,9 +368,7 @@ const ReportsPage: React.FC = () => {
                     {/* Stat cards */}
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                         <div className="bg-white dark:bg-gray-900 rounded-lg shadow p-4 flex items-start gap-3">
-                            <ArchiveBoxIcon
-                                className={`h-8 w-8 flex-shrink-0 mt-0.5 ${weekly_review.inbox_count === 0 ? 'text-emerald-400' : 'text-amber-400'}`}
-                            />
+                            <ArchiveBoxIcon className="h-5 w-5 flex-shrink-0 mt-1 text-gray-400 dark:text-gray-500" />
                             <div>
                                 <p className="text-2xl font-semibold text-gray-900 dark:text-white">
                                     {weekly_review.inbox_count}
@@ -414,9 +389,7 @@ const ReportsPage: React.FC = () => {
                         </div>
 
                         <div className="bg-white dark:bg-gray-900 rounded-lg shadow p-4 flex items-start gap-3">
-                            <ExclamationTriangleIcon
-                                className={`h-8 w-8 flex-shrink-0 mt-0.5 ${weekly_review.stalled_projects.length === 0 ? 'text-emerald-400' : 'text-red-400'}`}
-                            />
+                            <ExclamationTriangleIcon className="h-5 w-5 flex-shrink-0 mt-1 text-gray-400 dark:text-gray-500" />
                             <div>
                                 <p className="text-2xl font-semibold text-gray-900 dark:text-white">
                                     {weekly_review.stalled_projects.length}
@@ -442,9 +415,7 @@ const ReportsPage: React.FC = () => {
                         </div>
 
                         <div className="bg-white dark:bg-gray-900 rounded-lg shadow p-4 flex items-start gap-3">
-                            <ClockIcon
-                                className={`h-8 w-8 flex-shrink-0 mt-0.5 ${weekly_review.waiting_for.length === 0 ? 'text-emerald-400' : 'text-blue-400'}`}
-                            />
+                            <ClockIcon className="h-5 w-5 flex-shrink-0 mt-1 text-gray-400 dark:text-gray-500" />
                             <div>
                                 <p className="text-2xl font-semibold text-gray-900 dark:text-white">
                                     {weekly_review.waiting_for.length}
@@ -473,7 +444,7 @@ const ReportsPage: React.FC = () => {
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                         {weekly_review.stalled_projects.length > 0 && (
                             <div className="bg-white dark:bg-gray-900 rounded-lg shadow p-4">
-                                <h4 className="text-xs font-semibold uppercase tracking-wider text-gray-400 dark:text-gray-500 mb-3">
+                                <h4 className="text-sm font-semibold text-gray-900 dark:text-white mb-3">
                                     {t(
                                         'reports.stalledProjects',
                                         'Stalled Projects'
@@ -512,7 +483,7 @@ const ReportsPage: React.FC = () => {
 
                         {weekly_review.waiting_for.length > 0 && (
                             <div className="bg-white dark:bg-gray-900 rounded-lg shadow p-4">
-                                <h4 className="text-xs font-semibold uppercase tracking-wider text-gray-400 dark:text-gray-500 mb-3">
+                                <h4 className="text-sm font-semibold text-gray-900 dark:text-white mb-3">
                                     {t('reports.waitingFor', 'Waiting For')}
                                 </h4>
                                 <ul className="space-y-2.5">
@@ -549,11 +520,11 @@ const ReportsPage: React.FC = () => {
                         {weekly_review.stalled_projects.length === 0 &&
                             weekly_review.waiting_for.length === 0 && (
                                 <div className="lg:col-span-2 bg-white dark:bg-gray-900 rounded-lg shadow p-4 flex items-center gap-2">
-                                    <CheckCircleIcon className="h-5 w-5 text-emerald-400 flex-shrink-0" />
-                                    <p className="text-sm text-emerald-500 dark:text-emerald-400">
+                                    <CheckCircleIcon className="h-5 w-5 text-gray-400 flex-shrink-0" />
+                                    <p className="text-sm text-gray-700 dark:text-gray-200">
                                         {t(
                                             'reports.allClear',
-                                            'All clear — no stalled projects or waiting-for items.'
+                                            'No stalled projects or waiting-for items.'
                                         )}
                                     </p>
                                 </div>
@@ -562,14 +533,14 @@ const ReportsPage: React.FC = () => {
 
                     {/* Project Health */}
                     <div>
-                        <h3 className="text-xs font-semibold uppercase tracking-wider text-gray-400 dark:text-gray-500 mb-3">
+                        <h3 className="text-sm font-semibold text-gray-900 dark:text-white mb-3">
                             {t('reports.projectHealth', 'Project Health')}
                         </h3>
                         <div className="bg-white dark:bg-gray-900 rounded-lg shadow p-4">
                             {action_debt.length === 0 ? (
                                 <div className="flex items-center gap-2">
-                                    <CheckCircleIcon className="h-5 w-5 text-emerald-400 flex-shrink-0" />
-                                    <p className="text-sm text-emerald-500 dark:text-emerald-400">
+                                    <CheckCircleIcon className="h-5 w-5 text-gray-400 flex-shrink-0" />
+                                    <p className="text-sm text-gray-700 dark:text-gray-200">
                                         {total_projects > 0
                                             ? `All ${total_projects} active projects have a next action.`
                                             : t(
@@ -582,7 +553,7 @@ const ReportsPage: React.FC = () => {
                                 <>
                                     <div className="flex items-center justify-between mb-3">
                                         <div className="flex items-center gap-2">
-                                            <NoSymbolIcon className="h-4 w-4 text-orange-400 flex-shrink-0" />
+                                            <NoSymbolIcon className="h-4 w-4 text-gray-400 flex-shrink-0" />
                                             <p className="text-sm text-gray-600 dark:text-gray-400">
                                                 {t('reports.noNextAction', {
                                                     debt: action_debt.length,
@@ -596,7 +567,7 @@ const ReportsPage: React.FC = () => {
                                     {/* Progress bar */}
                                     <div className="w-full h-1.5 bg-gray-100 dark:bg-gray-800 rounded overflow-hidden mb-4">
                                         <div
-                                            className="h-full bg-emerald-400 dark:bg-emerald-500 rounded"
+                                            className="h-full bg-blue-600 dark:bg-blue-500 rounded"
                                             style={{
                                                 width: `${((total_projects - action_debt.length) / total_projects) * 100}%`,
                                             }}
@@ -638,7 +609,7 @@ const ReportsPage: React.FC = () => {
                 <div className="space-y-6">
                     {/* Completion Trends */}
                     <div>
-                        <h3 className="text-xs font-semibold uppercase tracking-wider text-gray-400 dark:text-gray-500 mb-3">
+                        <h3 className="text-sm font-semibold text-gray-900 dark:text-white mb-3">
                             {t(
                                 'reports.completionTrends8',
                                 'Completion Trends, last 8 weeks'
@@ -646,7 +617,7 @@ const ReportsPage: React.FC = () => {
                         </h3>
                         <div className="bg-white dark:bg-gray-900 rounded-lg shadow p-4">
                             {totalCompleted === 0 ? (
-                                <p className="text-sm text-gray-500 dark:text-gray-400 italic">
+                                <p className="text-sm text-gray-500 dark:text-gray-400">
                                     {t(
                                         'reports.noCompletions',
                                         'No completed tasks in the past 8 weeks.'
@@ -679,7 +650,7 @@ const ReportsPage: React.FC = () => {
                                         </div>
                                         {bestWeek.count > 0 && (
                                             <div>
-                                                <p className="text-xl font-semibold text-indigo-500 dark:text-indigo-400">
+                                                <p className="text-xl font-semibold text-gray-900 dark:text-white">
                                                     {bestWeek.count}
                                                 </p>
                                                 <p className="text-xs text-gray-400 dark:text-gray-500">
@@ -700,7 +671,7 @@ const ReportsPage: React.FC = () => {
 
                     {/* Area Balance */}
                     <div>
-                        <h3 className="text-xs font-semibold uppercase tracking-wider text-gray-400 dark:text-gray-500 mb-3">
+                        <h3 className="text-sm font-semibold text-gray-900 dark:text-white mb-3">
                             {t(
                                 'reports.areaBalance30',
                                 'Area Balance, last 30 days'
@@ -708,7 +679,7 @@ const ReportsPage: React.FC = () => {
                         </h3>
                         <div className="bg-white dark:bg-gray-900 rounded-lg shadow p-4">
                             {area_balance.length === 0 ? (
-                                <p className="text-sm text-gray-500 dark:text-gray-400 italic">
+                                <p className="text-sm text-gray-500 dark:text-gray-400">
                                     {t(
                                         'reports.noAreaData',
                                         'No area data available. Assign tasks to areas to see balance.'
@@ -718,14 +689,14 @@ const ReportsPage: React.FC = () => {
                                 <>
                                     <div className="flex items-center gap-4 mb-4 text-xs text-gray-400 dark:text-gray-500">
                                         <span className="flex items-center gap-1">
-                                            <span className="inline-block w-3 h-2 rounded bg-emerald-400 dark:bg-emerald-500" />
+                                            <span className="inline-block w-3 h-2 rounded bg-blue-600 dark:bg-blue-500" />
                                             {t(
                                                 'reports.completed',
                                                 'Completed (30d)'
                                             )}
                                         </span>
                                         <span className="flex items-center gap-1">
-                                            <span className="inline-block w-3 h-2 rounded bg-indigo-200 dark:bg-indigo-800" />
+                                            <span className="inline-block w-3 h-2 rounded bg-blue-200 dark:bg-blue-800" />
                                             {t('reports.open', 'Open')}
                                         </span>
                                         <span className="flex items-center gap-1 ml-auto">

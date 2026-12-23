@@ -25,13 +25,13 @@ const PersonRow: React.FC<PersonRowProps> = ({ person }) => {
 
     const kindLabel = isMember
         ? person.account_status === 'no_sign_in'
-            ? t('people.memberNoSignIn', "Member, can't sign in yet")
+            ? t('people.memberNoSignIn', 'Member, no sign-in set up')
             : memberRoleLabel(person, t)
         : RELATIONSHIP_LABELS[person.relationship_type ?? 'other'];
 
     return (
         <div
-            className="flex items-center gap-4 -ml-1.5 py-2.5 pl-5 pr-2 border-l-4 border-gray-300 dark:border-gray-600"
+            className="flex items-center gap-4 -ml-1.5 py-2.5 pl-5 pr-2 border-l-4 border-transparent"
             style={{ borderLeftColor: person.color || undefined }}
         >
             <Link
@@ -56,7 +56,7 @@ const PersonRow: React.FC<PersonRowProps> = ({ person }) => {
                     </span>
                 )}
                 {person.archived && (
-                    <span className="text-[12px] uppercase tracking-wide text-gray-400 dark:text-gray-500">
+                    <span className="text-[12px] text-gray-400 dark:text-gray-500">
                         {t('people.archivedBadge', 'archived')}
                     </span>
                 )}

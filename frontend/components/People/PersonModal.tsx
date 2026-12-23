@@ -99,7 +99,6 @@ const PersonModal: React.FC<PersonModalProps> = ({
         <EntitySidePanel
             isOpen
             onClose={onClose}
-            eyebrow="People"
             title={person ? 'Edit Person' : 'New Person'}
             submitLabel={person ? 'Save Changes' : 'Create Person'}
             isSubmitting={saving}

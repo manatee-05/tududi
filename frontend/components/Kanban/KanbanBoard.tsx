@@ -358,7 +358,7 @@ const KanbanBoard: React.FC = () => {
 
                     {settingsOpen && (
                         <div className="absolute right-0 top-full mt-1 z-50 w-52 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 shadow-lg py-1">
-                            <p className="px-3 pt-2 pb-1 text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-gray-500">
+                            <p className="px-3 pt-2 pb-1 text-xs font-semibold text-gray-400 dark:text-gray-500">
                                 {t('tasks.kanban.columns', 'Columns')}
                             </p>
                             {ALL_COLS.map((col) => {
@@ -420,7 +420,7 @@ const KanbanBoard: React.FC = () => {
                                     className={`px-3 py-2 flex items-center justify-between flex-shrink-0 ${cfg.headerBg}`}
                                 >
                                     <span
-                                        className={`text-xs font-semibold tracking-wide uppercase ${cfg.headerColor}`}
+                                        className={`text-xs font-semibold ${cfg.headerColor}`}
                                     >
                                         {t(cfg.labelKey, cfg.labelDefault)}
                                     </span>

@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useDraggable, useDroppable } from '@dnd-kit/core';
-import { SparklesIcon, XMarkIcon } from '@heroicons/react/24/outline';
+import { XMarkIcon } from '@heroicons/react/24/outline';
 import { DailyPlanItem } from '../../utils/dailyPlanService';
 import { CalendarEvent } from '../../utils/calendarFeedsService';
 import {
@@ -118,15 +118,6 @@ const TimelineBlock: React.FC<BlockProps> = ({
                     className={`flex min-w-0 flex-1 ${compact ? 'items-center gap-2' : 'flex-col gap-0.5'}`}
                 >
                     <span className="flex min-w-0 items-center gap-1 truncate text-[13px] font-medium">
-                        {aiReason !== undefined && (
-                            <SparklesIcon
-                                className="h-3.5 w-3.5 shrink-0 text-violet-600 dark:text-violet-300"
-                                aria-label={t(
-                                    'dailyPlan.ai.suggested',
-                                    'Suggested by AI'
-                                )}
-                            />
-                        )}
                         <button
                             type="button"
                             onClick={() => openTaskPanel(item.task_uid)}
@@ -159,7 +150,7 @@ const TimelineBlock: React.FC<BlockProps> = ({
                 className="absolute bottom-0 left-0 right-0 flex h-2 cursor-ns-resize justify-center"
                 aria-hidden="true"
             >
-                <span className="mt-0.5 h-1 w-8 rounded-full bg-blue-400 opacity-0 group-hover:opacity-100" />
+                <span className="mt-0.5 h-1 w-8 rounded-full bg-blue-400 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 touch:opacity-100" />
             </div>
         </div>
     );
@@ -333,7 +324,7 @@ const DayTimeline: React.FC<DayTimelineProps> = ({
                         <div className="pointer-events-none absolute inset-x-6 top-1/3 rounded-lg bg-blue-50 px-4 py-6 dark:bg-blue-900/20 text-center text-sm text-blue-800 dark:text-blue-300">
                             {t(
                                 'dailyPlan.timelineEmpty',
-                                'Drag tasks here, or press + to drop them into the next free slot'
+                                'Drag tasks here, or press + to use the next free time'
                             )}
                         </div>
                     )}
@@ -395,8 +386,8 @@ const UnscheduledTray: React.FC<{
     const { t } = useTranslation();
     return (
         <div className="ml-14 flex flex-col gap-2 rounded-lg bg-gray-50 p-3 dark:bg-gray-800/40">
-            <p className="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">
-                {t('dailyPlan.noTimeYet', 'Today, no time yet')}
+            <p className="text-xs font-semibold text-gray-500 dark:text-gray-400">
+                {t('dailyPlan.noTimeYet', 'Today, no time set')}
             </p>
             {items.map((item) => (
                 <TrayItem

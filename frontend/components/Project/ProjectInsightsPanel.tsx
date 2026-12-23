@@ -72,7 +72,7 @@ const ProjectInsightsPanel: React.FC<ProjectInsightsPanelProps> = ({
             <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl shadow-sm p-5">
                 <div className="flex items-center justify-between">
                     <div>
-                        <p className="text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">
+                        <p className="text-xs text-gray-500 dark:text-gray-400">
                             {t('projects.progress', 'Progress')}
                         </p>
                         <h3 className="text-base font-semibold text-gray-900 dark:text-gray-100">
@@ -229,7 +229,7 @@ const ProjectInsightsPanel: React.FC<ProjectInsightsPanelProps> = ({
                 <div className="mt-4 space-y-4">
                     <div className="flex items-center justify-between gap-4">
                         <div className="min-w-0">
-                            <p className="text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">
+                            <p className="text-xs text-gray-500 dark:text-gray-400">
                                 {t('projects.weeklyPace', 'Weekly pace')}
                             </p>
                             <p className="text-2xl font-bold text-gray-900 dark:text-gray-100">
@@ -283,7 +283,7 @@ const ProjectInsightsPanel: React.FC<ProjectInsightsPanelProps> = ({
 
                     <div className="flex items-center justify-between gap-4">
                         <div className="min-w-0">
-                            <p className="text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">
+                            <p className="text-xs text-gray-500 dark:text-gray-400">
                                 {t(
                                     'projects.monthlyCompletion',
                                     '30-day completions'
@@ -298,7 +298,7 @@ const ProjectInsightsPanel: React.FC<ProjectInsightsPanelProps> = ({
                         </div>
                         <div className="w-32 h-1.5 rounded-full bg-gray-200 dark:bg-gray-800 overflow-hidden">
                             <div
-                                className="h-full bg-indigo-500 dark:bg-indigo-400 transition-all duration-300"
+                                className="h-full bg-blue-500 dark:bg-blue-400 transition-all duration-300"
                                 style={{
                                     width: `${Math.min(monthlyCompleted * 3, 100)}%`,
                                 }}
@@ -311,7 +311,7 @@ const ProjectInsightsPanel: React.FC<ProjectInsightsPanelProps> = ({
             <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl shadow-sm p-5">
                 <div className="flex items-start justify-between gap-2">
                     <div>
-                        <p className="text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">
+                        <p className="text-xs text-gray-500 dark:text-gray-400">
                             {t('projects.nextUp', 'Next best action')}
                         </p>
                         <h3 className="text-base font-semibold text-gray-900 dark:text-gray-100">

@@ -108,7 +108,7 @@ const ProjectBanner: React.FC<ProjectBannerProps> = ({
                     />
                 ) : (
                     <div
-                        className={`w-full h-[282px] ${!project.color ? 'bg-gradient-to-br from-blue-500 to-purple-600 dark:from-blue-600 dark:to-purple-700' : ''}`}
+                        className={`w-full h-[282px] ${!project.color ? 'bg-gray-200 dark:bg-gray-700' : ''}`}
                         style={
                             project.color
                                 ? { backgroundColor: project.color }
@@ -123,7 +123,7 @@ const ProjectBanner: React.FC<ProjectBannerProps> = ({
                     />
                 )}
                 {creatorName && (
-                    <div className="absolute top-2 right-2 bg-black bg-opacity-60 text-white text-xs px-2 py-1 rounded backdrop-blur-sm">
+                    <div className="absolute top-2 right-2 bg-black bg-opacity-60 text-white text-xs px-2 py-1 rounded">
                         Photo by {creatorName}
                     </div>
                 )}
@@ -230,7 +230,7 @@ const ProjectBanner: React.FC<ProjectBannerProps> = ({
                     )}
                 </div>
 
-                <div className="absolute bottom-2 right-2 flex items-center space-x-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                <div className="absolute bottom-2 right-2 flex items-center space-x-2 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 touch:opacity-100 transition-opacity duration-300">
                     {onEditBannerClick && (
                         <button
                             type="button"
@@ -239,7 +239,7 @@ const ProjectBanner: React.FC<ProjectBannerProps> = ({
                                 e.stopPropagation();
                                 onEditBannerClick();
                             }}
-                            className="p-2 bg-black bg-opacity-50 text-purple-400 hover:text-purple-300 hover:bg-opacity-70 rounded-full transition-all duration-200 backdrop-blur-sm"
+                            className="p-2 bg-black bg-opacity-50 text-purple-400 hover:text-purple-300 hover:bg-opacity-70 rounded-full transition-all duration-200"
                             title={t('project.projectImage', 'Project image')}
                         >
                             <CameraIcon className="h-5 w-5" />
@@ -254,7 +254,7 @@ const ProjectBanner: React.FC<ProjectBannerProps> = ({
                                 justOpenedRef.current = true;
                                 setDropdownOpen((v) => !v);
                             }}
-                            className="p-2 bg-black bg-opacity-50 text-white hover:bg-opacity-70 rounded-full transition-all duration-200 backdrop-blur-sm"
+                            className="p-2 bg-black bg-opacity-50 text-white hover:bg-opacity-70 rounded-full transition-all duration-200"
                             title={t('project.moreOptions', 'More options')}
                         >
                             <EllipsisVerticalIcon className="h-5 w-5" />

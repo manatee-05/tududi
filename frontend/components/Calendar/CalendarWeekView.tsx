@@ -103,7 +103,7 @@ const CalendarWeekView: React.FC<CalendarWeekViewProps> = ({
         <div className="h-full bg-white dark:bg-gray-700 rounded-xl shadow-sm overflow-hidden flex flex-col border border-gray-200 dark:border-gray-600">
             {/* Day headers */}
             <div className="grid grid-cols-8 border-b border-gray-200 dark:border-gray-600 bg-gray-50 dark:bg-gray-800 sticky top-0 z-10">
-                <div className="p-3 text-center text-xs font-semibold tracking-widest uppercase text-gray-400 dark:text-gray-500 border-r border-gray-200 dark:border-gray-600">
+                <div className="p-3 text-center text-xs font-semibold text-gray-400 dark:text-gray-500 border-r border-gray-200 dark:border-gray-600">
                     {/* time col */}
                 </div>
                 {weekDays.map((day) => (
@@ -114,7 +114,7 @@ const CalendarWeekView: React.FC<CalendarWeekViewProps> = ({
                         }`}
                     >
                         <div
-                            className={`text-xs font-semibold tracking-widest uppercase mb-1 ${
+                            className={`text-xs font-semibold mb-1 ${
                                 isToday(day)
                                     ? 'text-blue-500 dark:text-blue-400'
                                     : 'text-gray-400 dark:text-gray-500'

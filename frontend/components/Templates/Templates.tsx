@@ -19,12 +19,15 @@ import {
 } from '../../utils/templatesService';
 import { useToast } from '../Shared/ToastContext';
 import { useStore } from '../../store/useStore';
+import Button from '../Shared/Button';
+import Dialog from '../Shared/Dialog';
 import ConfirmDialog from '../Shared/ConfirmDialog';
 import NewItemButton from '../Shared/NewItemButton';
 import BlankSlate from '../Shared/BlankSlate';
 import TemplateCard from './TemplateCard';
 import TemplateCloneModal from './TemplateCloneModal';
 import TemplatePreviewModal from './TemplatePreviewModal';
+import { FORM } from '../../constants/formClasses';
 import MarketplaceTemplates from './MarketplaceTemplates';
 type Tab = 'my' | 'marketplace';
 
@@ -48,81 +51,65 @@ const TemplateEditModal: React.FC<{
     };
 
     return (
-        <div
-            className="fixed inset-0 flex items-center justify-center bg-black/50 backdrop-blur-sm z-50"
-            onClick={onClose}
+        <Dialog
+            title={
+                template?.uid
+                    ? t('templates.editTemplate', 'Edit template')
+                    : t('templates.newTemplate', 'New template')
+            }
+            onClose={onClose}
+            size="sm"
+            onSubmit={handleSubmit}
+            footer={
+                <>
+                    <Button variant="secondary" onClick={onClose}>
+                        {t('common.cancel', 'Cancel')}
+                    </Button>
+                    <Button type="submit">{t('common.save', 'Save')}</Button>
+                </>
+            }
         >
-            <div
-                className="bg-white dark:bg-gray-800 rounded-2xl shadow-2xl w-full max-w-md mx-4 overflow-hidden"
-                onClick={(e) => e.stopPropagation()}
-            >
-                <div className="px-6 pt-5 pb-4 border-b border-gray-100 dark:border-gray-700">
-                    <h3 className="text-base font-semibold text-gray-900 dark:text-white">
-                        {template?.uid
-                            ? t('templates.editTemplate', 'Edit Template')
-                            : t('templates.newTemplate', 'New Template')}
-                    </h3>
+            <div className="flex flex-col gap-4 pt-1">
+                <div>
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">
+                        {t('templates.name', 'Name')}
+                    </label>
+                    <input
+                        type="text"
+                        value={name}
+                        onChange={(e) => setName(e.target.value)}
+                        required
+                        className={`${FORM.input} w-full`}
+                    />
                 </div>
-                <form
-                    onSubmit={handleSubmit}
-                    className="flex flex-col gap-4 px-6 py-5"
-                >
-                    <div>
-                        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">
-                            {t('templates.name', 'Name')}
-                        </label>
-                        <input
-                            type="text"
-                            value={name}
-                            onChange={(e) => setName(e.target.value)}
-                            required
-                            className="w-full border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-2 text-sm bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
-                        />
-                    </div>
-                    <div>
-                        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">
-                            {t('templates.description', 'Description')}
-                        </label>
-                        <textarea
-                            value={description}
-                            onChange={(e) => setDescription(e.target.value)}
-                            rows={3}
-                            className="w-full border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-2 text-sm bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
-                        />
-                    </div>
-                    <div>
-                        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">
-                            {t('templates.category', 'Category')}
-                        </label>
-                        <input
-                            type="text"
-                            value={category}
-                            onChange={(e) => setCategory(e.target.value)}
-                            placeholder={t(
-                                'templates.categoryPlaceholder',
-                                'e.g. Sales, HR, Engineering'
-                            )}
-                            className="w-full border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-2 text-sm bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
-                        />
-                    </div>
-                    <div className="flex justify-end gap-3 pt-1 border-t border-gray-100 dark:border-gray-700 mt-1">
-                        <button
-                            type="button"
-                            onClick={onClose}
-                            className="px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 rounded-lg transition-colors"
-                        >
-                            {t('common.cancel', 'Cancel')}
-                        </button>
-                        <button
-                            type="submit"
-                            className="px-4 py-2 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-lg transition-colors"
-                        >
-                            {t('common.save', 'Save')}
-                        </button>
-                    </div>
-                </form>
+                <div>
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">
+                        {t('templates.description', 'Description')}
+                    </label>
+                    <textarea
+                        value={description}
+                        onChange={(e) => setDescription(e.target.value)}
+                        rows={3}
+                        className={`${FORM.textarea} w-full`}
+                    />
+                </div>
+                <div>
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">
+                        {t('templates.category', 'Category')}
+                    </label>
+                    <input
+                        type="text"
+                        value={category}
+                        onChange={(e) => setCategory(e.target.value)}
+                        placeholder={t(
+                            'templates.categoryPlaceholder',
+                            'e.g. Sales, HR, Engineering'
+                        )}
+                        className={`${FORM.input} w-full`}
+                    />
+                </div>
             </div>
-        </div>
+        </Dialog>
     );
 };
 
@@ -315,11 +302,11 @@ const Templates: React.FC = () => {
                                 <BlankSlate
                                     title={t(
                                         'templates.noTemplatesYet',
-                                        'No templates yet.'
+                                        'No templates.'
                                     )}
                                     hint={t(
                                         'templates.blankSlateHint',
-                                        'A template is a project you can start again and again, with its tasks ready to go, like a trip checklist or onboarding a new client. Create one here, save a project you repeat, or pick one from the marketplace.'
+                                        'A template is a project you can start again, with its tasks included, like a trip checklist. Create one here, save a project you repeat, or pick one from the marketplace.'
                                     )}
                                     actions={[
                                         {

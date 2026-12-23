@@ -207,7 +207,7 @@ const PeopleList: React.FC = () => {
                         <p className="text-gray-500 dark:text-gray-400 text-sm">
                             {t(
                                 'people.empty',
-                                'No people yet. Add family, colleagues, or friends.'
+                                'No people. Add family, colleagues or friends.'
                             )}
                         </p>
                         <button
@@ -221,7 +221,7 @@ const PeopleList: React.FC = () => {
                     <div className="space-y-8">
                         {sortedGroupKeys.map((letter) => (
                             <div key={letter}>
-                                <h3 className="text-xs font-medium text-gray-400 dark:text-gray-500 uppercase tracking-widest mb-3">
+                                <h3 className="text-xs font-medium text-gray-400 dark:text-gray-500 mb-3">
                                     {letter}
                                 </h3>
                                 <div

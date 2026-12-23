@@ -187,7 +187,7 @@ const RoadmapChart: React.FC<RoadmapChartProps> = ({ areaUid }) => {
         if (row.kind === 'task') return describeTask(row.task);
         const dated = row.kind === 'area' ? row.area : row.project;
         const range = formatRange(dated.start, dated.end);
-        if (!range) return t('roadmap.noDates', 'No dates yet');
+        if (!range) return t('roadmap.noDates', 'No dates');
         if (row.kind === 'project' && !row.project.dated_from_tasks) {
             return t('roadmap.projectDates', '{{range}} (project dates)', {
                 range,
@@ -444,14 +444,14 @@ const RoadmapChart: React.FC<RoadmapChartProps> = ({ areaUid }) => {
                 <p className="rounded-xl bg-white p-6 text-sm text-gray-500 shadow-sm dark:bg-gray-900 dark:text-gray-400">
                     {t(
                         'roadmap.empty',
-                        'Nothing to show yet. Bars come from the start and due dates of tasks in your projects.'
+                        'Nothing to show. Bars come from the start and due dates of tasks in your projects.'
                     )}
                 </p>
             ) : (
                 <div className="flex overflow-hidden rounded-xl bg-white shadow-sm dark:bg-gray-900">
                     <div className="w-44 flex-shrink-0 shadow-[1px_0_0_rgba(0,0,0,0.06)] sm:w-80 dark:shadow-[1px_0_0_rgba(255,255,255,0.06)]">
                         <div
-                            className="flex items-end px-3 pb-2 text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400"
+                            className="flex items-end px-3 pb-2 text-xs font-semibold text-gray-500 dark:text-gray-400"
                             style={{ height: HEADER_HEIGHT }}
                         >
                             {t('roadmap.items', 'Area / Project / Task')}
@@ -622,7 +622,7 @@ const RoadmapChart: React.FC<RoadmapChartProps> = ({ areaUid }) => {
                 </span>
                 <span className="flex items-center gap-1.5">
                     <span className="h-2.5 w-6 rounded bg-blue-300 dark:bg-blue-700" />
-                    {t('projectTimeline.legendRange', 'Start → Due')}
+                    {t('projectTimeline.legendRange', 'Start to due')}
                 </span>
                 <span className="flex items-center gap-1.5">
                     <span className="h-2.5 w-2.5 rotate-45 rounded-sm bg-blue-300 dark:bg-blue-700" />

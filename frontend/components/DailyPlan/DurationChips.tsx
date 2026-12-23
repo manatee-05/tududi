@@ -44,7 +44,7 @@ const DurationChips: React.FC<DurationChipsProps> = ({
                         aria-checked={selected}
                         title={
                             isSuggestion
-                                ? t('dailyPlan.ai.estimateGuess', 'AI guess')
+                                ? t('dailyPlan.ai.estimateGuess', 'Estimate')
                                 : undefined
                         }
                         onClick={() => onChange(minutes)}
@@ -57,7 +57,7 @@ const DurationChips: React.FC<DurationChipsProps> = ({
                         {formatDuration(minutes)}
                         {isSuggestion && (
                             <span
-                                className="absolute -right-0.5 -top-0.5 h-1.5 w-1.5 rounded-full bg-violet-500"
+                                className="absolute -right-0.5 -top-0.5 h-1.5 w-1.5 rounded-full bg-blue-500"
                                 aria-hidden="true"
                             />
                         )}

@@ -239,7 +239,7 @@ const HabitDetails: React.FC = () => {
             value: `${Math.round(habit.habit_strength || 0)}%`,
             sub: t(
                 'habits.strengthExplain',
-                'Missing a day dents it, it does not reset'
+                'A missed day lowers it but does not reset it'
             ),
             icon: <BoltIcon className="h-5 w-5 text-blue-500" />,
         },

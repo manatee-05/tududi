@@ -157,7 +157,7 @@ const HabitCard: React.FC<HabitCardProps> = ({ habit, onCheckIn, onOpen }) => {
                     </h3>
                     <p className="flex items-center gap-1.5 text-xs mt-1.5 text-gray-400 dark:text-gray-500">
                         {quit && (
-                            <span className="px-1.5 py-px rounded bg-red-50 dark:bg-red-950/50 text-red-500 dark:text-red-400 text-[12px] font-medium uppercase tracking-wide">
+                            <span className="px-1.5 py-px rounded bg-red-50 dark:bg-red-950/50 text-red-500 dark:text-red-400 text-[12px] font-medium ">
                                 {t('habits.quit', 'Quit')}
                             </span>
                         )}

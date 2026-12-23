@@ -11,7 +11,7 @@ import { getCsrfToken } from '../../utils/csrfService';
 import {
     MagnifyingGlassIcon,
     CheckIcon,
-    SparklesIcon,
+    ChatBubbleBottomCenterTextIcon,
 } from '@heroicons/react/24/outline';
 import { useToast } from '../Shared/ToastContext';
 import ProjectAIInsights, {
@@ -433,9 +433,7 @@ const ProjectDetails: React.FC = () => {
         );
         projectsStore.setProjects(updatedProjects);
 
-        showSuccessToast(
-            t('success.bannerUpdated', 'Banner updated successfully!')
-        );
+        showSuccessToast(t('success.bannerUpdated', 'Banner updated'));
     };
 
     const handleTaskStatusFilterChange = (status: TaskStatusFilter) => {
@@ -466,7 +464,7 @@ const ProjectDetails: React.FC = () => {
             await leaveShare('project', project.uid);
         } catch {
             showErrorToast(
-                t('shares.leave.failed', 'Could not leave. Please try again.')
+                t('shares.leave.failed', 'Could not leave. Try again.')
             );
             return;
         }
@@ -818,25 +816,25 @@ const ProjectDetails: React.FC = () => {
                                         onClick={() =>
                                             aiInsightsRef.current?.activate()
                                         }
-                                        className={`flex items-center transition-all duration-300 focus:outline-none focus:ring-0 focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-inset rounded-lg p-1.5 sm:p-2 ${
+                                        className={`flex items-center transition-all duration-300 focus:outline-none focus:ring-0 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-inset rounded-lg p-1.5 sm:p-2 ${
                                             aiInsightsActive
-                                                ? 'bg-indigo-100 dark:bg-indigo-900/40'
-                                                : 'bg-gray-100 dark:bg-gray-800 hover:bg-indigo-50 dark:hover:bg-indigo-900/30'
+                                                ? 'bg-gray-50 dark:bg-gray-800/60'
+                                                : 'bg-gray-100 dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-blue-900/30'
                                         }`}
                                         aria-pressed={aiInsightsActive}
                                         aria-label={t(
                                             'aiAssistant.projectInsightsTitle',
-                                            'AI Insights'
+                                            'Suggestions'
                                         )}
                                         title={t(
                                             'aiAssistant.projectInsightsTitle',
-                                            'AI Insights'
+                                            'Suggestions'
                                         )}
                                     >
-                                        <SparklesIcon
+                                        <ChatBubbleBottomCenterTextIcon
                                             className={`h-4 w-4 sm:h-5 sm:w-5 ${
                                                 aiInsightsActive
-                                                    ? 'text-indigo-600 dark:text-indigo-300'
+                                                    ? 'text-blue-600 dark:text-blue-400'
                                                     : 'text-gray-600 dark:text-gray-200'
                                             }`}
                                         />

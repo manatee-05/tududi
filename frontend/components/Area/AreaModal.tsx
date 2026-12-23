@@ -163,9 +163,7 @@ const AreaModal: React.FC<AreaModalProps> = ({
         if (formData.uid && onDelete) {
             try {
                 await onDelete(formData.uid);
-                showSuccessToast(
-                    t('success.areaDeleted', 'Area deleted successfully!')
-                );
+                showSuccessToast(t('success.areaDeleted', 'Area deleted'));
                 onClose();
             } catch (err) {
                 setError((err as Error).message);
@@ -199,10 +197,9 @@ const AreaModal: React.FC<AreaModalProps> = ({
         <EntitySidePanel
             isOpen={isOpen}
             onClose={onClose}
-            eyebrow={area?.id ? t('areas.title', 'Areas') : undefined}
             title={
                 area?.id
-                    ? formData.name || t('forms.areaNamePlaceholder')
+                    ? formData.name || t('forms.name', 'Name')
                     : t('modals.createArea')
             }
             submitLabel={
@@ -225,7 +222,6 @@ const AreaModal: React.FC<AreaModalProps> = ({
                     onChange={handleChange}
                     required
                     className={sidePanelInputClass}
-                    placeholder={t('forms.areaNamePlaceholder')}
                     data-testid="area-name-input"
                 />
             </SidePanelField>
@@ -240,7 +236,6 @@ const AreaModal: React.FC<AreaModalProps> = ({
                     value={formData.description}
                     onChange={handleChange}
                     className={`${sidePanelInputClass} resize-none`}
-                    placeholder={t('forms.areaDescriptionPlaceholder')}
                     rows={3}
                 />
             </SidePanelField>

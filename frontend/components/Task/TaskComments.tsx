@@ -333,7 +333,7 @@ const CommentRow: React.FC<CommentRowProps> = ({
                             <button
                                 type="button"
                                 onClick={onDelete}
-                                className="text-xs font-medium text-gray-400 dark:text-gray-500 opacity-0 group-hover:opacity-100 transition-opacity hover:text-red-500"
+                                className="text-xs font-medium text-gray-400 dark:text-gray-500 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 touch:opacity-100 transition-opacity hover:text-red-500"
                                 aria-label={t(
                                     'comments.delete',
                                     'Delete comment'

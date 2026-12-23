@@ -689,7 +689,7 @@ const InboxItemDetail: React.FC<InboxItemDetailProps> = ({
                             e.stopPropagation();
                             handleDelete();
                         }}
-                        className="flex-shrink-0 mt-0.5 flex items-center justify-center w-5 h-5 rounded text-gray-300 dark:text-gray-600 hover:text-red-400 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 opacity-0 group-hover:opacity-100 transition-all"
+                        className="flex-shrink-0 mt-0.5 flex items-center justify-center w-5 h-5 rounded text-gray-300 dark:text-gray-600 hover:text-red-400 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 touch:opacity-100 transition-all"
                         aria-label={t('common.delete', 'Delete')}
                     >
                         <XMarkIcon className="h-3.5 w-3.5" />

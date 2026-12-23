@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { MoonIcon, SparklesIcon } from '@heroicons/react/24/outline';
 import {
     AiWrapUp,
     carryOverTasks,
@@ -46,7 +45,7 @@ const WrapUpCard: React.FC<WrapUpCardProps> = ({
                     ? err.message
                     : t(
                           'dailyPlan.ai.wrapUpError',
-                          'Could not wrap up the day.'
+                          'Could not write the summary.'
                       )
             );
         } finally {
@@ -78,18 +77,17 @@ const WrapUpCard: React.FC<WrapUpCardProps> = ({
     if (!wrapUp) {
         return (
             <section
-                className="flex flex-wrap items-center gap-3 rounded-2xl bg-violet-50 px-5 py-4 dark:bg-violet-900/20"
+                className="flex flex-wrap items-center gap-3 rounded-xl bg-white px-5 py-4 dark:bg-gray-900"
                 data-testid="wrap-up-card"
             >
-                <MoonIcon className="h-6 w-6 text-violet-700 dark:text-violet-300" />
                 <div className="flex min-w-0 flex-1 flex-col">
                     <span className="text-base text-gray-900 dark:text-gray-100">
-                        {t('dailyPlan.ai.wrapUpTitle', 'How did today go?')}
+                        {t('dailyPlan.ai.wrapUpTitle', 'Review today')}
                     </span>
                     <span className="text-sm text-gray-600 dark:text-gray-400">
                         {t(
                             'dailyPlan.ai.wrapUpHint',
-                            'Get a short recap and pick what to carry over to tomorrow.'
+                            'Write a short summary and choose what to move to tomorrow.'
                         )}
                     </span>
                 </div>
@@ -97,15 +95,12 @@ const WrapUpCard: React.FC<WrapUpCardProps> = ({
                     type="button"
                     onClick={generate}
                     disabled={loading}
-                    className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-violet-600 px-4 text-sm font-medium text-white hover:bg-violet-700 disabled:opacity-60"
+                    className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-blue-600 px-4 text-sm font-medium text-white hover:bg-blue-700 disabled:opacity-60"
                     data-testid="wrap-up-generate"
                 >
-                    <SparklesIcon
-                        className={`h-4 w-4 ${loading ? 'animate-pulse' : ''}`}
-                    />
                     {loading
-                        ? t('dailyPlan.ai.wrappingUp', 'Thinking…')
-                        : t('dailyPlan.ai.wrapUp', 'Wrap up my day')}
+                        ? t('dailyPlan.ai.wrappingUp', 'Writing…')
+                        : t('dailyPlan.ai.wrapUp', 'Write summary')}
                 </button>
             </section>
         );
@@ -113,32 +108,19 @@ const WrapUpCard: React.FC<WrapUpCardProps> = ({
 
     return (
         <section
-            className="flex flex-col gap-3 rounded-2xl bg-violet-50 px-5 py-4 dark:bg-violet-900/20"
+            className="flex flex-col gap-3 rounded-xl bg-white px-5 py-4 dark:bg-gray-900"
             data-testid="wrap-up-card"
         >
-            <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-violet-800 dark:text-violet-300">
-                <MoonIcon className="h-4 w-4" />
-                {t('dailyPlan.ai.wrapUpHeading', 'Day wrap-up')}
+            <p className="flex items-center gap-1.5 text-sm font-semibold text-gray-800 dark:text-gray-200">
+                {t('dailyPlan.ai.wrapUpHeading', 'Summary of today')}
             </p>
             <p className="text-[15px] text-gray-900 dark:text-gray-100">
                 {wrapUp.summary}
             </p>
-            {wrapUp.wins.length > 0 && (
-                <ul className="flex flex-col gap-1 text-sm text-gray-700 dark:text-gray-300">
-                    {wrapUp.wins.map((win) => (
-                        <li key={win}>✓ {win}</li>
-                    ))}
-                </ul>
-            )}
-            {wrapUp.pattern && (
-                <p className="text-sm italic text-gray-600 dark:text-gray-400">
-                    {wrapUp.pattern}
-                </p>
-            )}
             {wrapUp.carry_over.length > 0 && (
                 <div className="flex flex-col gap-2 pt-2">
                     <p className="text-sm font-medium text-gray-800 dark:text-gray-200">
-                        {t('dailyPlan.ai.carryTitle', 'Carry over to tomorrow')}
+                        {t('dailyPlan.ai.carryTitle', 'Move to tomorrow')}
                     </p>
                     {wrapUp.carry_over.map((item) => (
                         <label
@@ -177,7 +159,7 @@ const WrapUpCard: React.FC<WrapUpCardProps> = ({
                             type="button"
                             onClick={carryOver}
                             disabled={carrying || selected.size === 0}
-                            className="inline-flex min-h-[36px] items-center rounded-lg bg-violet-600 px-3 text-sm font-medium text-white hover:bg-violet-700 disabled:opacity-60"
+                            className="inline-flex min-h-[36px] items-center rounded-lg bg-blue-600 px-3 text-sm font-medium text-white hover:bg-blue-700 disabled:opacity-60"
                             data-testid="wrap-up-carry"
                         >
                             {t('dailyPlan.ai.addToTomorrow', 'Add to tomorrow')}
@@ -188,7 +170,7 @@ const WrapUpCard: React.FC<WrapUpCardProps> = ({
                             disabled={loading}
                             className="text-xs text-gray-600 underline-offset-2 hover:underline disabled:opacity-60 dark:text-gray-400"
                         >
-                            {t('dailyPlan.ai.regenerate', 'Regenerate')}
+                            {t('dailyPlan.ai.regenerate', 'Write again')}
                         </button>
                     </div>
                 </div>

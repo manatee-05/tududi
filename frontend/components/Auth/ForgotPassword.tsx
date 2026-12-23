@@ -28,7 +28,7 @@ const ForgotPassword: React.FC = () => {
             setError(
                 t(
                     'auth.captcha_required',
-                    'Please complete the verification and try again.'
+                    'Complete the verification, then try again.'
                 )
             );
             return;
@@ -55,14 +55,12 @@ const ForgotPassword: React.FC = () => {
                     data.error ||
                         t(
                             'auth.error_occurred',
-                            'An error occurred. Please try again.'
+                            'An error occurred. Try again.'
                         )
                 );
             }
         } catch (err) {
-            setError(
-                t('auth.error_occurred', 'An error occurred. Please try again.')
-            );
+            setError(t('auth.error_occurred', 'An error occurred. Try again.'));
             console.error('Error requesting password reset:', err);
         } finally {
             setSubmitting(false);

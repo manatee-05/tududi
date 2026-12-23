@@ -199,7 +199,7 @@ const ProjectHistory: React.FC = () => {
                     <BlankSlate
                         title={t(
                             'projects.historyEmptyTitle',
-                            'Nothing finished yet'
+                            'Nothing finished'
                         )}
                         hint={t(
                             'projects.historyEmptyHint',
@@ -223,7 +223,7 @@ const ProjectHistory: React.FC = () => {
                                 <div className="space-y-6">
                                     {year.months.map((month) => (
                                         <div key={month.key}>
-                                            <h4 className="mb-2 text-xs font-medium uppercase tracking-wide text-gray-500 dark:text-gray-400">
+                                            <h4 className="mb-2 text-xs font-medium text-gray-500 dark:text-gray-400">
                                                 {month.label}
                                             </h4>
                                             <ul className="overflow-hidden rounded-xl bg-white dark:bg-gray-900">

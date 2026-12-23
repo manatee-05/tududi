@@ -57,7 +57,7 @@ const TaskStartDateCard: React.FC<TaskStartDateCardProps> = ({
                             onTimeChange={onChangeTime}
                             placeholder={t(
                                 'forms.task.startDatePlaceholder',
-                                'Select start date'
+                                'None'
                             )}
                         />
                         <div className="flex justify-end space-x-2">

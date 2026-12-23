@@ -149,7 +149,7 @@ const SidebarBookmarks: React.FC<SidebarBookmarksProps> = ({
                     );
                 }}
             >
-                <span className="flex items-center gap-[6px] text-[12px] max-sm:text-[13px] tracking-[0.01em] font-semibold uppercase text-gray-400 dark:text-gray-500 hover:text-gray-900 dark:hover:text-white">
+                <span className="flex items-center gap-[6px] text-[12px] max-sm:text-[13px] font-semibold text-gray-400 dark:text-gray-500 hover:text-gray-900 dark:hover:text-white">
                     <PushPinIcon className="h-[14px] w-[14px]" />
                     {t('sidebar.bookmarks', 'Favorites')}
                 </span>
@@ -200,7 +200,7 @@ const SidebarBookmarks: React.FC<SidebarBookmarksProps> = ({
                             </span>
                             <button
                                 onClick={(e) => unpinProject(project, e)}
-                                className="opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0 text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 focus:outline-none"
+                                className="opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 touch:opacity-100 transition-opacity flex-shrink-0 text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 focus:outline-none"
                                 aria-label={`Unpin ${project.name}`}
                                 title={`Unpin ${project.name}`}
                             >
@@ -226,7 +226,7 @@ const SidebarBookmarks: React.FC<SidebarBookmarksProps> = ({
                             </span>
                             <button
                                 onClick={(e) => unpinNote(note, e)}
-                                className="opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0 text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 focus:outline-none"
+                                className="opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 touch:opacity-100 transition-opacity flex-shrink-0 text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 focus:outline-none"
                                 aria-label={`Unpin ${note.title}`}
                                 title={`Unpin ${note.title}`}
                             >
@@ -250,7 +250,7 @@ const SidebarBookmarks: React.FC<SidebarBookmarksProps> = ({
                             <span className="truncate min-w-0">{tag.name}</span>
                             <button
                                 onClick={(e) => unpinTag(tag, e)}
-                                className="opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0 text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 focus:outline-none"
+                                className="opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 touch:opacity-100 transition-opacity flex-shrink-0 text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 focus:outline-none"
                                 aria-label={`Unpin ${tag.name}`}
                                 title={`Unpin ${tag.name}`}
                             >

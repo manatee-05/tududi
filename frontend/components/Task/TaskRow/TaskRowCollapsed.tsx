@@ -349,7 +349,7 @@ const TaskRowCollapsed: React.FC<TaskRowCollapsedProps> = ({
                     {!editable && task.uid && !task.is_virtual_occurrence && (
                         <CopyTaskLinkButton
                             path={`/${task.habit_mode ? 'habit' : 'task'}/${encodeURIComponent(task.uid)}`}
-                            className="hidden [@media(hover:hover)]:block opacity-0 group-hover:opacity-100 focus-visible:opacity-100"
+                            className="hidden [@media(hover:hover)]:block opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 touch:opacity-100 focus-visible:opacity-100"
                             iconClassName="h-3.5 w-3.5"
                         />
                     )}

@@ -96,15 +96,12 @@ const NotPlannedDrawer: React.FC<NotPlannedDrawerProps> = ({
                 <div className="flex flex-col gap-4">
                     {groups.length === 0 && (
                         <p className="text-sm text-gray-600 dark:text-gray-400">
-                            {t(
-                                'dailyPlan.nothingElse',
-                                'Nothing else is waiting.'
-                            )}
+                            {t('dailyPlan.nothingElse', 'No other tasks.')}
                         </p>
                     )}
                     {groups.map((group) => (
                         <div key={group.key} className="flex flex-col gap-2">
-                            <p className="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">
+                            <p className="text-xs font-semibold text-gray-500 dark:text-gray-400">
                                 {group.label}
                             </p>
                             <div className={TASK_SHEET_CLASS}>

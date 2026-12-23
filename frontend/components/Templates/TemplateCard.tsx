@@ -88,7 +88,7 @@ const TemplateCard: React.FC<TemplateCardProps> = ({
                             justOpenedRef.current = true;
                             setDropdownOpen((v) => !v);
                         }}
-                        className="opacity-0 group-hover:opacity-100 transition-opacity duration-200 p-1 rounded-md text-gray-400 hover:text-gray-600 dark:text-gray-500 dark:hover:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 focus:outline-none"
+                        className="opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 touch:opacity-100 transition-opacity duration-200 p-1 rounded-md text-gray-400 hover:text-gray-600 dark:text-gray-500 dark:hover:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 focus:outline-none"
                         aria-label={t('templates.toggleMenu', 'Toggle menu')}
                     >
                         <EllipsisVerticalIcon className="h-4 w-4" />

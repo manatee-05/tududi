@@ -12,6 +12,7 @@ import {
     drawSelection,
     placeholder as cmPlaceholder,
 } from '@codemirror/view';
+import { PaperClipIcon } from '@heroicons/react/24/outline';
 import { EditorState, Compartment } from '@codemirror/state';
 import { markdown, markdownLanguage } from '@codemirror/lang-markdown';
 import { history, defaultKeymap, historyKeymap } from '@codemirror/commands';
@@ -656,7 +657,7 @@ const MarkdownEditor: React.FC<MarkdownEditorProps> = ({
                       'Upload and place it here'
                   ),
                   keywords: ['image', 'file', 'upload', 'attach', 'photo'],
-                  icon: '📎',
+                  icon: <PaperClipIcon className="h-4 w-4" />,
                   insert: (view, from, to) => {
                       view.dispatch({ changes: { from, to, insert: '' } });
                       pickPositionRef.current = from;

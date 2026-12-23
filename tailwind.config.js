@@ -1,3 +1,6 @@
+const defaultTheme = require('tailwindcss/defaultTheme');
+const plugin = require('tailwindcss/plugin');
+
 // Theme colors are defined as RGB channels in frontend/styles/tailwind.css.
 const themeColor = (name) => `rgb(var(--${name}) / <alpha-value>)`;
 const scale = (name, steps) =>
@@ -12,6 +15,10 @@ module.exports = {
   ],
   theme: {
     extend: {
+      fontFamily: {
+        sans: ['Inter Variable', ...defaultTheme.fontFamily.sans],
+        heading: ['Outfit Variable', 'Inter Variable', ...defaultTheme.fontFamily.sans],
+      },
       colors: {
         gray: scale('gray', [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950]),
         blue: scale('blue', [400, 500, 600, 700]),
@@ -50,11 +57,14 @@ module.exports = {
       },
       animation: {
         'scale-in': 'scale-in 0.3s ease-out',
-        'fade-in': 'fade-in 0.3s ease-out',
+        'fade-in': 'fade-in 0.15s ease-out',
         'inbox-row-in': 'inbox-row-in 0.22s ease-out',
         'inbox-detach': 'inbox-detach 0.28s cubic-bezier(0.2, 0.8, 0.2, 1)',
       },
     },
   },
-  plugins: [],
+  plugins: [
+    // Controls that only show on hover stay visible on touch screens.
+    plugin(({ addVariant }) => addVariant("touch", "@media (hover: none)")),
+  ],
 }

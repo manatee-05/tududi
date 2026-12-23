@@ -67,7 +67,7 @@ const SidebarAreas: React.FC<SidebarAreasProps> = ({
                 }}
             >
                 <span
-                    className={`flex items-center text-[12px] max-sm:text-[13px] tracking-[0.01em] font-semibold uppercase hover:text-gray-900 dark:hover:text-white ${
+                    className={`flex items-center text-[12px] max-sm:text-[13px] font-semibold hover:text-gray-900 dark:hover:text-white ${
                         isAreasPageActive
                             ? 'text-gray-900 dark:text-white'
                             : 'text-gray-400 dark:text-gray-500'
@@ -91,7 +91,7 @@ const SidebarAreas: React.FC<SidebarAreasProps> = ({
                                 e.stopPropagation();
                                 openAreaModal(null);
                             }}
-                            className="opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity text-gray-400 dark:text-gray-500 hover:text-black dark:hover:text-white focus:outline-none"
+                            className="opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 touch:opacity-100 group-focus-within:opacity-100 transition-opacity text-gray-400 dark:text-gray-500 hover:text-black dark:hover:text-white focus:outline-none"
                             aria-label={t('areas.addArea', 'Add Area')}
                             title={t('areas.addArea', 'Add Area')}
                         >

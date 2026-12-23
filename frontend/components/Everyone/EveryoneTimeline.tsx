@@ -361,7 +361,7 @@ const EveryoneTimeline: React.FC<{ header: React.ReactNode }> = ({
                 >
                     <div className="sticky top-0 z-20 flex rounded-t-xl bg-white dark:bg-gray-900">
                         <div
-                            className="sticky left-0 z-10 flex items-end bg-white px-4 pb-2 text-xs font-semibold uppercase tracking-wide text-gray-500 dark:bg-gray-900 dark:text-gray-400"
+                            className="sticky left-0 z-10 flex items-end bg-white px-4 pb-2 text-xs font-semibold text-gray-500 dark:bg-gray-900 dark:text-gray-400"
                             style={{ width: LEFT_WIDTH, height: HEADER_HEIGHT }}
                         >
                             {t('everyone.people', 'People')}

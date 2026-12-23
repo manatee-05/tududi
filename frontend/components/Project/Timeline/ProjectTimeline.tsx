@@ -384,7 +384,7 @@ const ProjectTimeline: React.FC<ProjectTimelineProps> = ({
             <div className="flex overflow-hidden rounded-xl bg-white shadow-sm dark:bg-gray-900">
                 <div className="w-40 flex-shrink-0 sm:w-64 shadow-[1px_0_0_rgba(0,0,0,0.06)] dark:shadow-[1px_0_0_rgba(255,255,255,0.06)]">
                     <div
-                        className="flex items-end px-3 pb-2 text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400"
+                        className="flex items-end px-3 pb-2 text-xs font-semibold text-gray-500 dark:text-gray-400"
                         style={{ height: HEADER_HEIGHT }}
                     >
                         {t('tasks.title', 'Tasks')}
@@ -446,10 +446,7 @@ const ProjectTimeline: React.FC<ProjectTimelineProps> = ({
                             className="px-3 text-sm italic text-gray-500 dark:text-gray-400"
                             style={{ height: ROW_HEIGHT }}
                         >
-                            {t(
-                                'projectTimeline.empty',
-                                'No tasks with dates yet'
-                            )}
+                            {t('projectTimeline.empty', 'No tasks with dates')}
                         </div>
                     )}
                 </div>
@@ -798,7 +795,7 @@ const ProjectTimeline: React.FC<ProjectTimelineProps> = ({
                 {undated.length > 0 && (
                     <section className="min-w-0 flex-1 rounded-xl bg-white p-4 shadow-sm dark:bg-gray-900">
                         <h3 className="mb-2 text-sm font-semibold text-gray-900 dark:text-gray-100">
-                            {t('projectTimeline.noDates', 'No dates yet')} ·{' '}
+                            {t('projectTimeline.noDates', 'No dates')} ·{' '}
                             {undated.length}{' '}
                             <span className="font-normal text-gray-500 dark:text-gray-400">
                                 {t(
@@ -832,7 +829,7 @@ const ProjectTimeline: React.FC<ProjectTimelineProps> = ({
                 <div className="flex flex-wrap gap-4 px-1 py-3 text-xs text-gray-500 dark:text-gray-400">
                     <span className="flex items-center gap-1.5">
                         <span className="h-2.5 w-6 rounded bg-blue-300 dark:bg-blue-700" />
-                        {t('projectTimeline.legendRange', 'Start → Due')}
+                        {t('projectTimeline.legendRange', 'Start to due')}
                     </span>
                     <span className="flex items-center gap-1.5">
                         <span className="h-2.5 w-2.5 rotate-45 rounded-sm bg-blue-300 dark:bg-blue-700" />

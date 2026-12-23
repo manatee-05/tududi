@@ -1,5 +1,8 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { FORM, buttonClass } from '../../constants/formClasses';
+import Button from '../Shared/Button';
+import Dialog from '../Shared/Dialog';
 import {
     createSignInLink,
     revokeSignInLink,
@@ -82,114 +85,101 @@ const SignInLinkModal: React.FC<SignInLinkModalProps> = ({
         );
 
     return (
-        <div
-            className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50"
-            onClick={onClose}
-            data-testid="sign-in-link-modal"
-        >
-            <div
-                className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-xl w-full max-w-md"
-                onClick={(e) => e.stopPropagation()}
-            >
-                <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
-                    {t('signInLink.title', 'Sign-in link for {{name}}', {
-                        name: memberName,
-                    })}
-                </h3>
-                <p className="text-sm text-gray-600 dark:text-gray-300 mb-4">
-                    {t(
-                        'signInLink.intro',
-                        '{{name}} has no email, so this link is how they sign in. Send it to them yourself. It works once, for 24 hours, and keeps them signed in for 30 days.',
-                        { name: memberName }
-                    )}
-                </p>
-
-                {link && (
-                    <div className="space-y-2 mb-4">
-                        <input
-                            type="text"
-                            readOnly
-                            value={shownUrl}
-                            onFocus={(e) => e.currentTarget.select()}
-                            className="w-full rounded border px-3 py-2 text-sm bg-gray-50 dark:bg-gray-700 border-gray-300 dark:border-gray-600 text-gray-900 dark:text-gray-100"
-                            data-testid="sign-in-link-url"
-                        />
-                        <p
-                            className="text-xs text-gray-500 dark:text-gray-400"
-                            data-testid="sign-in-link-expiry"
-                        >
-                            {t(
-                                'signInLink.expires',
-                                'Valid until {{date}}. Shown only now: create a new link if you lose it.',
-                                {
-                                    date: new Date(
-                                        link.expires_at
-                                    ).toLocaleString(),
-                                }
-                            )}
-                        </p>
-                        <button
-                            type="button"
-                            onClick={handleCopy}
-                            disabled={busy}
-                            data-testid="sign-in-link-copy"
-                            className="px-3 py-1.5 bg-blue-600 text-white rounded-md hover:bg-blue-700 text-sm disabled:opacity-60"
-                        >
-                            {t('signInLink.copy', 'Copy link')}
-                        </button>
-                    </div>
-                )}
-
-                {message && (
-                    <div
-                        className="text-sm text-green-700 dark:text-green-400 mb-3"
-                        role="status"
-                    >
-                        {message}
-                    </div>
-                )}
-                {error && (
-                    <div
-                        className="text-sm text-red-600 dark:text-red-400 mb-3"
-                        role="alert"
-                    >
-                        {error}
-                    </div>
-                )}
-
-                <div className="flex flex-wrap justify-between gap-2 pt-2">
-                    <button
-                        type="button"
+        <Dialog
+            title={t('signInLink.title', 'Sign-in link for {{name}}', {
+                name: memberName,
+            })}
+            description={t(
+                'signInLink.intro',
+                '{{name}} has no email, so this link is how they sign in. Send it to them yourself. It works once, for 24 hours, and keeps them signed in for 30 days.',
+                { name: memberName }
+            )}
+            onClose={onClose}
+            size="sm"
+            backdropTestId="sign-in-link-modal"
+            footer={
+                <>
+                    <Button
+                        variant="ghost"
                         onClick={handleRevoke}
                         disabled={busy}
                         data-testid="sign-in-link-revoke"
-                        className="px-3 py-2 text-sm text-red-600 dark:text-red-400 hover:text-red-800 dark:hover:text-red-300 disabled:opacity-60"
+                        className="mr-auto text-red-600 dark:text-red-400"
                     >
                         {t('signInLink.revoke', 'Take access back')}
-                    </button>
-                    <div className="flex space-x-3">
-                        <button
-                            type="button"
-                            onClick={onClose}
-                            className="px-4 py-2 text-gray-600 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200 text-sm"
+                    </Button>
+                    <Button variant="secondary" onClick={onClose}>
+                        {t('common.close', 'Close')}
+                    </Button>
+                    <Button
+                        onClick={handleCreate}
+                        disabled={busy}
+                        data-testid="sign-in-link-create"
+                    >
+                        {link
+                            ? t('signInLink.createNew', 'Create a new link')
+                            : t('signInLink.create', 'Create link')}
+                    </Button>
+                </>
+            }
+        >
+            {(link || message || error) && (
+                <>
+                    {link && (
+                        <div className="space-y-2 mb-4">
+                            <input
+                                type="text"
+                                readOnly
+                                value={shownUrl}
+                                onFocus={(e) => e.currentTarget.select()}
+                                className={`${FORM.input} w-full`}
+                                data-testid="sign-in-link-url"
+                            />
+                            <p
+                                className="text-xs text-gray-500 dark:text-gray-400"
+                                data-testid="sign-in-link-expiry"
+                            >
+                                {t(
+                                    'signInLink.expires',
+                                    'Valid until {{date}}. Shown only now: create a new link if you lose it.',
+                                    {
+                                        date: new Date(
+                                            link.expires_at
+                                        ).toLocaleString(),
+                                    }
+                                )}
+                            </p>
+                            <button
+                                type="button"
+                                onClick={handleCopy}
+                                disabled={busy}
+                                data-testid="sign-in-link-copy"
+                                className={buttonClass()}
+                            >
+                                {t('signInLink.copy', 'Copy link')}
+                            </button>
+                        </div>
+                    )}
+
+                    {message && (
+                        <div
+                            className="text-sm text-green-700 dark:text-green-400 mb-3"
+                            role="status"
                         >
-                            {t('common.close', 'Close')}
-                        </button>
-                        <button
-                            type="button"
-                            onClick={handleCreate}
-                            disabled={busy}
-                            data-testid="sign-in-link-create"
-                            className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 text-sm disabled:opacity-60 disabled:cursor-not-allowed"
+                            {message}
+                        </div>
+                    )}
+                    {error && (
+                        <div
+                            className="text-sm text-red-600 dark:text-red-400 mb-3"
+                            role="alert"
                         >
-                            {link
-                                ? t('signInLink.createNew', 'Create a new link')
-                                : t('signInLink.create', 'Create link')}
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
+                            {error}
+                        </div>
+                    )}
+                </>
+            )}
+        </Dialog>
     );
 };
 

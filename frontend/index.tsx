@@ -6,6 +6,8 @@ import App from './App';
 import { ToastProvider } from './components/Shared/ToastContext';
 import { TelegramStatusProvider } from './contexts/TelegramStatusContext';
 import './i18n'; // Import i18n config to initialize it
+import '@fontsource-variable/inter';
+import '@fontsource-variable/outfit';
 import './styles/markdown.css'; // Import markdown styles
 import { I18nextProvider } from 'react-i18next';
 import i18n from './i18n'; // Import the i18n instance with its configuration
@@ -46,20 +48,26 @@ if ('serviceWorker' in navigator && !isBlogSite) {
         // Development gets the worker only for push notifications; caching
         // and the offline queue would fight hot reloading.
         const swUrl = isDevelopment ? '/sw.js?push-only' : '/sw.js';
-        navigator.serviceWorker.register(swUrl).then((registration) => {
-            registration.addEventListener('updatefound', () => {
-                const newWorker = registration.installing;
-                if (newWorker) {
-                    newWorker.addEventListener('statechange', () => {
-                        if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
-                            newWorker.postMessage({ type: 'SKIP_WAITING' });
-                        }
-                    });
-                }
+        navigator.serviceWorker
+            .register(swUrl)
+            .then((registration) => {
+                registration.addEventListener('updatefound', () => {
+                    const newWorker = registration.installing;
+                    if (newWorker) {
+                        newWorker.addEventListener('statechange', () => {
+                            if (
+                                newWorker.state === 'installed' &&
+                                navigator.serviceWorker.controller
+                            ) {
+                                newWorker.postMessage({ type: 'SKIP_WAITING' });
+                            }
+                        });
+                    }
+                });
+            })
+            .catch(() => {
+                // Non-fatal: app functions without service worker
             });
-        }).catch(() => {
-            // Non-fatal: app functions without service worker
-        });
 
         navigator.serviceWorker.addEventListener('message', (event) => {
             if (event.data?.type === 'SYNC_COMPLETE') {

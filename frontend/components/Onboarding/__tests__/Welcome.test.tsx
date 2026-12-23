@@ -33,9 +33,7 @@ describe('Welcome', () => {
             'src',
             expect.stringContaining('youtube-nocookie.com/embed/hkwb9EmE4XE')
         );
-        expect(screen.getByTestId('welcome-start')).toHaveTextContent(
-            "I'm done, let's start"
-        );
+        expect(screen.getByTestId('welcome-start')).toHaveTextContent('Start');
     });
 
     it("records the visit and reports back on Let's start", async () => {

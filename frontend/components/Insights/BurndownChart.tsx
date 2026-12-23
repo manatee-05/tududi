@@ -143,12 +143,12 @@ const BurndownChart: React.FC = () => {
 
     return (
         <div className="bg-white dark:bg-gray-900 rounded-lg shadow p-4 h-full flex flex-col">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-gray-400 dark:text-gray-500 mb-3">
+            <h3 className="text-sm font-semibold text-gray-900 dark:text-white mb-3">
                 4-Week Burndown
             </h3>
             {!hasCompletedAt && !loading && allTasks.length > 0 && (
                 <p className="text-[12px] text-gray-400 dark:text-gray-500 mb-1 leading-tight">
-                    Tasks created (completion tracking coming soon)
+                    Tasks created
                 </p>
             )}
             <div ref={containerRef} className="flex-1 min-h-0 relative">

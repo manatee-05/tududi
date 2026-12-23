@@ -338,7 +338,7 @@ const NotificationsTab: React.FC<NotificationsTabProps> = ({
     return (
         <div>
             <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2 flex items-center">
-                <BellIcon className="w-6 h-6 mr-3 text-purple-500" />
+                <BellIcon className="w-6 h-6 mr-3 text-blue-500" />
                 {t('profile.tabs.notifications', 'Notifications')}
             </h3>
             <p className="text-sm text-gray-600 dark:text-gray-400 mb-6">
