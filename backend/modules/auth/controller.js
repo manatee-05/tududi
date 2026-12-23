@@ -19,6 +19,10 @@ const authController = {
         res.json({
             fileUploadLimitMB: config.fileUploadLimitMB,
             captcha: publicCaptchaConfig(),
+            legal: {
+                privacy_url: config.legal.privacyUrl,
+                terms_url: config.legal.termsUrl,
+            },
         });
     },
 

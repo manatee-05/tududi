@@ -14,15 +14,7 @@ import {
     getFirstDayOfWeek,
     getLocaleFirstDayOfWeek,
 } from '../../utils/profileService';
-
-interface CalendarEvent {
-    id: string;
-    title: string;
-    start: Date;
-    end: Date;
-    type: 'task' | 'event';
-    color?: string;
-}
+import { CalendarEvent, isAllDay, isOnDay } from './calendarLayout';
 
 interface CalendarMonthViewProps {
     currentDate: Date;
@@ -118,10 +110,13 @@ const CalendarMonthView: React.FC<CalendarMonthViewProps> = ({
             {/* Calendar grid */}
             <div className="grid grid-cols-7 flex-1 min-h-0 auto-rows-fr divide-x divide-gray-100 dark:divide-gray-600">
                 {days.map((day) => {
-                    const dayEvents = events.filter(
-                        (event) =>
-                            format(event.start, 'yyyy-MM-dd') === format(day, 'yyyy-MM-dd')
-                    );
+                    const dayEvents = events
+                        .filter((event) => isOnDay(event, day))
+                        .sort(
+                            (a, b) =>
+                                Number(isAllDay(b)) - Number(isAllDay(a)) ||
+                                a.start.getTime() - b.start.getTime()
+                        );
                     const isCurrentMonth = isSameMonth(day, currentDate);
                     const isTodayDate = isToday(day);
 

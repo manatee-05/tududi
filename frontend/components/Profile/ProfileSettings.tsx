@@ -40,6 +40,7 @@ import {
     getRegionDisplayName,
 } from '../../utils/timezoneUtils';
 import { setUserTimezone } from '../../utils/dateUtils';
+import { getThemePreference } from '../../utils/themePreference';
 import type { ApiKeySummary } from '../../utils/apiKeysService';
 import {
     fetchApiKeys,
@@ -99,7 +100,6 @@ const formatFrequency = (frequency: string): string => {
 const ProfileSettings: React.FC<ProfileSettingsProps> = ({
     currentUser,
     isDarkMode,
-    toggleDarkMode,
     setAppearance,
 }) => {
     const { t, i18n } = useTranslation();
@@ -149,7 +149,7 @@ const ProfileSettings: React.FC<ProfileSettingsProps> = ({
     const [formData, setFormData] = useState<ProfileFormData>({
         name: '',
         surname: '',
-        appearance: isDarkMode ? 'dark' : 'light',
+        appearance: getThemePreference(),
         language: 'en',
         timezone: 'UTC',
         first_day_of_week: 1,
@@ -169,7 +169,7 @@ const ProfileSettings: React.FC<ProfileSettingsProps> = ({
         },
         ui_settings: {
             appearance: {
-                theme: isDarkMode ? 'dark' : 'light',
+                theme: getThemePreference(),
             },
         },
         notification_preferences: null,
@@ -546,10 +546,10 @@ const ProfileSettings: React.FC<ProfileSettingsProps> = ({
                 setFormData({
                     name: data.name || '',
                     surname: data.surname || '',
-                    appearance: (data.ui_settings?.appearance?.theme ??
-                        data.appearance ??
-                        (isDarkMode ? 'dark' : 'light')) as
-                        'light' | 'dark' | 'system',
+                    // The theme lives on the device. The profile's copy can be
+                    // stale (it defaults to light), and saving any other
+                    // setting would then apply it.
+                    appearance: getThemePreference(),
                     language: data.language || 'en',
                     timezone: data.timezone || 'UTC',
                     first_day_of_week:
@@ -598,10 +598,7 @@ const ProfileSettings: React.FC<ProfileSettingsProps> = ({
                     ui_settings: {
                         ...(data.ui_settings || {}),
                         appearance: {
-                            theme: (data.ui_settings?.appearance?.theme ??
-                                data.appearance ??
-                                (isDarkMode ? 'dark' : 'light')) as
-                                'light' | 'dark' | 'system',
+                            theme: getThemePreference(),
                             contentBackground:
                                 data.ui_settings?.appearance
                                     ?.contentBackground ?? null,
@@ -721,15 +718,17 @@ const ProfileSettings: React.FC<ProfileSettingsProps> = ({
 
     useEffect(() => {}, [updateKey, i18n.language]);
 
+    // Follow the theme toggle in the sidebar while this page is open.
     useEffect(() => {
+        const theme = getThemePreference();
         setFormData((prev) => ({
             ...prev,
-            appearance: isDarkMode ? 'dark' : 'light',
+            appearance: theme,
             ui_settings: {
                 ...(prev.ui_settings || {}),
                 appearance: {
                     ...(prev.ui_settings?.appearance || {}),
-                    theme: isDarkMode ? 'dark' : 'light',
+                    theme,
                 },
             },
         }));
@@ -1216,8 +1215,6 @@ const ProfileSettings: React.FC<ProfileSettingsProps> = ({
 
             setFormData((prev) => ({
                 ...prev,
-                appearance:
-                    updatedProfile.appearance || prev.appearance || 'light',
                 language: updatedProfile.language || prev.language || 'en',
                 timezone: updatedProfile.timezone || prev.timezone || 'UTC',
                 avatar_image:
@@ -1275,13 +1272,10 @@ const ProfileSettings: React.FC<ProfileSettingsProps> = ({
                     : {}),
             }));
 
-            if (setAppearance && updatedProfile.appearance) {
-                setAppearance(updatedProfile.appearance);
-            } else if (
-                updatedProfile.appearance !== (isDarkMode ? 'dark' : 'light') &&
-                toggleDarkMode
-            ) {
-                toggleDarkMode();
+            // Apply what the form shows, not the response: its appearance
+            // column can't hold 'system' and answers with an old value.
+            if (formData.appearance) {
+                setAppearance?.(formData.appearance);
             }
 
             if (updatedProfile.language !== i18n.language) {

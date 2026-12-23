@@ -25,6 +25,7 @@ import {
 } from '@heroicons/react/24/outline';
 import {
     format,
+    addMonths,
     addWeeks,
     addDays,
     startOfMonth,
@@ -35,6 +36,7 @@ import { el, enUS, es, ja, uk, de } from 'date-fns/locale';
 import CalendarMonthView from './Calendar/CalendarMonthView';
 import CalendarWeekView from './Calendar/CalendarWeekView';
 import CalendarDayView from './Calendar/CalendarDayView';
+import { CalendarEvent } from './Calendar/calendarLayout';
 import { getApiPath } from '../config/paths';
 import { Link } from 'react-router-dom';
 import { parseDateString } from '../utils/dateUtils';
@@ -58,15 +60,37 @@ const getLocale = (language: string) => {
     }
 };
 
-interface CalendarEvent {
-    id: string;
-    title: string;
-    start: Date;
-    end: Date;
-    type: 'task' | 'event';
-    color?: string;
-    feedUid?: string;
-}
+const HOUR_MS = 60 * 60 * 1000;
+
+const isMidnight = (date: Date) =>
+    date.getHours() === 0 && date.getMinutes() === 0;
+
+// A task due at a set time takes an hour on the grid; one due any time that
+// day is an all-day item.
+const dueSpan = (dueDate: string, dueTime?: string | null) => {
+    const day = parseDateString(dueDate);
+    if (!day) return null;
+    if (!dueTime) {
+        return { start: day, end: addDays(day, 1), allDay: true };
+    }
+    const [hours, minutes] = dueTime.split(':').map(Number);
+    const start = new Date(day);
+    start.setHours(hours, minutes, 0, 0);
+    return {
+        start,
+        end: new Date(start.getTime() + HOUR_MS),
+        allDay: false,
+    };
+};
+
+const deferSpan = (start: Date) => {
+    const allDay = isMidnight(start);
+    return {
+        start,
+        end: allDay ? addDays(start, 1) : new Date(start.getTime() + HOUR_MS),
+        allDay,
+    };
+};
 
 const localDate = (day: string, minute = 0) => {
     const [year, month, date] = day.split('-').map(Number);
@@ -85,7 +109,7 @@ const feedEventToCalendarEvent = (event: CalendarRangeEvent): CalendarEvent => {
         end,
         type: 'event',
         color: event.color || '#6b7280',
-        feedUid: event.feed_uid,
+        allDay: event.all_day,
     };
 };
 
@@ -230,25 +254,22 @@ const Calendar: React.FC = () => {
             const name = task.original_name || task.name || task.title || `Task ${task.id}`;
 
             if (task.defer_until) {
-                const deferDate = new Date(task.defer_until);
                 taskEvents.push({
                     id: `task-defer-${task.id}`,
                     title: name,
-                    start: deferDate,
-                    end: new Date(deferDate.getTime() + 60 * 60 * 1000),
+                    ...deferSpan(new Date(task.defer_until)),
                     type: 'task',
                     color: task.completed_at ? '#22c55e' : '#f59e0b',
                 });
             }
 
             if (task.due_date) {
-                const dueDate = parseDateString(task.due_date);
-                if (dueDate) {
+                const span = dueSpan(task.due_date, task.due_time);
+                if (span) {
                     taskEvents.push({
                         id: `task-${task.id}`,
                         title: name,
-                        start: dueDate,
-                        end: new Date(dueDate.getTime() + 60 * 60 * 1000),
+                        ...span,
                         type: 'task',
                         color: task.completed_at ? '#22c55e' : '#3b82f6',
                     });
@@ -276,13 +297,9 @@ const Calendar: React.FC = () => {
     const navigateView = (direction: 'prev' | 'next') => {
         setCurrentDate((prev) => {
             if (view === 'month') {
-                const newDate = new Date(prev);
-                if (direction === 'prev') {
-                    newDate.setMonth(prev.getMonth() - 1);
-                } else {
-                    newDate.setMonth(prev.getMonth() + 1);
-                }
-                return newDate;
+                // addMonths stops at the month's last day; setMonth would
+                // carry January 31 over into March.
+                return addMonths(prev, direction === 'prev' ? -1 : 1);
             } else if (view === 'week') {
                 return direction === 'prev' ? addWeeks(prev, -1) : addWeeks(prev, 1);
             } else {
@@ -329,43 +346,54 @@ const Calendar: React.FC = () => {
         }
     };
 
-    const handleEventDrop = async (eventId: string, newDate: Date, newHour?: number) => {
+    // An hour sets the time, null (the "All day" row) clears it, and
+    // undefined (the month view) moves the day and keeps the time.
+    const handleEventDrop = async (
+        eventId: string,
+        newDate: Date,
+        newHour?: number | null
+    ) => {
         const taskId = eventId.replace(/^task(-defer|-created|-fallback)?-/, '');
         const task = allTasks.find((t) => t.id.toString() === taskId);
         if (!task?.uid) return;
 
-        const newDateTime = new Date(newDate);
-        if (newHour !== undefined) {
-            newDateTime.setHours(newHour, 0, 0, 0);
-        } else {
-            if (task.due_date) {
-                const originalTime = parseDateString(task.due_date);
-                newDateTime.setHours(
-                    originalTime ? originalTime.getHours() : 0,
-                    originalTime ? originalTime.getMinutes() : 0,
-                    0,
-                    0
-                );
+        let changes: Partial<Task>;
+        let span;
+        if (eventId.startsWith('task-defer-')) {
+            const start = new Date(newDate);
+            if (newHour === undefined) {
+                const current = new Date(task.defer_until);
+                start.setHours(current.getHours(), current.getMinutes(), 0, 0);
             } else {
-                newDateTime.setHours(0, 0, 0, 0);
+                start.setHours(newHour ?? 0, 0, 0, 0);
             }
+            changes = { defer_until: start.toISOString() };
+            span = deferSpan(start);
+        } else {
+            const dueDate = format(newDate, 'yyyy-MM-dd');
+            let dueTime: string | null = task.due_time ?? null;
+            if (newHour === null) dueTime = null;
+            else if (newHour !== undefined) {
+                dueTime = `${String(newHour).padStart(2, '0')}:00`;
+            }
+            // The server drops the time unless it is sent with the date.
+            changes = { due_date: dueDate, due_time: dueTime };
+            span = dueSpan(dueDate, dueTime);
         }
+        if (!span) return;
 
-        const isDeferEvent = eventId.startsWith('task-defer-');
-        const fieldToUpdate = isDeferEvent ? 'defer_until' : 'due_date';
-        const updatedTask = { ...task, [fieldToUpdate]: newDateTime.toISOString() };
-
-        setAllTasks((prev) => prev.map((t) => (t.id === task.id ? updatedTask : t)));
+        const movedTo = span;
+        setAllTasks((prev) =>
+            prev.map((t) => (t.id === task.id ? { ...t, ...changes } : t))
+        );
         setEvents((prevEvents) =>
             prevEvents.map((event) =>
-                event.id === eventId
-                    ? { ...event, start: newDateTime, end: new Date(newDateTime.getTime() + 60 * 60 * 1000) }
-                    : event
+                event.id === eventId ? { ...event, ...movedTo } : event
             )
         );
 
         try {
-            await updateTask(task.uid, { [fieldToUpdate]: newDateTime.toISOString() });
+            await updateTask(task.uid, changes);
         } catch (error) {
             console.error('Error updating task:', error);
             await loadTasks();
@@ -696,7 +724,10 @@ const TaskEventModal: React.FC<TaskEventModalProps> = ({ isOpen, task, onClose, 
                         {task.due_date && parseDateString(task.due_date) && (
                             <div className="flex items-center gap-2.5 text-sm text-gray-600 dark:text-gray-300">
                                 <CalendarDaysIcon className="w-4 h-4 text-gray-400 dark:text-gray-500 shrink-0" />
-                                <span>{format(parseDateString(task.due_date) as Date, 'PPP', { locale })}</span>
+                                <span>
+                                    {format(parseDateString(task.due_date) as Date, 'PPP', { locale })}
+                                    {task.due_time && `, ${task.due_time}`}
+                                </span>
                             </div>
                         )}
                         {task.defer_until && (
