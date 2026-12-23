@@ -648,7 +648,6 @@ const App: React.FC = () => {
                                     <ProfileSettings
                                         currentUser={currentUser}
                                         isDarkMode={isDarkMode}
-                                        toggleDarkMode={toggleDarkMode}
                                         setAppearance={setAppearance}
                                     />
                                 }
