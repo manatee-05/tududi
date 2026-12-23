@@ -27,6 +27,7 @@ const NO_QUEUE_PATHS = [
     '/api/profile/mfa',
     '/api/auth/reverify',
     '/api/oauth/',
+    '/api/google-calendar',
 ];
 
 // The development build registers this worker as /sw.js?push-only so push

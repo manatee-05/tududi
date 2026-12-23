@@ -18,6 +18,8 @@ export interface CalendarEvent {
     // No time of day: drawn in the "All day" row, not on the hour grid.
     allDay?: boolean;
     done?: boolean;
+    // An event of a linked calendar that may be changed from here.
+    canEdit?: boolean;
 }
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -29,7 +31,29 @@ export const isOnDay = (event: CalendarEvent, day: Date) =>
 export const isAllDay = (event: CalendarEvent) =>
     !!event.allDay || event.end.getTime() - event.start.getTime() >= DAY_MS;
 
-export const isDraggable = (event: CalendarEvent) => event.type !== 'event';
+export const isDraggable = (event: CalendarEvent) =>
+    event.type !== 'event' || !!event.canEdit;
+
+// A due date is a moment, so only work time and events have a length to
+// change.
+export const isResizable = (event: CalendarEvent) =>
+    event.type === 'work' || (event.type === 'event' && !!event.canEdit);
+
+// Google's calendar colors run from navy to pale yellow, and white text
+// disappears on half of them.
+const textOn = (color: string): string => {
+    const match = /^#([0-9a-f]{6})$/i.exec(color);
+    if (!match) return 'text-white';
+    const [r, g, b] = [0, 2, 4].map((at) => {
+        const channel = parseInt(match[1].slice(at, at + 2), 16) / 255;
+        return channel <= 0.03928
+            ? channel / 12.92
+            : ((channel + 0.055) / 1.055) ** 2.4;
+    });
+    const luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    // Where black and white text have the same contrast.
+    return luminance > 0.179 ? 'text-black' : 'text-white';
+};
 
 // Work time is tinted, so it never looks like a due date or a meeting.
 export const eventLook = (
@@ -41,7 +65,10 @@ export const eventLook = (
                   event.done ? 'line-through opacity-60' : ''
               }`,
           }
-        : { className: 'text-white', color: event.color || '#1f58e6' };
+        : {
+              className: textOn(event.color || '#1f58e6'),
+              color: event.color || '#1f58e6',
+          };
 
 export const minuteToTime = (minute: number): string =>
     `${String(Math.floor(minute / 60)).padStart(2, '0')}:${String(minute % 60).padStart(2, '0')}`;

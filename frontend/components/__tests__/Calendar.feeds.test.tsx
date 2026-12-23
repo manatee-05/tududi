@@ -149,6 +149,8 @@ describe('Calendar page feeds', () => {
         fireEvent.click(screen.getByRole('button', { name: 'Calendars' }));
 
         expect(await screen.findByRole('dialog')).toBeInTheDocument();
-        expect(screen.getByText('Connect a calendar')).toBeInTheDocument();
+        expect(
+            screen.getByText('Add a calendar by link (read only)')
+        ).toBeInTheDocument();
     });
 });

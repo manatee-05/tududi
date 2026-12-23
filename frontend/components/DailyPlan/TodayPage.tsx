@@ -23,7 +23,7 @@ import { focusKey, focusScopeParams, useFocus } from '../../utils/focus';
 import {
     CalendarEvent,
     fetchCalendarEvents,
-    fetchCalendarFeeds,
+    fetchCalendarStatus,
 } from '../../utils/calendarFeedsService';
 import { deleteTask, toggleTaskCompletion } from '../../utils/tasksService';
 import { getUserTimezone } from '../../utils/dateUtils';
@@ -139,11 +139,10 @@ const TodayPage: React.FC = () => {
         }
         let cancelled = false;
         (async () => {
-            const feeds = await fetchCalendarFeeds().catch(() => []);
+            const { connected, shown } = await fetchCalendarStatus();
             if (cancelled) return;
             // Calendars switched off in Profile -> Calendars stay out of Today.
-            const shown = feeds.some((feed) => feed.show_on_calendar);
-            setHasFeeds(feeds.length > 0);
+            setHasFeeds(connected);
             setShowsFeeds(shown);
             if (!shown) return;
             const day = await fetchCalendarEvents(planDate).catch(() => null);

@@ -8,9 +8,11 @@ import {
     isAllDay,
     isDraggable,
     isOnDay,
+    isResizable,
     overlapColumns,
     useScrollToDayStart,
 } from './calendarLayout';
+import ResizeHandle from './ResizeHandle';
 import { formatHour, formatTimeOfDay } from '../../utils/timeFormat';
 
 interface CalendarDayViewProps {
@@ -24,6 +26,7 @@ interface CalendarDayViewProps {
         newHour: number | null,
         newMinute?: number
     ) => void;
+    onEventResize?: (eventId: string, minutes: number) => void;
 }
 
 const HOUR_HEIGHT = 48;
@@ -34,6 +37,7 @@ const CalendarDayView: React.FC<CalendarDayViewProps> = ({
     onEventClick,
     onTimeSlotClick,
     onEventDrop,
+    onEventResize,
 }) => {
     const { t } = useTranslation();
     const gridRef = React.useRef<HTMLDivElement>(null);
@@ -42,6 +46,7 @@ const CalendarDayView: React.FC<CalendarDayViewProps> = ({
     const [draggedEventId, setDraggedEventId] = React.useState<string | null>(
         null
     );
+    const [stretch, setStretch] = React.useState({ id: '', minutes: 0 });
     const grabbedAt = React.useRef(0);
 
     const onThisDay = events.filter((event) => isOnDay(event, currentDate));
@@ -62,7 +67,11 @@ const CalendarDayView: React.FC<CalendarDayViewProps> = ({
         return {
             top: (startMinutes / 60) * HOUR_HEIGHT,
             height: Math.max(
-                ((endMinutes - startMinutes) / 60) * HOUR_HEIGHT,
+                ((endMinutes -
+                    startMinutes +
+                    (stretch.id === event.id ? stretch.minutes : 0)) /
+                    60) *
+                    HOUR_HEIGHT,
                 24
             ),
             left: `calc(0.5rem + ${(100 / count) * index}%)`,
@@ -238,6 +247,20 @@ const CalendarDayView: React.FC<CalendarDayViewProps> = ({
                                         {formatTimeOfDay(event.start)} –{' '}
                                         {formatTimeOfDay(event.end)}
                                     </div>
+                                    {onEventResize && isResizable(event) && (
+                                        <ResizeHandle
+                                            hourHeight={HOUR_HEIGHT}
+                                            onPreview={(minutes) =>
+                                                setStretch({
+                                                    id: event.id,
+                                                    minutes,
+                                                })
+                                            }
+                                            onResize={(minutes) =>
+                                                onEventResize(event.id, minutes)
+                                            }
+                                        />
+                                    )}
                                 </div>
                             );
                         })}

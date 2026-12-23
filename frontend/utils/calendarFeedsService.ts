@@ -4,6 +4,7 @@ import {
     getPostHeadersWithCsrf,
 } from './authUtils';
 import { getApiPath } from '../config/paths';
+import { NO_GOOGLE, fetchGoogleOverview } from './googleCalendarService';
 
 export interface CalendarFeed {
     uid: string;
@@ -29,6 +30,17 @@ export interface CalendarEvent {
     feed_uid: string;
     feed_name: string;
     color: string | null;
+    // The rest is only sent for a linked Google calendar.
+    source?: 'google';
+    can_edit?: boolean;
+    event_id?: string;
+    series_id?: string | null;
+    original_start?: string | null;
+    etag?: string;
+    location?: string | null;
+    has_guests?: boolean;
+    start_local?: string;
+    end_local?: string;
 }
 
 export interface CalendarRangeEvent extends CalendarEvent {
@@ -56,6 +68,26 @@ export const fetchCalendarFeeds = async (): Promise<CalendarFeed[]> => {
     await handleAuthResponse(response, 'Failed to load calendars.');
     const data = await response.json();
     return data.feeds;
+};
+
+// Whether any calendar is connected, and whether any of them is switched on.
+// Counts read-only links and linked Google calendars alike.
+export const fetchCalendarStatus = async (): Promise<{
+    connected: boolean;
+    shown: boolean;
+}> => {
+    const [feeds, google] = await Promise.all([
+        fetchCalendarFeeds().catch(() => []),
+        fetchGoogleOverview().catch(() => NO_GOOGLE),
+    ]);
+    const calendars = [
+        ...feeds,
+        ...google.calendars.filter((calendar) => calendar.selected),
+    ];
+    return {
+        connected: calendars.length > 0 || google.account !== null,
+        shown: calendars.some((calendar) => calendar.show_on_calendar),
+    };
 };
 
 export const createCalendarFeed = async (data: {

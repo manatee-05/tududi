@@ -370,6 +370,11 @@ See [docs/architecture.md](docs/architecture.md) for full diagrams; the essentia
     - The `/mobile/connect` page and the `tududi://` links
     - Offline sync: client-picked task uids on `POST /api/task` make retried creates idempotent
 
+42. **[Google Calendar](docs/33-google-calendar.md)**
+    - Each person links their own Google account and picks calendars; events are added, changed and deleted from the Calendar page
+    - `TUDUDI_GOOGLE_CLIENT_ID` / `TUDUDI_GOOGLE_CLIENT_SECRET`, Google Cloud setup steps
+    - Sync every 5 minutes, conflicts, repeating events and guests; Google events never go to the AI features
+
 ---
 
 ## Project Overview

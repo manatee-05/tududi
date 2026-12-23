@@ -18,9 +18,11 @@ import {
     isAllDay,
     isDraggable,
     isOnDay,
+    isResizable,
     overlapColumns,
     useScrollToDayStart,
 } from './calendarLayout';
+import ResizeHandle from './ResizeHandle';
 import { formatHour, formatTimeOfDay } from '../../utils/timeFormat';
 
 interface CalendarWeekViewProps {
@@ -35,6 +37,7 @@ interface CalendarWeekViewProps {
         newHour: number | null,
         newMinute?: number
     ) => void;
+    onEventResize?: (eventId: string, minutes: number) => void;
 }
 
 const WEEK_HOUR_HEIGHT = 72;
@@ -45,12 +48,14 @@ const CalendarWeekView: React.FC<CalendarWeekViewProps> = ({
     onEventClick,
     onTimeSlotClick,
     onEventDrop,
+    onEventResize,
 }) => {
     const { t } = useTranslation();
     const gridRef = useRef<HTMLDivElement>(null);
     useScrollToDayStart(gridRef, WEEK_HOUR_HEIGHT);
     const [firstDayOfWeek, setFirstDayOfWeek] = useState(1);
     const [draggedEventId, setDraggedEventId] = useState<string | null>(null);
+    const [stretch, setStretch] = useState({ id: '', minutes: 0 });
     const grabbedAt = useRef(0);
 
     useEffect(() => {
@@ -245,10 +250,15 @@ const CalendarWeekView: React.FC<CalendarWeekViewProps> = ({
                                             index: 0,
                                             count: 1,
                                         };
+                                        const stretched =
+                                            stretch.id === event.id
+                                                ? stretch.minutes
+                                                : 0;
                                         const height = Math.max(
                                             ((event.end.getTime() -
                                                 event.start.getTime()) /
-                                                (1000 * 60 * 60)) *
+                                                (1000 * 60 * 60) +
+                                                stretched / 60) *
                                                 WEEK_HOUR_HEIGHT -
                                                 8,
                                             24
@@ -292,6 +302,30 @@ const CalendarWeekView: React.FC<CalendarWeekViewProps> = ({
                                                         )}
                                                     </div>
                                                 )}
+                                                {onEventResize &&
+                                                    isResizable(event) && (
+                                                        <ResizeHandle
+                                                            hourHeight={
+                                                                WEEK_HOUR_HEIGHT
+                                                            }
+                                                            onPreview={(
+                                                                minutes
+                                                            ) =>
+                                                                setStretch({
+                                                                    id: event.id,
+                                                                    minutes,
+                                                                })
+                                                            }
+                                                            onResize={(
+                                                                minutes
+                                                            ) =>
+                                                                onEventResize(
+                                                                    event.id,
+                                                                    minutes
+                                                                )
+                                                            }
+                                                        />
+                                                    )}
                                             </div>
                                         );
                                     })}

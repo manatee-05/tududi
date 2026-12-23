@@ -14,7 +14,13 @@ import {
     getFirstDayOfWeek,
     getLocaleFirstDayOfWeek,
 } from '../../utils/profileService';
-import { CalendarEvent, isAllDay, isOnDay } from './calendarLayout';
+import {
+    CalendarEvent,
+    isAllDay,
+    isOnDay,
+    eventLook,
+    isDraggable,
+} from './calendarLayout';
 
 interface CalendarMonthViewProps {
     currentDate: Date;
@@ -159,7 +165,7 @@ const CalendarMonthView: React.FC<CalendarMonthViewProps> = ({
                                 {dayEvents.slice(0, 3).map((event) => (
                                     <div
                                         key={event.id}
-                                        draggable={event.type === 'task'}
+                                        draggable={isDraggable(event)}
                                         onDragStart={(e) =>
                                             handleDragStart(event, e)
                                         }
@@ -168,14 +174,14 @@ const CalendarMonthView: React.FC<CalendarMonthViewProps> = ({
                                             e.stopPropagation();
                                             onEventClick?.(event);
                                         }}
-                                        className={`text-xs px-1.5 py-1 rounded text-white truncate font-medium cursor-pointer hover:opacity-90 transition-opacity ${
+                                        className={`text-xs px-1.5 py-1 rounded ${eventLook(event).className} truncate font-medium cursor-pointer hover:opacity-90 transition-opacity ${
                                             draggedEventId === event.id
                                                 ? 'opacity-40'
                                                 : ''
                                         }`}
                                         style={{
                                             backgroundColor:
-                                                event.color || '#1f58e6',
+                                                eventLook(event).color,
                                         }}
                                         title={event.title}
                                     >

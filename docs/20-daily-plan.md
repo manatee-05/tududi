@@ -90,12 +90,12 @@ Tasks have an optional `estimated_minutes` (5 to 720), set from the **Estimate**
 
 ## Calendar feeds
 
-Profile → **Calendars**, or the **Calendars** button on the Calendar page, connects read-only iCal feeds, such as Google Calendar's "Secret address in iCal format". Apple Calendar, Outlook and Fastmail links work too, and `webcal://` links are accepted.
+Profile → **Calendars**, or the **Calendars** button on the Calendar page, connects read-only iCal feeds, such as Google Calendar's "Secret address in iCal format". Apple Calendar, Outlook and Fastmail links work too, and `webcal://` links are accepted. To add and change Google events as well, see [Google Calendar](33-google-calendar.md).
 
 - **Calendar page:** each connected calendar is a chip above the month, week and day views. Click a chip to show or hide that calendar's events; the choice is saved per calendar (`show_on_calendar`, on by default). The same switch is in Profile → Calendars. A hidden calendar is also left out of Today, Plan my day and the AI draft, so its meetings no longer block time there.
 
 - **Where things sit on the Calendar page:** tasks with a due time sit at that time. Tasks without one, and all day events, go in the All day row above the hours. Dropping a task on an hour sets its due time, dropping it on All day clears it, and dropping it on a day in the month view keeps the time it had. Week and day views open at the start of the day set in Profile > Planning, and events that overlap sit side by side.
-- Tududi never writes to these calendars.
+- Tasks never writes to calendars connected by link.
 - The address is a secret: it is stored encrypted (needs `TUDUDI_ENCRYPTION_KEY` or `TUDUDI_SESSION_SECRET`) and the API only returns its host.
 - The server fetches the feed through the SSRF guard (public hosts only, every redirect checked; `CALDAV_ALLOW_PRIVATE_HOSTS=true` also allows LAN hosts, never link-local or metadata addresses), with a 10 second timeout and a 50 MB limit. One-off events that ended more than 400 days ago are dropped before parsing (series and their `RANGE=THISANDFUTURE` changes are kept), so a busy work calendar stays small in memory. It caches the result for 15 minutes per process, along with the date ranges already expanded from that copy.
 - Recurring events (RRULE, RDATE, EXDATE, moved instances), time zones, all-day events and events crossing midnight are expanded in the user's timezone. Cancelled events are dropped.

@@ -14,6 +14,7 @@ const {
     dayNumber,
     eventsForRange,
 } = require('./icsEvents');
+const googleCalendar = require('../google-calendar/service');
 const moment = require('moment-timezone');
 
 const CACHE_TTL_MS = 15 * 60 * 1000;
@@ -251,6 +252,16 @@ async function eventsBetween(
             }
         })
     );
+
+    const google = await googleCalendar.eventsBetween(
+        user,
+        startDate,
+        endDate,
+        timezone,
+        { shownOnly }
+    );
+    events.push(...google.events);
+    errors.push(...google.errors);
 
     events.sort((a, b) => {
         if (a.date !== b.date) return a.date < b.date ? -1 : 1;

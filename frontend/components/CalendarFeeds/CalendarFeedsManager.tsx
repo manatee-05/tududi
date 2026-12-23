@@ -127,7 +127,7 @@ const CalendarFeedsManager: React.FC<CalendarFeedsManagerProps> = ({
                     <p className="rounded-lg border-2 border-dashed border-gray-300 bg-gray-50 px-4 py-6 text-center text-sm text-gray-600 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-400">
                         {t(
                             'profile.calendars.empty',
-                            'No calendars connected.'
+                            'No calendars added by link.'
                         )}
                     </p>
                 )}
@@ -220,7 +220,10 @@ const CalendarFeedsManager: React.FC<CalendarFeedsManagerProps> = ({
                 }}
             >
                 <h4 className="text-base font-medium text-gray-900 dark:text-white">
-                    {t('profile.calendars.addTitle', 'Connect a calendar')}
+                    {t(
+                        'profile.calendars.addTitle',
+                        'Add a calendar by link (read only)'
+                    )}
                 </h4>
                 <div>
                     <label

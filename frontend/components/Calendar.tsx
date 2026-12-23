@@ -13,6 +13,18 @@ import {
     fetchCalendarFeeds,
     updateCalendarFeed,
 } from '../utils/calendarFeedsService';
+import {
+    EventScope,
+    EventTimes,
+    GoogleOverview,
+    NO_GOOGLE,
+    createGoogleEvent,
+    fetchGoogleOverview,
+    syncGoogle,
+    updateGoogleCalendar,
+    updateGoogleEvent,
+} from '../utils/googleCalendarService';
+import GoogleCalendars from './CalendarFeeds/GoogleCalendars';
 import CalendarFeedsManager from './CalendarFeeds/CalendarFeedsManager';
 import { useToast } from './Shared/ToastContext';
 import {
@@ -42,6 +54,10 @@ import CalendarDayView from './Calendar/CalendarDayView';
 import AddToCalendarDialog, {
     NewCalendarTask,
 } from './Calendar/AddToCalendarDialog';
+import EventDetailsDialog from './Calendar/EventDetailsDialog';
+import EventDialog from './Calendar/EventDialog';
+import EventScopeDialog from './Calendar/EventScopeDialog';
+import { movedTimes, resizedTimes, targetOf } from './Calendar/googleEvents';
 import UnscheduledTasks, {
     UNSCHEDULED_PREFIX,
 } from './Calendar/UnscheduledTasks';
@@ -115,19 +131,23 @@ const localDate = (day: string, minute = 0) => {
     return new Date(year, month - 1, date, 0, minute);
 };
 
+const feedEventId = (event: CalendarRangeEvent) =>
+    `feed-${event.feed_uid}-${event.uid}-${event.date}-${event.start_minute ?? 'all-day'}`;
+
 const feedEventToCalendarEvent = (event: CalendarRangeEvent): CalendarEvent => {
     const start = localDate(event.date, event.start_minute ?? 0);
     const end = event.all_day
         ? localDate(event.date, 24 * 60)
         : localDate(event.date, event.end_minute ?? event.start_minute ?? 0);
     return {
-        id: `feed-${event.feed_uid}-${event.uid}-${event.date}-${event.start_minute ?? 'all-day'}`,
+        id: feedEventId(event),
         title: event.title || event.feed_name,
         start,
         end,
         type: 'event',
         color: event.color || '#525a69',
         allDay: event.all_day,
+        canEdit: event.can_edit,
     };
 };
 
@@ -143,6 +163,9 @@ const workBlockToCalendarEvent = (block: WorkBlock): CalendarEvent => ({
     allDay: false,
     done: block.done,
 });
+
+// Google is asked for news when the page opens and this often after.
+const GOOGLE_SYNC_MS = 5 * 60 * 1000;
 
 const SHOW_UNSCHEDULED_KEY = 'calendar.showUnscheduled';
 
@@ -173,6 +196,16 @@ const Calendar: React.FC = () => {
         minute: number | null;
     } | null>(null);
     const [openBlock, setOpenBlock] = useState<WorkBlock | null>(null);
+
+    const [google, setGoogle] = useState<GoogleOverview>(NO_GOOGLE);
+    // Counts up when the events of a range have to be loaded again.
+    const [eventsVersion, setEventsVersion] = useState(0);
+    const reloadEvents = () => setEventsVersion((version) => version + 1);
+    const [openEvent, setOpenEvent] = useState<CalendarRangeEvent | null>(null);
+    const [pendingMove, setPendingMove] = useState<{
+        event: CalendarRangeEvent;
+        times: EventTimes;
+    } | null>(null);
 
     const locale = getLocale(i18n.language);
 
@@ -240,10 +273,44 @@ const Calendar: React.FC = () => {
             .finally(() => setFeedsLoading(false));
     }, []);
 
+    useEffect(() => {
+        let cancelled = false;
+        const sync = async () => {
+            const { changed, ...overview } = await syncGoogle();
+            if (cancelled) return;
+            setGoogle(overview);
+            if (changed) reloadEvents();
+        };
+        let timer: ReturnType<typeof setInterval> | undefined;
+        fetchGoogleOverview()
+            .then(async (overview) => {
+                if (cancelled || !overview?.configured) return;
+                setGoogle(overview);
+                if (!overview.account) return;
+                timer = setInterval(
+                    () => void sync().catch(() => undefined),
+                    GOOGLE_SYNC_MS
+                );
+                await sync();
+            })
+            // The copy already here still shows.
+            .catch(() => undefined);
+        return () => {
+            cancelled = true;
+            clearInterval(timer);
+        };
+    }, []);
+
+    const googleCalendars = google.calendars.filter(
+        (calendar) => calendar.selected
+    );
+
     // Month, week and day views all draw from one month-sized window (padded
     // a week each side), so paging within a month never refetches.
     const visibleMonth = format(currentDate, 'yyyy-MM');
-    const feedUidsKey = feeds.map((feed) => feed.uid).join(',');
+    const feedUidsKey = [...feeds, ...googleCalendars]
+        .map((feed) => feed.uid)
+        .join(',');
 
     useEffect(() => {
         if (!feedUidsKey) {
@@ -269,10 +336,13 @@ const Calendar: React.FC = () => {
         return () => {
             cancelled = true;
         };
-    }, [visibleMonth, feedUidsKey]);
+    }, [visibleMonth, feedUidsKey, eventsVersion]);
 
+    const connectedCalendars = [...feeds, ...googleCalendars];
     const shownFeedUids = new Set(
-        feeds.filter((feed) => feed.show_on_calendar).map((feed) => feed.uid)
+        connectedCalendars
+            .filter((feed) => feed.show_on_calendar)
+            .map((feed) => feed.uid)
     );
     const calendarEvents = [
         ...events,
@@ -283,7 +353,7 @@ const Calendar: React.FC = () => {
             .filter((event) => shownFeedUids.has(event.feed_uid))
             .map(feedEventToCalendarEvent),
     ];
-    const failedFeedNames = feeds
+    const failedFeedNames = connectedCalendars
         .filter(
             (feed) => feed.show_on_calendar && feedErrors.includes(feed.uid)
         )
@@ -308,6 +378,84 @@ const Calendar: React.FC = () => {
                     'Could not update that calendar'
                 )
             );
+        }
+    };
+
+    const toggleGoogleCalendar = async (uid: string, shown: boolean) => {
+        const apply = (value: boolean) =>
+            setGoogle((current) => ({
+                ...current,
+                calendars: current.calendars.map((calendar) =>
+                    calendar.uid === uid
+                        ? { ...calendar, show_on_calendar: value }
+                        : calendar
+                ),
+            }));
+        apply(shown);
+        try {
+            await updateGoogleCalendar(uid, { show_on_calendar: shown });
+        } catch {
+            apply(!shown);
+            showErrorToast(
+                t(
+                    'profile.calendars.toggleError',
+                    'Could not update that calendar'
+                )
+            );
+        }
+    };
+
+    const showEventError = (error: unknown) => {
+        showErrorToast(
+            error instanceof Error
+                ? error.message
+                : t('google.error', 'Could not reach Google Calendar.')
+        );
+        reloadEvents();
+    };
+
+    const saveEventTimes = async (
+        event: CalendarRangeEvent,
+        times: EventTimes,
+        scope: EventScope,
+        notifyGuests: boolean
+    ) => {
+        try {
+            await updateGoogleEvent(
+                targetOf(event),
+                times,
+                scope,
+                notifyGuests
+            );
+            reloadEvents();
+        } catch (error) {
+            showEventError(error);
+        }
+    };
+
+    const createEvent = async (
+        event: Parameters<typeof createGoogleEvent>[0],
+        notifyGuests: boolean
+    ): Promise<boolean> => {
+        try {
+            await createGoogleEvent(event, notifyGuests);
+            reloadEvents();
+            return true;
+        } catch (error) {
+            showEventError(error);
+            return false;
+        }
+    };
+
+    const changeEventTimes = async (
+        event: CalendarRangeEvent,
+        times: EventTimes | null
+    ) => {
+        if (!times) return;
+        if (event.series_id || event.has_guests) {
+            setPendingMove({ event, times });
+        } else {
+            await saveEventTimes(event, times, 'one', false);
         }
     };
 
@@ -433,6 +581,12 @@ const Calendar: React.FC = () => {
             );
             return;
         }
+        if (event.type === 'event') {
+            setOpenEvent(
+                feedEvents.find((e) => feedEventId(e) === event.id) ?? null
+            );
+            return;
+        }
         if (event.type === 'task') {
             const taskId = event.id.replace(
                 /^task(-defer|-created|-fallback)?-/,
@@ -521,6 +675,21 @@ const Calendar: React.FC = () => {
         newHour?: number | null,
         newMinute = 0
     ) => {
+        if (eventId.startsWith('feed-')) {
+            const event = feedEvents.find((e) => feedEventId(e) === eventId);
+            if (!event?.can_edit) return;
+            await changeEventTimes(
+                event,
+                movedTimes(
+                    event,
+                    newDate,
+                    typeof newHour === 'number'
+                        ? newHour * 60 + newMinute
+                        : newHour
+                )
+            );
+            return;
+        }
         if (eventId.startsWith(UNSCHEDULED_PREFIX)) {
             if (typeof newHour !== 'number') return;
             const taskUid = eventId.slice(UNSCHEDULED_PREFIX.length);
@@ -594,6 +763,22 @@ const Calendar: React.FC = () => {
             console.error('Error updating task:', error);
             await loadTasks();
         }
+    };
+
+    const handleEventResize = async (eventId: string, minutes: number) => {
+        const block = blocks.find((b) => workBlockId(b) === eventId);
+        if (block) {
+            await place({
+                taskUid: block.task_uid,
+                date: block.date,
+                minute: block.start_minute,
+                duration: Math.max(15, block.duration_minutes + minutes),
+                fromDate: block.date,
+            });
+            return;
+        }
+        const event = feedEvents.find((e) => feedEventId(e) === eventId);
+        if (event) await changeEventTimes(event, resizedTimes(event, minutes));
     };
 
     return (
@@ -673,13 +858,20 @@ const Calendar: React.FC = () => {
                             ))}
                         </select>
                     )}
-                    {feeds.map((feed) => (
+                    {connectedCalendars.map((feed) => (
                         <button
                             key={feed.uid}
                             type="button"
                             role="switch"
                             aria-checked={feed.show_on_calendar}
-                            onClick={() => void toggleFeed(feed)}
+                            onClick={() =>
+                                void ('selected' in feed
+                                    ? toggleGoogleCalendar(
+                                          feed.uid,
+                                          !feed.show_on_calendar
+                                      )
+                                    : toggleFeed(feed))
+                            }
                             title={
                                 feed.show_on_calendar
                                     ? t(
@@ -741,6 +933,21 @@ const Calendar: React.FC = () => {
                                   )}
                         </button>
                     )}
+                    {google.account?.needs_relink && (
+                        <span className="text-xs text-amber-700 dark:text-amber-400">
+                            {t(
+                                'google.relinkNotice',
+                                'Google stopped accepting the link.'
+                            )}{' '}
+                            <button
+                                type="button"
+                                onClick={() => setIsManagerOpen(true)}
+                                className="font-medium underline"
+                            >
+                                {t('google.relink', 'Link again')}
+                            </button>
+                        </span>
+                    )}
                     {failedFeedNames.length > 0 && (
                         <span className="text-xs text-amber-600 dark:text-amber-400">
                             {t(
@@ -781,6 +988,7 @@ const Calendar: React.FC = () => {
                                 onEventClick={handleEventClick}
                                 onTimeSlotClick={handleTimeSlotClick}
                                 onEventDrop={handleEventDrop}
+                                onEventResize={handleEventResize}
                             />
                         )}
                         {view === 'day' && (
@@ -790,6 +998,7 @@ const Calendar: React.FC = () => {
                                 onEventClick={handleEventClick}
                                 onTimeSlotClick={handleTimeSlotClick}
                                 onEventDrop={handleEventDrop}
+                                onEventResize={handleEventResize}
                             />
                         )}
                     </div>
@@ -817,7 +1026,44 @@ const Calendar: React.FC = () => {
                                 duration,
                             })
                         }
+                        google={google}
+                        onCreateEvent={createEvent}
                         onClose={() => setSlot(null)}
+                    />
+                )}
+
+                {openEvent &&
+                    (openEvent.can_edit ? (
+                        <EventDialog
+                            event={openEvent}
+                            onSaved={reloadEvents}
+                            onError={showEventError}
+                            onClose={() => setOpenEvent(null)}
+                        />
+                    ) : (
+                        <EventDetailsDialog
+                            event={openEvent}
+                            locale={locale}
+                            onClose={() => setOpenEvent(null)}
+                        />
+                    ))}
+
+                {pendingMove && (
+                    <EventScopeDialog
+                        action="save"
+                        title={pendingMove.event.title}
+                        repeats={!!pendingMove.event.series_id}
+                        hasGuests={!!pendingMove.event.has_guests}
+                        onConfirm={async (scope, notify) => {
+                            await saveEventTimes(
+                                pendingMove.event,
+                                pendingMove.times,
+                                scope,
+                                notify
+                            );
+                            setPendingMove(null);
+                        }}
+                        onClose={() => setPendingMove(null)}
                     />
                 )}
 
@@ -850,6 +1096,8 @@ const Calendar: React.FC = () => {
                         feeds={feeds}
                         loading={feedsLoading}
                         onFeedsChange={(update) => setFeeds(update)}
+                        google={google}
+                        onGoogleChange={setGoogle}
                         onClose={() => setIsManagerOpen(false)}
                     />
                 )}
@@ -874,6 +1122,8 @@ interface CalendarsModalProps {
     feeds: CalendarFeed[];
     loading: boolean;
     onFeedsChange: (update: (feeds: CalendarFeed[]) => CalendarFeed[]) => void;
+    google: GoogleOverview;
+    onGoogleChange: (overview: GoogleOverview) => void;
     onClose: () => void;
 }
 
@@ -881,6 +1131,8 @@ const CalendarsModal: React.FC<CalendarsModalProps> = ({
     feeds,
     loading,
     onFeedsChange,
+    google,
+    onGoogleChange,
     onClose,
 }) => {
     const { t } = useTranslation();
@@ -913,7 +1165,7 @@ const CalendarsModal: React.FC<CalendarsModalProps> = ({
                         <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
                             {t(
                                 'calendar.manageDescription',
-                                'Connect read-only calendars and choose which ones appear here. Tududi never changes them.'
+                                'Choose which calendars appear here.'
                             )}
                         </p>
                     </div>
@@ -927,6 +1179,15 @@ const CalendarsModal: React.FC<CalendarsModalProps> = ({
                     </button>
                 </div>
                 <div className="p-5 pt-3">
+                    <GoogleCalendars
+                        overview={google}
+                        onChange={onGoogleChange}
+                        onFeedRemoved={(uid) =>
+                            onFeedsChange((current) =>
+                                current.filter((feed) => feed.uid !== uid)
+                            )
+                        }
+                    />
                     <CalendarFeedsManager
                         feeds={feeds}
                         loading={loading}

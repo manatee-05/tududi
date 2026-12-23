@@ -284,8 +284,11 @@ async function draftDay(userId, { date, mode = 'fill' } = {}) {
         return { date: planDate, mode, summary: '', items: [], skipped: [] };
     }
 
-    const range = slots.dayRange(existing, events, hours);
-    const spans = slots.blockedSpans(existing, events);
+    // Events from a linked Google account never go to the AI, not even as
+    // gaps in the day. They still count below, where its proposal is checked.
+    const sharedEvents = events.filter((event) => event.source !== 'google');
+    const range = slots.dayRange(existing, sharedEvents, hours);
+    const spans = slots.blockedSpans(existing, sharedEvents);
     const gaps = slots.freeGaps(spans, range, now);
 
     const context = [
@@ -293,7 +296,7 @@ async function draftDay(userId, { date, mode = 'fill' } = {}) {
         user.ai_profile ? `About the user: ${user.ai_profile}` : '',
         '',
         'Busy calendar events (cannot schedule over these):',
-        ...events
+        ...sharedEvents
             .filter((e) => !e.all_day && e.busy && e.start_minute !== null)
             .map(
                 (e) =>
