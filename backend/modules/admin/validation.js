@@ -219,13 +219,13 @@ function validateOidcProvider(provider, index) {
         );
     }
 
-    const trustUnverifiedEmail = provider.trustUnverifiedEmail;
+    const requireVerifiedEmail = provider.requireVerifiedEmail;
     if (
-        trustUnverifiedEmail !== undefined &&
-        typeof trustUnverifiedEmail !== 'boolean'
+        requireVerifiedEmail !== undefined &&
+        typeof requireVerifiedEmail !== 'boolean'
     ) {
         throw new ValidationError(
-            `providers[${index}].trustUnverifiedEmail must be a boolean`
+            `providers[${index}].requireVerifiedEmail must be a boolean`
         );
     }
 
@@ -238,7 +238,7 @@ function validateOidcProvider(provider, index) {
         scope: scope || undefined,
         autoProvision,
         adminEmailDomains,
-        trustUnverifiedEmail,
+        requireVerifiedEmail,
     };
 }
 

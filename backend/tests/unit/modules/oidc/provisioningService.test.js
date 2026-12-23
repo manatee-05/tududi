@@ -338,6 +338,58 @@ describe('OIDC Provisioning Service', () => {
         });
 
         describe('email verification', () => {
+            it.each([
+                ['false', { email_verified: false }],
+                ['missing', {}],
+            ])(
+                'creates an account when email_verified is %s',
+                async (_label, extra) => {
+                    const result = await provisioningService.provisionUser(
+                        'test-provider',
+                        {
+                            sub: 'sub-default',
+                            email: 'default@example.com',
+                            ...extra,
+                        },
+                        {}
+                    );
+
+                    expect(result.isNewUser).toBe(true);
+                }
+            );
+
+            it('links an unverified email to the existing account', async () => {
+                const existing = await User.create({
+                    email: 'existing-sso@example.com',
+                    password_digest: 'hashed',
+                });
+
+                const result = await provisioningService.provisionUser(
+                    'test-provider',
+                    {
+                        sub: 'sub-link',
+                        email: 'existing-sso@example.com',
+                        email_verified: false,
+                    },
+                    {}
+                );
+
+                expect(result.isNewUser).toBe(false);
+                expect(result.user.id).toBe(existing.id);
+            });
+        });
+
+        describe('when verified emails are required', () => {
+            beforeEach(() => {
+                providerConfig.getProvider.mockResolvedValue({
+                    slug: 'test-provider',
+                    name: 'Test Provider',
+                    autoProvision: true,
+                    adminEmailDomains: [],
+                    requireVerifiedEmail: true,
+                });
+            });
+
             it('refuses to create an account for an unverified email', async () => {
                 await expect(
                     provisioningService.provisionUser(
@@ -399,24 +451,6 @@ describe('OIDC Provisioning Service', () => {
                         email: 'stringtrue@example.com',
                         email_verified: 'true',
                     },
-                    {}
-                );
-
-                expect(result.isNewUser).toBe(true);
-            });
-
-            it('lets an operator trust a provider that never sends the claim', async () => {
-                providerConfig.getProvider.mockResolvedValue({
-                    slug: 'test-provider',
-                    name: 'Test Provider',
-                    autoProvision: true,
-                    adminEmailDomains: [],
-                    trustUnverifiedEmail: true,
-                });
-
-                const result = await provisioningService.provisionUser(
-                    'test-provider',
-                    { sub: 'sub-trusted', email: 'trusted@example.com' },
                     {}
                 );
 

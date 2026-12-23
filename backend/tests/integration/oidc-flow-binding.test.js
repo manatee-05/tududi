@@ -190,7 +190,32 @@ describe('OIDC callback is bound to the browser that started it', () => {
             expect(callback.headers.location).not.toContain('support');
         });
 
-        it('refuses an identity whose email the provider did not verify', async () => {
+        it('signs in an identity whose email the provider did not verify', async () => {
+            idpClient.callback.mockResolvedValue({
+                claims: () => ({
+                    sub: 'idp-subject-3',
+                    email: 'unverified-ok@example.com',
+                    email_verified: false,
+                }),
+            });
+            const agent = request.agent(app);
+            await agent.get('/api/oidc/auth/test');
+
+            const callback = await agent.get(
+                `/api/oidc/callback/test?code=abc&state=${lastAuthParams.state}`
+            );
+
+            expect(callback.headers.location).not.toContain('error=');
+            expect(
+                await User.findOne({
+                    where: { email: 'unverified-ok@example.com' },
+                })
+            ).not.toBeNull();
+        });
+
+        it('refuses an unverified email when verified emails are required', async () => {
+            process.env.OIDC_REQUIRE_VERIFIED_EMAIL = 'true';
+            providerConfig.reloadProviders();
             idpClient.callback.mockResolvedValue({
                 claims: () => ({
                     sub: 'idp-subject-2',
@@ -215,7 +240,9 @@ describe('OIDC callback is bound to the browser that started it', () => {
             ).toBeNull();
         });
 
-        it('does not take over an existing account through an unverified email', async () => {
+        it('does not take over an existing account through an unverified email when verified emails are required', async () => {
+            process.env.OIDC_REQUIRE_VERIFIED_EMAIL = 'true';
+            providerConfig.reloadProviders();
             const victim = await createTestUser({
                 email: 'existing-account@example.com',
             });

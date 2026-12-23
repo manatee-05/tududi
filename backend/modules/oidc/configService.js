@@ -74,7 +74,7 @@ function maskProvider(provider) {
         scope: provider.scope,
         autoProvision: provider.autoProvision,
         adminEmailDomains: provider.adminEmailDomains || [],
-        trustUnverifiedEmail: provider.trustUnverifiedEmail === true,
+        requireVerifiedEmail: provider.requireVerifiedEmail === true,
     };
 }
 
@@ -112,21 +112,23 @@ async function saveConfig({ enabled, providers }) {
     const existingEncryptedBySlug = new Map(
         (rawRow?.providers || []).map((p) => [p.slug, p.clientSecret])
     );
-    // trustUnverifiedEmail has no field in the admin form, so a save that
+    // requireVerifiedEmail has no field in the admin form, so a save that
     // omits it keeps the stored (or, on the first save, .env) value instead
-    // of silently resetting it.
-    const existingTrustBySlug = new Map(
+    // of silently resetting it. Rows saved before this setting existed may
+    // hold trustUnverifiedEmail: false, written by default rather than chosen;
+    // it is ignored, so those providers get the current default.
+    const existingRequireBySlug = new Map(
         (rawRow?.providers || []).map((p) => [
             p.slug,
-            p.trustUnverifiedEmail === true,
+            p.requireVerifiedEmail === true,
         ])
     );
-    const envTrustBySlug = rawRow
+    const envRequireBySlug = rawRow
         ? new Map()
         : new Map(
               providerConfig
                   .loadProvidersFromEnv()
-                  .map((p) => [p.slug, p.trustUnverifiedEmail === true])
+                  .map((p) => [p.slug, p.requireVerifiedEmail === true])
           );
     // Only relevant the first time an admin saves (no DB row yet): carry a
     // matching .env provider's secret over instead of requiring it be
@@ -173,11 +175,11 @@ async function saveConfig({ enabled, providers }) {
             scope: providerConfig.normalizeScope(provider.scope),
             autoProvision: provider.autoProvision,
             adminEmailDomains: provider.adminEmailDomains || [],
-            trustUnverifiedEmail:
-                provider.trustUnverifiedEmail !== undefined
-                    ? provider.trustUnverifiedEmail
-                    : (existingTrustBySlug.get(provider.slug) ??
-                      envTrustBySlug.get(provider.slug) ??
+            requireVerifiedEmail:
+                provider.requireVerifiedEmail !== undefined
+                    ? provider.requireVerifiedEmail
+                    : (existingRequireBySlug.get(provider.slug) ??
+                      envRequireBySlug.get(provider.slug) ??
                       false),
         };
     });

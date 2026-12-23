@@ -87,7 +87,7 @@ describe('OIDC config edge cases', () => {
     });
 
     describe('saving', () => {
-        it('keeps the trust setting it is given and defaults the admin domains', async () => {
+        it('keeps the verified email setting it is given and defaults the admin domains', async () => {
             await configService.saveConfig({
                 enabled: true,
                 providers: [
@@ -99,7 +99,7 @@ describe('OIDC config edge cases', () => {
                         clientSecret: 'secret-value',
                         scope: 'openid email',
                         autoProvision: true,
-                        trustUnverifiedEmail: true,
+                        requireVerifiedEmail: true,
                     },
                 ],
             });
@@ -108,8 +108,37 @@ describe('OIDC config edge cases', () => {
                 where: { key: 'oidc_config' },
             });
             const [stored] = JSON.parse(row.value).providers;
-            expect(stored.trustUnverifiedEmail).toBe(true);
+            expect(stored.requireVerifiedEmail).toBe(true);
             expect(stored.adminEmailDomains).toEqual([]);
+        });
+
+        it('does not require verified emails for a row saved with the old default', async () => {
+            const provider = {
+                slug: 'company',
+                name: 'Company',
+                issuer: 'https://id.example',
+                clientId: 'client',
+                scope: 'openid email',
+                autoProvision: true,
+            };
+            await configService.saveConfig({
+                enabled: true,
+                providers: [{ ...provider, clientSecret: 'secret-value' }],
+            });
+            const row = await Setting.findOne({
+                where: { key: 'oidc_config' },
+            });
+            const config = JSON.parse(row.value);
+            delete config.providers[0].requireVerifiedEmail;
+            config.providers[0].trustUnverifiedEmail = false;
+            await row.update({ value: JSON.stringify(config) });
+
+            const saved = await configService.saveConfig({
+                enabled: true,
+                providers: [provider],
+            });
+
+            expect(saved.providers[0].requireVerifiedEmail).toBe(false);
         });
     });
 

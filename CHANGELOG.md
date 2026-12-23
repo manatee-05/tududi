@@ -5,6 +5,13 @@ Notable changes to tududi. Versions match the git tags and the
 
 ## Unreleased
 
+### Changed
+
+- SSO sign-in no longer needs the provider to report the email as verified.
+  Set `OIDC_REQUIRE_VERIFIED_EMAIL=true` (or
+  `OIDC_PROVIDER_<n>_REQUIRE_VERIFIED_EMAIL`) to require it; this replaces
+  `OIDC_TRUST_UNVERIFIED_EMAIL`, which is no longer read.
+
 ## 1.6.0
 
 ### Changed

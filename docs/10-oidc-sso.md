@@ -183,7 +183,7 @@ OIDC_PROVIDER_3_AUTO_PROVISION=true
 | `OIDC_SCOPE` | No | `openid profile email` | OAuth scopes (space-separated) |
 | `OIDC_AUTO_PROVISION` | No | `true` | Auto-create users on first login |
 | `OIDC_ADMIN_EMAIL_DOMAINS` | No | - | Comma-separated domains for auto-admin |
-| `OIDC_TRUST_UNVERIFIED_EMAIL` | No | `false` | Accept sign-ins when the provider does not report the email as verified (see [Email verification](#email-verification)). Numbered providers use `OIDC_PROVIDER_<n>_TRUST_UNVERIFIED_EMAIL`. |
+| `OIDC_REQUIRE_VERIFIED_EMAIL` | No | `false` | Refuse first sign-ins when the provider does not report the email as verified (see [Email verification](#email-verification)). Numbered providers use `OIDC_PROVIDER_<n>_REQUIRE_VERIFIED_EMAIL`. |
 | `OIDC_ACCESS_TOKEN_AUDIENCE` | No | - | Comma-separated audiences accepted for OAuth bearer tokens (MCP and other API clients). When unset, tokens from any audience are accepted and a warning is logged. |
 | `BASE_URL` | Yes | - | Tududi base URL (for OAuth callbacks) |
 
@@ -358,7 +358,7 @@ This fork's sign-in provider is **Manatee ID**, an Authentik instance. Set it up
 
 - In Authentik, create the application with the slug `tududi` (any slug works; it only appears in the issuer URL) and the redirect URI `https://your-domain.com/api/oidc/callback/manatee-id`. The last part is tududi's provider slug, not the Authentik application slug.
 - Under **Advanced protocol settings**, keep the `email`, `openid` and `profile` scope mappings selected.
-- Make sure the `email_verified` claim is `true` for your users. tududi only signs in or links accounts whose email the provider reports as verified. Recent Authentik versions send `email_verified: false` from the default email mapping, so either add a scope mapping that returns `"email_verified": True` for users you trust (see Authentik's [verify email address](https://docs.goauthentik.io/add-secure-apps/providers/oauth2/verify-email-address/) guide), or set `OIDC_TRUST_UNVERIFIED_EMAIL=true` if only people you control can have an account there.
+- Nothing is needed for the `email_verified` claim. Recent Authentik versions send `email_verified: false` from the default email mapping, and tududi accepts that. Do keep users from changing their own email in Authentik (**Allow users to change email** in the system settings), because tududi matches accounts by email. See [Email verification](#email-verification).
 
 Then in `.env`:
 
@@ -581,7 +581,7 @@ When `OIDC_AUTO_PROVISION=true` (default), new users are automatically created o
 3. If not, checks if a user with the email exists:
    - **User exists:** Links OIDC identity to existing user
    - **User doesn't exist:** Creates new user with:
-     - Email from OIDC claims (verified)
+     - Email from OIDC claims (marked verified in tududi)
      - Username from email prefix
      - No password (OIDC-only account)
      - Optional admin role (if domain matches)
@@ -589,9 +589,11 @@ When `OIDC_AUTO_PROVISION=true` (default), new users are automatically created o
 
 #### Email verification
 
-A new SSO identity is only matched to an existing account, or turned into a new account, when the provider reports the email as verified (`email_verified: true` in the ID token or userinfo). Without that, anyone who can enter an address at the provider could sign in as its owner, including as an existing local account or administrator. A user who has already signed in through this provider is not affected.
+The first time someone signs in through a provider, tududi matches them to an existing account by email, or creates an account. By default it accepts the email whether or not the provider reports it as verified (`email_verified` false or missing). Later sign-ins use the provider's user ID, not the email.
 
-If your provider never sends the claim (some Azure AD and self-hosted setups), set `OIDC_TRUST_UNVERIFIED_EMAIL=true` for that provider only when you control who can register at it. The admin API also accepts `trustUnverifiedEmail` per provider.
+This trusts the provider to control who holds an address. Anyone who can enter an address of their choice at the provider could sign in as the existing account with that email, including an administrator, or get the admin role through `OIDC_ADMIN_EMAIL_DOMAINS`.
+
+If people can register at the provider themselves or change their own email there, set `OIDC_REQUIRE_VERIFIED_EMAIL=true` for that provider. New identities are then refused unless the provider sends `email_verified: true`. The admin API also accepts `requireVerifiedEmail` per provider. This setting replaces `OIDC_TRUST_UNVERIFIED_EMAIL` and `trustUnverifiedEmail`, which are no longer read.
 
 **Disable Auto-Provisioning:**
 
@@ -780,7 +782,7 @@ ValidationError: The 'X-Forwarded-For' header is set but the Express 'trust prox
 
 ### "Your identity provider has not verified this email address" Error
 
-**Cause:** The provider did not report `email_verified: true`. See [Email verification](#email-verification).
+**Cause:** `OIDC_REQUIRE_VERIFIED_EMAIL` is on for this provider and it did not report `email_verified: true`. See [Email verification](#email-verification).
 
 ### "Auto-provisioning disabled" Error
 
@@ -892,7 +894,7 @@ OIDC endpoints are protected by rate limiting:
 3. **Rotate Secrets:** Periodically rotate client secrets
 4. **Monitor Logs:** Watch for suspicious authentication attempts
 5. **Limit Providers:** Only enable providers you trust
-6. **Email Verification:** Trust provider's email verification
+6. **Email Verification:** Set `OIDC_REQUIRE_VERIFIED_EMAIL=true` for any provider where people can choose their own email address
 7. **Review Permissions:** Only request necessary OAuth scopes
 
 ---

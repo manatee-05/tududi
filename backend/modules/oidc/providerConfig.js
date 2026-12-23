@@ -55,8 +55,8 @@ function loadProvidersFromEnv() {
             adminEmailDomains: parseCommaSeparated(
                 process.env[`OIDC_PROVIDER_${i}_ADMIN_EMAIL_DOMAINS`]
             ),
-            trustUnverifiedEmail: isEnvTrue(
-                process.env[`OIDC_PROVIDER_${i}_TRUST_UNVERIFIED_EMAIL`]
+            requireVerifiedEmail: isEnvTrue(
+                process.env[`OIDC_PROVIDER_${i}_REQUIRE_VERIFIED_EMAIL`]
             ),
         };
 
@@ -100,8 +100,8 @@ function loadProvidersFromEnv() {
             adminEmailDomains: parseCommaSeparated(
                 process.env.OIDC_ADMIN_EMAIL_DOMAINS
             ),
-            trustUnverifiedEmail: isEnvTrue(
-                process.env.OIDC_TRUST_UNVERIFIED_EMAIL
+            requireVerifiedEmail: isEnvTrue(
+                process.env.OIDC_REQUIRE_VERIFIED_EMAIL
             ),
         };
 
