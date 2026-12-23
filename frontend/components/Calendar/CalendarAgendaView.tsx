@@ -114,7 +114,7 @@ const CalendarAgendaView: React.FC<CalendarAgendaViewProps> = ({
                                             key={event.id}
                                             className="flex min-h-[48px] items-center gap-3 px-4"
                                         >
-                                            <span className="w-20 shrink-0 text-sm tabular-nums sm:w-40 text-gray-600 dark:text-gray-400">
+                                            <span className="w-20 shrink-0 text-sm tabular-nums sm:w-44 sm:whitespace-nowrap text-gray-600 dark:text-gray-400">
                                                 {isAllDay(event)
                                                     ? t(
                                                           'calendar.allDay',
