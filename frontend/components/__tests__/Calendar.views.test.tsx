@@ -1,8 +1,17 @@
 import React from 'react';
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import CalendarDayView from '../Calendar/CalendarDayView';
 import CalendarWeekView from '../Calendar/CalendarWeekView';
+
+jest.mock('react-i18next', () => {
+    const value = { t: (key: string, fallback?: string) => fallback ?? key };
+    return { useTranslation: () => value };
+});
+
+jest.mock('../../utils/dailyPlanService', () => ({
+    fetchDayHours: jest.fn().mockResolvedValue({ start: 540, end: 1080 }),
+}));
 
 jest.mock('../../utils/profileService', () => ({
     getFirstDayOfWeek: jest.fn().mockResolvedValue(1),
@@ -181,5 +190,72 @@ describe('Calendar view event durations', () => {
         expect(el.style.top).toContain('36px');
         expect(el.style.top).toContain('0.25rem');
         expect(parseFloat(el.style.height)).toBe(2.5 * 72 - 8);
+    });
+
+    it('shares the width between events that overlap from different hours', async () => {
+        render(
+            <CalendarWeekView
+                currentDate={day}
+                events={[
+                    event(
+                        'a',
+                        'Starts first',
+                        new Date(2026, 8, 24, 17, 30),
+                        new Date(2026, 8, 24, 18, 30)
+                    ),
+                    event(
+                        'b',
+                        'Starts second',
+                        new Date(2026, 8, 24, 18, 0),
+                        new Date(2026, 8, 24, 19, 0)
+                    ),
+                ]}
+            />
+        );
+
+        const first = await screen.findByTitle(/Starts first/);
+        const second = await screen.findByTitle(/Starts second/);
+
+        expect(first.style.left).toBe('0%');
+        expect(second.style.left).toBe('50%');
+    });
+
+    it('puts all-day events in their own row in the week view', async () => {
+        render(
+            <CalendarWeekView
+                currentDate={day}
+                events={[
+                    {
+                        ...event(
+                            'a',
+                            'Holiday',
+                            new Date(2026, 8, 24),
+                            new Date(2026, 8, 25)
+                        ),
+                        allDay: true,
+                    },
+                ]}
+            />
+        );
+
+        const row = await screen.findByTestId('all-day-2026-09-24');
+        expect(row).toHaveTextContent('Holiday');
+        expect(screen.getAllByTitle('Holiday')).toHaveLength(1);
+    });
+
+    it('opens the week and day grids at the start of the day', async () => {
+        const week = render(<CalendarWeekView currentDate={day} events={[]} />);
+        const grid = (root: HTMLElement) =>
+            root.querySelector('.flex-1.overflow-y-auto') as HTMLElement;
+        await waitFor(() =>
+            expect(grid(week.container).scrollTop).toBe(9 * 72)
+        );
+
+        const single = render(
+            <CalendarDayView currentDate={day} events={[]} />
+        );
+        await waitFor(() =>
+            expect(grid(single.container).scrollTop).toBe(9 * 48)
+        );
     });
 });

@@ -1,21 +1,20 @@
 import React from 'react';
 import { format, addHours, isToday } from 'date-fns';
-
-interface CalendarEvent {
-    id: string;
-    title: string;
-    start: Date;
-    end: Date;
-    type: 'task' | 'event';
-    color?: string;
-}
+import { useTranslation } from 'react-i18next';
+import {
+    CalendarEvent,
+    isAllDay,
+    isOnDay,
+    overlapColumns,
+    useScrollToDayStart,
+} from './calendarLayout';
 
 interface CalendarDayViewProps {
     currentDate: Date;
     events: CalendarEvent[];
     onEventClick?: (event: CalendarEvent) => void;
     onTimeSlotClick?: (date: Date, hour: number) => void;
-    onEventDrop?: (eventId: string, newDate: Date, newHour: number) => void;
+    onEventDrop?: (eventId: string, newDate: Date, newHour: number | null) => void;
 }
 
 const HOUR_HEIGHT = 48;
@@ -27,34 +26,29 @@ const CalendarDayView: React.FC<CalendarDayViewProps> = ({
     onTimeSlotClick,
     onEventDrop,
 }) => {
+    const { t } = useTranslation();
+    const gridRef = React.useRef<HTMLDivElement>(null);
+    useScrollToDayStart(gridRef, HOUR_HEIGHT);
     const hours = Array.from({ length: 24 }, (_, i) => i);
     const [draggedEventId, setDraggedEventId] = React.useState<string | null>(null);
 
-    const dayEvents = events.filter(
-        (event) =>
-            format(event.start, 'yyyy-MM-dd') === format(currentDate, 'yyyy-MM-dd') &&
-            event.end.getTime() - event.start.getTime() < 24 * 60 * 60 * 1000
-    );
-
-    const overlaps = (a: CalendarEvent, b: CalendarEvent) =>
-        a.start < b.end && b.start < a.end;
+    const onThisDay = events.filter((event) => isOnDay(event, currentDate));
+    const allDayEvents = onThisDay.filter(isAllDay);
+    const dayEvents = onThisDay.filter((event) => !isAllDay(event));
+    const columns = overlapColumns(dayEvents);
 
     const layoutEvent = (event: CalendarEvent) => {
-        const group = dayEvents
-            .filter((other) => overlaps(event, other))
-            .sort((a, b) => a.start.getTime() - b.start.getTime());
-        const index = group.findIndex((e) => e.id === event.id);
-        const count = group.length;
+        const { index, count } = columns.get(event.id) ?? { index: 0, count: 1 };
         const startMinutes = event.start.getHours() * 60 + event.start.getMinutes();
         const endMinutes =
-            event.end.getHours() === 0 && event.end.getMinutes() === 0
+            !isOnDay({ ...event, start: event.end }, event.start)
                 ? 24 * 60
                 : event.end.getHours() * 60 + event.end.getMinutes();
         return {
             top: (startMinutes / 60) * HOUR_HEIGHT,
             height: Math.max(((endMinutes - startMinutes) / 60) * HOUR_HEIGHT, 24),
             left: `calc(0.5rem + ${(100 / count) * index}%)`,
-            width: `${count > 1 ? 100 / count - 2 : 100}%`,
+            width: `calc(${100 / count}% - ${count > index + 1 ? 0.5 : 1}rem)`,
         };
     };
 
@@ -67,7 +61,7 @@ const CalendarDayView: React.FC<CalendarDayViewProps> = ({
 
     const handleDragEnd = () => setDraggedEventId(null);
 
-    const handleDrop = (hour: number, e: React.DragEvent) => {
+    const handleDrop = (hour: number | null, e: React.DragEvent) => {
         e.preventDefault();
         e.stopPropagation();
         const eventId = e.dataTransfer.getData('text/plain');
@@ -105,27 +99,22 @@ const CalendarDayView: React.FC<CalendarDayViewProps> = ({
             </div>
 
             {/* All-day events */}
-            {events.filter((event) => {
-                const eventDay = format(event.start, 'yyyy-MM-dd');
-                const currentDay = format(currentDate, 'yyyy-MM-dd');
-                const duration = event.end.getTime() - event.start.getTime();
-                return eventDay === currentDay && duration >= 24 * 60 * 60 * 1000;
-            }).length > 0 && (
-                <div className="px-4 py-2 border-b border-gray-100 dark:border-gray-600 bg-gray-50 dark:bg-gray-800">
+            {allDayEvents.length > 0 && (
+                <div
+                    onDragOver={(e) => { e.preventDefault(); e.dataTransfer.dropEffect = 'move'; }}
+                    onDrop={(e) => handleDrop(null, e)}
+                    className="px-4 py-2 border-b border-gray-100 dark:border-gray-600 bg-gray-50 dark:bg-gray-800"
+                >
                     <div className="text-xs font-semibold tracking-widest uppercase text-gray-400 dark:text-gray-500 mb-2">
-                        All day
+                        {t('dailyPlan.allDay', 'All day')}
                     </div>
                     <div className="space-y-1">
-                        {events
-                            .filter((event) => {
-                                const eventDay = format(event.start, 'yyyy-MM-dd');
-                                const currentDay = format(currentDate, 'yyyy-MM-dd');
-                                const duration = event.end.getTime() - event.start.getTime();
-                                return eventDay === currentDay && duration >= 24 * 60 * 60 * 1000;
-                            })
-                            .map((event) => (
+                        {allDayEvents.map((event) => (
                                 <div
                                     key={event.id}
+                                    draggable={event.type === 'task'}
+                                    onDragStart={(e) => handleDragStart(event, e)}
+                                    onDragEnd={handleDragEnd}
                                     onClick={(e) => {
                                         e.stopPropagation();
                                         onEventClick?.(event);
@@ -142,7 +131,7 @@ const CalendarDayView: React.FC<CalendarDayViewProps> = ({
             )}
 
             {/* Time slots */}
-            <div className="flex-1 overflow-y-auto">
+            <div ref={gridRef} className="flex-1 overflow-y-auto">
                 <div className="relative">
                     {hours.map((hour) => (
                         <div
