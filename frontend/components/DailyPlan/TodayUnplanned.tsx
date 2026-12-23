@@ -119,7 +119,7 @@ const TodayUnplanned: React.FC<TodayUnplannedProps> = ({
                             key={`${event.feed_uid}-${event.uid}-${event.start}`}
                             className="flex items-center gap-3 text-sm"
                         >
-                            <span className="w-28 shrink-0 text-gray-500 dark:text-gray-400">
+                            <span className="w-40 shrink-0 text-gray-500 dark:text-gray-400">
                                 {formatMinute(event.start_minute ?? 0)}–
                                 {formatMinute(event.end_minute ?? 0)}
                             </span>

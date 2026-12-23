@@ -34,6 +34,7 @@ import { useDailyPlanProgress } from '../../store/dailyPlanStore';
 import { useStore } from '../../store/useStore';
 import TodayUnplanned from './TodayUnplanned';
 import TodayPlanned from './TodayPlanned';
+import TodayHabits from './TodayHabits';
 import { mergeVisibleOrder } from '../Shared/sortableList';
 import { buildTips, rescheduleMissed } from './tips';
 import {
@@ -74,6 +75,10 @@ const TodayPage: React.FC = () => {
     const projects = useStore((state) => state.projectsStore.projects);
     const calendarEnabled = useStore(
         (state) => state.userSettingsStore.calendarEnabled
+    );
+
+    const habitsEnabled = useStore(
+        (state) => state.userSettingsStore.habitsEnabled
     );
 
     const [planResponse, setPlanResponse] = useState<DailyPlanResponse | null>(
@@ -502,6 +507,14 @@ const TodayPage: React.FC = () => {
                     <p className="text-gray-500 dark:text-gray-400">
                         {t('common.loading', 'Loading...')}
                     </p>
+                )}
+
+                {planResponse && habitsEnabled && (
+                    <TodayHabits
+                        plannedUids={
+                            started ? items.map((item) => item.task_uid) : []
+                        }
+                    />
                 )}
 
                 {planResponse && !started && (

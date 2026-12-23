@@ -60,6 +60,7 @@ import {
     DEFAULT_LINK_ORDER,
     DEFAULT_SECTION_ORDER,
     resolveOrder,
+    resolveVisibleSections,
 } from '../../utils/sidebarLayout';
 import TelegramTab from './tabs/TelegramTab';
 import NotificationsTab from './tabs/NotificationsTab';
@@ -181,6 +182,17 @@ const ProfileSettings: React.FC<ProfileSettingsProps> = ({
         newPassword: '',
         confirmPassword: '',
     });
+
+    const calendarEnabled = useStore(
+        (state) => state.userSettingsStore.calendarEnabled
+    );
+    const hasCollaborators = useStore(
+        (state) => state.userSettingsStore.hasCollaborators
+    );
+    const visibleSections = resolveVisibleSections(
+        formData.sidebar_settings?.visibleSections || {},
+        { calendarEnabled, hasCollaborators }
+    );
     const [loading, setLoading] = useState(true);
     const [updateKey, setUpdateKey] = useState(0);
     const [featureFlags, setFeatureFlags] = useState<FeatureFlags>({
@@ -1750,10 +1762,7 @@ const ProfileSettings: React.FC<ProfileSettingsProps> = ({
                                 <SidebarTab
                                     isActive={activeTab === 'sidebar'}
                                     isAdmin={currentUser?.is_admin === true}
-                                    visibleSections={
-                                        formData.sidebar_settings
-                                            ?.visibleSections || {}
-                                    }
+                                    visibleSections={visibleSections}
                                     linkOrder={resolveOrder(
                                         formData.sidebar_settings?.linkOrder,
                                         DEFAULT_LINK_ORDER
@@ -1781,12 +1790,9 @@ const ProfileSettings: React.FC<ProfileSettingsProps> = ({
                                                 visibleSections: {
                                                     ...prev.sidebar_settings
                                                         ?.visibleSections,
-                                                    [key]: !(
-                                                        prev.sidebar_settings
-                                                            ?.visibleSections?.[
-                                                            key
-                                                        ] !== false
-                                                    ),
+                                                    [key]:
+                                                        visibleSections[key] ===
+                                                        false,
                                                 },
                                             },
                                         }))

@@ -295,7 +295,7 @@ async function eventsForRangeOfDays(
     user,
     start,
     end,
-    { refresh = false } = {}
+    { refresh = false, shownOnly = false } = {}
 ) {
     validDay(start, 'start');
     validDay(end, 'end');
@@ -308,7 +308,10 @@ async function eventsForRangeOfDays(
             `Ask for at most ${MAX_RANGE_DAYS} days at a time`
         );
     }
-    const result = await eventsBetween(user, start, end, { refresh });
+    const result = await eventsBetween(user, start, end, {
+        refresh,
+        shownOnly,
+    });
     return { start, end, ...result };
 }
 

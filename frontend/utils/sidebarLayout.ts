@@ -1,3 +1,5 @@
+import type { SidebarVisibleSections } from '../components/Profile/types';
+
 export const DEFAULT_LINK_ORDER = [
     'inbox',
     'today',
@@ -26,6 +28,34 @@ export const DEFAULT_SECTION_ORDER = [
 // Templates and Access sit in a fixed group at the bottom of the sidebar:
 // they can be switched off but not moved.
 export const FIXED_BOTTOM_ITEMS = ['templates', 'access'] as const;
+
+// Off until switched on, for someone who shares nothing with anyone. They
+// all stay one click away in the app launcher.
+const HIDDEN_WHEN_ALONE = [
+    'assignedToMe',
+    'roadmap',
+    'views',
+    'templates',
+    'access',
+] as const;
+
+// What the sidebar shows: the person's own choices, and the defaults for
+// whatever they never switched.
+export const resolveVisibleSections = (
+    saved: SidebarVisibleSections,
+    {
+        hasCollaborators,
+        calendarEnabled,
+    }: { hasCollaborators: boolean; calendarEnabled: boolean }
+): SidebarVisibleSections => {
+    const defaults: SidebarVisibleSections = {};
+    if (!hasCollaborators) {
+        for (const id of HIDDEN_WHEN_ALONE) defaults[id] = false;
+    }
+    // The calendar's agenda view covers the same days.
+    if (calendarEnabled) defaults.upcomingTasks = false;
+    return { ...defaults, ...saved };
+};
 
 export type SidebarLinkId = (typeof DEFAULT_LINK_ORDER)[number];
 export type SidebarSectionId = (typeof DEFAULT_SECTION_ORDER)[number];

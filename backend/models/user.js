@@ -184,11 +184,7 @@ module.exports = (sequelize) => {
                 allowNull: true,
                 defaultValue: {
                     pinnedViewsOrder: [],
-                    visibleSections: {
-                        upcomingTasks: true,
-                        assignedToMe: true,
-                        everyone: true,
-                    },
+                    visibleSections: {},
                 },
             },
             ui_settings: {

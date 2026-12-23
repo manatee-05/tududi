@@ -156,3 +156,7 @@ For sign-up, login, profiles and API tokens see [User Management](08-user-manage
 - Your People list only shows your workspace. An admin sees every account in Admin > Access, but not on the People page, unless they share something with it, are in a group with it, or created it.
 - Contacts and members are separate records. Turning a contact into a member merges them. Linking a contact to an existing account keeps both, and assignee lists show that person only once.
 - The Roles tab is read only. The set of roles and their defaults live in code, so no permission can be given to a user or guest yet. On a self-hosted instance that means only an admin can add members, since the invite permission belongs to the admin role. On tududi Cloud every self-registered account can (rule 16b).
+
+## The sidebar when working alone
+
+Someone who shares nothing with anyone does not see Assigned to me, Roadmap, Views, Templates and Access in the sidebar. They appear once there is a collaborator, stay in the app launcher the whole time, and can be switched on in Profile, Sidebar. `resolveVisibleSections` in `frontend/utils/sidebarLayout.ts` holds the defaults; only the switches a person has used are saved.

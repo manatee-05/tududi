@@ -3,7 +3,11 @@ import { useTranslation } from 'react-i18next';
 import { Task } from '../entities/Task';
 import { Area } from '../entities/Area';
 import { Project } from '../entities/Project';
-import { createTask, updateTask } from '../utils/tasksService';
+import {
+    createTask,
+    toggleTaskCompletion,
+    updateTask,
+} from '../utils/tasksService';
 import { fetchAreas } from '../utils/areasService';
 import { focusKey, focusScopeParams, useFocus } from '../utils/focus';
 import {
@@ -51,6 +55,7 @@ import { el, enUS, es, ja, uk, de } from 'date-fns/locale';
 import CalendarMonthView from './Calendar/CalendarMonthView';
 import CalendarWeekView from './Calendar/CalendarWeekView';
 import CalendarDayView from './Calendar/CalendarDayView';
+import CalendarAgendaView, { AGENDA_DAYS } from './Calendar/CalendarAgendaView';
 import AddToCalendarDialog, {
     NewCalendarTask,
 } from './Calendar/AddToCalendarDialog';
@@ -167,13 +172,16 @@ const workBlockToCalendarEvent = (block: WorkBlock): CalendarEvent => ({
 // Google is asked for news when the page opens and this often after.
 const GOOGLE_SYNC_MS = 5 * 60 * 1000;
 
+const VIEWS = ['month', 'week', 'day', 'agenda'] as const;
+type CalendarViewType = (typeof VIEWS)[number];
+
 const SHOW_UNSCHEDULED_KEY = 'calendar.showUnscheduled';
 
 const Calendar: React.FC = () => {
     const { t, i18n } = useTranslation();
     const { showErrorToast } = useToast();
     const [currentDate, setCurrentDate] = useState(new Date());
-    const [view, setView] = useState<'month' | 'week' | 'day'>('month');
+    const [view, setView] = useState<CalendarViewType>('month');
     const [events, setEvents] = useState<CalendarEvent[]>([]);
     const [isLoadingTasks, setIsLoadingTasks] = useState(false);
     const [selectedTask, setSelectedTask] = useState<Task | null>(null);
@@ -219,6 +227,8 @@ const Calendar: React.FC = () => {
     const scopeKey = focus ? focusKey(focus) : areaUid;
 
     const monthStart = startOfMonth(currentDate);
+    // The agenda can start on the last day of the month.
+    const rangeEnd = addDays(endOfMonth(monthStart), AGENDA_DAYS);
     const {
         blocks,
         unscheduled,
@@ -227,7 +237,7 @@ const Calendar: React.FC = () => {
         reload: reloadWorkTime,
     } = useWorkTime(
         format(subDays(monthStart, 7), 'yyyy-MM-dd'),
-        format(addDays(endOfMonth(monthStart), 7), 'yyyy-MM-dd'),
+        format(rangeEnd, 'yyyy-MM-dd'),
         scope,
         scopeKey
     );
@@ -305,8 +315,7 @@ const Calendar: React.FC = () => {
         (calendar) => calendar.selected
     );
 
-    // Month, week and day views all draw from one month-sized window (padded
-    // a week each side), so paging within a month never refetches.
+    // Every view draws from one month-sized window, padded each side, so paging within a month never refetches.
     const visibleMonth = format(currentDate, 'yyyy-MM');
     const feedUidsKey = [...feeds, ...googleCalendars]
         .map((feed) => feed.uid)
@@ -321,7 +330,7 @@ const Calendar: React.FC = () => {
         let cancelled = false;
         fetchCalendarEventsRange(
             format(subDays(monthStart, 7), 'yyyy-MM-dd'),
-            format(addDays(endOfMonth(monthStart), 7), 'yyyy-MM-dd')
+            format(rangeEnd, 'yyyy-MM-dd')
         )
             .then((data) => {
                 if (cancelled) return;
@@ -344,6 +353,8 @@ const Calendar: React.FC = () => {
             .filter((feed) => feed.show_on_calendar)
             .map((feed) => feed.uid)
     );
+    // The views with an hour grid to drop tasks on.
+    const onGrid = view === 'week' || view === 'day';
     const calendarEvents = [
         ...events,
         // The month view keeps to due dates and events; there is no room in
@@ -562,6 +573,11 @@ const Calendar: React.FC = () => {
                 return direction === 'prev'
                     ? addWeeks(prev, -1)
                     : addWeeks(prev, 1);
+            } else if (view === 'agenda') {
+                return addDays(
+                    prev,
+                    direction === 'prev' ? -AGENDA_DAYS : AGENDA_DAYS
+                );
             } else {
                 return direction === 'prev'
                     ? addDays(prev, -1)
@@ -656,6 +672,23 @@ const Calendar: React.FC = () => {
             showErrorToast(t('calendar.createError', 'Could not add the task'));
             return false;
         }
+    };
+
+    const taskOf = (event: CalendarEvent) =>
+        allTasks.find((task) => event.id === `task-${task.id}`);
+
+    const completeTask = async (event: CalendarEvent) => {
+        const task = taskOf(event);
+        if (!task?.uid) return;
+        try {
+            await toggleTaskCompletion(task.uid, task);
+        } catch {
+            showErrorToast(
+                t('calendar.completeError', 'Could not complete the task')
+            );
+        }
+        await loadTasks();
+        void reloadWorkTime();
     };
 
     const handleEditTask = () => {
@@ -798,21 +831,21 @@ const Calendar: React.FC = () => {
                     <div className="flex flex-wrap items-center gap-2">
                         {/* View selector */}
                         <div className="flex rounded-lg bg-gray-100 dark:bg-gray-800 p-0.5 border border-gray-200 dark:border-gray-600">
-                            {(['month', 'week', 'day'] as const).map(
-                                (viewType) => (
-                                    <button
-                                        key={viewType}
-                                        onClick={() => setView(viewType)}
-                                        className={`px-3 py-1.5 text-sm font-medium capitalize rounded-md transition-all duration-150 ${
-                                            view === viewType
-                                                ? 'bg-white dark:bg-gray-600 text-gray-900 dark:text-gray-100 shadow-sm'
-                                                : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200'
-                                        }`}
-                                    >
-                                        {t(`calendar.${viewType}`)}
-                                    </button>
-                                )
-                            )}
+                            {VIEWS.map((viewType) => (
+                                <button
+                                    key={viewType}
+                                    onClick={() => setView(viewType)}
+                                    className={`px-3 py-1.5 text-sm font-medium capitalize rounded-md transition-all duration-150 ${
+                                        view === viewType
+                                            ? 'bg-white dark:bg-gray-600 text-gray-900 dark:text-gray-100 shadow-sm'
+                                            : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200'
+                                    }`}
+                                >
+                                    {viewType === 'agenda'
+                                        ? t('calendar.agenda', 'Agenda')
+                                        : t(`calendar.${viewType}`)}
+                                </button>
+                            ))}
                         </div>
 
                         {/* Navigation */}
@@ -915,7 +948,7 @@ const Calendar: React.FC = () => {
                         <Cog6ToothIcon className="h-4 w-4" />
                         {t('calendar.manageCalendars', 'Calendars')}
                     </button>
-                    {view !== 'month' && (
+                    {onGrid && (
                         <button
                             type="button"
                             aria-pressed={showUnscheduled}
@@ -1001,8 +1034,19 @@ const Calendar: React.FC = () => {
                                 onEventResize={handleEventResize}
                             />
                         )}
+                        {view === 'agenda' && (
+                            <CalendarAgendaView
+                                currentDate={currentDate}
+                                events={calendarEvents}
+                                locale={locale}
+                                onEventClick={handleEventClick}
+                                onDateClick={handleDateClick}
+                                onComplete={completeTask}
+                                canComplete={(event) => !!taskOf(event)}
+                            />
+                        )}
                     </div>
-                    {view !== 'month' && showUnscheduled && (
+                    {onGrid && showUnscheduled && (
                         <UnscheduledTasks
                             tasks={unscheduled}
                             onOpen={openTaskPanel}

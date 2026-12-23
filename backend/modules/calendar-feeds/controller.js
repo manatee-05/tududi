@@ -56,7 +56,11 @@ const calendarFeedsController = {
     async events(req, res, next) {
         try {
             const user = requireUser(req);
-            const options = { refresh: req.query.refresh === '1' };
+            const options = {
+                refresh: req.query.refresh === '1',
+                // Leaves out the calendars switched off on the Calendar page.
+                shownOnly: req.query.shown === '1',
+            };
             if (req.query.start || req.query.end) {
                 res.json(
                     await calendarFeedsService.eventsForRangeOfDays(
