@@ -17,6 +17,7 @@ import {
     DateShortcut,
     shortcutDate,
 } from '../../utils/dateShortcuts';
+import { formatClock, formatTimeOfDay } from '../../utils/timeFormat';
 
 interface DateTimePickerProps {
     value: string; // ISO string
@@ -132,12 +133,9 @@ const DateTimePicker: React.FC<DateTimePickerProps> = ({
             day: 'numeric',
         });
 
-        const timeStr = displayDate.toLocaleTimeString(displayLocale, {
-            hour: 'numeric',
-            minute: '2-digit',
-        });
+        const timeStr = formatTimeOfDay(displayDate);
 
-        return `${dateStr} at ${timeStr}`;
+        return `${dateStr}, ${timeStr}`;
     };
 
     useEffect(() => {
@@ -481,22 +479,11 @@ const DateTimePicker: React.FC<DateTimePickerProps> = ({
                                 }
                                 className={`${FORM.select} w-full`}
                             >
-                                {timeOptions.map((time) => {
-                                    const [h, m] = time.split(':');
-                                    const hour = parseInt(h);
-                                    const ampm = hour >= 12 ? 'PM' : 'AM';
-                                    const displayHour =
-                                        hour === 0
-                                            ? 12
-                                            : hour > 12
-                                              ? hour - 12
-                                              : hour;
-                                    return (
-                                        <option key={time} value={time}>
-                                            {displayHour}:{m} {ampm}
-                                        </option>
-                                    );
-                                })}
+                                {timeOptions.map((time) => (
+                                    <option key={time} value={time}>
+                                        {formatClock(time)}
+                                    </option>
+                                ))}
                             </select>
                         </div>
 

@@ -25,6 +25,7 @@ import { Person } from '../../entities/Person';
 import { avatarTint } from '../../utils/avatarTint';
 import { getApiPath } from '../../config/paths';
 import { canManageProjectShares } from '../../utils/projectShareCache';
+import { formatClock } from '../../utils/timeFormat';
 
 interface ProjectOverviewRailProps {
     project: Project;
@@ -462,7 +463,7 @@ const ProjectOverviewRail: React.FC<ProjectOverviewRailProps> = ({
                             `${format(
                                 new Date(`${project.start_date}T00:00:00`),
                                 'MMM d, yyyy'
-                            )}${project.start_time ? ` ${project.start_time}` : ''}`}
+                            )}${project.start_time ? ` ${formatClock(project.start_time)}` : ''}`}
                     </EditableRow>
                     <EditableRow
                         label={t('common.due', 'Due')}

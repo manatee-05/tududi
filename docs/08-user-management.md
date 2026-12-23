@@ -169,6 +169,7 @@ to an account, so it cannot be used to discover who has signed up - Declining re
     - **Language:** One of 25 supported languages
     - **Timezone:** User's timezone for date/time display
     - **First day of week:** 0 (Sunday) to 6 (Saturday)
+    - **Time format:** `12`, `24`, or null to follow the region of the device. It changes how times are shown; the API and exports always use 24-hour `HH:mm`.
 
 18. **Feature toggles (Profile > Features & Add-ons):**
     - Habits, Eisenhower Matrix, Kanban Board, Calendar and Templates

@@ -1,5 +1,5 @@
 import React from 'react';
-import { format, addHours, isToday } from 'date-fns';
+import { format, isToday } from 'date-fns';
 import { useTranslation } from 'react-i18next';
 import {
     CalendarEvent,
@@ -8,6 +8,7 @@ import {
     overlapColumns,
     useScrollToDayStart,
 } from './calendarLayout';
+import { formatHour, formatTimeOfDay } from '../../utils/timeFormat';
 
 interface CalendarDayViewProps {
     currentDate: Date;
@@ -160,13 +161,7 @@ const CalendarDayView: React.FC<CalendarDayViewProps> = ({
                             className="flex h-[48px] border-b border-gray-100 dark:border-gray-600"
                         >
                             <div className="w-20 py-3 px-2 text-xs font-medium text-gray-400 dark:text-gray-500 text-center border-r border-gray-200 dark:border-gray-600 bg-gray-50 dark:bg-gray-800 shrink-0">
-                                {format(
-                                    addHours(
-                                        new Date().setHours(hour, 0, 0, 0),
-                                        0
-                                    ),
-                                    'HH:mm'
-                                )}
+                                {formatHour(hour)}
                             </div>
                             <div
                                 onClick={() =>
@@ -209,14 +204,14 @@ const CalendarDayView: React.FC<CalendarDayViewProps> = ({
                                         left: layout.left,
                                         width: layout.width,
                                     }}
-                                    title={`${event.title} - ${format(event.start, 'HH:mm')} – ${format(event.end, 'HH:mm')}`}
+                                    title={`${event.title} - ${formatTimeOfDay(event.start)} – ${formatTimeOfDay(event.end)}`}
                                 >
                                     <div className="font-semibold truncate">
                                         {event.title}
                                     </div>
                                     <div className="text-[12px] mt-0.5">
-                                        {format(event.start, 'HH:mm')} –{' '}
-                                        {format(event.end, 'HH:mm')}
+                                        {formatTimeOfDay(event.start)} –{' '}
+                                        {formatTimeOfDay(event.end)}
                                     </div>
                                 </div>
                             );

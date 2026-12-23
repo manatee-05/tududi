@@ -30,6 +30,18 @@ function validateFirstDayOfWeek(value) {
 }
 
 /**
+ * Validate the time format: 12 or 24 hour, or null to follow the device.
+ */
+function validateTimeFormat(value) {
+    if (value !== null && value !== '12' && value !== '24') {
+        throw new ValidationError(
+            'Time format must be "12", "24" or null',
+            'time_format'
+        );
+    }
+}
+
+/**
  * Validate password.
  */
 function validatePassword(password, field = 'password') {
@@ -207,6 +219,7 @@ async function validateAiSettings({ ai_base_url, ai_model }) {
 module.exports = {
     VALID_FREQUENCIES,
     validateFirstDayOfWeek,
+    validateTimeFormat,
     validatePassword,
     validateFrequency,
     validateApiKeyId,

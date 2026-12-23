@@ -25,6 +25,7 @@ import {
 } from '../../utils/aiAssistantService';
 import TrialLockNotice from '../Billing/TrialLockNotice';
 import { useTrialLock } from '../../hooks/useTrialStatus';
+import { formatTimeOfDay } from '../../utils/timeFormat';
 
 export interface ProjectAIInsightsHandle {
     activate: () => void;
@@ -244,13 +245,7 @@ const ProjectAIInsights = forwardRef<
                     </span>
                     {insights && !isLoading && insights.generated_at && (
                         <span className="text-xs text-gray-400 dark:text-gray-500">
-                            {new Date(insights.generated_at).toLocaleTimeString(
-                                [],
-                                {
-                                    hour: '2-digit',
-                                    minute: '2-digit',
-                                }
-                            )}
+                            {formatTimeOfDay(new Date(insights.generated_at))}
                         </span>
                     )}
                 </div>

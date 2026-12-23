@@ -78,6 +78,24 @@ describe('Users Routes', () => {
     });
 
     describe('PATCH /api/profile', () => {
+        it('saves the 12 or 24 hour choice, and null follows the device', async () => {
+            const saved = await agent
+                .patch('/api/profile')
+                .send({ time_format: '12' });
+            expect(saved.status).toBe(200);
+            const current = await agent.get('/api/current_user');
+            expect(current.body.user.time_format).toBe('12');
+
+            const wrong = await agent
+                .patch('/api/profile')
+                .send({ time_format: '13' });
+            expect(wrong.status).toBe(400);
+
+            await agent.patch('/api/profile').send({ time_format: null });
+            const profile = await agent.get('/api/profile');
+            expect(profile.body.time_format).toBeNull();
+        });
+
         it('should update user profile', async () => {
             const updateData = {
                 appearance: 'dark',

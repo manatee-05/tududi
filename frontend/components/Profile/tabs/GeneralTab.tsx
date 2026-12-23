@@ -15,6 +15,7 @@ import type {
     getRegionDisplayName,
     getTimezonesByRegion,
 } from '../../../utils/timezoneUtils';
+import { TimeFormat, deviceTimeFormat } from '../../../utils/timeFormat';
 
 interface GeneralTabProps {
     isActive: boolean;
@@ -23,6 +24,7 @@ interface GeneralTabProps {
     onLanguageChange: (languageCode: string) => void;
     onTimezoneChange: (timezone: string) => void;
     onFirstDayChange: (value: number) => void;
+    onTimeFormatChange: (value: TimeFormat | null) => void;
     avatarPreview: string | null;
     onAvatarSelect: (file: File) => void;
     onAvatarRemove: () => void;
@@ -37,6 +39,7 @@ const GeneralTab: React.FC<GeneralTabProps> = ({
     onLanguageChange,
     onTimezoneChange,
     onFirstDayChange,
+    onTimeFormatChange,
     avatarPreview,
     onAvatarSelect,
     onAvatarRemove,
@@ -194,6 +197,44 @@ const GeneralTab: React.FC<GeneralTabProps> = ({
                         value={formData.first_day_of_week ?? 1}
                         onChange={onFirstDayChange}
                     />
+                </div>
+
+                <div>
+                    <label
+                        htmlFor="time-format"
+                        className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
+                    >
+                        {t('profile.timeFormat', 'Time format')}
+                    </label>
+                    <select
+                        id="time-format"
+                        value={formData.time_format ?? ''}
+                        onChange={(e) =>
+                            onTimeFormatChange(
+                                (e.target.value || null) as TimeFormat | null
+                            )
+                        }
+                        className={`${FORM.select} w-full`}
+                    >
+                        <option value="">
+                            {t(
+                                'profile.timeFormatDevice',
+                                'Same as this device ({{example}})',
+                                {
+                                    example:
+                                        deviceTimeFormat() === '12'
+                                            ? '2:30 PM'
+                                            : '14:30',
+                                }
+                            )}
+                        </option>
+                        <option value="12">
+                            {t('profile.timeFormat12', '12-hour (2:30 PM)')}
+                        </option>
+                        <option value="24">
+                            {t('profile.timeFormat24', '24-hour (14:30)')}
+                        </option>
+                    </select>
                 </div>
             </div>
         </div>

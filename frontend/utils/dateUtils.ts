@@ -10,6 +10,7 @@ import {
     isTaskWaiting,
 } from '../constants/taskStatus';
 import { StatusType } from '../entities/Task';
+import { getTimeFormat } from './timeFormat';
 
 // Check if task is in today's plan (has active status)
 export const isTaskInTodayPlan = (
@@ -49,6 +50,9 @@ export const toLocalDateString = (date: Date): string => {
     const day = String(date.getDate()).padStart(2, '0');
     return `${year}-${month}-${day}`;
 };
+
+const timePattern = (): string =>
+    getTimeFormat() === '12' ? 'h:mm a' : 'HH:mm';
 
 let userTimezone: string | null = null;
 
@@ -237,7 +241,7 @@ export const formatDayMonth = (date: Date | number): string => {
  * @returns The formatted time string
  */
 export const formatTime = (date: Date | number): string => {
-    return formatLocalizedDate(date, getDateFormatPattern('time', 'h:mm a'));
+    return formatLocalizedDate(date, timePattern());
 };
 
 /**
@@ -254,10 +258,7 @@ export const formatDateTime = (
     useTimezone: boolean = true
 ): string => {
     const dateToFormat = useTimezone ? convertToUserTimezone(date) : date;
-    return formatLocalizedDate(
-        dateToFormat,
-        getDateFormatPattern('dateTime', 'MMM d, yyyy h:mm a')
-    );
+    return `${formatShortDate(dateToFormat)} ${formatTime(dateToFormat)}`;
 };
 
 /**
@@ -418,7 +419,7 @@ export const formatDateByCountry = (
 };
 
 /**
- * Formats a datetime using country-specific date format + 24-hour time.
+ * Formats a datetime using country-specific date format and the user's 12 or 24 hour time.
  * This provides consistent datetime formatting independent of browser locale support.
  *
  * @param date - Date to format
@@ -435,8 +436,7 @@ export const formatDateTimeByCountry = (
     const datePattern =
         country && formats[country] ? formats[country] : 'dd/MM/yyyy';
 
-    // Combine date pattern with 24-hour time format
-    const datetimePattern = `${datePattern} HH:mm`;
+    const datetimePattern = `${datePattern} ${timePattern()}`;
 
     return format(date, datetimePattern);
 };

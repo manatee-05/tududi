@@ -67,6 +67,7 @@ import Roadmap from './components/Roadmap/Roadmap';
 import GroupPage from './components/Groups/GroupPage';
 import Templates from './components/Templates/Templates';
 import { setCurrentUser as setUserInStorage } from './utils/userUtils';
+import { setTimeFormat } from './utils/timeFormat';
 import type { StarterResult } from './utils/onboardingService';
 import { getApiPath, getLocalesPath } from './config/paths';
 import { useStore } from './store/useStore';
@@ -131,6 +132,7 @@ const App: React.FC = () => {
 
             const data = await response.json();
             if (data.user) {
+                setTimeFormat(data.user.time_format);
                 setCurrentUser(data.user);
                 setUserInStorage(data.user);
                 notifySwSession(data.user.id);
@@ -220,6 +222,7 @@ const App: React.FC = () => {
             invalidateProfileCache();
             resetSessionState();
             const user = event.detail;
+            setTimeFormat(user?.time_format);
             setCurrentUser(user);
             setUserInStorage(user);
             // The login payload carries no feature flags or has_collaborators,

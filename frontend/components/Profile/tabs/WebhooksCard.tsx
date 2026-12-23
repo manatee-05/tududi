@@ -15,6 +15,7 @@ import {
 } from '../../../utils/webhooksService';
 import { useTrialLock } from '../../../hooks/useTrialStatus';
 import TrialLockNotice from '../../Billing/TrialLockNotice';
+import { formatHour } from '../../../utils/timeFormat';
 
 const inputClass =
     'w-full rounded-md bg-white dark:bg-gray-700 px-3 py-2 text-sm text-gray-900 dark:text-gray-100 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500';
@@ -247,7 +248,7 @@ const WebhookForm: React.FC<WebhookFormProps> = ({
                                     >
                                         {Array.from({ length: 24 }, (_, h) => (
                                             <option key={h} value={h}>
-                                                {`${String(h).padStart(2, '0')}:00`}
+                                                {formatHour(h)}
                                             </option>
                                         ))}
                                     </select>

@@ -41,6 +41,7 @@ import PriorityBadge, {
     toPriorityLevel,
 } from '../../Shared/PriorityBadge';
 import { openTaskPanel } from '../../../store/taskPanelStore';
+import { formatClock, formatTimeOfDay } from '../../../utils/timeFormat';
 
 interface TaskRowCollapsedProps {
     task: Task;
@@ -204,11 +205,8 @@ const TaskRowCollapsed: React.FC<TaskRowCollapsedProps> = ({
             month: 'short',
             day: 'numeric',
         });
-        const timePart = date.toLocaleTimeString(undefined, {
-            hour: 'numeric',
-            minute: '2-digit',
-        });
-        return `${datePart} • ${timePart}`;
+        const timePart = formatTimeOfDay(date);
+        return `${datePart}, ${timePart}`;
     };
 
     const formatRecurrence = (type: string) => {
@@ -495,7 +493,7 @@ const TaskRowCollapsed: React.FC<TaskRowCollapsedProps> = ({
                                 {formatDue(task.due_date)}
                                 {task.due_has_time &&
                                     task.due_time &&
-                                    ` ${task.due_time}`}
+                                    ` ${formatClock(task.due_time)}`}
                             </span>
                         )}
                         {isTaskCompleted(task.status) && task.completed_at && (

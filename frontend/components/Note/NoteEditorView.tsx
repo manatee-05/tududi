@@ -19,6 +19,7 @@ import { COLORS } from '../Shared/ColorPicker';
 import NoteBackgroundPicker from './NoteBackgroundPicker';
 import MarkdownEditor from './MarkdownEditor';
 import { FORM } from '../../constants/formClasses';
+import { formatTimeOfDay } from '../../utils/timeFormat';
 
 export const shouldUseLightText = (hexColor: string | undefined): boolean => {
     if (!hexColor) return false;
@@ -34,7 +35,7 @@ export const shouldUseLightText = (hexColor: string | undefined): boolean => {
 export const formatEditedAt = (updatedAt: string, now = new Date()): string => {
     const date = new Date(updatedAt);
     return date.toDateString() === now.toDateString()
-        ? date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+        ? formatTimeOfDay(date)
         : date.toLocaleDateString();
 };
 

@@ -10,7 +10,7 @@ import { CSS } from '@dnd-kit/utilities';
 import { Bars3Icon, XMarkIcon } from '@heroicons/react/24/outline';
 import { DailyPlanItem } from '../../utils/dailyPlanService';
 import DurationChips from './DurationChips';
-import { formatMinute } from './planUtils';
+import TimeInput from '../Shared/TimeInput';
 import { openTaskPanel } from '../../store/taskPanelStore';
 
 interface PlanListProps {
@@ -90,24 +90,16 @@ const PlanRow: React.FC<{
                 </span>
             </div>
             <div className="flex flex-wrap items-center gap-2 pl-11 sm:pl-0">
-                <label className="flex items-center gap-1.5 text-xs text-gray-600 dark:text-gray-400">
-                    <span className="sr-only">
-                        {t('dailyPlan.startTime', 'Start time')}
-                    </span>
-                    <input
-                        type="time"
-                        step={900}
-                        value={
-                            item.start_minute !== null
-                                ? formatMinute(item.start_minute)
-                                : ''
-                        }
-                        onChange={(e) =>
-                            onTimeChange(parseTime(e.target.value))
-                        }
-                        className="h-8 rounded-md border-0 bg-gray-100 px-1.5 text-xs text-gray-900 dark:bg-gray-700 dark:text-gray-100"
-                    />
-                </label>
+                <TimeInput
+                    ariaLabel={t('dailyPlan.startTime', 'Start time')}
+                    value={
+                        item.start_minute !== null
+                            ? `${String(Math.floor(item.start_minute / 60)).padStart(2, '0')}:${String(item.start_minute % 60).padStart(2, '0')}`
+                            : ''
+                    }
+                    onCommit={(value) => onTimeChange(parseTime(value))}
+                    className="h-8 w-24 rounded-md border-0 bg-gray-100 px-2 text-xs text-gray-900 dark:bg-gray-700 dark:text-gray-100"
+                />
                 <DurationChips
                     value={item.duration_minutes}
                     onChange={onDurationChange}

@@ -19,6 +19,7 @@ import {
     DailyBrief,
 } from '../../utils/aiAssistantService';
 import { openTaskPanel } from '../../store/taskPanelStore';
+import { formatTimeOfDay } from '../../utils/timeFormat';
 
 function isBriefFromToday(generatedAt: string): boolean {
     const briefDate = new Date(generatedAt);
@@ -94,12 +95,9 @@ const DailyAssistant: React.FC = () => {
                     {brief && (
                         <span className="text-xs text-gray-400 dark:text-gray-500">
                             {t('aiAssistant.generatedAt', {
-                                time: new Date(
-                                    brief.generated_at
-                                ).toLocaleTimeString([], {
-                                    hour: '2-digit',
-                                    minute: '2-digit',
-                                }),
+                                time: formatTimeOfDay(
+                                    new Date(brief.generated_at)
+                                ),
                             })}
                         </span>
                     )}

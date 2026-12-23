@@ -42,6 +42,7 @@ import { Link } from 'react-router-dom';
 import { parseDateString } from '../utils/dateUtils';
 import { getStatusString, TaskStatusString } from '../constants/taskStatus';
 import { openTaskPanel } from '../store/taskPanelStore';
+import { formatClock } from '../utils/timeFormat';
 
 const getLocale = (language: string) => {
     switch (language) {
@@ -815,7 +816,8 @@ const TaskEventModal: React.FC<TaskEventModalProps> = ({
                                         'PPP',
                                         { locale }
                                     )}
-                                    {task.due_time && `, ${task.due_time}`}
+                                    {task.due_time &&
+                                        `, ${formatClock(task.due_time)}`}
                                 </span>
                             </div>
                         )}

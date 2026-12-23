@@ -18,6 +18,7 @@ import {
     todayDay,
     weekdayOf,
 } from './timelineLayout';
+import { formatClock } from '../../../utils/timeFormat';
 
 type Zoom = 'days' | 'weeks' | 'months';
 
@@ -269,7 +270,7 @@ const ProjectTimeline: React.FC<ProjectTimelineProps> = ({
     const formatDay = (day: number | null, time?: string | null) =>
         day === null
             ? ''
-            : `${format(dateOf(day), 'MMM d')}${time ? ` ${time}` : ''}`;
+            : `${format(dateOf(day), 'MMM d')}${time ? ` ${formatClock(time)}` : ''}`;
 
     const describe = (item: TimelineItem) => {
         const task = item.task;

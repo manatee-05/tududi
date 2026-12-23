@@ -136,6 +136,7 @@ export interface Profile {
     language: string;
     timezone: string;
     first_day_of_week: number;
+    time_format: '12' | '24' | null;
     avatar_image: string | null;
     has_password: boolean;
     telegram_bot_token: string | null;

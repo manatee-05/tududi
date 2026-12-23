@@ -6,7 +6,6 @@ import {
     endOfWeek,
     eachDayOfInterval,
     isToday,
-    addHours,
 } from 'date-fns';
 import {
     getFirstDayOfWeek,
@@ -19,6 +18,7 @@ import {
     overlapColumns,
     useScrollToDayStart,
 } from './calendarLayout';
+import { formatHour, formatTimeOfDay } from '../../utils/timeFormat';
 
 interface CalendarWeekViewProps {
     currentDate: Date;
@@ -192,10 +192,7 @@ const CalendarWeekView: React.FC<CalendarWeekViewProps> = ({
                         className="grid grid-cols-8 h-[72px] border-b border-gray-100 dark:border-gray-600"
                     >
                         <div className="py-3 px-2 text-xs font-medium text-gray-400 dark:text-gray-500 text-center border-r border-gray-200 dark:border-gray-600 bg-gray-50 dark:bg-gray-800">
-                            {format(
-                                addHours(new Date().setHours(hour, 0, 0, 0), 0),
-                                'HH:mm'
-                            )}
+                            {formatHour(hour)}
                         </div>
                         {weekDays.map((day, dayIndex) => {
                             const timeSlotEvents = getEventsForTimeSlot(
@@ -266,9 +263,8 @@ const CalendarWeekView: React.FC<CalendarWeekViewProps> = ({
                                                     {event.title}
                                                 </div>
                                                 <div className="text-[12px] mt-0.5">
-                                                    {format(
-                                                        event.start,
-                                                        'HH:mm'
+                                                    {formatTimeOfDay(
+                                                        event.start
                                                     )}
                                                 </div>
                                             </div>

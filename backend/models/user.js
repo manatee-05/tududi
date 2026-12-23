@@ -78,6 +78,12 @@ module.exports = (sequelize) => {
                 allowNull: false,
                 defaultValue: 'UTC',
             },
+            // '12' or '24'. Null follows the region of the device.
+            time_format: {
+                type: DataTypes.STRING(2),
+                allowNull: true,
+                validate: { isIn: [['12', '24']] },
+            },
             first_day_of_week: {
                 type: DataTypes.INTEGER,
                 allowNull: false,

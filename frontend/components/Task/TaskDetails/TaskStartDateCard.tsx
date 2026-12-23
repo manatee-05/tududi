@@ -9,6 +9,7 @@ import {
     getUserTimezone,
 } from '../../../utils/dateUtils';
 import { getCountryFromTimezone } from '../../../utils/localeUtils';
+import { formatClock } from '../../../utils/timeFormat';
 
 interface TaskStartDateCardProps {
     task: Task;
@@ -86,7 +87,8 @@ const TaskStartDateCard: React.FC<TaskStartDateCardProps> = ({
                                 <PlayIcon className="h-4 w-4 flex-shrink-0 text-gray-500 dark:text-gray-400" />
                                 <span className="text-sm font-medium">
                                     {formatted}
-                                    {task.start_time && ` ${task.start_time}`}
+                                    {task.start_time &&
+                                        ` ${formatClock(task.start_time)}`}
                                 </span>
                             </span>
                         ) : (

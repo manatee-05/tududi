@@ -82,6 +82,7 @@ import type {
     ProfileFormData,
 } from './types';
 import { useReverify } from '../Auth/useReverify';
+import { formatTimeOfDay, setTimeFormat } from '../../utils/timeFormat';
 
 const formatFrequency = (frequency: string): string => {
     if (frequency.endsWith('h')) {
@@ -153,6 +154,7 @@ const ProfileSettings: React.FC<ProfileSettingsProps> = ({
         language: 'en',
         timezone: 'UTC',
         first_day_of_week: 1,
+        time_format: null,
         avatar_image: '',
         telegram_bot_token: '',
         telegram_allowed_users: '',
@@ -519,7 +521,7 @@ const ProfileSettings: React.FC<ProfileSettingsProps> = ({
         if (Number.isNaN(parsed.getTime())) {
             return value;
         }
-        return parsed.toLocaleString();
+        return `${parsed.toLocaleDateString()} ${formatTimeOfDay(parsed)}`;
     };
 
     useEffect(() => {
@@ -550,6 +552,7 @@ const ProfileSettings: React.FC<ProfileSettingsProps> = ({
                     appearance: getThemePreference(),
                     language: data.language || 'en',
                     timezone: data.timezone || 'UTC',
+                    time_format: data.time_format ?? null,
                     first_day_of_week:
                         data.first_day_of_week !== undefined
                             ? data.first_day_of_week
@@ -1208,6 +1211,7 @@ const ProfileSettings: React.FC<ProfileSettingsProps> = ({
             if (updatedProfile.timezone) {
                 setUserTimezone(updatedProfile.timezone);
             }
+            setTimeFormat(updatedProfile.time_format);
 
             setProfile(updatedProfile);
 
@@ -1541,6 +1545,12 @@ const ProfileSettings: React.FC<ProfileSettingsProps> = ({
                                         setFormData((prev) => ({
                                             ...prev,
                                             timezone,
+                                        }))
+                                    }
+                                    onTimeFormatChange={(value) =>
+                                        setFormData((prev) => ({
+                                            ...prev,
+                                            time_format: value,
                                         }))
                                     }
                                     onFirstDayChange={(value) =>

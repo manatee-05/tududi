@@ -46,7 +46,14 @@ function readFeatures(user) {
 
 async function assertAiEnabled(userId) {
     const user = await User.findByPk(userId, {
-        attributes: ['id', 'features', 'ai_profile', 'timezone', 'language'],
+        attributes: [
+            'id',
+            'features',
+            'ai_profile',
+            'timezone',
+            'language',
+            'time_format',
+        ],
     });
     if (readFeatures(user).ai_assistant_enabled !== true) {
         throw new ForbiddenError(
@@ -329,7 +336,7 @@ Rules:
 - duration_minutes: use the task's estimate when given, otherwise a realistic guess (15, 30, 60, 90 or 120 typical).
 - Do not fill every minute: leave short breaks, and do not plan more than the free time allows.
 - Prefer overdue and due-today tasks, high priority, and tasks tied to goals; group similar small tasks; put demanding work earlier.
-- reason: at most 8 words, specific to the task (e.g. "Due today, 15 minutes fits before Work").
+${user.time_format === '12' ? '- Write times of day in the 12-hour format, like 2:30 PM.\n' : ''}- reason: at most 8 words, specific to the task (e.g. "Due today, 15 minutes fits before Work").
 - summary: at most 20 words describing the shape of the day.
 - skipped: up to 5 notable candidates left out, with a short reason.
 - Plain text, no markdown. Return only the JSON object.${languageInstruction(user.language)}`,
