@@ -103,8 +103,10 @@ tududi stores its data in PostgreSQL. The repo's `docker-compose.yml` runs tudud
 ```bash
 cp .env.example .env
 # set DB_PASSWORD, TUDUDI_USER_EMAIL, TUDUDI_USER_PASSWORD and TUDUDI_SESSION_SECRET, then:
-docker compose up -d
+docker compose up -d --build
 ```
+
+The first `up` builds this fork's image from the repo's Dockerfile (a few minutes), so nothing is pulled from the original tududi image. After pulling new commits, run `docker compose up -d --build` again.
 
 Navigate to [http://localhost:3002](http://localhost:3002) and login with your credentials. The database starts empty and tududi creates the schema on first start.
 
@@ -233,7 +235,7 @@ tududi runs on PostgreSQL only. Set `DATABASE_URL` (for example `postgres://tudu
 
 ### Kubernetes and Helm
 
-A Helm chart lives in [`charts/tududi`](charts/tududi). It runs the app against PostgreSQL outside the cluster (a managed database or one you already run) or, for a quick try, a small bundled PostgreSQL:
+A Helm chart lives in [`charts/tududi`](charts/tududi). Build the image first with `docker build -t tududi-fork:2.1.7 .` and load it into your cluster (`kind load docker-image`, `minikube image load`, `k3s ctr images import`; see [docs/22-kubernetes.md](docs/22-kubernetes.md#building-the-image)). The chart runs the app against PostgreSQL outside the cluster (a managed database or one you already run) or, for a quick try, a small bundled PostgreSQL:
 
 ```bash
 # External PostgreSQL

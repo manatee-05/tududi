@@ -4,12 +4,17 @@
 # small bundled PostgreSQL with `postgresql.enabled=true` for a quick try.
 
 image:
-  # The upstream image. Build and push your own from this repo's Dockerfile to
-  # run the fork's changes, then set repository and tag here.
-  repository: docker.io/chrisvel/tududi
-  # Defaults to the chart's appVersion. Pin it and read the release notes
-  # before bumping: pending migrations run on start.
+  # This fork's own image, built locally from this repo's Dockerfile and
+  # loaded into the cluster's nodes. Nothing is pulled from a public registry:
+  #   docker build -t tududi-fork:2.1.7 .
+  # then load it into the cluster, see docs/22-kubernetes.md. With a private
+  # registry in your network, put its address here (registry.lan/tududi-fork).
+  repository: tududi-fork
+  # Defaults to the chart's appVersion. Tag each build with its own version and
+  # bump this when you deploy a new one: pending migrations run on start.
   tag: ""
+  # IfNotPresent uses the image already on the node. Never would also work,
+  # but IfNotPresent keeps a private registry usable.
   pullPolicy: IfNotPresent
 
 imagePullSecrets: []

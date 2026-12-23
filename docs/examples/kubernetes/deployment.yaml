@@ -24,9 +24,11 @@ spec:
         fsGroup: 1001
       containers:
         - name: tududi
-          # Pin a release tag instead of latest so upgrades happen when you
-          # choose. Check the release notes before bumping it.
-          image: docker.io/chrisvel/tududi:2.1.7
+          # This fork's image, built locally (docker build -t tududi-fork:2.1.7 .)
+          # and loaded into the cluster; see docs/22-kubernetes.md. Use a new
+          # tag for each build so the node picks it up.
+          image: tududi-fork:2.1.7
+          imagePullPolicy: IfNotPresent
           ports:
             - name: http
               containerPort: 3002

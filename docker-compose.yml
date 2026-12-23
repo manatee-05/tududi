@@ -24,7 +24,11 @@ services:
     restart: unless-stopped
 
   tududi:
-    image: chrisvel/tududi:latest
+    # Built locally from this repo's Dockerfile; nothing is pulled from a
+    # public registry. Rebuild after pulling new commits:
+    #   docker compose build tududi && docker compose up -d
+    build: .
+    image: tududi-fork:local
     container_name: tududi
     env_file:
       - .env
