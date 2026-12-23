@@ -127,13 +127,13 @@ async function provisionUser(providerSlug, claims, req) {
             throw new OidcUserError('Email claim is required for provisioning');
         }
 
-        // An email the provider has not verified proves nothing about who
-        // holds it. Linking it to an existing account, or creating an account
-        // that later receives share invitations sent to that address, would
-        // let anyone who can type an address into the provider sign in as its
-        // owner. Operators whose provider never sends the claim can opt out
-        // per provider (trustUnverifiedEmail).
-        if (!config.trustUnverifiedEmail && !isEmailVerified(claims)) {
+        // The provider's word on the email is enough by default: many
+        // providers (Authentik among them) report email_verified as false or
+        // leave it out. That makes the provider responsible for who holds an
+        // address, because it is matched to existing accounts below. Where
+        // people can type any address into the provider, requireVerifiedEmail
+        // refuses unverified ones.
+        if (config.requireVerifiedEmail && !isEmailVerified(claims)) {
             await transaction.rollback();
             throw new OidcUserError(
                 'Your identity provider has not verified this email address'
