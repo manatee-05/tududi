@@ -9,7 +9,7 @@ interface Legal {
 
 // Links to the operator's policies (TUDUDI_PRIVACY_URL, TUDUDI_TERMS_URL).
 // Nothing is drawn for an address that isn't set.
-const LegalLinks: React.FC = () => {
+const LegalLinks: React.FC<{ linkClass?: string }> = ({ linkClass }) => {
     const { t } = useTranslation();
     const [legal, setLegal] = useState<Legal | null>(null);
 
@@ -22,12 +22,9 @@ const LegalLinks: React.FC = () => {
 
     if (!legal?.privacy_url && !legal?.terms_url) return null;
 
-    const linkClass =
-        'rounded underline-offset-2 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500';
-
     return (
-        <footer
-            className="flex flex-wrap justify-center gap-x-6 gap-y-2 py-6 text-sm text-gray-600 dark:text-gray-300"
+        <div
+            className="flex flex-wrap justify-center gap-x-6 gap-y-2"
             data-testid="legal-links"
         >
             {legal.privacy_url && (
@@ -40,7 +37,7 @@ const LegalLinks: React.FC = () => {
                     {t('auth.terms_of_service', 'Terms of Service')}
                 </a>
             )}
-        </footer>
+        </div>
     );
 };
 

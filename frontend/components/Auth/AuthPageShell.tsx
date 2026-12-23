@@ -1,14 +1,41 @@
 import React, { useEffect, useState } from 'react';
 import { getAssetPath } from '../../config/paths';
+import AuthFooter from './AuthFooter';
 
 interface AuthPageShellProps {
     title: string;
+    titleTestId?: string;
     children: React.ReactNode;
 }
 
-// The logged-out page frame shared by the login, register, and password
-// reset screens: logo bar, centred card, illustration on wide screens.
-const AuthPageShell: React.FC<AuthPageShellProps> = ({ title, children }) => {
+// The app's mark, drawn large behind the card and cut off by the page edge.
+const BackgroundMark: React.FC = () => (
+    <svg
+        viewBox="0 0 80 80"
+        aria-hidden="true"
+        className="pointer-events-none absolute left-[58%] top-[36%] hidden w-[56vw] max-w-[1000px] md:block"
+    >
+        <rect
+            x="4.8"
+            y="4.8"
+            width="70.4"
+            height="70.4"
+            rx="16"
+            fill="none"
+            strokeWidth="9.6"
+            className="stroke-gray-200 dark:stroke-gray-900"
+        />
+        <circle cx="40" cy="40" r="16" className="fill-brand" />
+    </svg>
+);
+
+// The frame of every signed-out page: sign in, register, password reset and
+// sign-in links. The credit and policy links stay at the bottom of the page.
+const AuthPageShell: React.FC<AuthPageShellProps> = ({
+    title,
+    titleTestId,
+    children,
+}) => {
     const [isDarkMode] = useState<boolean>(() => {
         const storedPreference = localStorage.getItem('isDarkMode');
         return storedPreference !== null
@@ -21,9 +48,10 @@ const AuthPageShell: React.FC<AuthPageShellProps> = ({ title, children }) => {
     }, [isDarkMode]);
 
     return (
-        <>
-            <nav className="fixed top-0 left-0 right-0 z-50 text-gray-900 dark:text-white">
-                <div className="h-16 flex items-center px-4 sm:px-6 lg:px-8">
+        <div className="relative isolate flex min-h-screen flex-col overflow-hidden bg-gray-100 px-4 dark:bg-gray-800">
+            <BackgroundMark />
+            <main className="relative flex flex-1 items-center justify-center py-10">
+                <div className="w-full max-w-[400px] rounded-2xl bg-white p-6 shadow-lg sm:p-9 dark:bg-gray-900">
                     <img
                         src={getAssetPath(
                             isDarkMode
@@ -31,32 +59,19 @@ const AuthPageShell: React.FC<AuthPageShellProps> = ({ title, children }) => {
                                 : 'wide-logo-dark.png'
                         )}
                         alt="Tasks"
-                        className="h-9 w-auto"
+                        className="-ml-1 h-10 w-auto"
                     />
+                    <h1
+                        className="mb-6 mt-6 text-xl font-semibold text-gray-900 dark:text-white"
+                        data-testid={titleTestId}
+                    >
+                        {title}
+                    </h1>
+                    {children}
                 </div>
-            </nav>
-
-            <div className="bg-gray-100 dark:bg-gray-900 min-h-screen px-4 pt-16 flex items-center justify-center">
-                <div className="w-full max-w-7xl flex flex-col lg:flex-row items-center justify-center gap-12 lg:gap-16">
-                    <div className="w-full lg:w-auto flex flex-col items-center">
-                        <div className="p-10 rounded-lg w-full max-w-2xl">
-                            <h2 className="text-center text-2xl font-semibold text-gray-700 dark:text-gray-200 mb-12">
-                                {title}
-                            </h2>
-                            {children}
-                        </div>
-                    </div>
-
-                    <div className="hidden lg:flex items-center justify-center">
-                        <img
-                            src={getAssetPath('login-gfx.png')}
-                            alt=""
-                            className="max-w-md w-full h-auto"
-                        />
-                    </div>
-                </div>
-            </div>
-        </>
+            </main>
+            <AuthFooter />
+        </div>
     );
 };
 

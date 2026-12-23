@@ -1046,7 +1046,7 @@
     "startDate": "Start"
   },
   "auth": {
-    "login": "Login",
+    "login": "Sign in",
     "register": "Register",
     "forgotPassword": "Forgot Password",
     "email": "Email",
@@ -1063,7 +1063,7 @@
     "forgot_password_sent": "If an account exists for that email, we have sent a link to choose a new password. Check your inbox.",
     "send_reset_link": "Send reset link",
     "reset_password_title": "Choose a new password",
-    "reset_password_done": "Your password has been updated. You can now log in.",
+    "reset_password_done": "Your password has been updated. You can sign in now.",
     "reset_failed": "This reset link is invalid or has expired.",
     "reset_link_missing": "This reset link is incomplete. Request a new one.",
     "request_new_link": "Request a new link",
@@ -1073,13 +1073,18 @@
     "newPassword": "New Password",
     "rememberMe": "Remember Me",
     "loginSuccess": "Signed in",
-    "loginFailed": "Login Failed",
+    "loginFailed": "Sign-in failed",
     "logoutSuccess": "Signed out",
     "or_continue_with_email": "Or continue with email",
     "sign_in_with": "Sign in with {{provider}}",
     "sign_up_with": "Sign up with {{provider}}",
+    "use_email_password": "Use email and password",
+    "creditBefore": "Built on",
+    "creditAfter": "by Chris Veleris and the Tududi Developers. MIT License.",
+    "back_to_login": "Back to sign in",
+    "sign_up": "Sign up",
     "oidc": {
-      "completing_signin": "Completing sign-in...",
+      "completing_signin": "Signing in...",
       "authenticating_with_provider": "Signing in..."
     },
     "captcha_required": "Complete the verification, then try again.",
@@ -3857,6 +3862,7 @@
     }
   },
   "mfa": {
+    "enterCode": "Enter your code",
     "title": "Two-factor sign-in",
     "on": "On",
     "description": "Ask for a code from an authenticator app, as well as your password or single sign-on, whenever this account signs in on a new device.",

@@ -22,6 +22,8 @@ module.exports = {
       colors: {
         gray: scale('gray', [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950]),
         blue: scale('blue', [400, 500, 600, 700]),
+        // The dot in the Tasks mark.
+        brand: themeColor('brand'),
       },
       // Button blue is too dark to read as text on dark cards.
       textColor: {

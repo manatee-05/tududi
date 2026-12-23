@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { getApiPath } from '../../config/paths';
+import AuthField, { AUTH_LINK, AUTH_PRIMARY } from './AuthField';
+import AuthMessage from './AuthMessage';
 
 interface MfaCodeFormProps {
     onSuccess: (data: any) => void;
@@ -57,7 +59,7 @@ const MfaCodeForm: React.FC<MfaCodeFormProps> = ({ onSuccess, onExpired }) => {
 
     return (
         <form onSubmit={handleSubmit} data-testid="mfa-form">
-            <p className="mb-4 text-center text-gray-600 dark:text-gray-400">
+            <p className="mb-4 text-sm text-gray-600 dark:text-gray-300">
                 {useRecovery
                     ? t(
                           'mfa.recoveryPrompt',
@@ -68,43 +70,35 @@ const MfaCodeForm: React.FC<MfaCodeFormProps> = ({ onSuccess, onExpired }) => {
                           'Enter the 6-digit code from your authenticator app.'
                       )}
             </p>
-            {error && (
-                <div className="mb-4 text-center text-red-500">{error}</div>
-            )}
-            <div className="mb-4">
-                <label
-                    htmlFor="mfa-code"
-                    className="block text-gray-600 dark:text-gray-300 mb-1"
-                >
-                    {useRecovery
+            {error && <AuthMessage tone="error">{error}</AuthMessage>}
+            <AuthField
+                id="mfa-code"
+                label={
+                    useRecovery
                         ? t('mfa.recoveryCode', 'Recovery code')
-                        : t('mfa.code', 'Code')}
-                </label>
-                <input
-                    id="mfa-code"
-                    name="code"
-                    type="text"
-                    value={value}
-                    onChange={(e) => setValue(e.target.value)}
-                    autoComplete="one-time-code"
-                    inputMode={useRecovery ? 'text' : 'numeric'}
-                    pattern={useRecovery ? undefined : '[0-9 ]*'}
-                    maxLength={useRecovery ? 16 : 7}
-                    autoFocus
-                    required
-                    className="w-full px-4 py-2 border dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 tracking-widest text-center"
-                    data-testid="mfa-code"
-                />
-            </div>
+                        : t('mfa.code', 'Code')
+                }
+                name="code"
+                type="text"
+                value={value}
+                onChange={(e) => setValue(e.target.value)}
+                autoComplete="one-time-code"
+                inputMode={useRecovery ? 'text' : 'numeric'}
+                pattern={useRecovery ? undefined : '[0-9 ]*'}
+                maxLength={useRecovery ? 16 : 7}
+                autoFocus
+                required
+                data-testid="mfa-code"
+            />
             <button
                 type="submit"
                 disabled={submitting}
-                className="w-full bg-blue-500 text-white py-2 rounded-lg hover:bg-blue-600 transition-colors disabled:opacity-60"
+                className={AUTH_PRIMARY}
                 data-testid="mfa-submit"
             >
                 {t('mfa.verify', 'Verify')}
             </button>
-            <div className="mt-4 text-center">
+            <div className="mt-4">
                 <button
                     type="button"
                     onClick={() => {
@@ -112,7 +106,7 @@ const MfaCodeForm: React.FC<MfaCodeFormProps> = ({ onSuccess, onExpired }) => {
                         setValue('');
                         setError(null);
                     }}
-                    className="text-sm text-blue-500 hover:text-blue-600"
+                    className={AUTH_LINK}
                     data-testid="mfa-toggle-recovery"
                 >
                     {useRecovery

@@ -19,6 +19,7 @@
    opacity modifiers work. */
 @layer base {
     :root {
+        --brand: 47 107 255;
         --gray-50: 248 249 252;
         --gray-100: 242 244 249;
         --gray-200: 230 234 241;
@@ -38,6 +39,7 @@
     }
 
     .dark {
+        --brand: 61 123 255;
         --gray-50: 240 242 246;
         --gray-100: 230 233 240;
         --gray-200: 223 227 235;
