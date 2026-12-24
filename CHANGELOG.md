@@ -56,6 +56,13 @@ Notable changes to tududi. Versions match the git tags and the
   `OIDC_PROVIDER_<n>_REQUIRE_VERIFIED_EMAIL`) to require it; this replaces
   `OIDC_TRUST_UNVERIFIED_EMAIL`, which is no longer read.
 
+### Fixed
+
+- Project owners see the tasks and notes other people add to their projects in
+  every list, search, export, CalDAV and MCP, not only on the project page.
+  Today, Upcoming, metrics and plan suggestions still show only your own work
+  (#1968).
+
 ## 1.6.0
 
 ### Changed
