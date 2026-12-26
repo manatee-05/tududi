@@ -1,5 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
+import { AUTH_PRIMARY, AUTH_SECONDARY } from './AuthField';
 
 interface OIDCProvider {
     slug: string;
@@ -40,19 +41,19 @@ const GoogleMark: React.FC = () => (
 );
 
 // Manatee ID (this fork's Authentik sign-in) mark, from Manatee Labs: the dark
-// mark on light backgrounds, the light mark in dark mode.
+// mark on light backgrounds, the light mark in dark mode and on the blue button.
 const MANATEE_M =
     'M0 0 L18 0 L49 58 L78 4 L78 44 L49 98 L18 42 L18 100 L0 100Z';
 const MANATEE_L = 'M82 0 L100 0 L100 82 L140 82 L140 100 L82 100Z';
 
-const ManateeMark: React.FC = () => (
+const ManateeMark: React.FC<{ onBlue: boolean }> = ({ onBlue }) => (
     <span className="inline-flex" data-testid="oidc-manatee-mark">
         <svg
             width="25"
             height="18"
             viewBox="0 0 140 100"
             aria-hidden="true"
-            className="dark:hidden"
+            className={onBlue ? 'hidden' : 'dark:hidden'}
         >
             <path fill="#1a1c21" d={MANATEE_M} />
             <path fill="#147091" d={MANATEE_L} />
@@ -62,10 +63,10 @@ const ManateeMark: React.FC = () => (
             height="18"
             viewBox="0 0 140 100"
             aria-hidden="true"
-            className="hidden dark:block"
+            className={onBlue ? 'block' : 'hidden dark:block'}
         >
             <path fill="#f2f3f5" d={MANATEE_M} />
-            <path fill="#3fa9cf" d={MANATEE_L} />
+            <path fill={onBlue ? '#8fd6f2' : '#3fa9cf'} d={MANATEE_L} />
         </svg>
     </span>
 );
@@ -89,17 +90,23 @@ const OIDCProviderButtons: React.FC<OIDCProviderButtonsProps> = ({
     }
 
     return (
-        <div className="space-y-3 mb-6">
-            {providers.map((provider) => (
+        <div className="space-y-3">
+            {providers.map((provider, index) => (
                 <button
                     key={provider.slug}
                     onClick={() => handleProviderClick(provider.slug)}
-                    className="w-full flex items-center justify-center gap-3 px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors text-gray-700 dark:text-gray-200"
+                    className={
+                        index === 0 && provider.slug !== 'google'
+                            ? AUTH_PRIMARY
+                            : AUTH_SECONDARY
+                    }
                     type="button"
                     data-testid={`oidc-${provider.slug}`}
                 >
                     {provider.slug === 'google' && <GoogleMark />}
-                    {isManateeId(provider) && <ManateeMark />}
+                    {isManateeId(provider) && (
+                        <ManateeMark onBlue={index === 0} />
+                    )}
                     <span>
                         {mode === 'signUp'
                             ? t(

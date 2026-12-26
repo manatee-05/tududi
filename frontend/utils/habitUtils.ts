@@ -101,6 +101,16 @@ export function isHabitDoneForNow(habit: Task): boolean {
     );
 }
 
+// What the habits row on Today lists: habits to build that ask for a check-in
+// today, plus the ones already checked in today. Quit habits stay out, since
+// ticking one records a slip.
+export function isHabitForToday(habit: Task): boolean {
+    const progress = habit.habit_progress;
+    if (!progress || isQuitHabit(habit)) return false;
+    if (progress.today_check_ins > 0) return true;
+    return progress.scheduled_today && !progress.skipped && !progress.met;
+}
+
 export function formatAmount(value: number): string {
     return Number.isInteger(value)
         ? String(value)

@@ -13,16 +13,6 @@ const escapeMarkdown = (text) => {
         .replace(/([_*\[\]()~`>#+\-=|{}.!])/g, '\\$1');
 };
 
-// get priority emoji
-const getPriorityEmoji = (priority) => {
-    const emojiMap = {
-        2: '🔴', // high
-        1: '🟠', // medium
-        0: '🟢', // low
-    };
-    return emojiMap[priority] || '⚪';
-};
-
 // create date range for today
 const createTodayDateRange = () => {
     const today = new Date();
@@ -33,23 +23,23 @@ const createTodayDateRange = () => {
 };
 
 // format task for display
-const formatTaskForDisplay = (task, index, includeStatus = false) => {
-    const priorityEmoji = getPriorityEmoji(task.priority);
-    const statusEmoji = includeStatus ? '✅ ' : '';
+const formatTaskForDisplay = (task, index) => {
     const taskName = escapeMarkdown(task.name);
     const projectInfo = task.Project
         ? ` \\[${escapeMarkdown(task.Project.name)}\\]`
         : '';
-    return `${index + 1}\\. ${statusEmoji}${priorityEmoji} ${taskName}${projectInfo}\n`;
+    const priority =
+        task.priority === Task.PRIORITY.HIGH ? ' \\(high priority\\)' : '';
+    return `${index + 1}\\. ${taskName}${projectInfo}${priority}\n`;
 };
 
 // build task section
-const buildTaskSection = (tasks, title, includeStatus = false) => {
+const buildTaskSection = (tasks, title) => {
     if (tasks.length === 0) return '';
 
     let section = `${title}\n`;
     section += tasks
-        .map((task, index) => formatTaskForDisplay(task, index, includeStatus))
+        .map((task, index) => formatTaskForDisplay(task, index))
         .join('');
     section += '\n';
 
@@ -58,19 +48,13 @@ const buildTaskSection = (tasks, title, includeStatus = false) => {
 
 // build summary message
 const buildSummaryMessage = (taskSections) => {
-    let message = "📋 *Today's Task Summary*\n\n";
-    message += '━━━━━━━━━━━━━━━━━━━━━━━━\n\n';
-    message += "✏️ *Today's Plan*\n\n";
-
+    let message = "*Today's Task Summary*\n\n";
     message += taskSections.dueToday;
     message += taskSections.inProgress;
     message += taskSections.suggested;
     message += taskSections.completed;
 
-    message += '━━━━━━━━━━━━━━━━━━━━━━━━\n';
-    message += '🎯 *Stay focused and make it happen\\!*';
-
-    return message;
+    return message.trimEnd();
 };
 
 // calculate next run time
@@ -263,15 +247,12 @@ const generateSummaryForUser = async (userId) => {
 
         // Build task sections
         const taskSections = {
-            dueToday: buildTaskSection(dueToday, '🚀 *Tasks Due Today:*'),
-            inProgress: buildTaskSection(inProgress, '⚙️ *In Progress Tasks:*'),
-            suggested: buildTaskSection(
-                suggestedTasks,
-                '💡 *Suggested Tasks:*'
-            ),
+            dueToday: buildTaskSection(dueToday, '*Tasks Due Today:*'),
+            inProgress: buildTaskSection(inProgress, '*In Progress Tasks:*'),
+            suggested: buildTaskSection(suggestedTasks, '*Suggested Tasks:*'),
             completed: buildTaskSection(
                 completedToday,
-                '✅ *Completed Today:*',
+                '*Completed Today:*',
                 true
             ),
         };
@@ -322,7 +303,6 @@ module.exports = {
     calculateNextRunTime,
     // For testing
     _escapeMarkdown: escapeMarkdown,
-    _getPriorityEmoji: getPriorityEmoji,
     _createTodayDateRange: createTodayDateRange,
     _formatTaskForDisplay: formatTaskForDisplay,
     _buildTaskSection: buildTaskSection,

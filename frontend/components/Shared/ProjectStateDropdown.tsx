@@ -9,6 +9,7 @@ import {
     EllipsisHorizontalCircleIcon,
 } from '@heroicons/react/24/outline';
 import { ProjectStatus } from '../../entities/Project';
+import { FORM } from '../../constants/formClasses';
 import { useTranslation } from 'react-i18next';
 
 interface ProjectStateDropdownProps {
@@ -28,7 +29,7 @@ const ProjectStateDropdown: React.FC<ProjectStateDropdownProps> = ({
             label: t('projectStatus.not_started', 'Not Started'),
             description: t(
                 'projectStatus.not_started_desc',
-                'captured but not started yet'
+                'Captured but not started'
             ),
             icon: (
                 <EllipsisHorizontalCircleIcon className="w-5 h-5 text-gray-500" />
@@ -39,7 +40,7 @@ const ProjectStateDropdown: React.FC<ProjectStateDropdownProps> = ({
             label: t('projectStatus.planned', 'Planned'),
             description: t(
                 'projectStatus.planned_desc',
-                'scoped and ready to start'
+                'Scoped and ready to start'
             ),
             icon: (
                 <ClipboardDocumentListIcon className="w-5 h-5 text-blue-500" />
@@ -184,7 +185,7 @@ const ProjectStateDropdown: React.FC<ProjectStateDropdownProps> = ({
         >
             <button
                 type="button"
-                className="inline-flex justify-between w-full px-3 py-2 bg-white dark:bg-gray-900 text-sm text-gray-900 dark:text-gray-100 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 transition duration-150 ease-in-out"
+                className={`${FORM.trigger}`}
                 onClick={handleToggle}
             >
                 <span className="flex items-center space-x-2">

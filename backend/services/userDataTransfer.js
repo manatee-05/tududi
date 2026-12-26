@@ -304,6 +304,8 @@ async function exportOwnData(userId) {
             language: user.language,
             timezone: user.timezone,
             first_day_of_week: user.first_day_of_week,
+            time_format: user.time_format,
+            birthday_reminder_days: user.birthday_reminder_days,
             avatar_image: user.avatar_image,
             telegram_bot_token: user.telegram_bot_token,
             telegram_chat_id: user.telegram_chat_id,
@@ -346,6 +348,8 @@ async function exportOwnData(userId) {
                         ? userUidById[person.linked_user_id] || null
                         : null,
                 linked_user_id: undefined,
+                google_contact_id: undefined,
+                birthday_reminded_for: undefined,
             })),
             ...(await exportLinkedRecords(userId)),
         },
@@ -903,6 +907,9 @@ async function importOwnData(
                 language: bu.language,
                 timezone: bu.timezone,
                 first_day_of_week: bu.first_day_of_week,
+                time_format: bu.time_format,
+                // Missing from backups made before birthdays existed.
+                birthday_reminder_days: bu.birthday_reminder_days ?? 7,
                 telegram_bot_token: bu.telegram_bot_token,
                 telegram_chat_id: bu.telegram_chat_id,
                 telegram_allowed_users: bu.telegram_allowed_users,
@@ -1035,6 +1042,7 @@ async function importOwnData(
                     notes: person.notes,
                     archived: !!person.archived,
                     color: person.color,
+                    birthday: person.birthday || null,
                     linked_user_id:
                         (person.linked_user_uid &&
                             ctx.userIdByUid?.[person.linked_user_uid]) ||

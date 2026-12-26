@@ -423,7 +423,7 @@ const ProjectHero: React.FC<ProjectHeroProps> = ({
                                 }}
                                 placeholder={t(
                                     'forms.projectDescriptionPlaceholder',
-                                    'Enter project description (optional)'
+                                    'Add a description'
                                 )}
                                 className="-mx-1 block w-full max-w-3xl resize-none rounded-md bg-white/70 px-1 py-0.5 text-sm leading-relaxed text-gray-700 outline-none ring-2 ring-blue-500/40 dark:bg-gray-800/70 dark:text-gray-300"
                                 aria-label={t(

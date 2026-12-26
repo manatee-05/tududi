@@ -142,6 +142,30 @@ describe('Calendar page feeds', () => {
         );
     });
 
+    it('shows birthdays without any calendar, and hides them on request', async () => {
+        localStorage.clear();
+        (fetchCalendarFeeds as jest.Mock).mockResolvedValue([]);
+        (fetchCalendarEventsRange as jest.Mock).mockResolvedValue({
+            errors: [],
+            events: [
+                {
+                    ...rangeEvent('birthdays', 'Sam: birthday (30)'),
+                    source: 'birthday',
+                    person_uid: 'sam',
+                },
+            ],
+        });
+        renderCalendar();
+        await screen.findByText('Sam: birthday (30)');
+
+        fireEvent.click(screen.getByRole('switch', { name: 'Birthdays' }));
+
+        expect(
+            screen.queryByText('Sam: birthday (30)')
+        ).not.toBeInTheDocument();
+        expect(localStorage.getItem('calendar.showBirthdays')).toBe('false');
+    });
+
     it('opens the calendar setup from the page', async () => {
         renderCalendar();
         await screen.findByText('Standup');
@@ -149,6 +173,8 @@ describe('Calendar page feeds', () => {
         fireEvent.click(screen.getByRole('button', { name: 'Calendars' }));
 
         expect(await screen.findByRole('dialog')).toBeInTheDocument();
-        expect(screen.getByText('Connect a calendar')).toBeInTheDocument();
+        expect(
+            screen.getByText('Add a calendar by link (read only)')
+        ).toBeInTheDocument();
     });
 });

@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Person, RelationshipType } from '../../entities/Person';
+import { joinBirthday, monthNames, parseBirthday } from '../../utils/birthday';
 import ColorPicker from '../Shared/ColorPicker';
 import EntitySidePanel from '../SidePanel/EntitySidePanel';
 import {
@@ -28,16 +30,25 @@ interface PersonFormState {
     phone: string;
     notes: string;
     color: string;
+    birthYear: string;
+    birthMonth: string;
+    birthDay: string;
 }
 
-const toFormState = (person: Person | null): PersonFormState => ({
-    name: person?.name ?? '',
-    relationshipType: person?.relationship_type ?? 'other',
-    email: person?.email ?? '',
-    phone: person?.phone ?? '',
-    notes: person?.notes ?? '',
-    color: person?.color ?? '',
-});
+const toFormState = (person: Person | null): PersonFormState => {
+    const { year, month, day } = parseBirthday(person?.birthday);
+    return {
+        name: person?.name ?? '',
+        relationshipType: person?.relationship_type ?? 'other',
+        email: person?.email ?? '',
+        phone: person?.phone ?? '',
+        notes: person?.notes ?? '',
+        color: person?.color ?? '',
+        birthYear: year,
+        birthMonth: month,
+        birthDay: day,
+    };
+};
 
 // Mounted only while open (the people list and the sidebar both do this),
 // so the panel is always open here.
@@ -46,6 +57,7 @@ const PersonModal: React.FC<PersonModalProps> = ({
     onSave,
     onClose,
 }) => {
+    const { t } = useTranslation();
     const [form, setForm] = useState<PersonFormState>(() =>
         toFormState(person)
     );
@@ -74,6 +86,20 @@ const PersonModal: React.FC<PersonModalProps> = ({
             setError('Name is required');
             return;
         }
+        const birthday = joinBirthday({
+            year: form.birthYear.trim(),
+            month: form.birthMonth,
+            day: form.birthDay,
+        });
+        if (birthday === null) {
+            setError(
+                t(
+                    'people.birthdayInvalid',
+                    'Enter a birthday with a month and a day, or leave it empty.'
+                )
+            );
+            return;
+        }
         setSaving(true);
         setError(null);
         try {
@@ -84,6 +110,11 @@ const PersonModal: React.FC<PersonModalProps> = ({
                 phone: form.phone.trim() || null,
                 notes: form.notes.trim() || null,
                 color: form.color || null,
+                // Only when it changed: sending it stops the updates from
+                // Google Contacts.
+                ...(birthday === (person?.birthday ?? '')
+                    ? {}
+                    : { birthday: birthday || null }),
             });
             onClose();
         } catch (err: unknown) {
@@ -99,7 +130,6 @@ const PersonModal: React.FC<PersonModalProps> = ({
         <EntitySidePanel
             isOpen
             onClose={onClose}
-            eyebrow="People"
             title={person ? 'Edit Person' : 'New Person'}
             submitLabel={person ? 'Save Changes' : 'Create Person'}
             isSubmitting={saving}
@@ -160,6 +190,63 @@ const PersonModal: React.FC<PersonModalProps> = ({
                     className={sidePanelInputClass}
                     placeholder="+1 555 000 0000"
                 />
+            </SidePanelField>
+
+            <SidePanelField
+                label={t('people.birthday', 'Birthday')}
+                htmlFor="personBirthMonth"
+            >
+                <div className="flex gap-2">
+                    <select
+                        id="personBirthMonth"
+                        value={form.birthMonth}
+                        onChange={(e) => setField('birthMonth', e.target.value)}
+                        className={`${sidePanelInputClass} min-w-0 flex-1`}
+                    >
+                        <option value="">
+                            {t('people.birthMonth', 'Month')}
+                        </option>
+                        {monthNames().map((name, index) => (
+                            <option key={name} value={index + 1}>
+                                {name}
+                            </option>
+                        ))}
+                    </select>
+                    <select
+                        value={form.birthDay}
+                        onChange={(e) => setField('birthDay', e.target.value)}
+                        aria-label={t('people.birthDay', 'Day')}
+                        className={`${sidePanelInputClass} !w-20`}
+                    >
+                        <option value="">{t('people.birthDay', 'Day')}</option>
+                        {Array.from({ length: 31 }, (_, index) => (
+                            <option key={index} value={index + 1}>
+                                {index + 1}
+                            </option>
+                        ))}
+                    </select>
+                    <input
+                        type="text"
+                        inputMode="numeric"
+                        maxLength={4}
+                        value={form.birthYear}
+                        onChange={(e) => setField('birthYear', e.target.value)}
+                        aria-label={t(
+                            'people.birthYearLabel',
+                            'Year of birth, optional'
+                        )}
+                        placeholder={t('people.birthYear', 'Year (optional)')}
+                        className={`${sidePanelInputClass} !w-32`}
+                    />
+                </div>
+                {person?.birthday_from_google && (
+                    <p className="mt-1.5 text-xs text-gray-600 dark:text-gray-400">
+                        {t(
+                            'people.birthdayFromGoogle',
+                            'Comes from Google Contacts. Changing it here stops the daily update.'
+                        )}
+                    </p>
+                )}
             </SidePanelField>
 
             <SidePanelField label="Notes" htmlFor="personNotes">

@@ -4,6 +4,7 @@ import { Task, HabitPeriod } from '../../entities/Task';
 import { habitAccentStyle, weekdayLabel } from '../../utils/habitUtils';
 import { ACCENT } from '../../constants/colorPalette';
 import ColorPicker from '../Shared/ColorPicker';
+import TimeInput from '../Shared/TimeInput';
 import { FORM } from '../../constants/formClasses';
 
 export type HabitSettingsValues = Pick<
@@ -135,7 +136,7 @@ const Row: React.FC<{
     children: React.ReactNode;
 }> = ({ label, hint, children }) => (
     <div className="flex flex-col gap-1.5">
-        <span className="text-xs font-medium uppercase tracking-wide text-gray-500 dark:text-gray-400">
+        <span className="text-xs font-medium text-gray-500 dark:text-gray-400">
             {label}
         </span>
         <div className="flex flex-wrap items-center gap-2">{children}</div>
@@ -446,9 +447,8 @@ const HabitSettings: React.FC<HabitSettingsProps> = ({
                     'Sent while the habit is still open. Channels are set in Profile > Notifications.'
                 )}
             >
-                <DraftInput
-                    type="time"
-                    className="w-32"
+                <TimeInput
+                    className={`${fieldClass} w-32`}
                     ariaLabel={t('habits.settings.reminder', 'Reminder')}
                     value={values.habit_reminder_time || ''}
                     onCommit={(v) =>

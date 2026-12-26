@@ -25,6 +25,7 @@ import { Person } from '../../entities/Person';
 import { avatarTint } from '../../utils/avatarTint';
 import { getApiPath } from '../../config/paths';
 import { canManageProjectShares } from '../../utils/projectShareCache';
+import { formatClock } from '../../utils/timeFormat';
 
 interface ProjectOverviewRailProps {
     project: Project;
@@ -431,10 +432,7 @@ const ProjectOverviewRail: React.FC<ProjectOverviewRailProps> = ({
                     </EditableRow>
                     <EditableRow
                         label={t('task.startDate', 'Start')}
-                        editLabel={t(
-                            'forms.task.startDatePlaceholder',
-                            'Select start date'
-                        )}
+                        editLabel={t('forms.task.startDatePlaceholder', 'None')}
                         empty={t('task.noStartDate', 'No start date')}
                         hasValue={!!project.start_date}
                         editing={editing === 'start'}
@@ -456,7 +454,7 @@ const ProjectOverviewRail: React.FC<ProjectOverviewRailProps> = ({
                                 }}
                                 placeholder={t(
                                     'forms.task.startDatePlaceholder',
-                                    'Select start date'
+                                    'None'
                                 )}
                             />
                         }
@@ -465,7 +463,7 @@ const ProjectOverviewRail: React.FC<ProjectOverviewRailProps> = ({
                             `${format(
                                 new Date(`${project.start_date}T00:00:00`),
                                 'MMM d, yyyy'
-                            )}${project.start_time ? ` ${project.start_time}` : ''}`}
+                            )}${project.start_time ? ` ${formatClock(project.start_time)}` : ''}`}
                     </EditableRow>
                     <EditableRow
                         label={t('common.due', 'Due')}
@@ -583,7 +581,7 @@ const ProjectOverviewRail: React.FC<ProjectOverviewRailProps> = ({
             >
                 {recentNotes.length === 0 ? (
                     <p className="text-sm text-gray-500 dark:text-gray-400">
-                        {t('project.noNotesYet', 'No notes yet.')}
+                        {t('project.noNotesYet', 'No notes.')}
                     </p>
                 ) : (
                     <ul className={divided}>

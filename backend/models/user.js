@@ -78,6 +78,24 @@ module.exports = (sequelize) => {
                 allowNull: false,
                 defaultValue: 'UTC',
             },
+            // '12' or '24'. Null follows the region of the device.
+            time_format: {
+                type: DataTypes.STRING(2),
+                allowNull: true,
+                validate: { isIn: [['12', '24']] },
+            },
+            // How long before a birthday to remind; -1 never does.
+            birthday_reminder_days: {
+                type: DataTypes.INTEGER,
+                allowNull: false,
+                defaultValue: 7,
+                validate: { min: -1, max: 30 },
+            },
+            // When the weekly review was last finished.
+            weekly_reviewed_at: {
+                type: DataTypes.DATE,
+                allowNull: true,
+            },
             first_day_of_week: {
                 type: DataTypes.INTEGER,
                 allowNull: false,
@@ -178,11 +196,7 @@ module.exports = (sequelize) => {
                 allowNull: true,
                 defaultValue: {
                     pinnedViewsOrder: [],
-                    visibleSections: {
-                        upcomingTasks: true,
-                        assignedToMe: true,
-                        everyone: true,
-                    },
+                    visibleSections: {},
                 },
             },
             ui_settings: {
@@ -231,6 +245,12 @@ module.exports = (sequelize) => {
                         telegram: false,
                     },
                     taskAssigned: {
+                        inApp: true,
+                        email: false,
+                        push: false,
+                        telegram: false,
+                    },
+                    birthdays: {
                         inApp: true,
                         email: false,
                         push: false,

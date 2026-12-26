@@ -361,7 +361,7 @@ const EveryoneTimeline: React.FC<{ header: React.ReactNode }> = ({
                 >
                     <div className="sticky top-0 z-20 flex rounded-t-xl bg-white dark:bg-gray-900">
                         <div
-                            className="sticky left-0 z-10 flex items-end bg-white px-4 pb-2 text-xs font-semibold uppercase tracking-wide text-gray-500 dark:bg-gray-900 dark:text-gray-400"
+                            className="sticky left-0 z-10 flex items-end bg-white px-4 pb-2 text-xs font-semibold text-gray-500 dark:bg-gray-900 dark:text-gray-400"
                             style={{ width: LEFT_WIDTH, height: HEADER_HEIGHT }}
                         >
                             {t('everyone.people', 'People')}
@@ -396,7 +396,7 @@ const EveryoneTimeline: React.FC<{ header: React.ReactNode }> = ({
                                 return (
                                     <div
                                         key={day}
-                                        className={`absolute bottom-0 flex h-7 items-center justify-center gap-1 whitespace-nowrap text-[11px] tabular-nums ${
+                                        className={`absolute bottom-0 flex h-7 items-center justify-center gap-1 whitespace-nowrap text-[12px] tabular-nums ${
                                             day === today
                                                 ? 'font-bold text-blue-700 dark:text-blue-400'
                                                 : 'text-gray-500 dark:text-gray-400'
@@ -644,7 +644,7 @@ const EveryoneTimeline: React.FC<{ header: React.ReactNode }> = ({
                                                     </span>
                                                     {est &&
                                                         span * dayW > 110 && (
-                                                            <span className="ml-auto flex-shrink-0 text-[11px] text-gray-600 dark:text-gray-300">
+                                                            <span className="ml-auto flex-shrink-0 text-[12px] text-gray-600 dark:text-gray-300">
                                                                 {est}
                                                             </span>
                                                         )}
@@ -668,7 +668,7 @@ const EveryoneTimeline: React.FC<{ header: React.ReactNode }> = ({
                                                     >
                                                         {hours > 0 && (
                                                             <div
-                                                                className={`flex h-full items-center justify-center rounded text-[11px] font-semibold tabular-nums ${
+                                                                className={`flex h-full items-center justify-center rounded text-[12px] font-semibold tabular-nums ${
                                                                     over
                                                                         ? 'bg-orange-200 text-orange-900 dark:bg-orange-500/30 dark:text-orange-100'
                                                                         : 'bg-indigo-50 text-indigo-800 dark:bg-indigo-500/20 dark:text-indigo-100'

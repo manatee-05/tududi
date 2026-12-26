@@ -6,7 +6,11 @@ import {
     accentVars,
     hashColor,
 } from '../../constants/colorPalette';
-import { ArrowDownTrayIcon, EyeIcon, ClipboardDocumentListIcon } from '@heroicons/react/24/outline';
+import {
+    ArrowDownTrayIcon,
+    EyeIcon,
+    ClipboardDocumentListIcon,
+} from '@heroicons/react/24/outline';
 import { MarketplaceTemplate } from '../../entities/Template';
 
 interface MarketplaceTemplateCardProps {
@@ -36,7 +40,8 @@ const MarketplaceTemplateCard: React.FC<MarketplaceTemplateCardProps> = ({
 
     return (
         <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl overflow-hidden flex flex-col hover:shadow-lg hover:border-gray-300 dark:hover:border-gray-600 transition-all duration-200">
-            <div className={`h-1.5 w-full ${ACCENT.bg}`}
+            <div
+                className={`h-1.5 w-full ${ACCENT.bg}`}
                 style={accentVars(accent)}
             />
 
@@ -45,7 +50,9 @@ const MarketplaceTemplateCard: React.FC<MarketplaceTemplateCardProps> = ({
                     <h3 className="text-sm font-semibold text-gray-900 dark:text-white leading-snug">
                         {template.name}
                     </h3>
-                    <span className={`text-xs px-2 py-0.5 rounded-full flex-shrink-0 font-medium ${template.is_free ? 'bg-green-100 dark:bg-green-900/50 text-green-700 dark:text-green-300' : 'bg-amber-100 dark:bg-amber-900/50 text-amber-700 dark:text-amber-300'}`}>
+                    <span
+                        className={`text-xs px-2 py-0.5 rounded-full flex-shrink-0 font-medium ${template.is_free ? 'bg-green-100 dark:bg-green-900/50 text-green-700 dark:text-green-300' : 'bg-amber-100 dark:bg-amber-900/50 text-amber-700 dark:text-amber-300'}`}
+                    >
                         {template.is_free
                             ? t('templates.marketplace.free', 'Free')
                             : t('templates.marketplace.paid', 'Paid')}
@@ -53,7 +60,8 @@ const MarketplaceTemplateCard: React.FC<MarketplaceTemplateCardProps> = ({
                 </div>
 
                 {template.category && (
-                    <span className={`text-xs px-2 py-0.5 rounded-full self-start font-medium ${ACCENT.softBg} ${ACCENT.text}`}
+                    <span
+                        className={`text-xs px-2 py-0.5 rounded-full self-start font-medium ${ACCENT.softBg} ${ACCENT.text}`}
                         style={accentVars(accent)}
                     >
                         {template.category}
@@ -73,12 +81,14 @@ const MarketplaceTemplateCard: React.FC<MarketplaceTemplateCardProps> = ({
                             {taskCount} {t('templates.tasks', 'tasks')}
                         </span>
                     )}
-                    {template.clone_count !== undefined && template.clone_count > 0 && (
-                        <span className="flex items-center gap-1">
-                            <ArrowDownTrayIcon className="h-3.5 w-3.5" />
-                            {template.clone_count} {t('templates.uses', 'uses')}
-                        </span>
-                    )}
+                    {template.clone_count !== undefined &&
+                        template.clone_count > 0 && (
+                            <span className="flex items-center gap-1">
+                                <ArrowDownTrayIcon className="h-3.5 w-3.5" />
+                                {template.clone_count}{' '}
+                                {t('templates.uses', 'uses')}
+                            </span>
+                        )}
                 </div>
 
                 <div className="flex items-center gap-2 pt-2.5 border-t border-gray-100 dark:border-gray-700/60">
@@ -96,7 +106,10 @@ const MarketplaceTemplateCard: React.FC<MarketplaceTemplateCardProps> = ({
                     >
                         <ArrowDownTrayIcon className="h-3.5 w-3.5" />
                         {installing
-                            ? t('templates.marketplace.installing', 'Installing...')
+                            ? t(
+                                  'templates.marketplace.installing',
+                                  'Installing...'
+                              )
                             : t('templates.marketplace.install', 'Install')}
                     </button>
                 </div>

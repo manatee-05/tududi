@@ -1,11 +1,10 @@
 import React from 'react';
+import { FORM } from '../../constants/formClasses';
 
-// Tinted fields rather than outlined ones, to match the rest of the app.
-export const sidePanelInputClass =
-    'block w-full rounded-md bg-gray-100 px-3 py-2 text-sm text-gray-900 placeholder-gray-400 transition-shadow focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-gray-900 dark:text-gray-100 dark:placeholder-gray-500';
+export const sidePanelInputClass = `block w-full ${FORM.input}`;
 
 interface SidePanelSectionProps {
-    title: string;
+    title?: string;
     children: React.ReactNode;
 }
 
@@ -13,10 +12,8 @@ export const SidePanelSection: React.FC<SidePanelSectionProps> = ({
     title,
     children,
 }) => (
-    <section className="space-y-3">
-        <h3 className="text-xs font-medium uppercase tracking-wider text-gray-500 dark:text-gray-400">
-            {title}
-        </h3>
+    <section className="space-y-1.5">
+        {title && <h3 className={FORM.label}>{title}</h3>}
         {children}
     </section>
 );
@@ -35,10 +32,7 @@ export const SidePanelField: React.FC<SidePanelFieldProps> = ({
     children,
 }) => (
     <div className="space-y-1.5">
-        <label
-            htmlFor={htmlFor}
-            className="block text-sm font-medium text-gray-700 dark:text-gray-300"
-        >
+        <label htmlFor={htmlFor} className={FORM.label}>
             {label}
         </label>
         {children}

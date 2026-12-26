@@ -96,9 +96,7 @@ const BackupRestore: React.FC<BackupRestoreProps> = ({
         setIsExporting(true);
         try {
             await createBackup();
-            showSuccessToast(
-                t('backup.exportSuccess', 'Backup created successfully!')
-            );
+            showSuccessToast(t('backup.exportSuccess', 'Backup created'));
             // Reload the backup list
             await loadBackups();
         } catch (error) {
@@ -112,9 +110,7 @@ const BackupRestore: React.FC<BackupRestoreProps> = ({
     const handleDownloadBackup = async (backupUid: string) => {
         try {
             await downloadSavedBackup(backupUid);
-            showSuccessToast(
-                t('backup.downloadSuccess', 'Backup downloaded successfully!')
-            );
+            showSuccessToast(t('backup.downloadSuccess', 'Backup downloaded'));
         } catch (error) {
             console.error('Download error:', error);
             showErrorToast(
@@ -169,10 +165,7 @@ const BackupRestore: React.FC<BackupRestoreProps> = ({
                 try {
                     await deleteSavedBackup(backupUid);
                     showSuccessToast(
-                        t(
-                            'backup.deleteSuccess',
-                            'Backup deleted successfully!'
-                        )
+                        t('backup.deleteSuccess', 'Backup deleted')
                     );
                     // Reload the backup list
                     await loadBackups();
@@ -436,31 +429,31 @@ const BackupRestore: React.FC<BackupRestoreProps> = ({
                                             <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
                                                 <thead className="bg-gray-50 dark:bg-gray-700">
                                                     <tr>
-                                                        <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
+                                                        <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 ">
                                                             {t(
                                                                 'backup.createdAt',
                                                                 'Created'
                                                             )}
                                                         </th>
-                                                        <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
+                                                        <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 ">
                                                             {t(
                                                                 'backup.version',
                                                                 'Version'
                                                             )}
                                                         </th>
-                                                        <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
+                                                        <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 ">
                                                             {t(
                                                                 'backup.size',
                                                                 'Size'
                                                             )}
                                                         </th>
-                                                        <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
+                                                        <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 ">
                                                             {t(
                                                                 'backup.contents',
                                                                 'Contents'
                                                             )}
                                                         </th>
-                                                        <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
+                                                        <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 dark:text-gray-300 ">
                                                             {t(
                                                                 'backup.actions',
                                                                 'Actions'

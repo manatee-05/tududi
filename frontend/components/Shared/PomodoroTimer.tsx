@@ -235,7 +235,7 @@ const PomodoroTimer: React.FC<PomodoroTimerProps> = ({ className = '' }) => {
 
                 <button
                     onClick={handleClose}
-                    className="flex items-center justify-center p-1 bg-red-500 text-white rounded hover:bg-red-600 transition-colors"
+                    className="flex items-center justify-center p-1 bg-red-600 text-white rounded hover:bg-red-700 transition-colors"
                     aria-label={t('pomodoro.close')}
                 >
                     <XMarkIcon className="h-3 w-3" />
@@ -247,7 +247,7 @@ const PomodoroTimer: React.FC<PomodoroTimerProps> = ({ className = '' }) => {
                 <div className="absolute top-full mt-2 right-0 bg-green-100 dark:bg-green-900 border border-green-300 dark:border-green-700 text-green-800 dark:text-green-200 px-3 py-2 rounded-lg shadow-lg z-50 whitespace-nowrap">
                     <div className="flex items-center space-x-2 mb-2">
                         <span className="text-sm font-medium">
-                            🍅 {t('pomodoro.complete')}
+                            {t('pomodoro.complete')}
                         </span>
                     </div>
                     <p className="text-xs mb-3">

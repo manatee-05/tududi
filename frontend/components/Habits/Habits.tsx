@@ -195,7 +195,7 @@ const Habits: React.FC = () => {
     return (
         <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-8">
             <div className="flex items-center justify-between gap-2 mb-8">
-                <h2 className="text-2xl font-light dark:text-white">
+                <h2 className="text-2xl font-normal dark:text-white">
                     {t('habits.title', 'Habits')}
                 </h2>
                 <div className="flex items-center gap-2">
@@ -219,7 +219,7 @@ const Habits: React.FC = () => {
 
             {showArchived && (
                 <div className="mb-8">
-                    <h3 className="text-sm font-semibold tracking-widest uppercase text-gray-400 dark:text-gray-500 mb-3">
+                    <h3 className="text-sm font-semibold text-gray-400 dark:text-gray-500 mb-3">
                         {t('habits.archived', 'Archived')}
                     </h3>
                     {archived.length === 0 ? (
@@ -273,10 +273,10 @@ const Habits: React.FC = () => {
 
             {habits.length === 0 ? (
                 <BlankSlate
-                    title={t('habits.noHabitsYet', 'No habits yet.')}
+                    title={t('habits.noHabitsYet', 'No habits.')}
                     hint={t(
                         'habits.blankSlateHint',
-                        'A habit is something you want to do regularly, like reading or a morning walk, or something you want to quit. Check in each time and watch your streak and strength grow.'
+                        'A habit is something you want to do regularly, like a morning walk, or something you want to quit. Check in each time to build a streak.'
                     )}
                     actions={[
                         {
@@ -297,7 +297,7 @@ const Habits: React.FC = () => {
             ) : (
                 <>
                     <div className="mb-8">
-                        <h3 className="text-sm font-semibold tracking-widest uppercase text-gray-400 dark:text-gray-500 mb-4">
+                        <h3 className="text-sm font-semibold text-gray-400 dark:text-gray-500 mb-4">
                             {t('habits.overview', 'Overview')}
                         </h3>
                         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
@@ -329,7 +329,7 @@ const Habits: React.FC = () => {
 
                     {groups.map(({ group, items }) => (
                         <div key={group} className="mb-8">
-                            <h3 className="text-sm font-semibold tracking-widest uppercase text-gray-400 dark:text-gray-500 mb-4">
+                            <h3 className="text-sm font-semibold text-gray-400 dark:text-gray-500 mb-4">
                                 {showGroupHeaders
                                     ? groupLabel(group)
                                     : t('habits.yourHabits', 'Your Habits')}

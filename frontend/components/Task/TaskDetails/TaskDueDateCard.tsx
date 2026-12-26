@@ -12,6 +12,7 @@ import {
     getUserTimezone,
 } from '../../../utils/dateUtils';
 import { getCountryFromTimezone } from '../../../utils/localeUtils';
+import { formatClock } from '../../../utils/timeFormat';
 
 interface TaskDueDateCardProps {
     task: Task;
@@ -174,7 +175,7 @@ const TaskDueDateCard: React.FC<TaskDueDateCardProps> = ({
                                                 {display.formattedDate}
                                                 {task.due_has_time &&
                                                     task.due_time &&
-                                                    ` ${task.due_time}`}
+                                                    ` ${formatClock(task.due_time)}`}
                                             </span>
                                             <span
                                                 className={`text-sm italic ${

@@ -41,6 +41,7 @@ import PriorityBadge, {
     toPriorityLevel,
 } from '../../Shared/PriorityBadge';
 import { openTaskPanel } from '../../../store/taskPanelStore';
+import { formatClock, formatTimeOfDay } from '../../../utils/timeFormat';
 
 interface TaskRowCollapsedProps {
     task: Task;
@@ -204,11 +205,8 @@ const TaskRowCollapsed: React.FC<TaskRowCollapsedProps> = ({
             month: 'short',
             day: 'numeric',
         });
-        const timePart = date.toLocaleTimeString(undefined, {
-            hour: 'numeric',
-            minute: '2-digit',
-        });
-        return `${datePart} • ${timePart}`;
+        const timePart = formatTimeOfDay(date);
+        return `${datePart}, ${timePart}`;
     };
 
     const formatRecurrence = (type: string) => {
@@ -349,7 +347,7 @@ const TaskRowCollapsed: React.FC<TaskRowCollapsedProps> = ({
                     {!editable && task.uid && !task.is_virtual_occurrence && (
                         <CopyTaskLinkButton
                             path={`/${task.habit_mode ? 'habit' : 'task'}/${encodeURIComponent(task.uid)}`}
-                            className="hidden [@media(hover:hover)]:block opacity-0 group-hover:opacity-100 focus-visible:opacity-100"
+                            className="hidden [@media(hover:hover)]:block opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 touch:opacity-100 focus-visible:opacity-100"
                             iconClassName="h-3.5 w-3.5"
                         />
                     )}
@@ -364,7 +362,7 @@ const TaskRowCollapsed: React.FC<TaskRowCollapsedProps> = ({
                             data-testid="task-blocked-badge"
                         >
                             <NoSymbolIcon className="h-3.5 w-3.5" />
-                            <span className="text-[11px] font-medium">
+                            <span className="text-[12px] font-medium">
                                 {t('relations.blocked', 'Blocked')}
                             </span>
                         </span>
@@ -377,7 +375,7 @@ const TaskRowCollapsed: React.FC<TaskRowCollapsedProps> = ({
                             })}
                         >
                             <ChatBubbleLeftIcon className="h-3.5 w-3.5" />
-                            <span className="text-[11px] font-medium">
+                            <span className="text-[12px] font-medium">
                                 {commentCount}
                             </span>
                         </span>
@@ -469,7 +467,7 @@ const TaskRowCollapsed: React.FC<TaskRowCollapsedProps> = ({
                                         key={tag.uid || tag.name}
                                         to={`/tag/${tag.uid ? `${tag.uid}-` : ''}${slug(tag.name)}`}
                                         onClick={stop}
-                                        className="inline-flex items-center gap-1 px-2 py-px rounded-full text-[10px] font-medium bg-gray-100 dark:bg-gray-800 text-gray-500 dark:text-gray-400 [.task-sheet_&]:!bg-transparent [.task-sheet_&]:!px-0 [.task-sheet_&]:text-[11px] [.task-sheet_&]:font-normal [.task-sheet_&]:!text-gray-500 dark:[.task-sheet_&]:!text-gray-400"
+                                        className="inline-flex items-center gap-1 px-2 py-px rounded-full text-[12px] font-medium bg-gray-100 dark:bg-gray-800 text-gray-500 dark:text-gray-400 [.task-sheet_&]:!bg-transparent [.task-sheet_&]:!px-0 [.task-sheet_&]:text-[12px] [.task-sheet_&]:font-normal [.task-sheet_&]:!text-gray-500 dark:[.task-sheet_&]:!text-gray-400"
                                         style={tagColorStyle(tag.color)}
                                     >
                                         <span
@@ -495,7 +493,7 @@ const TaskRowCollapsed: React.FC<TaskRowCollapsedProps> = ({
                                 {formatDue(task.due_date)}
                                 {task.due_has_time &&
                                     task.due_time &&
-                                    ` ${task.due_time}`}
+                                    ` ${formatClock(task.due_time)}`}
                             </span>
                         )}
                         {isTaskCompleted(task.status) && task.completed_at && (

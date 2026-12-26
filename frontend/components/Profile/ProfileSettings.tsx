@@ -22,7 +22,7 @@ import {
     DevicePhoneMobileIcon,
     CalendarIcon,
     CalendarDaysIcon,
-    SparklesIcon,
+    ChatBubbleBottomCenterTextIcon,
     SwatchIcon,
     CreditCardIcon,
     ViewColumnsIcon,
@@ -60,6 +60,7 @@ import {
     DEFAULT_LINK_ORDER,
     DEFAULT_SECTION_ORDER,
     resolveOrder,
+    resolveVisibleSections,
 } from '../../utils/sidebarLayout';
 import TelegramTab from './tabs/TelegramTab';
 import NotificationsTab from './tabs/NotificationsTab';
@@ -82,6 +83,7 @@ import type {
     ProfileFormData,
 } from './types';
 import { useReverify } from '../Auth/useReverify';
+import { formatTimeOfDay, setTimeFormat } from '../../utils/timeFormat';
 
 const formatFrequency = (frequency: string): string => {
     if (frequency.endsWith('h')) {
@@ -153,6 +155,8 @@ const ProfileSettings: React.FC<ProfileSettingsProps> = ({
         language: 'en',
         timezone: 'UTC',
         first_day_of_week: 1,
+        time_format: null,
+        birthday_reminder_days: 7,
         avatar_image: '',
         telegram_bot_token: '',
         telegram_allowed_users: '',
@@ -179,6 +183,17 @@ const ProfileSettings: React.FC<ProfileSettingsProps> = ({
         newPassword: '',
         confirmPassword: '',
     });
+
+    const calendarEnabled = useStore(
+        (state) => state.userSettingsStore.calendarEnabled
+    );
+    const hasCollaborators = useStore(
+        (state) => state.userSettingsStore.hasCollaborators
+    );
+    const visibleSections = resolveVisibleSections(
+        formData.sidebar_settings?.visibleSections || {},
+        { calendarEnabled, hasCollaborators }
+    );
     const [loading, setLoading] = useState(true);
     const [updateKey, setUpdateKey] = useState(0);
     const [featureFlags, setFeatureFlags] = useState<FeatureFlags>({
@@ -426,9 +441,7 @@ const ProfileSettings: React.FC<ProfileSettingsProps> = ({
             setApiKeys((prev) => [response.apiKey, ...prev]);
             setNewApiKeyName('');
             setNewApiKeyExpiration('');
-            showSuccessToast(
-                t('profile.apiKeys.created', 'API key created successfully.')
-            );
+            showSuccessToast(t('profile.apiKeys.created', 'API key created'));
         } catch (error) {
             showErrorToast((error as Error).message);
         } finally {
@@ -521,7 +534,7 @@ const ProfileSettings: React.FC<ProfileSettingsProps> = ({
         if (Number.isNaN(parsed.getTime())) {
             return value;
         }
-        return parsed.toLocaleString();
+        return `${parsed.toLocaleDateString()} ${formatTimeOfDay(parsed)}`;
     };
 
     useEffect(() => {
@@ -552,6 +565,8 @@ const ProfileSettings: React.FC<ProfileSettingsProps> = ({
                     appearance: getThemePreference(),
                     language: data.language || 'en',
                     timezone: data.timezone || 'UTC',
+                    time_format: data.time_format ?? null,
+                    birthday_reminder_days: data.birthday_reminder_days ?? 7,
                     first_day_of_week:
                         data.first_day_of_week !== undefined
                             ? data.first_day_of_week
@@ -806,7 +821,7 @@ const ProfileSettings: React.FC<ProfileSettingsProps> = ({
             showSuccessToast(
                 t(
                     'profile.telegramSetupSuccess',
-                    'Telegram bot "{{botName}}" configured successfully!',
+                    'Telegram bot "{{botName}}" connected',
                     { botName: botDisplayName }
                 )
             );
@@ -955,7 +970,7 @@ const ProfileSettings: React.FC<ProfileSettingsProps> = ({
 
         if (!file.type.startsWith('image/')) {
             showErrorToast(
-                t('profile.avatarUploadError', 'Please upload an image file')
+                t('profile.avatarUploadError', 'Upload an image file')
             );
             return;
         }
@@ -1210,6 +1225,7 @@ const ProfileSettings: React.FC<ProfileSettingsProps> = ({
             if (updatedProfile.timezone) {
                 setUserTimezone(updatedProfile.timezone);
             }
+            setTimeFormat(updatedProfile.time_format);
 
             setProfile(updatedProfile);
 
@@ -1370,11 +1386,8 @@ const ProfileSettings: React.FC<ProfileSettingsProps> = ({
             }
 
             const successMessage = isPasswordChange
-                ? t(
-                      'profile.passwordChangeSuccess',
-                      'Password changed successfully!'
-                  )
-                : t('profile.successMessage', 'Profile updated successfully!');
+                ? t('profile.passwordChangeSuccess', 'Password changed')
+                : t('profile.successMessage', 'Profile updated');
             showSuccessToast(successMessage);
 
             if (avatarFile || removeAvatar) {
@@ -1467,7 +1480,7 @@ const ProfileSettings: React.FC<ProfileSettingsProps> = ({
         {
             id: 'ai-assistant',
             name: t('profile.tabs.aiAssistant', 'AI Assistant'),
-            icon: <SparklesIcon className="w-5 h-5" />,
+            icon: <ChatBubbleBottomCenterTextIcon className="w-5 h-5" />,
         },
         {
             id: 'billing',
@@ -1546,6 +1559,12 @@ const ProfileSettings: React.FC<ProfileSettingsProps> = ({
                                         setFormData((prev) => ({
                                             ...prev,
                                             timezone,
+                                        }))
+                                    }
+                                    onTimeFormatChange={(value) =>
+                                        setFormData((prev) => ({
+                                            ...prev,
+                                            time_format: value,
                                         }))
                                     }
                                     onFirstDayChange={(value) =>
@@ -1745,10 +1764,7 @@ const ProfileSettings: React.FC<ProfileSettingsProps> = ({
                                 <SidebarTab
                                     isActive={activeTab === 'sidebar'}
                                     isAdmin={currentUser?.is_admin === true}
-                                    visibleSections={
-                                        formData.sidebar_settings
-                                            ?.visibleSections || {}
-                                    }
+                                    visibleSections={visibleSections}
                                     linkOrder={resolveOrder(
                                         formData.sidebar_settings?.linkOrder,
                                         DEFAULT_LINK_ORDER
@@ -1776,12 +1792,9 @@ const ProfileSettings: React.FC<ProfileSettingsProps> = ({
                                                 visibleSections: {
                                                     ...prev.sidebar_settings
                                                         ?.visibleSections,
-                                                    [key]: !(
-                                                        prev.sidebar_settings
-                                                            ?.visibleSections?.[
-                                                            key
-                                                        ] !== false
-                                                    ),
+                                                    [key]:
+                                                        visibleSections[key] ===
+                                                        false,
                                                 },
                                             },
                                         }))
@@ -1837,6 +1850,15 @@ const ProfileSettings: React.FC<ProfileSettingsProps> = ({
 
                                 <NotificationsTab
                                     isActive={activeTab === 'notifications'}
+                                    birthdayReminderDays={
+                                        formData.birthday_reminder_days ?? 7
+                                    }
+                                    onBirthdayReminderDaysChange={(days) =>
+                                        setFormData((prev) => ({
+                                            ...prev,
+                                            birthday_reminder_days: days,
+                                        }))
+                                    }
                                     showTelegram={featureFlags.telegram}
                                     notificationPreferences={
                                         formData.notification_preferences

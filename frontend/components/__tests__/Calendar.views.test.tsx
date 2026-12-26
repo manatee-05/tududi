@@ -9,6 +9,8 @@ jest.mock('react-i18next', () => {
     return { useTranslation: () => value };
 });
 
+jest.mock('../../i18n', () => ({ __esModule: true, default: {} }));
+
 jest.mock('../../utils/dailyPlanService', () => ({
     fetchDayHours: jest.fn().mockResolvedValue({ start: 540, end: 1080 }),
 }));

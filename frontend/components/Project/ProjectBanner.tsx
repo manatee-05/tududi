@@ -53,18 +53,26 @@ const ProjectBanner: React.FC<ProjectBannerProps> = ({
                 justOpenedRef.current = false;
                 return;
             }
-            if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+            if (
+                dropdownRef.current &&
+                !dropdownRef.current.contains(event.target as Node)
+            ) {
                 setDropdownOpen(false);
             }
         };
         if (dropdownOpen) {
-            const id = setTimeout(() => document.addEventListener('mousedown', handleClickOutside), 100);
+            const id = setTimeout(
+                () =>
+                    document.addEventListener('mousedown', handleClickOutside),
+                100
+            );
             return () => {
                 clearTimeout(id);
                 document.removeEventListener('mousedown', handleClickOutside);
             };
         }
-        return () => document.removeEventListener('mousedown', handleClickOutside);
+        return () =>
+            document.removeEventListener('mousedown', handleClickOutside);
     }, [dropdownOpen]);
 
     const creatorName =
@@ -100,8 +108,12 @@ const ProjectBanner: React.FC<ProjectBannerProps> = ({
                     />
                 ) : (
                     <div
-                        className={`w-full h-[282px] ${!project.color ? 'bg-gradient-to-br from-blue-500 to-purple-600 dark:from-blue-600 dark:to-purple-700' : ''}`}
-                        style={project.color ? { backgroundColor: project.color } : undefined}
+                        className={`w-full h-[282px] ${!project.color ? 'bg-gray-200 dark:bg-gray-700' : ''}`}
+                        style={
+                            project.color
+                                ? { backgroundColor: project.color }
+                                : undefined
+                        }
                     />
                 )}
                 {project.color && (
@@ -111,7 +123,7 @@ const ProjectBanner: React.FC<ProjectBannerProps> = ({
                     />
                 )}
                 {creatorName && (
-                    <div className="absolute top-2 right-2 bg-black bg-opacity-60 text-white text-xs px-2 py-1 rounded backdrop-blur-sm">
+                    <div className="absolute top-2 right-2 bg-black bg-opacity-60 text-white text-xs px-2 py-1 rounded">
                         Photo by {creatorName}
                     </div>
                 )}
@@ -122,7 +134,7 @@ const ProjectBanner: React.FC<ProjectBannerProps> = ({
                             {project.name}
                         </h1>
                         {project.description && (
-                            <p className="text-lg md:text-xl text-white/90 mt-2 font-light drop-shadow-md max-w-2xl mx-auto project-banner-desc">
+                            <p className="text-lg md:text-xl text-white/90 mt-2 font-normal drop-shadow-md max-w-2xl mx-auto project-banner-desc">
                                 {project.description}
                             </p>
                         )}
@@ -218,7 +230,7 @@ const ProjectBanner: React.FC<ProjectBannerProps> = ({
                     )}
                 </div>
 
-                <div className="absolute bottom-2 right-2 flex items-center space-x-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                <div className="absolute bottom-2 right-2 flex items-center space-x-2 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 touch:opacity-100 transition-opacity duration-300">
                     {onEditBannerClick && (
                         <button
                             type="button"
@@ -227,7 +239,7 @@ const ProjectBanner: React.FC<ProjectBannerProps> = ({
                                 e.stopPropagation();
                                 onEditBannerClick();
                             }}
-                            className="p-2 bg-black bg-opacity-50 text-purple-400 hover:text-purple-300 hover:bg-opacity-70 rounded-full transition-all duration-200 backdrop-blur-sm"
+                            className="p-2 bg-black bg-opacity-50 text-purple-400 hover:text-purple-300 hover:bg-opacity-70 rounded-full transition-all duration-200"
                             title={t('project.projectImage', 'Project image')}
                         >
                             <CameraIcon className="h-5 w-5" />
@@ -242,7 +254,7 @@ const ProjectBanner: React.FC<ProjectBannerProps> = ({
                                 justOpenedRef.current = true;
                                 setDropdownOpen((v) => !v);
                             }}
-                            className="p-2 bg-black bg-opacity-50 text-white hover:bg-opacity-70 rounded-full transition-all duration-200 backdrop-blur-sm"
+                            className="p-2 bg-black bg-opacity-50 text-white hover:bg-opacity-70 rounded-full transition-all duration-200"
                             title={t('project.moreOptions', 'More options')}
                         >
                             <EllipsisVerticalIcon className="h-5 w-5" />
@@ -272,32 +284,41 @@ const ProjectBanner: React.FC<ProjectBannerProps> = ({
                                     {t('projectItem.share', 'Share')}
                                 </button>
                                 {onSaveAsTemplate && (
-                                <button
-                                    onClick={(e) => {
-                                        e.preventDefault();
-                                        e.stopPropagation();
-                                        onSaveAsTemplate();
-                                        setDropdownOpen(false);
-                                    }}
-                                    className="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-600 w-full text-left"
-                                >
-                                    {t('projectItem.saveAsTemplate', 'Save as Template')}
-                                </button>
+                                    <button
+                                        onClick={(e) => {
+                                            e.preventDefault();
+                                            e.stopPropagation();
+                                            onSaveAsTemplate();
+                                            setDropdownOpen(false);
+                                        }}
+                                        className="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-600 w-full text-left"
+                                    >
+                                        {t(
+                                            'projectItem.saveAsTemplate',
+                                            'Save as Template'
+                                        )}
+                                    </button>
                                 )}
                                 {onTogglePin && (
-                                <button
-                                    onClick={(e) => {
-                                        e.preventDefault();
-                                        e.stopPropagation();
-                                        onTogglePin();
-                                        setDropdownOpen(false);
-                                    }}
-                                    className="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-600 w-full text-left"
-                                >
-                                    {project.pin_to_sidebar
-                                        ? t('projectItem.unpinFromSidebar', 'Unpin from sidebar')
-                                        : t('projectItem.pinToSidebar', 'Pin to sidebar')}
-                                </button>
+                                    <button
+                                        onClick={(e) => {
+                                            e.preventDefault();
+                                            e.stopPropagation();
+                                            onTogglePin();
+                                            setDropdownOpen(false);
+                                        }}
+                                        className="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-600 w-full text-left"
+                                    >
+                                        {project.pin_to_sidebar
+                                            ? t(
+                                                  'projectItem.unpinFromSidebar',
+                                                  'Unpin from sidebar'
+                                              )
+                                            : t(
+                                                  'projectItem.pinToSidebar',
+                                                  'Pin to sidebar'
+                                              )}
+                                    </button>
                                 )}
                                 <button
                                     onClick={(e) => {

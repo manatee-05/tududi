@@ -69,7 +69,7 @@ const NotFound: React.FC = () => {
 
                     {/* Error Message */}
                     <div className="mb-12">
-                        <h1 className="text-6xl font-light text-gray-900 dark:text-gray-100 mb-4">
+                        <h1 className="text-6xl font-normal text-gray-900 dark:text-gray-100 mb-4">
                             404
                         </h1>
                         <h2 className="text-2xl font-medium text-gray-700 dark:text-gray-300 mb-4">

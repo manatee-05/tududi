@@ -178,7 +178,7 @@ const ProjectDropdown: React.FC<ProjectDropdownProps> = ({
 
     return (
         <div className="relative">
-            <div className="flex flex-wrap items-center border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 rounded-md p-2 min-h-[40px]">
+            <div className="flex flex-wrap items-center bg-gray-100 dark:bg-gray-800 rounded-md px-3 py-2 min-h-[40px] focus-within:ring-2 focus-within:ring-blue-500">
                 {selectedProject ? (
                     // Only show badge when project is selected - no input allowed
                     <span className="flex items-center bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-200 text-sm font-medium px-2.5 py-1 rounded">
@@ -265,7 +265,7 @@ const ProjectDropdown: React.FC<ProjectDropdownProps> = ({
                                                 className="w-full h-full object-cover"
                                             />
                                         ) : (
-                                            <div className="w-full h-full bg-gradient-to-br from-blue-500 to-purple-600 dark:from-blue-600 dark:to-purple-700"></div>
+                                            <div className="w-full h-full bg-gray-200 dark:bg-gray-700"></div>
                                         )}
                                     </div>
                                     <span className="flex-1 truncate">

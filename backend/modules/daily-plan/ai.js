@@ -46,7 +46,14 @@ function readFeatures(user) {
 
 async function assertAiEnabled(userId) {
     const user = await User.findByPk(userId, {
-        attributes: ['id', 'features', 'ai_profile', 'timezone', 'language'],
+        attributes: [
+            'id',
+            'features',
+            'ai_profile',
+            'timezone',
+            'language',
+            'time_format',
+        ],
     });
     if (readFeatures(user).ai_assistant_enabled !== true) {
         throw new ForbiddenError(
@@ -66,7 +73,7 @@ function languageInstruction(language) {
     } catch {
         // Keep the code; the model understands it.
     }
-    return `\nWrite every text field (summary, reasons, wins, pattern) in ${name}.`;
+    return `\nWrite every text field (summary, reasons) in ${name}.`;
 }
 
 async function chargeForCall(userId) {
@@ -229,12 +236,13 @@ const hhmm = (minute) =>
     `${String(Math.floor(minute / 60)).padStart(2, '0')}:${String(minute % 60).padStart(2, '0')}`;
 
 // Calendar feeds are part of the Calendar feature (Profile -> Features);
-// when it is off the AI plans as if the day had no events.
+// when it is off the AI plans as if the day had no events. Birthdays take no
+// time and are other people's details, so the AI never gets them.
 async function loadDayEvents(user, date) {
     if (readFeatures(user).calendar_enabled !== true) return [];
     try {
         const day = await calendarFeedsService.eventsForDay(user, date);
-        return day.events;
+        return day.events.filter((event) => event.source !== 'birthday');
     } catch {
         return [];
     }
@@ -277,8 +285,11 @@ async function draftDay(userId, { date, mode = 'fill' } = {}) {
         return { date: planDate, mode, summary: '', items: [], skipped: [] };
     }
 
-    const range = slots.dayRange(existing, events, hours);
-    const spans = slots.blockedSpans(existing, events);
+    // Events from a linked Google account never go to the AI, not even as
+    // gaps in the day. They still count below, where its proposal is checked.
+    const sharedEvents = events.filter((event) => event.source !== 'google');
+    const range = slots.dayRange(existing, sharedEvents, hours);
+    const spans = slots.blockedSpans(existing, sharedEvents);
     const gaps = slots.freeGaps(spans, range, now);
 
     const context = [
@@ -286,7 +297,7 @@ async function draftDay(userId, { date, mode = 'fill' } = {}) {
         user.ai_profile ? `About the user: ${user.ai_profile}` : '',
         '',
         'Busy calendar events (cannot schedule over these):',
-        ...events
+        ...sharedEvents
             .filter((e) => !e.all_day && e.busy && e.start_minute !== null)
             .map(
                 (e) =>
@@ -318,7 +329,7 @@ async function draftDay(userId, { date, mode = 'fill' } = {}) {
         name: 'day_plan_draft',
         maxTokens: ai.getMaxTokens('LLM_MAX_TOKENS_DAY_PLAN', 6000),
         schema: DRAFT_SCHEMA,
-        system: `You plan one person's day in Tududi. Pick a realistic set of tasks for the free time and place them.
+        system: `You plan one person's day in Tasks. Pick a realistic set of tasks for the free time and place them. ${ai.PLAIN_WRITING}
 
 Return a JSON object with exactly this shape:
 {"summary": "...", "items": [{"task_uid": "...", "start_minute": 540, "duration_minutes": 30, "reason": "..."}], "skipped": [{"task_uid": "...", "reason": "..."}]}
@@ -329,7 +340,7 @@ Rules:
 - duration_minutes: use the task's estimate when given, otherwise a realistic guess (15, 30, 60, 90 or 120 typical).
 - Do not fill every minute: leave short breaks, and do not plan more than the free time allows.
 - Prefer overdue and due-today tasks, high priority, and tasks tied to goals; group similar small tasks; put demanding work earlier.
-- reason: at most 8 words, specific to the task (e.g. "Due today, 15 minutes fits before Work").
+${user.time_format === '12' ? '- Write times of day in the 12-hour format, like 2:30 PM.\n' : ''}- reason: at most 8 words, specific to the task (e.g. "Due today, 15 minutes fits before Work").
 - summary: at most 20 words describing the shape of the day.
 - skipped: up to 5 notable candidates left out, with a short reason.
 - Plain text, no markdown. Return only the JSON object.${languageInstruction(user.language)}`,
@@ -488,7 +499,6 @@ const WRAP_UP_SCHEMA = {
     type: 'object',
     properties: {
         summary: { type: 'string' },
-        wins: { type: 'array', items: { type: 'string' } },
         carry_over: {
             type: 'array',
             items: {
@@ -501,9 +511,8 @@ const WRAP_UP_SCHEMA = {
                 additionalProperties: false,
             },
         },
-        pattern: { type: 'string' },
     },
-    required: ['summary', 'wins', 'carry_over', 'pattern'],
+    required: ['summary', 'carry_over'],
     additionalProperties: false,
 };
 
@@ -553,19 +562,19 @@ async function wrapUpDay(userId, date) {
         name: 'day_wrap_up',
         maxTokens: ai.getMaxTokens('LLM_MAX_TOKENS_WRAP_UP', 3000),
         schema: WRAP_UP_SCHEMA,
-        system: `You close out someone's day in Tududi, kindly and honestly.
-- summary: at most 25 words on how the day went against the plan.
-- wins: 0 to 3 short items (at most 8 words each) naming what got done.
+        system: `You report how one person's day went against their plan. ${ai.PLAIN_WRITING}
+- summary: at most 25 words. State what was done and what was not.
 - carry_over: unfinished tasks worth doing tomorrow, using task_uid values from the list, each with a reason of at most 8 words. Leave out tasks that look optional.
-- pattern: at most 20 words on one useful pattern (e.g. morning blocks slipped, overplanned by 2h), or an empty string.
 Plain text, no markdown. Return only the JSON object, in exactly this shape:
-{"summary": "...", "wins": ["..."], "carry_over": [{"task_uid": "...", "reason": "..."}], "pattern": "..."}${languageInstruction(user.language)}`,
+{"summary": "...", "carry_over": [{"task_uid": "...", "reason": "..."}]}${languageInstruction(user.language)}`,
         user: [
             `Date: ${planDate}.`,
             user.ai_profile ? `About the user: ${user.ai_profile}` : '',
-            'Meetings:',
+            'Calendar events:',
             ...events
                 .filter((e) => !e.all_day && e.start_minute !== null)
+                // Google's events never go to the AI.
+                .filter((e) => e.source !== 'google')
                 .map(
                     (e) =>
                         `- ${hhmm(e.start_minute)}-${hhmm(e.end_minute ?? e.start_minute)} ${e.title}`
@@ -585,9 +594,6 @@ Plain text, no markdown. Return only the JSON object, in exactly this shape:
     );
     const wrapUp = {
         summary: typeof parsed.summary === 'string' ? parsed.summary : '',
-        wins: (Array.isArray(parsed.wins) ? parsed.wins : [])
-            .filter((w) => typeof w === 'string')
-            .slice(0, 3),
         carry_over: (Array.isArray(parsed.carry_over) ? parsed.carry_over : [])
             .filter((c) => c && openUids.has(c.task_uid))
             .map((c) => ({
@@ -595,7 +601,6 @@ Plain text, no markdown. Return only the JSON object, in exactly this shape:
                 name: nameByUid.get(c.task_uid),
                 reason: typeof c.reason === 'string' ? c.reason : '',
             })),
-        pattern: typeof parsed.pattern === 'string' ? parsed.pattern : '',
         generated_at: new Date().toISOString(),
     };
 

@@ -5,6 +5,8 @@ import { getApiPath } from '../../config/paths';
 import { getPostHeadersWithCsrf } from '../../utils/authUtils';
 import { PASSWORD_MIN_LENGTH } from '../../utils/passwordPolicy';
 import AuthPageShell from './AuthPageShell';
+import AuthField, { AUTH_LINK, AUTH_PRIMARY } from './AuthField';
+import AuthMessage from './AuthMessage';
 
 const ResetPassword: React.FC = () => {
     const { t } = useTranslation();
@@ -58,106 +60,73 @@ const ResetPassword: React.FC = () => {
                 );
             }
         } catch (err) {
-            setError(
-                t('auth.error_occurred', 'An error occurred. Please try again.')
-            );
+            setError(t('auth.error_occurred', 'An error occurred. Try again.'));
             console.error('Error resetting password:', err);
         } finally {
             setSubmitting(false);
         }
     };
 
-    const inputClass =
-        'w-full px-4 py-2 border dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100';
-
     return (
         <AuthPageShell
             title={t('auth.reset_password_title', 'Choose a new password')}
         >
             {!token ? (
-                <div className="text-center">
-                    <p className="text-red-500 mb-6">
+                <div>
+                    <p className="text-red-700 dark:text-red-300 mb-6">
                         {t(
                             'auth.reset_link_missing',
                             'This reset link is incomplete. Request a new one.'
                         )}
                     </p>
-                    <Link
-                        to="/forgot-password"
-                        className="text-blue-500 hover:text-blue-600"
-                    >
+                    <Link to="/forgot-password" className={AUTH_LINK}>
                         {t('auth.request_new_link', 'Request a new link')}
                     </Link>
                 </div>
             ) : done ? (
-                <div className="text-center" data-testid="reset-done">
-                    <div className="mb-4 text-green-600 dark:text-green-400 text-5xl">
-                        ✓
-                    </div>
-                    <p className="text-gray-600 dark:text-gray-400 mb-6">
+                <div data-testid="reset-done">
+                    <p className="text-sm text-gray-600 dark:text-gray-300 mb-6">
                         {t(
                             'auth.reset_password_done',
                             'Your password has been updated. You can now log in.'
                         )}
                     </p>
-                    <Link
-                        to="/login"
-                        className="text-blue-500 hover:text-blue-600"
-                    >
-                        {t('auth.back_to_login', 'Back to Login')}
+                    <Link to="/login" className={AUTH_LINK}>
+                        {t('auth.back_to_login', 'Back to sign in')}
                     </Link>
                 </div>
             ) : (
                 <form onSubmit={handleSubmit}>
                     {error && (
-                        <div
-                            className="mb-4 text-center text-red-500"
-                            data-testid="reset-error"
-                        >
+                        <AuthMessage tone="error" testId="reset-error">
                             {error}
-                        </div>
+                        </AuthMessage>
                     )}
-                    <div className="mb-4">
-                        <label
-                            htmlFor="password"
-                            className="block text-gray-600 dark:text-gray-300 mb-1"
-                        >
-                            {t('auth.newPassword', 'New Password')}
-                        </label>
-                        <input
-                            type="password"
-                            id="password"
-                            name="password"
-                            value={password}
-                            onChange={(e) => setPassword(e.target.value)}
-                            className={inputClass}
-                            data-testid="reset-password"
-                            minLength={PASSWORD_MIN_LENGTH}
-                            required
-                        />
-                    </div>
-                    <div className="mb-4">
-                        <label
-                            htmlFor="confirmPassword"
-                            className="block text-gray-600 dark:text-gray-300 mb-1"
-                        >
-                            {t('auth.confirmPassword', 'Confirm Password')}
-                        </label>
-                        <input
-                            type="password"
-                            id="confirmPassword"
-                            name="confirmPassword"
-                            value={confirmPassword}
-                            onChange={(e) => setConfirmPassword(e.target.value)}
-                            className={inputClass}
-                            data-testid="reset-confirm-password"
-                            required
-                        />
-                    </div>
+                    <AuthField
+                        id="password"
+                        label={t('auth.newPassword', 'New Password')}
+                        type="password"
+                        name="password"
+                        value={password}
+                        onChange={(e) => setPassword(e.target.value)}
+                        data-testid="reset-password"
+                        minLength={PASSWORD_MIN_LENGTH}
+                        required
+                    />
+                    <AuthField
+                        id="confirmPassword"
+                        label={t('auth.confirmPassword', 'Confirm Password')}
+                        type="password"
+                        name="confirmPassword"
+                        value={confirmPassword}
+                        onChange={(e) => setConfirmPassword(e.target.value)}
+                        data-testid="reset-confirm-password"
+                        required
+                    />
                     <button
                         type="submit"
                         disabled={submitting}
-                        className="w-full bg-blue-500 text-white py-2 rounded-lg hover:bg-blue-600 transition-colors disabled:opacity-60"
+                        className={AUTH_PRIMARY}
                         data-testid="reset-submit"
                     >
                         {t('auth.resetPassword', 'Reset Password')}

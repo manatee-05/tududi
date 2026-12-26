@@ -128,7 +128,7 @@ const TaskProjectCard: React.FC<TaskProjectCardProps> = ({
                                     className="w-full h-full object-cover"
                                 />
                             ) : (
-                                <div className="w-full h-full bg-gradient-to-br from-blue-500 to-purple-600 dark:from-blue-600 dark:to-purple-700"></div>
+                                <div className="w-full h-full bg-gray-200 dark:bg-gray-700"></div>
                             )}
                         </div>
                         <div className="p-3">

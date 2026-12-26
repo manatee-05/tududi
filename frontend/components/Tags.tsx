@@ -133,7 +133,7 @@ const Tags: React.FC = () => {
             <div className="w-full max-w-7xl mx-auto">
                 {/* Header */}
                 <div className="flex items-center justify-between gap-2 mb-8">
-                    <h2 className="text-2xl font-light">
+                    <h2 className="text-2xl font-normal">
                         {t('tags.title', 'Tags')}
                     </h2>
                     <div className="flex items-center gap-2">
@@ -202,7 +202,7 @@ const Tags: React.FC = () => {
                     <div className="space-y-8">
                         {sortedGroupKeys.map((letter) => (
                             <div key={letter}>
-                                <h3 className="text-xs font-medium text-gray-400 dark:text-gray-500 uppercase tracking-widest mb-3">
+                                <h3 className="text-xs font-medium text-gray-400 dark:text-gray-500 mb-3">
                                     {letter}
                                 </h3>
 

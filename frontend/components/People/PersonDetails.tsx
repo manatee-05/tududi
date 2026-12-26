@@ -7,6 +7,7 @@ import {
     ArchiveBoxIcon,
     EnvelopeIcon,
     PhoneIcon,
+    CakeIcon,
     UserIcon,
     LinkIcon,
 } from '@heroicons/react/24/outline';
@@ -17,6 +18,7 @@ import {
     updatePerson,
     deletePerson,
 } from '../../utils/peopleService';
+import { ageOf, formatBirthday } from '../../utils/birthday';
 import { useToast } from '../Shared/ToastContext';
 import PersonModal from './PersonModal';
 import PersonHero from './PersonHero';
@@ -174,6 +176,8 @@ const PersonDetails: React.FC = () => {
         );
     }
 
+    const age = person.birthday ? ageOf(person.birthday) : null;
+
     const pillClass =
         'inline-flex items-center gap-1.5 rounded-lg bg-white px-3 py-1.5 text-sm font-medium text-gray-700 shadow-sm transition-colors hover:bg-gray-50 dark:bg-gray-900 dark:text-gray-200 dark:hover:bg-gray-800';
 
@@ -244,6 +248,19 @@ const PersonDetails: React.FC = () => {
                                 >
                                     {person.phone}
                                 </a>
+                            </div>
+                        )}
+                        {person.birthday && (
+                            <div className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-300">
+                                <CakeIcon
+                                    className="h-4 w-4 text-gray-400"
+                                    aria-hidden="true"
+                                />
+                                <span>
+                                    {formatBirthday(person.birthday)}
+                                    {age !== null &&
+                                        `, ${t('people.age', 'age {{age}}', { age })}`}
+                                </span>
                             </div>
                         )}
                         {person.notes && (

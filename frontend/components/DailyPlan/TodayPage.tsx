@@ -23,7 +23,7 @@ import { focusKey, focusScopeParams, useFocus } from '../../utils/focus';
 import {
     CalendarEvent,
     fetchCalendarEvents,
-    fetchCalendarFeeds,
+    fetchCalendarStatus,
 } from '../../utils/calendarFeedsService';
 import { deleteTask, toggleTaskCompletion } from '../../utils/tasksService';
 import { getUserTimezone } from '../../utils/dateUtils';
@@ -34,9 +34,9 @@ import { useDailyPlanProgress } from '../../store/dailyPlanStore';
 import { useStore } from '../../store/useStore';
 import TodayUnplanned from './TodayUnplanned';
 import TodayPlanned from './TodayPlanned';
+import TodayHabits from './TodayHabits';
 import { mergeVisibleOrder } from '../Shared/sortableList';
 import { buildTips, rescheduleMissed } from './tips';
-import { useDailyQuote } from './useDailyQuote';
 import {
     DEFAULT_DURATION,
     busyMinutes,
@@ -72,10 +72,13 @@ const TodayPage: React.FC = () => {
     const focusId = focusKey(focus);
     const { showErrorToast, showUndoToast } = useToast();
     const setProgress = useDailyPlanProgress((s) => s.setProgress);
-    const quote = useDailyQuote(i18n.language);
     const projects = useStore((state) => state.projectsStore.projects);
     const calendarEnabled = useStore(
         (state) => state.userSettingsStore.calendarEnabled
+    );
+
+    const habitsEnabled = useStore(
+        (state) => state.userSettingsStore.habitsEnabled
     );
 
     const [planResponse, setPlanResponse] = useState<DailyPlanResponse | null>(
@@ -141,11 +144,10 @@ const TodayPage: React.FC = () => {
         }
         let cancelled = false;
         (async () => {
-            const feeds = await fetchCalendarFeeds().catch(() => []);
+            const { connected, shown } = await fetchCalendarStatus();
             if (cancelled) return;
             // Calendars switched off in Profile -> Calendars stay out of Today.
-            const shown = feeds.some((feed) => feed.show_on_calendar);
-            setHasFeeds(feeds.length > 0);
+            setHasFeeds(connected);
             setShowsFeeds(shown);
             if (!shown) return;
             const day = await fetchCalendarEvents(planDate).catch(() => null);
@@ -432,14 +434,14 @@ const TodayPage: React.FC = () => {
             <div className="mx-auto flex w-full max-w-7xl flex-col gap-5">
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
                     <div className="flex flex-1 items-baseline gap-2">
-                        <h2 className="text-2xl font-light">
+                        <h2 className="text-2xl font-normal">
                             {t('tasks.today', 'Today')},
                         </h2>
-                        <span className="text-lg font-light text-gray-500 dark:text-gray-400">
+                        <span className="text-lg font-normal text-gray-500 dark:text-gray-400">
                             {dateLabel}
                         </span>
                         <span
-                            className="self-center rounded-full border border-blue-300/50 bg-blue-50 px-2 py-0.5 dark:border-blue-500/30 text-[11px] font-semibold uppercase tracking-wide text-blue-700 dark:bg-blue-900/30 dark:text-blue-300"
+                            className="self-center rounded-full border border-blue-300/50 bg-blue-50 px-2 py-0.5 dark:border-blue-500/30 text-[12px] font-semibold text-blue-700 dark:bg-blue-900/30 dark:text-blue-300"
                             title={t(
                                 'dailyPlan.betaHint',
                                 'The planned Today page is new. The classic page is still at the bottom of this page.'
@@ -495,11 +497,6 @@ const TodayPage: React.FC = () => {
                             />
                         </div>
                     )}
-                    {quote && (
-                        <p className="text-gray-400 font-light dark:text-gray-500">
-                            {quote}
-                        </p>
-                    )}
                 </div>
 
                 {error && (
@@ -510,6 +507,14 @@ const TodayPage: React.FC = () => {
                     <p className="text-gray-500 dark:text-gray-400">
                         {t('common.loading', 'Loading...')}
                     </p>
+                )}
+
+                {planResponse && habitsEnabled && (
+                    <TodayHabits
+                        plannedUids={
+                            started ? items.map((item) => item.task_uid) : []
+                        }
+                    />
                 )}
 
                 {planResponse && !started && (

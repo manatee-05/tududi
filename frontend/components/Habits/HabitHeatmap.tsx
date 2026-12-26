@@ -178,7 +178,7 @@ const HabitHeatmap: React.FC<HabitHeatmapProps> = ({
 
             <div className="overflow-x-auto pb-2">
                 <div className="inline-flex gap-1.5">
-                    <div className="flex flex-col gap-[2px] pt-4 text-[9px] text-gray-400 dark:text-gray-500">
+                    <div className="flex flex-col gap-[2px] pt-4 text-[12px] text-gray-400 dark:text-gray-500">
                         {rowLabels.map((day, i) => (
                             <span key={day} className="h-[11px] leading-[11px]">
                                 {i % 2 === 0 ? weekdayLabel(day) : ''}
@@ -186,7 +186,7 @@ const HabitHeatmap: React.FC<HabitHeatmapProps> = ({
                         ))}
                     </div>
                     <div>
-                        <div className="flex gap-[2px] h-4 text-[9px] text-gray-400 dark:text-gray-500">
+                        <div className="flex gap-[2px] h-4 text-[12px] text-gray-400 dark:text-gray-500">
                             {monthLabels.map((label, i) => (
                                 <span
                                     key={i}
@@ -210,7 +210,7 @@ const HabitHeatmap: React.FC<HabitHeatmapProps> = ({
                 </div>
             </div>
 
-            <div className="mt-2 flex flex-wrap items-center gap-3 text-[10px] text-gray-500 dark:text-gray-400">
+            <div className="mt-2 flex flex-wrap items-center gap-3 text-[12px] text-gray-500 dark:text-gray-400">
                 {quit ? (
                     <>
                         <Legend

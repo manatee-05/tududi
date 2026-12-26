@@ -12,6 +12,8 @@ const PROFILE_ATTRIBUTES = [
     'language',
     'timezone',
     'first_day_of_week',
+    'time_format',
+    'birthday_reminder_days',
     'avatar_image',
     'password_digest',
     'has_password',

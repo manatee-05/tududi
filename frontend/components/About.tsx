@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { HeartIcon } from '@heroicons/react/24/outline';
 import { Navigate } from 'react-router-dom';
 import { getApiPath } from '../config/paths';
 import { getFeatureFlags } from '../utils/featureFlags';
@@ -41,7 +40,7 @@ const About: React.FC<AboutProps> = ({ isDarkMode = false }) => {
         <div className="w-full px-2 sm:px-4 lg:px-6 pt-4 pb-8">
             <div className="w-full">
                 <div className="flex items-center mb-4">
-                    <h2 className="text-2xl font-light">
+                    <h2 className="text-2xl font-normal">
                         {t('about.title', 'About')}
                     </h2>
                 </div>
@@ -88,23 +87,17 @@ const About: React.FC<AboutProps> = ({ isDarkMode = false }) => {
                         <p className="text-gray-700 dark:text-gray-300 text-center leading-relaxed">
                             {t(
                                 'about.description',
-                                'Self-hosted task management with hierarchical organization and multi-language support. Built with love for productivity enthusiasts.'
+                                'Self-hosted planning for tasks, projects, habits and notes.'
                             )}
                         </p>
                     </div>
 
                     {/* Appreciation */}
                     <div className="text-center mb-8">
-                        <div className="flex items-center justify-center mb-4">
-                            <HeartIcon className="h-6 w-6 text-red-500 mr-2" />
-                            <span className="text-lg font-medium text-gray-900 dark:text-white">
-                                {t('about.madeWithLove', 'Made with love')}
-                            </span>
-                        </div>
                         <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
                             {t(
                                 'about.appreciation',
-                                'Thank you for using tududi! Your support helps keep this project alive and growing. If you find it useful, consider supporting the development.'
+                                'Your support helps the original project continue.'
                             )}
                         </p>
                     </div>
@@ -122,7 +115,7 @@ const About: React.FC<AboutProps> = ({ isDarkMode = false }) => {
                                 href="https://www.patreon.com/ChrisVeleris"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="flex items-center justify-center px-4 py-3 bg-orange-600 hover:bg-orange-700 text-white rounded-lg transition-colors duration-200 font-medium"
+                                className="flex items-center justify-center px-4 py-2.5 rounded-lg bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-100 hover:bg-gray-200 dark:hover:bg-gray-600 text-sm font-medium transition-colors"
                             >
                                 <svg
                                     className="w-5 h-5 mr-2"
@@ -137,7 +130,7 @@ const About: React.FC<AboutProps> = ({ isDarkMode = false }) => {
                                 href="https://coff.ee/chrisveleris"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="flex items-center justify-center px-4 py-3 bg-yellow-600 hover:bg-yellow-700 text-white rounded-lg transition-colors duration-200 font-medium"
+                                className="flex items-center justify-center px-4 py-2.5 rounded-lg bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-100 hover:bg-gray-200 dark:hover:bg-gray-600 text-sm font-medium transition-colors"
                             >
                                 <svg
                                     className="w-5 h-5 mr-2"
@@ -152,7 +145,7 @@ const About: React.FC<AboutProps> = ({ isDarkMode = false }) => {
                                 href="https://github.com/sponsors/chrisvel"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="flex items-center justify-center px-4 py-3 bg-white dark:bg-gray-800 border-2 border-gray-800 dark:border-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 text-gray-800 dark:text-gray-300 rounded-lg transition-colors duration-200 font-medium"
+                                className="flex items-center justify-center px-4 py-2.5 rounded-lg bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-100 hover:bg-gray-200 dark:hover:bg-gray-600 text-sm font-medium transition-colors"
                             >
                                 <svg
                                     className="w-5 h-5 mr-2"
@@ -167,7 +160,7 @@ const About: React.FC<AboutProps> = ({ isDarkMode = false }) => {
                                 href="https://www.paypal.com/donate/?hosted_button_id=QEQCKLXPB6XAE"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="flex items-center justify-center px-4 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors duration-200 font-medium"
+                                className="flex items-center justify-center px-4 py-2.5 rounded-lg bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-100 hover:bg-gray-200 dark:hover:bg-gray-600 text-sm font-medium transition-colors"
                             >
                                 <svg
                                     className="w-5 h-5 mr-2"
@@ -191,7 +184,7 @@ const About: React.FC<AboutProps> = ({ isDarkMode = false }) => {
                                 href="https://tududi.com"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="flex items-center justify-center px-4 py-3 bg-green-600 hover:bg-green-700 text-white rounded-lg transition-colors duration-200 font-medium"
+                                className="flex items-center justify-center px-4 py-2.5 rounded-lg bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-100 hover:bg-gray-200 dark:hover:bg-gray-600 text-sm font-medium transition-colors"
                             >
                                 <svg
                                     className="w-5 h-5 mr-2"
@@ -206,7 +199,7 @@ const About: React.FC<AboutProps> = ({ isDarkMode = false }) => {
                                 href="https://reddit.com/r/tududi"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="flex items-center justify-center px-4 py-3 bg-red-600 hover:bg-red-700 text-white rounded-lg transition-colors duration-200 font-medium"
+                                className="flex items-center justify-center px-4 py-2.5 rounded-lg bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-100 hover:bg-gray-200 dark:hover:bg-gray-600 text-sm font-medium transition-colors"
                             >
                                 <svg
                                     className="w-5 h-5 mr-2"
@@ -221,7 +214,7 @@ const About: React.FC<AboutProps> = ({ isDarkMode = false }) => {
                                 href="https://discord.gg/fkbeJ9CmcH"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="flex items-center justify-center px-4 py-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg transition-colors duration-200 font-medium col-span-2"
+                                className="flex items-center justify-center px-4 py-2.5 rounded-lg bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-100 hover:bg-gray-200 dark:hover:bg-gray-600 text-sm font-medium transition-colors col-span-2"
                             >
                                 <svg
                                     className="w-5 h-5 mr-2"
@@ -257,10 +250,7 @@ const About: React.FC<AboutProps> = ({ isDarkMode = false }) => {
                                 </svg>
                             </a>
                             <span className="block text-sm text-gray-500 dark:text-gray-400">
-                                {t(
-                                    'about.license',
-                                    'Licensed for personal use'
-                                )}
+                                {t('about.license', 'MIT License')}
                             </span>
                         </div>
                     </div>

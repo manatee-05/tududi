@@ -54,7 +54,6 @@ import { useStore } from '../../store/useStore';
 import {
     EllipsisHorizontalIcon,
     LockClosedIcon,
-    SparklesIcon,
 } from '@heroicons/react/24/outline';
 import PlanTips from './PlanTips';
 import { buildTips, rescheduleMissed } from './tips';
@@ -919,7 +918,7 @@ const PlanMyDay: React.FC = () => {
         >
             <div className="flex h-full w-full flex-col gap-4 px-4 pb-4 pt-4 sm:px-6 lg:px-8">
                 <header className="flex shrink-0 flex-wrap items-center gap-x-6 gap-y-3">
-                    <h2 className="min-w-[16rem] flex-1 text-2xl font-light">
+                    <h2 className="min-w-[16rem] flex-1 text-2xl font-normal">
                         {t('dailyPlan.planTitle', 'Plan {{date}}', {
                             date: dateLabel,
                         })}
@@ -1059,7 +1058,7 @@ const PlanMyDay: React.FC = () => {
                                 data-testid="ai-draft-locked"
                             >
                                 <LockClosedIcon className="h-4 w-4" />
-                                {t('dailyPlan.ai.draft', 'Draft with AI')}
+                                {t('dailyPlan.ai.draft', 'Draft a plan')}
                             </Link>
                         )}
                         {aiEnabled && (
@@ -1068,12 +1067,9 @@ const PlanMyDay: React.FC = () => {
                                     type="button"
                                     onClick={startDraft}
                                     disabled={drafting || !date}
-                                    className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg bg-violet-100 px-3.5 text-sm font-medium text-violet-700 hover:bg-violet-200 disabled:opacity-60 dark:bg-violet-500/20 dark:text-violet-200 dark:hover:bg-violet-500/30"
+                                    className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg bg-gray-50 px-3.5 text-sm font-medium text-blue-700 hover:bg-blue-200 disabled:opacity-60 dark:bg-blue-500/20 dark:text-gray-200 dark:hover:bg-blue-500/30"
                                     data-testid="ai-draft-button"
                                 >
-                                    <SparklesIcon
-                                        className={`h-4 w-4 ${drafting ? 'animate-pulse' : ''}`}
-                                    />
                                     {drafting
                                         ? t(
                                               'dailyPlan.ai.drafting',
@@ -1081,7 +1077,7 @@ const PlanMyDay: React.FC = () => {
                                           )
                                         : t(
                                               'dailyPlan.ai.draft',
-                                              'Draft with AI'
+                                              'Draft a plan'
                                           )}
                                 </button>
                                 {draftChoiceOpen && (
@@ -1139,7 +1135,7 @@ const PlanMyDay: React.FC = () => {
                         >
                             {started
                                 ? t('dailyPlan.doneReplanning', 'Done')
-                                : t('dailyPlan.startMyDay', 'Start my day')}
+                                : t('dailyPlan.startMyDay', 'Start day')}
                         </button>
                     </div>
                 </header>
@@ -1177,15 +1173,14 @@ const PlanMyDay: React.FC = () => {
                         <section className="isolate min-w-0 flex-1 rounded-xl bg-white px-4 py-5 sm:px-6 md:overflow-y-auto dark:bg-gray-900">
                             {aiDraft && (
                                 <section
-                                    className="mb-3 flex flex-col gap-2.5 rounded-xl bg-violet-50/70 px-4 py-3 dark:bg-violet-900/15"
+                                    className="mb-3 flex flex-col gap-2.5 rounded-xl bg-gray-50 px-4 py-3 dark:bg-gray-800/60"
                                     data-testid="ai-draft-banner"
                                 >
                                     <div className="flex items-center gap-2">
-                                        <SparklesIcon className="h-4 w-4 shrink-0 text-violet-700 dark:text-violet-300" />
-                                        <span className="flex-1 text-xs font-semibold uppercase tracking-wider text-violet-800 dark:text-violet-300">
+                                        <span className="flex-1 text-xs font-semibold text-gray-800 dark:text-blue-400">
                                             {t(
                                                 'dailyPlan.ai.draftTitle',
-                                                'AI draft'
+                                                'Draft plan'
                                             )}
                                         </span>
                                         <button
@@ -1199,7 +1194,7 @@ const PlanMyDay: React.FC = () => {
                                         <button
                                             type="button"
                                             onClick={() => setAiDraft(null)}
-                                            className="rounded-md bg-violet-600 px-3 py-1 text-xs font-medium text-white hover:bg-violet-700"
+                                            className="rounded-md bg-blue-600 px-3 py-1 text-xs font-medium text-white hover:bg-blue-700"
                                         >
                                             {t('dailyPlan.ai.keep', 'Keep')}
                                         </button>
@@ -1209,7 +1204,7 @@ const PlanMyDay: React.FC = () => {
                                         {aiDraft.summary ||
                                             t(
                                                 'dailyPlan.ai.drafted',
-                                                'Here is a draft for your day.'
+                                                'Draft plan for today'
                                             )}
                                     </p>
 

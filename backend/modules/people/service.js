@@ -18,7 +18,20 @@ const {
     ForbiddenError,
 } = require('../../shared/errors');
 
+const birthdays = require('./birthday');
+
 const VALID_RELATIONSHIP_TYPES = ['family', 'work', 'friend', 'other'];
+
+// An empty birthday clears it.
+function readBirthday(value) {
+    if (value === null || value === '') return null;
+    if (!birthdays.parse(value)) {
+        throw new ValidationError(
+            'birthday must be YYYY-MM-DD, or --MM-DD without a year'
+        );
+    }
+    return value;
+}
 
 class PeopleService {
     // Flag the caller's own canonical self-person so the UI can offer a
@@ -61,7 +74,11 @@ class PeopleService {
                 ...p,
                 kind: isMember ? 'member' : 'contact',
                 can_edit: p.user_id === userId,
+                // Which contact it is stays on the server.
+                birthday_from_google: !!p.google_contact_id,
             };
+            delete entry.google_contact_id;
+            delete entry.birthday_reminded_for;
             if (isMember) {
                 entry.account_status = status.get(p.linked_user_id);
                 entry.can_sign_in_link = signInLinkIds.has(p.linked_user_id);
@@ -137,6 +154,8 @@ class PeopleService {
         delete plain.phone;
         delete plain.notes;
         delete plain.email;
+        delete plain.birthday;
+        delete plain.google_contact_id;
         return plain;
     }
 
@@ -244,6 +263,7 @@ class PeopleService {
             phone,
             notes,
             color,
+            birthday,
             linked_user_id,
         } = data;
 
@@ -295,6 +315,7 @@ class PeopleService {
             phone: phone || null,
             notes: notes || null,
             color: color || null,
+            birthday: birthday === undefined ? null : readBirthday(birthday),
             archived: false,
             linked_user_id: validatedLinkedUserId,
         });
@@ -313,6 +334,7 @@ class PeopleService {
             notes,
             color,
             archived,
+            birthday,
             linked_user_id,
         } = data;
         const updates = {};
@@ -347,6 +369,14 @@ class PeopleService {
         if (phone !== undefined) updates.phone = phone || null;
         if (notes !== undefined) updates.notes = notes || null;
         if (color !== undefined) updates.color = color || null;
+        if (birthday !== undefined) {
+            updates.birthday = readBirthday(birthday);
+            // Typed over, so Google no longer decides it.
+            if (updates.birthday !== person.birthday) {
+                updates.google_contact_id = null;
+                updates.birthday_reminded_for = null;
+            }
+        }
         if (archived !== undefined) updates.archived = !!archived;
 
         if (linked_user_id !== undefined) {

@@ -77,8 +77,8 @@ const SidebarBookmarks: React.FC<SidebarBookmarksProps> = ({
     const isActive = (path: string) => location.pathname === path;
 
     const itemClass = (path: string) =>
-        `group flex justify-between items-center rounded-[8px] pl-[30px] pr-[10px] py-[4px] max-sm:min-h-[44px] text-[13.5px] max-sm:text-[16px] cursor-pointer text-gray-500 dark:text-[oklch(82%_0.006_95)] hover:bg-gray-100 dark:hover:bg-[oklch(24%_0.015_250)] ${
-            isActive(path) ? 'bg-gray-100 dark:bg-[oklch(24%_0.015_250)]' : ''
+        `group flex justify-between items-center rounded-[8px] pl-[30px] pr-[10px] py-[4px] max-sm:min-h-[44px] text-[13.5px] max-sm:text-[16px] cursor-pointer text-gray-500 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 ${
+            isActive(path) ? 'bg-gray-100 dark:bg-gray-700' : ''
         }`;
 
     const unpinProject = async (project: Project, e: React.MouseEvent) => {
@@ -122,11 +122,17 @@ const SidebarBookmarks: React.FC<SidebarBookmarksProps> = ({
     const unpinTag = async (tag: Tag, e: React.MouseEvent) => {
         e.stopPropagation();
         if (!tag.uid) return;
-        setTags(tags.map((t) => (t.uid === tag.uid ? { ...t, pinned: false } : t)));
+        setTags(
+            tags.map((t) => (t.uid === tag.uid ? { ...t, pinned: false } : t))
+        );
         try {
             await updateTag(tag.uid, { ...tag, pinned: false });
         } catch {
-            setTags(tags.map((t) => (t.uid === tag.uid ? { ...t, pinned: true } : t)));
+            setTags(
+                tags.map((t) =>
+                    t.uid === tag.uid ? { ...t, pinned: true } : t
+                )
+            );
         }
     };
 
@@ -137,10 +143,13 @@ const SidebarBookmarks: React.FC<SidebarBookmarksProps> = ({
                 onClick={() => {
                     const next = !isExpanded;
                     setIsExpanded(next);
-                    localStorage.setItem('bookmarksSidebarCollapsed', String(!next));
+                    localStorage.setItem(
+                        'bookmarksSidebarCollapsed',
+                        String(!next)
+                    );
                 }}
             >
-                <span className="flex items-center gap-[6px] text-[10.5px] max-sm:text-[13px] tracking-[0.01em] font-semibold uppercase text-gray-400 dark:text-[oklch(58%_0.006_95)] hover:text-gray-900 dark:hover:text-white">
+                <span className="flex items-center gap-[6px] text-[12px] max-sm:text-[13px] font-semibold text-gray-400 dark:text-gray-500 hover:text-gray-900 dark:hover:text-white">
                     <PushPinIcon className="h-[14px] w-[14px]" />
                     {t('sidebar.bookmarks', 'Favorites')}
                 </span>
@@ -148,11 +157,25 @@ const SidebarBookmarks: React.FC<SidebarBookmarksProps> = ({
                     <span className="h-3.5 w-3.5" aria-hidden="true" />
                     <button
                         className="text-gray-400 dark:text-gray-500 hover:text-black dark:hover:text-white focus:outline-none"
-                        aria-label={isExpanded ? t('sidebar.collapseFavorites', 'Collapse favorites') : t('sidebar.expandFavorites', 'Expand favorites')}
+                        aria-label={
+                            isExpanded
+                                ? t(
+                                      'sidebar.collapseFavorites',
+                                      'Collapse favorites'
+                                  )
+                                : t(
+                                      'sidebar.expandFavorites',
+                                      'Expand favorites'
+                                  )
+                        }
                     >
                         <ChevronRightIcon
                             className="h-3 w-3 transition-transform duration-150"
-                            style={{ transform: isExpanded ? 'rotate(90deg)' : 'none' }}
+                            style={{
+                                transform: isExpanded
+                                    ? 'rotate(90deg)'
+                                    : 'none',
+                            }}
                         />
                     </button>
                 </div>
@@ -177,7 +200,7 @@ const SidebarBookmarks: React.FC<SidebarBookmarksProps> = ({
                             </span>
                             <button
                                 onClick={(e) => unpinProject(project, e)}
-                                className="opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0 text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 focus:outline-none"
+                                className="opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 touch:opacity-100 transition-opacity flex-shrink-0 text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 focus:outline-none"
                                 aria-label={`Unpin ${project.name}`}
                                 title={`Unpin ${project.name}`}
                             >
@@ -203,7 +226,7 @@ const SidebarBookmarks: React.FC<SidebarBookmarksProps> = ({
                             </span>
                             <button
                                 onClick={(e) => unpinNote(note, e)}
-                                className="opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0 text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 focus:outline-none"
+                                className="opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 touch:opacity-100 transition-opacity flex-shrink-0 text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 focus:outline-none"
                                 aria-label={`Unpin ${note.title}`}
                                 title={`Unpin ${note.title}`}
                             >
@@ -224,12 +247,10 @@ const SidebarBookmarks: React.FC<SidebarBookmarksProps> = ({
                                 )
                             }
                         >
-                            <span className="truncate min-w-0">
-                                {tag.name}
-                            </span>
+                            <span className="truncate min-w-0">{tag.name}</span>
                             <button
                                 onClick={(e) => unpinTag(tag, e)}
-                                className="opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0 text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 focus:outline-none"
+                                className="opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 touch:opacity-100 transition-opacity flex-shrink-0 text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 focus:outline-none"
                                 aria-label={`Unpin ${tag.name}`}
                                 title={`Unpin ${tag.name}`}
                             >

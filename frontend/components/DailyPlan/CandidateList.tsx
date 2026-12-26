@@ -311,7 +311,7 @@ const CandidateList: React.FC<CandidateListProps> = ({
             <div className="flex items-center justify-between gap-2">
                 <h3 className="text-sm font-medium text-gray-800 dark:text-gray-200">
                     {filter === 'all'
-                        ? t('dailyPlan.whatNext', 'What could you do today?')
+                        ? t('dailyPlan.whatNext', 'Tasks to plan')
                         : counts.find((c) => c.key === filter)?.label}
                 </h3>
                 <button
@@ -355,7 +355,7 @@ const CandidateList: React.FC<CandidateListProps> = ({
                 <>
                     {shown.length === 0 && (
                         <p className="px-3 text-sm text-gray-600 dark:text-gray-400">
-                            {t('dailyPlan.noCandidates', 'Nothing here. Nice.')}
+                            {t('dailyPlan.noCandidates', 'No tasks here.')}
                         </p>
                     )}
                     <div className="-mx-1 flex flex-col">
@@ -417,7 +417,7 @@ const CandidateList: React.FC<CandidateListProps> = ({
                 <div className="flex flex-col">
                     {candidates.inbox.length === 0 && (
                         <p className="px-3 text-sm text-gray-600 dark:text-gray-400">
-                            {t('dailyPlan.noCandidates', 'Nothing here. Nice.')}
+                            {t('dailyPlan.noCandidates', 'No tasks here.')}
                         </p>
                     )}
                     {candidates.inbox.map((item) => (

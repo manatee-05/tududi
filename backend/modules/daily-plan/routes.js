@@ -19,6 +19,16 @@ router.put(
 );
 router.get('/daily-plan/hours', dailyPlanController.getDayHours);
 router.put('/daily-plan/hours', dailyPlanController.saveDayHours);
+router.get('/daily-plan/work-time', dailyPlanController.workBlocks);
+router.get('/daily-plan/unscheduled', dailyPlanController.unscheduled);
+router.put(
+    '/daily-plan/:date/work-time/:taskUid',
+    dailyPlanController.setWorkBlock
+);
+router.delete(
+    '/daily-plan/:date/work-time/:taskUid',
+    dailyPlanController.removeWorkBlock
+);
 router.post(
     '/daily-plan/ai/draft',
     requireFeature('ai'),

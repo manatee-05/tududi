@@ -174,7 +174,7 @@ const TaskRelationsCard: React.FC<TaskRelationsCardProps> = ({
 
             {grouped.map(({ relationType, items }) => (
                 <div key={relationType} className="mb-3">
-                    <div className="text-xs uppercase tracking-wide text-gray-400 dark:text-gray-500 mb-1">
+                    <div className="text-xs text-gray-400 dark:text-gray-500 mb-1">
                         {typeLabel(relationType)}
                     </div>
                     <div className="space-y-1">

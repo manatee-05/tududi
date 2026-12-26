@@ -49,6 +49,10 @@ The counters on the task row (`habit_current_streak`, `habit_best_streak`, `habi
 
 A habit is never done: a check-in leaves its status open, so it stays in All tasks. Today's suggestions (and the planner) and Upcoming show a habit only on the days it asks for a check-in: a scheduled day that is not skipped, while the period goal is not met, and, unless several check-ins a day count, not yet checked in that day. A daily habit checked in today comes back tomorrow, a weekly habit whose goal is met comes back next week. Quit habits are left out, since checking one off records a slip. On a plan, a habit checked in on the plan's day shows as done for the day. `habitEngine.isDueOn` holds the rule.
 
+## On Today
+
+`/today` starts with a row of the habits that ask for a check-in that day, plus the ones already checked in (`TodayHabits`, `isHabitForToday`). One tap checks in; a measured habit asks for the amount. Quit habits are left out, and so is a habit that is on the started plan, where it is ticked instead. The Android app shows the same row above its Today list.
+
 ## Archiving
 
 Archiving sets the habit's status to archived (3). It disappears from the Habits page and from Today, keeps its history, and can be restored from the Archived list. Deleting removes the habit and every check-in.

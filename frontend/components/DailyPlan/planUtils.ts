@@ -2,6 +2,7 @@ import i18next from 'i18next';
 import { isTaskDone } from '../../constants/taskStatus';
 import { CalendarEvent } from '../../utils/calendarFeedsService';
 import { DailyPlanItem, DayHours } from '../../utils/dailyPlanService';
+import { formatHourMinute } from '../../utils/timeFormat';
 
 export const DURATION_OPTIONS = [15, 30, 60, 120];
 export const DEFAULT_DURATION = 30;
@@ -14,7 +15,7 @@ export const formatMinute = (minute: number): string => {
     const clamped = Math.max(0, Math.min(MINUTES_PER_DAY, minute));
     const hours = Math.floor(clamped / 60);
     const minutes = clamped % 60;
-    return `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}`;
+    return formatHourMinute(hours, minutes);
 };
 
 // Translated through the app's i18next instance; plain English when it is

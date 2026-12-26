@@ -47,6 +47,13 @@ const DEFAULT_PREFERENCES = {
         telegram: false,
         apprise: false,
     },
+    birthdays: {
+        inApp: true,
+        email: false,
+        push: false,
+        telegram: false,
+        apprise: false,
+    },
     habitReminders: {
         inApp: true,
         email: false,

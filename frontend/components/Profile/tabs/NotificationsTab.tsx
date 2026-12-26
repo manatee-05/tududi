@@ -7,6 +7,7 @@ import {
     FolderIcon,
     FolderOpenIcon,
     ClockIcon,
+    CakeIcon,
     FireIcon,
     ChatBubbleLeftRightIcon,
 } from '@heroicons/react/24/outline';
@@ -14,6 +15,7 @@ import type { NotificationPreferences } from '../types';
 import { getCsrfToken } from '../../../utils/csrfService';
 import PushDeviceCard from './PushDeviceCard';
 import AppriseCard from './AppriseCard';
+import { FORM } from '../../../constants/formClasses';
 import WebhooksCard from './WebhooksCard';
 import { PushState, countPushDevices } from '../../../utils/pushService';
 
@@ -22,6 +24,8 @@ interface NotificationsTabProps {
     notificationPreferences: NotificationPreferences | null | undefined;
     onChange: (preferences: NotificationPreferences) => void;
     showTelegram?: boolean;
+    birthdayReminderDays: number;
+    onBirthdayReminderDaysChange: (days: number) => void;
 }
 
 const DEFAULT_PREFERENCES: NotificationPreferences = {
@@ -61,6 +65,13 @@ const DEFAULT_PREFERENCES: NotificationPreferences = {
         apprise: false,
     },
     taskAssigned: {
+        inApp: true,
+        email: false,
+        push: false,
+        telegram: false,
+        apprise: false,
+    },
+    birthdays: {
         inApp: true,
         email: false,
         push: false,
@@ -193,8 +204,18 @@ const NotificationsTab: React.FC<NotificationsTabProps> = ({
     notificationPreferences,
     onChange,
     showTelegram = true,
+    birthdayReminderDays,
+    onBirthdayReminderDaysChange,
 }) => {
     const { t } = useTranslation();
+    const birthdayLeads: [number, string][] = [
+        [-1, t('notifications.birthdayLead.never', 'Never')],
+        [0, t('notifications.birthdayLead.sameDay', 'On the day')],
+        [1, t('notifications.birthdayLead.oneDay', '1 day before')],
+        [3, t('notifications.birthdayLead.threeDays', '3 days before')],
+        [7, t('notifications.birthdayLead.oneWeek', '1 week before')],
+        [14, t('notifications.birthdayLead.twoWeeks', '2 weeks before')],
+    ];
     const [profile, setProfile] = React.useState<any>(null);
     const [testingChannel, setTestingChannel] = React.useState<Channel | null>(
         null
@@ -338,7 +359,7 @@ const NotificationsTab: React.FC<NotificationsTabProps> = ({
     return (
         <div>
             <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2 flex items-center">
-                <BellIcon className="w-6 h-6 mr-3 text-purple-500" />
+                <BellIcon className="w-6 h-6 mr-3 text-blue-500" />
                 {t('profile.tabs.notifications', 'Notifications')}
             </h3>
             <p className="text-sm text-gray-600 dark:text-gray-400 mb-6">
@@ -369,7 +390,7 @@ const NotificationsTab: React.FC<NotificationsTabProps> = ({
                             <th className="py-3 px-4 text-center text-sm font-semibold text-gray-700 dark:text-gray-300">
                                 <div className="flex items-center justify-center gap-1">
                                     {t('notifications.channels.email', 'Email')}
-                                    <span className="text-[10px] text-gray-500 dark:text-gray-500 font-normal">
+                                    <span className="text-[12px] text-gray-500 dark:text-gray-500 font-normal">
                                         ({t('common.comingSoon', 'Coming Soon')}
                                         )
                                     </span>
@@ -507,6 +528,25 @@ const NotificationsTab: React.FC<NotificationsTabProps> = ({
                             appriseConfigured={appriseConfigured}
                         />
                         <NotificationTypeRow
+                            icon={CakeIcon}
+                            label={t(
+                                'notifications.types.birthdays',
+                                'Birthdays'
+                            )}
+                            description={t(
+                                'notifications.descriptions.birthdays',
+                                'Birthdays of the people on your People page'
+                            )}
+                            preferences={preferences.birthdays}
+                            onToggle={(channel, value) =>
+                                handleToggle('birthdays', channel, value)
+                            }
+                            telegramConfigured={telegramConfigured}
+                            showTelegram={showTelegram}
+                            pushAvailable={pushAvailable}
+                            appriseConfigured={appriseConfigured}
+                        />
+                        <NotificationTypeRow
                             icon={FolderIcon}
                             label={t(
                                 'notifications.types.dueProjects',
@@ -586,6 +626,29 @@ const NotificationsTab: React.FC<NotificationsTabProps> = ({
                     {testResult.text}
                 </p>
             )}
+
+            <div className="mt-6 flex flex-wrap items-center gap-3 px-4">
+                <label htmlFor="birthdayReminderDays" className={FORM.label}>
+                    {t(
+                        'notifications.birthdayLead.label',
+                        'Remind me about birthdays'
+                    )}
+                </label>
+                <select
+                    id="birthdayReminderDays"
+                    value={birthdayReminderDays}
+                    onChange={(e) =>
+                        onBirthdayReminderDaysChange(Number(e.target.value))
+                    }
+                    className={FORM.select}
+                >
+                    {birthdayLeads.map(([days, label]) => (
+                        <option key={days} value={days}>
+                            {label}
+                        </option>
+                    ))}
+                </select>
+            </div>
 
             <WebhooksCard />
 

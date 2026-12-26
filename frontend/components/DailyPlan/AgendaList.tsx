@@ -172,7 +172,7 @@ const AgendaList: React.FC<AgendaListProps> = ({
                                     className="h-4 w-4 shrink-0"
                                     aria-label={t(
                                         'dailyPlan.lateWarning',
-                                        'Time passed and not done yet'
+                                        'Its time has passed and it is not done'
                                     )}
                                     data-testid={`late-${item.task_uid}`}
                                 />

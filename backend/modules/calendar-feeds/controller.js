@@ -1,6 +1,7 @@
 'use strict';
 
 const calendarFeedsService = require('./service');
+const birthdayEvents = require('../people/birthdayEvents');
 const { UnauthorizedError } = require('../../shared/errors');
 
 function requireUser(req) {
@@ -13,7 +14,10 @@ const calendarFeedsController = {
     async list(req, res, next) {
         try {
             const user = requireUser(req);
-            res.json({ feeds: await calendarFeedsService.list(user.id) });
+            res.json({
+                feeds: await calendarFeedsService.list(user.id),
+                has_birthdays: await birthdayEvents.hasAny(user.id),
+            });
         } catch (err) {
             next(err);
         }
@@ -56,7 +60,11 @@ const calendarFeedsController = {
     async events(req, res, next) {
         try {
             const user = requireUser(req);
-            const options = { refresh: req.query.refresh === '1' };
+            const options = {
+                refresh: req.query.refresh === '1',
+                // Leaves out the calendars switched off on the Calendar page.
+                shownOnly: req.query.shown === '1',
+            };
             if (req.query.start || req.query.end) {
                 res.json(
                     await calendarFeedsService.eventsForRangeOfDays(

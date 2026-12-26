@@ -117,10 +117,7 @@ const AttachmentsPanel: React.FC<AttachmentsPanelProps> = ({
             setAttachments(updatedAttachments);
             onAttachmentsCountChange?.(updatedAttachments.length);
             showSuccessToast(
-                t(
-                    'task.attachments.uploadSuccess',
-                    'File uploaded successfully'
-                )
+                t('task.attachments.uploadSuccess', 'File uploaded')
             );
         } catch (error: any) {
             showErrorToast(
@@ -151,10 +148,7 @@ const AttachmentsPanel: React.FC<AttachmentsPanelProps> = ({
             setAttachments(updatedAttachments);
             onAttachmentsCountChange?.(updatedAttachments.length);
             showSuccessToast(
-                t(
-                    'task.attachments.deleteSuccess',
-                    'Attachment deleted successfully'
-                )
+                t('task.attachments.deleteSuccess', 'Attachment deleted')
             );
             if (previewAttachment?.uid === attachmentToDelete.uid) {
                 setPreviewAttachment(null);

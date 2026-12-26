@@ -1,5 +1,6 @@
 import React from 'react';
 import ReactDOM from 'react-dom';
+import { LinkIcon } from '@heroicons/react/24/outline';
 
 interface FormattingToolbarProps {
     visible: boolean;
@@ -20,7 +21,12 @@ interface ToolbarBtnProps {
     style?: React.CSSProperties;
 }
 
-const ToolbarBtn: React.FC<ToolbarBtnProps> = ({ onClick, title, children, style }) => (
+const ToolbarBtn: React.FC<ToolbarBtnProps> = ({
+    onClick,
+    title,
+    children,
+    style,
+}) => (
     <button
         type="button"
         title={title}
@@ -63,16 +69,32 @@ const FormattingToolbar: React.FC<FormattingToolbarProps> = ({
             }}
             onMouseDown={(e) => e.preventDefault()}
         >
-            <ToolbarBtn onClick={onBold} title="Bold" style={{ fontWeight: 700 }}>
+            <ToolbarBtn
+                onClick={onBold}
+                title="Bold"
+                style={{ fontWeight: 700 }}
+            >
                 B
             </ToolbarBtn>
-            <ToolbarBtn onClick={onItalic} title="Italic" style={{ fontStyle: 'italic' }}>
+            <ToolbarBtn
+                onClick={onItalic}
+                title="Italic"
+                style={{ fontStyle: 'italic' }}
+            >
                 I
             </ToolbarBtn>
-            <ToolbarBtn onClick={onStrikethrough} title="Strikethrough" style={{ textDecoration: 'line-through' }}>
+            <ToolbarBtn
+                onClick={onStrikethrough}
+                title="Strikethrough"
+                style={{ textDecoration: 'line-through' }}
+            >
                 S
             </ToolbarBtn>
-            <ToolbarBtn onClick={onCode} title="Inline code" style={{ fontFamily: 'monospace' }}>
+            <ToolbarBtn
+                onClick={onCode}
+                title="Inline code"
+                style={{ fontFamily: 'monospace' }}
+            >
                 `
             </ToolbarBtn>
             <Divider />
@@ -87,7 +109,7 @@ const FormattingToolbar: React.FC<FormattingToolbarProps> = ({
             </ToolbarBtn>
             <Divider />
             <ToolbarBtn onClick={onLink} title="Link">
-                🔗
+                <LinkIcon className="h-4 w-4" />
             </ToolbarBtn>
         </div>,
         document.body

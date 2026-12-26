@@ -132,6 +132,13 @@ function dateOnly(time) {
     ).padStart(2, '0')}`;
 }
 
+// A date for an all-day event, an instant for a timed one.
+function startText(time, tzid, userTimezone) {
+    return time.isDate
+        ? dateOnly(time)
+        : toMoment(time, tzid, userTimezone).toISOString();
+}
+
 function isCancelled(event) {
     const status = event.component.getFirstPropertyValue('status');
     return typeof status === 'string' && status.toUpperCase() === 'CANCELLED';
@@ -207,7 +214,15 @@ function dayBoundsBetween(startDate, endDate, userTimezone) {
 }
 
 // One entry per day of `dayBounds` that the occurrence touches.
-function occurrencesByDay(event, start, end, dayBounds, userTimezone, tzid) {
+function occurrencesByDay(
+    event,
+    start,
+    end,
+    dayBounds,
+    userTimezone,
+    tzid,
+    extra = {}
+) {
     if (isCancelled(event)) return [];
     const results = [];
     const link = eventLink(event);
@@ -230,6 +245,7 @@ function occurrencesByDay(event, start, end, dayBounds, userTimezone, tzid) {
                 start_minute: null,
                 end_minute: null,
                 date,
+                ...extra,
             });
         }
         return results;
@@ -263,6 +279,7 @@ function occurrencesByDay(event, start, end, dayBounds, userTimezone, tzid) {
             start_minute: wallMinute(clippedStart, dayStart, dayEnd),
             end_minute: wallMinute(clippedEnd, dayStart, dayEnd),
             date,
+            ...extra,
         });
     }
     return results;
@@ -339,8 +356,15 @@ function startNear(event, day) {
 // Every event touching a day from `startDate` to `endDate` (YYYY-MM-DD) in
 // the user's timezone, with recurring events expanded (RRULE, RDATE, EXDATE
 // and moved instances). An event spanning several days appears once per day,
-// each tagged with that `date`.
-function eventsForRange(events, startDate, endDate, userTimezone) {
+// each tagged with that `date`. `describe` adds fields to an occurrence; it
+// gets the event and when the series put this occurrence, before any move.
+function eventsForRange(
+    events,
+    startDate,
+    endDate,
+    userTimezone,
+    describe = () => ({})
+) {
     const dayBounds = dayBoundsBetween(startDate, endDate, userTimezone);
     const [startYear, startMonth, startDay] = startDate.split('-').map(Number);
     const [endYear, endMonth, endDay] = endDate.split('-').map(Number);
@@ -369,7 +393,8 @@ function eventsForRange(events, startDate, endDate, userTimezone) {
                     end,
                     dayBounds,
                     userTimezone,
-                    tzid
+                    tzid,
+                    describe(event, startText(start, tzid, userTimezone))
                 )
             );
             continue;
@@ -403,7 +428,8 @@ function eventsForRange(events, startDate, endDate, userTimezone) {
                         ? tzid
                         : details.item.component
                               .getFirstProperty('dtstart')
-                              ?.getParameter('tzid')
+                              ?.getParameter('tzid'),
+                    describe(details.item, startText(next, tzid, userTimezone))
                 )
             );
         }

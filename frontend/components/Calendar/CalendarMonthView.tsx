@@ -14,7 +14,13 @@ import {
     getFirstDayOfWeek,
     getLocaleFirstDayOfWeek,
 } from '../../utils/profileService';
-import { CalendarEvent, isAllDay, isOnDay } from './calendarLayout';
+import {
+    CalendarEvent,
+    isAllDay,
+    isOnDay,
+    eventLook,
+    isDraggable,
+} from './calendarLayout';
 
 interface CalendarMonthViewProps {
     currentDate: Date;
@@ -68,7 +74,10 @@ const CalendarMonthView: React.FC<CalendarMonthViewProps> = ({
 
     const getWeekDays = () => {
         const allDays = getAllWeekDays();
-        return [...allDays.slice(firstDayOfWeek), ...allDays.slice(0, firstDayOfWeek)];
+        return [
+            ...allDays.slice(firstDayOfWeek),
+            ...allDays.slice(0, firstDayOfWeek),
+        ];
     };
 
     const handleDragStart = (event: CalendarEvent, e: React.DragEvent) => {
@@ -100,7 +109,7 @@ const CalendarMonthView: React.FC<CalendarMonthViewProps> = ({
                 {getWeekDays().map((day) => (
                     <div
                         key={day}
-                        className="py-3 text-center text-xs font-semibold tracking-widest uppercase text-gray-400 dark:text-gray-500"
+                        className="py-3 text-center text-xs font-semibold text-gray-400 dark:text-gray-500"
                     >
                         {day}
                     </div>
@@ -143,7 +152,7 @@ const CalendarMonthView: React.FC<CalendarMonthViewProps> = ({
                                     <span
                                         className={`text-sm font-medium ${
                                             !isCurrentMonth
-                                                ? 'text-gray-300 dark:text-gray-600'
+                                                ? 'text-gray-400 dark:text-gray-500'
                                                 : 'text-gray-600 dark:text-gray-300'
                                         }`}
                                     >
@@ -156,17 +165,24 @@ const CalendarMonthView: React.FC<CalendarMonthViewProps> = ({
                                 {dayEvents.slice(0, 3).map((event) => (
                                     <div
                                         key={event.id}
-                                        draggable={event.type === 'task'}
-                                        onDragStart={(e) => handleDragStart(event, e)}
+                                        draggable={isDraggable(event)}
+                                        onDragStart={(e) =>
+                                            handleDragStart(event, e)
+                                        }
                                         onDragEnd={handleDragEnd}
                                         onClick={(e) => {
                                             e.stopPropagation();
                                             onEventClick?.(event);
                                         }}
-                                        className={`text-xs px-1.5 py-1 rounded text-white truncate font-medium cursor-pointer hover:opacity-90 transition-opacity ${
-                                            draggedEventId === event.id ? 'opacity-40' : ''
+                                        className={`text-xs px-1.5 py-1 rounded ${eventLook(event).className} truncate font-medium cursor-pointer hover:opacity-90 transition-opacity ${
+                                            draggedEventId === event.id
+                                                ? 'opacity-40'
+                                                : ''
                                         }`}
-                                        style={{ backgroundColor: event.color || '#3b82f6' }}
+                                        style={{
+                                            backgroundColor:
+                                                eventLook(event).color,
+                                        }}
                                         title={event.title}
                                     >
                                         {event.title}

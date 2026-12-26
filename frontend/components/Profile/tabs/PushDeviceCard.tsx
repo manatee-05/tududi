@@ -43,7 +43,7 @@ const PushDeviceCard: React.FC<PushDeviceCardProps> = ({ onStateChange }) => {
                 (error as Error).message ||
                     t(
                         'notifications.push.failed',
-                        'Something went wrong. Please try again.'
+                        'Something went wrong. Try again.'
                     )
             );
         } finally {

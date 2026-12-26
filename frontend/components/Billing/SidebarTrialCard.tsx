@@ -1,7 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { SparklesIcon } from '@heroicons/react/24/outline';
 import { useBillingStatus } from '../../hooks/useTrialStatus';
 import { daysLeft } from './TrialBanner';
 
@@ -18,7 +17,6 @@ const SidebarTrialCard: React.FC = () => {
             className="mx-2.5 mb-2 flex items-center gap-2 rounded-lg bg-blue-50/70 px-3 py-2 dark:bg-blue-500/10"
             data-testid="trial-banner"
         >
-            <SparklesIcon className="h-4 w-4 flex-shrink-0 text-blue-400 dark:text-blue-300" />
             <p className="flex-1 text-xs leading-snug text-blue-900/80 dark:text-blue-100/80">
                 {t('subscription.trialBanner', {
                     defaultValue:

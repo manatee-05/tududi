@@ -361,7 +361,7 @@ const TaskModal: React.FC<TaskModalProps> = ({
             useStore.getState().tasksStore.updateTaskInStore(fresh);
             notifyTaskSaved(fresh);
             onSaved?.(fresh);
-            showSuccessToast(t('success.taskUpdated', 'Task updated!'));
+            showSuccessToast(t('success.taskUpdated', 'Task updated'));
             onClose();
         } catch (err) {
             setError(err instanceof Error ? err.message : String(err));
@@ -440,9 +440,7 @@ const TaskModal: React.FC<TaskModalProps> = ({
         try {
             await deleteTask(uid);
             setConfirmDelete(false);
-            showSuccessToast(
-                t('task.deleteSuccess', 'Task deleted successfully')
-            );
+            showSuccessToast(t('task.deleteSuccess', 'Task deleted'));
             window.dispatchEvent(
                 new CustomEvent<TaskPanelDeletedDetail>(
                     TASK_PANEL_DELETED_EVENT,
@@ -462,7 +460,6 @@ const TaskModal: React.FC<TaskModalProps> = ({
         <EntitySidePanel
             isOpen={isOpen}
             onClose={onClose}
-            eyebrow={t('task.title', 'Task')}
             title={form.name || t('task.untitled', 'Untitled task')}
             submitLabel={t('modals.updateTask', 'Update Task')}
             submitTestId="task-save-button"
@@ -623,10 +620,7 @@ const TaskModal: React.FC<TaskModalProps> = ({
                         setField('startDate', parts.date || '');
                         setField('startTime', parts.time || '');
                     }}
-                    placeholder={t(
-                        'forms.task.startDatePlaceholder',
-                        'Select start date'
-                    )}
+                    placeholder={t('forms.task.startDatePlaceholder', 'None')}
                 />
             </SidePanelSection>
 

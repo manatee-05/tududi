@@ -29,7 +29,7 @@ const GroupPage: React.FC = () => {
             testId="group-page"
             emptyMessage={t(
                 'groupPage.empty',
-                'Nothing is assigned to this group yet. Assign a task to a member to see it here.'
+                'Nothing is assigned to this group. Assign a task to a member to see it here.'
             )}
         />
     );

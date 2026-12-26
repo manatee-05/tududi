@@ -113,7 +113,7 @@ const UniversalSearch: React.FC = () => {
             {/* Backdrop Overlay */}
             {isOpen && (
                 <div
-                    className="fixed inset-0 bg-black/10 backdrop-blur-[2px] z-40"
+                    className="fixed inset-0 bg-black/30 z-40"
                     onClick={() => setIsOpen(false)}
                 />
             )}

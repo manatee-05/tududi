@@ -2,13 +2,19 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { useNavigate, useSearchParams, Link } from 'react-router-dom';
 import i18n from 'i18next';
 import { useTranslation } from 'react-i18next';
-import { getApiPath, getAssetPath } from '../config/paths';
+import { getApiPath } from '../config/paths';
 import OIDCProviderButtons from './Auth/OIDCProviderButtons';
 import CaptchaWidget from './Auth/CaptchaWidget';
 import { fetchCaptchaConfig, CaptchaConfig } from '../utils/captcha';
 import { clearCsrfToken } from '../utils/csrfService';
 import MfaCodeForm from './Auth/MfaCodeForm';
-import LegalLinks from './Auth/LegalLinks';
+import AuthPageShell from './Auth/AuthPageShell';
+import AuthField, {
+    AUTH_LINK,
+    AUTH_PRIMARY,
+    AUTH_SECONDARY,
+} from './Auth/AuthField';
+import AuthMessage from './Auth/AuthMessage';
 
 const Login: React.FC = () => {
     const [email, setEmail] = useState('');
@@ -32,16 +38,7 @@ const Login: React.FC = () => {
     const navigate = useNavigate();
     const { t } = useTranslation();
     const [searchParams] = useSearchParams();
-    const [isDarkMode] = useState<boolean>(() => {
-        const storedPreference = localStorage.getItem('isDarkMode');
-        return storedPreference !== null
-            ? storedPreference === 'true'
-            : window.matchMedia('(prefers-color-scheme: dark)').matches;
-    });
-
-    useEffect(() => {
-        document.documentElement.classList.toggle('dark', isDarkMode);
-    }, [isDarkMode]);
+    const [emailFormOpen, setEmailFormOpen] = useState(false);
 
     // Check for verification status and OIDC errors in URL params
     useEffect(() => {
@@ -63,7 +60,7 @@ const Login: React.FC = () => {
                 setError(
                     t(
                         'auth.verification_expired',
-                        'Verification link has expired. Please register again.'
+                        'Verification link has expired. Register again.'
                     )
                 );
             } else if (verifyError === 'already_verified') {
@@ -77,7 +74,7 @@ const Login: React.FC = () => {
                 setError(
                     t(
                         'auth.verification_failed',
-                        'Email verification failed. Please try again.'
+                        'Email verification failed. Try again.'
                     )
                 );
             }
@@ -209,7 +206,7 @@ const Login: React.FC = () => {
         setError(
             t(
                 'mfa.expired',
-                'Sign-in timed out or had too many wrong codes. Please sign in again.'
+                'Sign-in timed out or had too many wrong codes. Sign in again.'
             )
         );
     };
@@ -243,7 +240,7 @@ const Login: React.FC = () => {
                     setError(
                         t(
                             'auth.email_not_verified',
-                            'Please verify your email address before logging in.'
+                            'Verify your email address before logging in.'
                         )
                     );
                 } else {
@@ -260,249 +257,173 @@ const Login: React.FC = () => {
         }
     };
 
+    // With a provider on offer the email form waits behind its own button.
+    const showChoice = oidcProviders.length > 0;
+    const showEmailForm = passwordAuthEnabled && (!showChoice || emailFormOpen);
+
     return (
-        <>
-            {/* Navbar */}
-            <nav className="fixed top-0 left-0 right-0 z-50 text-gray-900 dark:text-white">
-                <div className="h-16 flex items-center px-4 sm:px-6 lg:px-8">
-                    <a
-                        href="https://tududi.com"
-                        target="_blank"
-                        rel="noopener noreferrer"
+        <AuthPageShell
+            title={
+                mfaStep
+                    ? t('mfa.enterCode', 'Enter your code')
+                    : t('auth.login', 'Sign in')
+            }
+        >
+            {successMessage && (
+                <AuthMessage tone="success">{successMessage}</AuthMessage>
+            )}
+            {error && <AuthMessage tone="error">{error}</AuthMessage>}
+            {unverifiedEmail && (
+                <div className="mb-4 text-sm">
+                    {resendState === 'sent' ? (
+                        <span className="text-sm text-gray-600 dark:text-gray-300">
+                            {t(
+                                'auth.verification_resent',
+                                'If that address belongs to an unverified account, a new verification email is on its way.'
+                            )}
+                        </span>
+                    ) : (
+                        <>
+                            {captcha && (
+                                <CaptchaWidget
+                                    siteKey={captcha.site_key}
+                                    onToken={setCaptchaToken}
+                                />
+                            )}
+                            <button
+                                type="button"
+                                onClick={handleResendVerification}
+                                disabled={!!captcha && !captchaToken}
+                                className={`${AUTH_LINK} disabled:opacity-60`}
+                                data-testid="login-resend-verification"
+                            >
+                                {t(
+                                    'auth.resend_verification',
+                                    'Resend verification email'
+                                )}
+                            </button>
+                        </>
+                    )}
+                </div>
+            )}
+
+            {mfaStep && (
+                <MfaCodeForm
+                    onSuccess={completeSignIn}
+                    onExpired={handleMfaExpired}
+                />
+            )}
+
+            {!mfaStep && authMethods === 'unavailable' && (
+                <div data-testid="login-unavailable">
+                    <p className="mb-4 text-sm text-gray-600 dark:text-gray-300">
+                        {t(
+                            'auth.sign_in_unavailable',
+                            'Could not load the sign-in options. Check your connection and try again.'
+                        )}
+                    </p>
+                    <button
+                        type="button"
+                        onClick={loadAuthMethods}
+                        className={AUTH_PRIMARY}
+                        data-testid="login-retry"
                     >
-                        <img
-                            src={getAssetPath(
-                                isDarkMode
-                                    ? 'wide-logo-light.png'
-                                    : 'wide-logo-dark.png'
-                            )}
-                            alt="Tasks"
-                            className="h-9 w-auto"
-                        />
-                    </a>
+                        {t('common.retry', 'Try again')}
+                    </button>
                 </div>
-            </nav>
+            )}
 
-            {/* Main Content */}
-            <div className="bg-gray-100 dark:bg-gray-900 min-h-screen px-4 pt-16 flex flex-col items-center justify-center">
-                <div className="w-full max-w-7xl flex-1 flex flex-col lg:flex-row items-center justify-center gap-12 lg:gap-16">
-                    {/* Left side - Login Form */}
-                    <div className="w-full lg:w-auto flex flex-col items-center">
-                        <div className="p-10 rounded-lg w-full max-w-2xl">
-                            <h2 className="text-center text-2xl font-semibold text-gray-700 dark:text-gray-200 mb-12">
-                                {t('auth.login', 'Login')}
-                            </h2>
-                            {successMessage && (
-                                <div className="mb-4 text-center text-green-600 dark:text-green-400">
-                                    {successMessage}
-                                </div>
+            {!mfaStep && authMethods === 'ready' && (
+                <>
+                    <OIDCProviderButtons providers={oidcProviders} />
+                    {showChoice && passwordAuthEnabled && !emailFormOpen && (
+                        <button
+                            type="button"
+                            onClick={() => setEmailFormOpen(true)}
+                            className={`mt-3 ${AUTH_SECONDARY}`}
+                            data-testid="login-use-email"
+                        >
+                            {t(
+                                'auth.use_email_password',
+                                'Use email and password'
                             )}
-                            {error && (
-                                <div className="mb-4 text-center text-red-500">
-                                    {error}
-                                </div>
-                            )}
-                            {unverifiedEmail && (
-                                <div className="mb-4 text-center text-sm">
-                                    {resendState === 'sent' ? (
-                                        <span className="text-gray-600 dark:text-gray-400">
-                                            {t(
-                                                'auth.verification_resent',
-                                                'If that address belongs to an unverified account, a new verification email is on its way.'
-                                            )}
-                                        </span>
-                                    ) : (
-                                        <>
-                                            {captcha && (
-                                                <CaptchaWidget
-                                                    siteKey={captcha.site_key}
-                                                    onToken={setCaptchaToken}
-                                                />
-                                            )}
-                                            <button
-                                                type="button"
-                                                onClick={
-                                                    handleResendVerification
-                                                }
-                                                disabled={
-                                                    !!captcha && !captchaToken
-                                                }
-                                                className="text-blue-500 hover:text-blue-600 disabled:opacity-60"
-                                                data-testid="login-resend-verification"
-                                            >
-                                                {t(
-                                                    'auth.resend_verification',
-                                                    'Resend verification email'
-                                                )}
-                                            </button>
-                                        </>
-                                    )}
-                                </div>
-                            )}
-
-                            {mfaStep && (
-                                <MfaCodeForm
-                                    onSuccess={completeSignIn}
-                                    onExpired={handleMfaExpired}
+                        </button>
+                    )}
+                    {showEmailForm && (
+                        <div
+                            className={
+                                showChoice
+                                    ? 'mt-6 border-t border-gray-200 pt-6 dark:border-gray-700'
+                                    : undefined
+                            }
+                        >
+                            <form onSubmit={handleSubmit}>
+                                <AuthField
+                                    id="email"
+                                    label={t('auth.email', 'Email')}
+                                    type="email"
+                                    autoComplete="username"
+                                    autoFocus={showChoice}
+                                    name="email"
+                                    value={email}
+                                    onChange={(e) => setEmail(e.target.value)}
+                                    data-testid="login-email"
+                                    required
                                 />
-                            )}
-
-                            {!mfaStep && authMethods === 'unavailable' && (
-                                <div
-                                    className="text-center text-gray-600 dark:text-gray-400"
-                                    data-testid="login-unavailable"
+                                <AuthField
+                                    id="password"
+                                    label={t('auth.password', 'Password')}
+                                    type="password"
+                                    autoComplete="current-password"
+                                    name="password"
+                                    value={password}
+                                    onChange={(e) =>
+                                        setPassword(e.target.value)
+                                    }
+                                    data-testid="login-password"
+                                    required
+                                />
+                                <button
+                                    type="submit"
+                                    className={AUTH_PRIMARY}
+                                    data-testid="login-submit"
                                 >
-                                    <p className="mb-4">
-                                        {t(
-                                            'auth.sign_in_unavailable',
-                                            'Could not load the sign-in options. Check your connection and try again.'
-                                        )}
-                                    </p>
-                                    <button
-                                        type="button"
-                                        onClick={loadAuthMethods}
-                                        className="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors"
-                                        data-testid="login-retry"
+                                    {t('auth.login', 'Sign in')}
+                                </button>
+                                <div className="mt-4">
+                                    <Link
+                                        to="/forgot-password"
+                                        className={AUTH_LINK}
+                                        data-testid="login-forgot-link"
                                     >
-                                        {t('common.retry', 'Try again')}
-                                    </button>
-                                </div>
-                            )}
-
-                            {!mfaStep && authMethods === 'ready' && (
-                                <OIDCProviderButtons
-                                    providers={oidcProviders}
-                                />
-                            )}
-
-                            {!mfaStep &&
-                                authMethods === 'ready' &&
-                                oidcProviders.length > 0 &&
-                                passwordAuthEnabled && (
-                                    <div className="relative mb-6">
-                                        <div className="absolute inset-0 flex items-center">
-                                            <div className="w-full border-t border-gray-300 dark:border-gray-600"></div>
-                                        </div>
-                                        <div className="relative flex justify-center text-sm">
-                                            <span className="px-2 bg-gray-100 dark:bg-gray-900 text-gray-500 dark:text-gray-400">
-                                                {t(
-                                                    'auth.or_continue_with_email',
-                                                    'Or continue with email'
-                                                )}
-                                            </span>
-                                        </div>
-                                    </div>
-                                )}
-
-                            {!mfaStep &&
-                                authMethods === 'ready' &&
-                                passwordAuthEnabled && (
-                                    <form onSubmit={handleSubmit}>
-                                        <div className="mb-4">
-                                            <label
-                                                htmlFor="email"
-                                                className="block text-gray-600 dark:text-gray-300 mb-1"
-                                            >
-                                                {t('auth.email', 'Email')}
-                                            </label>
-                                            <input
-                                                type="email"
-                                                id="email"
-                                                name="email"
-                                                value={email}
-                                                onChange={(e) =>
-                                                    setEmail(e.target.value)
-                                                }
-                                                className="w-full px-4 py-2 border dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100"
-                                                data-testid="login-email"
-                                                required
-                                            />
-                                        </div>
-                                        <div className="mb-4">
-                                            <label
-                                                htmlFor="password"
-                                                className="block text-gray-600 dark:text-gray-300 mb-1"
-                                            >
-                                                {t('auth.password', 'Password')}
-                                            </label>
-                                            <input
-                                                type="password"
-                                                id="password"
-                                                name="password"
-                                                value={password}
-                                                onChange={(e) =>
-                                                    setPassword(e.target.value)
-                                                }
-                                                className="w-full px-4 py-2 border dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100"
-                                                data-testid="login-password"
-                                                required
-                                            />
-                                        </div>
-                                        <button
-                                            type="submit"
-                                            className="w-full bg-blue-500 text-white py-2 rounded-lg hover:bg-blue-600 transition-colors"
-                                            data-testid="login-submit"
-                                        >
-                                            {t('auth.login', 'Login')}
-                                        </button>
-                                        <div className="mt-4 text-center">
-                                            <Link
-                                                to="/forgot-password"
-                                                className="text-sm text-blue-500 hover:text-blue-600"
-                                                data-testid="login-forgot-link"
-                                            >
-                                                {t(
-                                                    'auth.forgot_password_link',
-                                                    'Forgot your password?'
-                                                )}
-                                            </Link>
-                                        </div>
-                                    </form>
-                                )}
-
-                            {authMethods === 'ready' &&
-                                !passwordAuthEnabled &&
-                                oidcProviders.length === 0 && (
-                                    <div className="text-center text-gray-600 dark:text-gray-400">
                                         {t(
-                                            'auth.no_auth_methods',
-                                            'No authentication methods available. Please contact your administrator.'
+                                            'auth.forgot_password_link',
+                                            'Forgot your password?'
                                         )}
-                                    </div>
-                                )}
-
-                            {!mfaStep &&
-                                authMethods === 'ready' &&
-                                registrationEnabled &&
-                                passwordAuthEnabled && (
-                                    <div className="mt-6 text-center text-gray-600 dark:text-gray-400">
-                                        {t(
-                                            'auth.no_account',
-                                            "Don't have an account?"
-                                        )}{' '}
-                                        <Link
-                                            to="/register"
-                                            className="text-blue-500 hover:text-blue-600"
-                                        >
-                                            {t('auth.sign_up', 'Sign Up')}
-                                        </Link>
-                                    </div>
-                                )}
+                                    </Link>
+                                </div>
+                            </form>
                         </div>
-                    </div>
-
-                    {/* Right side - Graphic */}
-                    <div className="hidden lg:flex items-center justify-center">
-                        <img
-                            src={getAssetPath('login-gfx.png')}
-                            alt="Login illustration"
-                            className="max-w-md w-full h-auto"
-                        />
-                    </div>
-                </div>
-                <LegalLinks />
-            </div>
-        </>
+                    )}
+                    {!passwordAuthEnabled && !showChoice && (
+                        <p className="text-sm text-gray-600 dark:text-gray-300">
+                            {t(
+                                'auth.no_auth_methods',
+                                'No authentication methods available. Contact your administrator.'
+                            )}
+                        </p>
+                    )}
+                    {registrationEnabled && passwordAuthEnabled && (
+                        <p className="mt-6 text-sm text-gray-600 dark:text-gray-300">
+                            {t('auth.no_account', "Don't have an account?")}{' '}
+                            <Link to="/register" className={AUTH_LINK}>
+                                {t('auth.sign_up', 'Sign up')}
+                            </Link>
+                        </p>
+                    )}
+                </>
+            )}
+        </AuthPageShell>
     );
 };
 

@@ -78,7 +78,7 @@ const BannerEditModal: React.FC<BannerEditModalProps> = ({
             setError(
                 t(
                     'errors.projectImageTooLarge',
-                    'Image is too large. Please choose a file under {{size}}MB.',
+                    'Image is too large. Choose a file under 10MB.',
                     { size: maxSizeMB }
                 )
             );
@@ -137,7 +137,7 @@ const BannerEditModal: React.FC<BannerEditModalProps> = ({
             setError(
                 t(
                     'errors.projectImageUpload',
-                    'Failed to upload image. Please try a smaller file or a different format.'
+                    'Failed to upload image. Try a smaller file or a different format.'
                 )
             );
             return null;
@@ -259,7 +259,7 @@ const BannerEditModal: React.FC<BannerEditModalProps> = ({
                                                 <button
                                                     type="button"
                                                     onClick={handleRemoveImage}
-                                                    className="absolute top-2 right-2 bg-red-500 text-white rounded-full w-8 h-8 flex items-center justify-center hover:bg-red-600 shadow-lg"
+                                                    className="absolute top-2 right-2 bg-red-600 text-white rounded-full w-8 h-8 flex items-center justify-center hover:bg-red-700 shadow-lg"
                                                 >
                                                     ×
                                                 </button>

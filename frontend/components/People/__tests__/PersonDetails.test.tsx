@@ -6,6 +6,10 @@ import PersonDetails from '../PersonDetails';
 import { fetchPersonByUid } from '../../../utils/peopleService';
 import { createSignInLink } from '../../../utils/membersService';
 
+jest.mock('../../../i18n', () => ({
+    __esModule: true,
+    default: { language: 'en' },
+}));
 jest.mock('../../Shared/ToastContext', () => ({
     useToast: () => ({
         showSuccessToast: jest.fn(),

@@ -17,6 +17,8 @@ The **Upcoming view** is a forward-looking calendar that shows tasks scheduled f
 
 **URL:** `/upcoming`
 
+**Sidebar:** while the Calendar feature is on, Upcoming is off in the sidebar by default, because the calendar's Agenda view lists the same days with events and work time next to the tasks. The page itself stays, is in the app launcher, and can be switched back on in Profile, Sidebar.
+
 ---
 
 ## Basic Rules

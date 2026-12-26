@@ -210,7 +210,7 @@ async function sendBatchedProjectTelegramMessage(
         const parts = [];
 
         if (overdueItems.length > 0) {
-            parts.push('🔴 Overdue Projects:');
+            parts.push('Overdue Projects:');
             for (const { project, dueDate } of overdueItems) {
                 const daysOverdue = Math.floor(
                     (now - dueDate) / (1000 * 60 * 60 * 24)
@@ -227,7 +227,7 @@ async function sendBatchedProjectTelegramMessage(
 
         if (dueSoonItems.length > 0) {
             if (parts.length > 0) parts.push('');
-            parts.push('⚠️ Projects Due Soon:');
+            parts.push('Projects Due Soon:');
             for (const { project } of dueSoonItems) {
                 parts.push(`• ${project.name}`);
             }

@@ -70,8 +70,8 @@ const TagModal: React.FC<TagModalProps> = ({
             await onSave(formData);
             showSuccessToast(
                 tag
-                    ? t('success.tagUpdated', 'Tag updated successfully!')
-                    : t('success.tagCreated', 'Tag created successfully!')
+                    ? t('success.tagUpdated', 'Tag updated')
+                    : t('success.tagCreated', 'Tag created')
             );
             onClose();
         } catch (err: any) {
@@ -89,9 +89,7 @@ const TagModal: React.FC<TagModalProps> = ({
         if (tag?.uid && onDelete) {
             try {
                 await onDelete(tag.uid);
-                showSuccessToast(
-                    t('success.tagDeleted', 'Tag deleted successfully!')
-                );
+                showSuccessToast(t('success.tagDeleted', 'Tag deleted'));
                 onClose();
             } catch {
                 showErrorToast(
@@ -105,11 +103,9 @@ const TagModal: React.FC<TagModalProps> = ({
         <EntitySidePanel
             isOpen={isOpen}
             onClose={onClose}
-            eyebrow={tag ? t('tags.title', 'Tags') : undefined}
             title={
                 tag
-                    ? formData.name ||
-                      t('forms.tagNamePlaceholder', 'Enter tag name')
+                    ? formData.name || t('forms.name', 'Name')
                     : t('modals.createTag', 'Create Tag')
             }
             submitLabel={
@@ -144,15 +140,11 @@ const TagModal: React.FC<TagModalProps> = ({
                     required
                     readOnly={isSystemTag}
                     className={`${sidePanelInputClass} ${isSystemTag ? 'cursor-default opacity-70' : ''}`}
-                    placeholder={t(
-                        'forms.tagNamePlaceholder',
-                        'Enter tag name'
-                    )}
                     data-testid="tag-name-input"
                 />
             </SidePanelField>
 
-            <SidePanelSection title={t('tags.pinTag', 'Quick access')}>
+            <SidePanelSection>
                 <button
                     type="button"
                     onClick={() =>

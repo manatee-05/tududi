@@ -65,10 +65,7 @@ const ProjectAttachmentsWidget: React.FC<ProjectAttachmentsWidgetProps> = ({
                     current = [...current, added];
                     setFiles(current);
                     showSuccessToast(
-                        t(
-                            'task.attachments.uploadSuccess',
-                            'File uploaded successfully'
-                        )
+                        t('task.attachments.uploadSuccess', 'File uploaded')
                     );
                 } catch (error: any) {
                     showErrorToast(
@@ -169,7 +166,7 @@ const ProjectAttachmentsWidget: React.FC<ProjectAttachmentsWidgetProps> = ({
                         ? t('project.uploading', 'Uploading...')
                         : t(
                               'project.noFilesYet',
-                              'No files yet. Drop files here or use +.'
+                              'No files. Drop files here or use +.'
                           )}
                 </p>
             ) : (
