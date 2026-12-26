@@ -41,7 +41,7 @@ describe('BlankSlate', () => {
 
         const link = screen.getByRole('link', { name: 'Go elsewhere' });
         expect(link).toHaveAttribute('href', '/elsewhere');
-        expect(link).toHaveClass('bg-blue-50');
+        expect(link).toHaveClass('bg-gray-100');
     });
 
     it('renders without actions', () => {

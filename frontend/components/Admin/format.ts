@@ -1,11 +1,10 @@
-export const formatDateTime = (value: string) =>
-    new Date(value).toLocaleString(undefined, {
-        dateStyle: 'medium',
-        timeStyle: 'short',
-    });
+import { formatTimeOfDay } from '../../utils/timeFormat';
 
 export const formatDate = (value: string) =>
     new Date(value).toLocaleDateString(undefined, { dateStyle: 'medium' });
+
+export const formatDateTime = (value: string) =>
+    `${formatDate(value)}, ${formatTimeOfDay(new Date(value))}`;
 
 // Minutes for the last hour, the date and time before that.
 export const formatWhen = (value: string, now = Date.now()) => {

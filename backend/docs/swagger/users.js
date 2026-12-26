@@ -32,6 +32,10 @@
  *                   type: string
  *                 first_day_of_week:
  *                   type: integer
+ *                 time_format:
+ *                   type: string
+ *                   nullable: true
+ *                   enum: ['12', '24']
  *                 avatar_image:
  *                   type: string
  *                 telegram_bot_token:
@@ -85,6 +89,11 @@
  *               first_day_of_week:
  *                 type: integer
  *                 description: First day of week (0=Sunday, 1=Monday)
+ *               time_format:
+ *                 type: string
+ *                 nullable: true
+ *                 enum: ['12', '24']
+ *                 description: 12 or 24 hour times, null to follow the device
  *               avatar_image:
  *                 type: string
  *                 description: Avatar image URL

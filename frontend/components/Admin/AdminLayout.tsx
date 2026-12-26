@@ -282,7 +282,7 @@ const AdminLayout: React.FC<{
                     {groups.map((group, index) => (
                         <div key={group.label ?? index}>
                             {group.label && (
-                                <div className="px-2 pb-1 text-xs font-medium text-gray-400">
+                                <div className="px-2 pb-1 text-xs font-medium text-gray-300">
                                     {group.label}
                                 </div>
                             )}
@@ -316,7 +316,7 @@ const AdminLayout: React.FC<{
                             {personName(currentUser)}
                         </div>
                         {currentUser.name && currentUser.email && (
-                            <div className="truncate text-xs text-gray-400">
+                            <div className="truncate text-xs text-gray-300">
                                 {currentUser.email}
                             </div>
                         )}

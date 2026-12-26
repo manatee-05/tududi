@@ -127,7 +127,6 @@ const MemberModal: React.FC<MemberModalProps> = ({
         <EntitySidePanel
             isOpen
             onClose={onClose}
-            eyebrow={t('members.title', 'Members')}
             title={
                 person
                     ? t(

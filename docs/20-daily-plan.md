@@ -15,6 +15,18 @@ The classic Today page was removed; `/today_legacy` now redirects to `/today`. I
 
 ---
 
+## Work time on the calendar (`/calendar`)
+
+A planned task with a start time is a block of work time. The week and day views of the calendar show the blocks of every day, tinted so they do not look like due dates or meetings, and the Today planner shows the same ones.
+
+- Clicking an empty slot opens a dialog that adds a new task there (as work time, or due at that time) or gives an existing task work time.
+- A list beside the week and day views holds the open tasks with no work time from today on. Dragging one onto the grid sets when to work on it; its due date does not change. Its estimate gives the length, or 30 minutes.
+- Drops land on the quarter hour. Two blocks cannot overlap, so a block dropped on another one starts right after it. Blocks may overlap events and due dates.
+- Clicking a block changes its start and length, or removes it. The month view does not show blocks.
+- The area menu narrows tasks, work time and the list to one area. Connected calendars stay visible. When a Focus is set the calendar follows it and the menu is hidden.
+
+---
+
 ## Today (`/today`)
 
 | State                                     | What you see                                                                                                                                                           |
@@ -78,12 +90,12 @@ Tasks have an optional `estimated_minutes` (5 to 720), set from the **Estimate**
 
 ## Calendar feeds
 
-Profile → **Calendars**, or the **Calendars** button on the Calendar page, connects read-only iCal feeds, such as Google Calendar's "Secret address in iCal format". Apple Calendar, Outlook and Fastmail links work too, and `webcal://` links are accepted.
+Profile → **Calendars**, or the **Calendars** button on the Calendar page, connects read-only iCal feeds, such as Google Calendar's "Secret address in iCal format". Apple Calendar, Outlook and Fastmail links work too, and `webcal://` links are accepted. To add and change Google events as well, see [Google Calendar](33-google-calendar.md).
 
 - **Calendar page:** each connected calendar is a chip above the month, week and day views. Click a chip to show or hide that calendar's events; the choice is saved per calendar (`show_on_calendar`, on by default). The same switch is in Profile → Calendars. A hidden calendar is also left out of Today, Plan my day and the AI draft, so its meetings no longer block time there.
 
 - **Where things sit on the Calendar page:** tasks with a due time sit at that time. Tasks without one, and all day events, go in the All day row above the hours. Dropping a task on an hour sets its due time, dropping it on All day clears it, and dropping it on a day in the month view keeps the time it had. Week and day views open at the start of the day set in Profile > Planning, and events that overlap sit side by side.
-- Tududi never writes to these calendars.
+- Tasks never writes to calendars connected by link.
 - The address is a secret: it is stored encrypted (needs `TUDUDI_ENCRYPTION_KEY` or `TUDUDI_SESSION_SECRET`) and the API only returns its host.
 - The server fetches the feed through the SSRF guard (public hosts only, every redirect checked; `CALDAV_ALLOW_PRIVATE_HOSTS=true` also allows LAN hosts, never link-local or metadata addresses), with a 10 second timeout and a 50 MB limit. One-off events that ended more than 400 days ago are dropped before parsing (series and their `RANGE=THISANDFUTURE` changes are kept), so a busy work calendar stays small in memory. It caches the result for 15 minutes per process, along with the date ranges already expanded from that copy.
 - Recurring events (RRULE, RDATE, EXDATE, moved instances), time zones, all-day events and events crossing midnight are expanded in the user's timezone. Cancelled events are dropped.
@@ -117,6 +129,9 @@ Plans and feeds are not included in backups: plans are short-lived, and feed add
 | GET                   | `/api/daily-plan/suggestions`            | `{ settings, defaults, options }` for the suggested group (see above)                                                                                                                        |
 | PUT                   | `/api/daily-plan/suggestions`            | Body with any of the settings; unknown keys or values, and projects the user cannot see, give 400                                                                                            |
 | PUT                   | `/api/daily-plan/hours`                  | Body `{ start, end }`, 30-minute steps, start before end, end at most 1440; 400 otherwise                                                                                                    |
+| GET                   | `/api/daily-plan/work-time?from=&to=`    | `{ blocks, busy }` for up to 62 days: every planned item with a start time, with a short form of its task and `done`. `area_uid`, `project_uid` and `tags` narrow `blocks`; `busy` always lists every slot taken |
+| GET                   | `/api/daily-plan/unscheduled`            | `{ tasks }`: up to 200 open tasks of the user with no work time from today on, soonest due first. Takes the same scope parameters |
+| PUT, DELETE           | `/api/daily-plan/:date/work-time/:taskUid` | Adds or changes one block (`{ start_minute, duration_minutes, from_date }`, where `from_date` moves it off another day), or takes the task off that day. The rest of the day and the task's due date stay as they are |
 | PUT                   | `/api/daily-plan/:date`                  | Replaces all items: `{ items: [{ task_uid, start_minute, duration_minutes }] }`, in order. Rejects overlaps, slots past midnight, duplicates and tasks the user cannot see                   |
 | POST                  | `/api/daily-plan/:date/start`            | Marks the day started                                                                                                                                                                        |
 | POST                  | `/api/daily-plan/:date/carry-over`       | Appends `{ task_uids }` to that day's plan without a time, skipping tasks already there                                                                                                      |
@@ -147,7 +162,7 @@ Everything in this section appears only while the **AI assistant** is switched o
 - **Length guesses:** when the planner opens, one request estimates up to 40 candidates without an estimate. The guess is pre-selected on the card's chips (marked with a dot) and saved as the task's estimate only when the task is added. Guesses are cached per server process for 24 hours.
 - **Day wrap-up** (Today):
     - Offered once the last timed block has ended, or when everything is done.
-    - Returns a short summary, wins, a pattern and the unfinished tasks worth carrying over.
+    - Returns a short summary and the unfinished tasks worth carrying over.
     - **Add to tomorrow** appends the selected ones, untimed, to the next day's plan (`POST /api/daily-plan/:date/carry-over`).
     - Stored in `daily_plans.ai_wrap_up`, so it is not regenerated on every visit.
 

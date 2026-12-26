@@ -856,7 +856,7 @@ const ImportWizard: React.FC<ImportWizardProps> = ({
                                         <span>
                                             {t(
                                                 'spreadsheet.import.byColumn',
-                                                'Use the Project column, creating projects that do not exist yet'
+                                                'Use the Project column, creating projects that do not exist'
                                             )}
                                         </span>
                                     </label>
@@ -1430,7 +1430,7 @@ const ImportWizard: React.FC<ImportWizardProps> = ({
                                         0 && <br />}
                                     {t(
                                         'spreadsheet.import.undoHint',
-                                        'Changed your mind? You can undo this import for 7 days from Profile → Import & export.'
+                                        'You can undo this import for 7 days in Profile, under Import & export.'
                                     )}
                                 </p>
                             )}

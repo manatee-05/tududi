@@ -289,6 +289,13 @@ const config = {
         termsUrl: webUrl(process.env.TUDUDI_TERMS_URL),
     },
 
+    // A Google Cloud web client, which lets each user link their own Google
+    // Calendar. Without it the option does not show.
+    googleCalendar: {
+        clientId: process.env.TUDUDI_GOOGLE_CLIENT_ID || null,
+        clientSecret: process.env.TUDUDI_GOOGLE_CLIENT_SECRET || null,
+    },
+
     // Page views for the admin dashboard: marketing, blog and app loads. No
     // address is stored (see models/site_visit.js). TUDUDI_VISIT_TRACKING=false
     // turns it off, and the dashboard then shows no visit numbers.

@@ -10,7 +10,6 @@ export interface EntitySidePanelProps {
     isOpen: boolean;
     onClose: () => void;
     title: string;
-    eyebrow?: string;
     submitLabel: string;
     submitTestId?: string;
     isSubmitting?: boolean;
@@ -34,7 +33,6 @@ const EntitySidePanel: React.FC<EntitySidePanelProps> = ({
     isOpen,
     onClose,
     title,
-    eyebrow,
     submitLabel,
     submitTestId = 'side-panel-submit',
     isSubmitting = false,
@@ -150,17 +148,12 @@ const EntitySidePanel: React.FC<EntitySidePanelProps> = ({
                 aria-modal="true"
                 aria-label={title}
                 data-testid={testId}
-                className={`fixed inset-y-0 right-0 z-[60] flex w-full flex-col bg-white shadow-2xl transition-transform duration-200 ease-out motion-reduce:transition-none dark:bg-gray-800 sm:w-[32rem] ${
+                className={`fixed inset-y-0 right-0 z-[60] flex w-full flex-col bg-white shadow-2xl transition-transform duration-200 ease-out motion-reduce:transition-none dark:bg-gray-900 sm:w-[32rem] ${
                     shown ? 'translate-x-0' : 'translate-x-full'
                 }`}
             >
                 <header className="flex flex-shrink-0 items-start justify-between gap-4 px-5 pb-3 pt-5">
                     <div className="min-w-0">
-                        {eyebrow && (
-                            <p className="text-xs font-medium uppercase tracking-wider text-gray-500 dark:text-gray-400">
-                                {eyebrow}
-                            </p>
-                        )}
                         <h2 className="truncate text-lg font-semibold text-gray-900 dark:text-white">
                             {title}
                         </h2>
@@ -197,7 +190,7 @@ const EntitySidePanel: React.FC<EntitySidePanelProps> = ({
                         )}
                     </div>
 
-                    <footer className="flex flex-shrink-0 items-center justify-between gap-3 bg-gray-50 px-5 py-3 dark:bg-gray-900/40">
+                    <footer className="flex flex-shrink-0 items-center justify-between gap-3 border-t border-gray-100 px-5 py-3 dark:border-gray-700">
                         <div>
                             {onDelete && (
                                 <button

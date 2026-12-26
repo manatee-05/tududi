@@ -91,7 +91,7 @@ const GoalDetails: React.FC = () => {
         try {
             await deleteGoal(goal.uid);
             loadGoals(true);
-            showSuccessToast(t('success.goalDeleted', 'Goal deleted!'));
+            showSuccessToast(t('success.goalDeleted', 'Goal deleted'));
             navigate('/goals');
         } catch {
             showErrorToast(

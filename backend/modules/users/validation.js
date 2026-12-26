@@ -30,6 +30,30 @@ function validateFirstDayOfWeek(value) {
 }
 
 /**
+ * Validate the time format: 12 or 24 hour, or null to follow the device.
+ */
+function validateTimeFormat(value) {
+    if (value !== null && value !== '12' && value !== '24') {
+        throw new ValidationError(
+            'Time format must be "12", "24" or null',
+            'time_format'
+        );
+    }
+}
+
+/**
+ * Validate how many days before a birthday to remind (-1 for never).
+ */
+function validateBirthdayReminderDays(value) {
+    if (!Number.isInteger(value) || value < -1 || value > 30) {
+        throw new ValidationError(
+            'Birthday reminder must be a whole number from -1 to 30',
+            'birthday_reminder_days'
+        );
+    }
+}
+
+/**
  * Validate password.
  */
 function validatePassword(password, field = 'password') {
@@ -207,11 +231,13 @@ async function validateAiSettings({ ai_base_url, ai_model }) {
 module.exports = {
     VALID_FREQUENCIES,
     validateFirstDayOfWeek,
+    validateTimeFormat,
     validatePassword,
     validateFrequency,
     validateApiKeyId,
     validateApiKeyName,
     validateExpiresAt,
     validateSidebarSettings,
+    validateBirthdayReminderDays,
     validateAiSettings,
 };

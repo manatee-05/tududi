@@ -133,7 +133,7 @@ const WeekdaySelector: React.FC<WeekdaySelectorProps> = ({
                 <p className="text-xs text-amber-600 dark:text-amber-400">
                     {t(
                         'forms.task.selectAtLeastOneDay',
-                        'Please select at least one day'
+                        'Select at least one day'
                     )}
                 </p>
             )}

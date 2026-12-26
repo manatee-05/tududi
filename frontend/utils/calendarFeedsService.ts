@@ -4,6 +4,7 @@ import {
     getPostHeadersWithCsrf,
 } from './authUtils';
 import { getApiPath } from '../config/paths';
+import { NO_GOOGLE, fetchGoogleOverview } from './googleCalendarService';
 
 export interface CalendarFeed {
     uid: string;
@@ -29,6 +30,19 @@ export interface CalendarEvent {
     feed_uid: string;
     feed_name: string;
     color: string | null;
+    // The rest is only sent for a linked Google calendar.
+    source?: 'google' | 'birthday';
+    // Whose birthday it is.
+    person_uid?: string;
+    can_edit?: boolean;
+    event_id?: string;
+    series_id?: string | null;
+    original_start?: string | null;
+    etag?: string;
+    location?: string | null;
+    has_guests?: boolean;
+    start_local?: string;
+    end_local?: string;
 }
 
 export interface CalendarRangeEvent extends CalendarEvent {
@@ -48,14 +62,42 @@ export interface CalendarEventsResponse {
     errors: { feed_uid: string; message: string }[];
 }
 
-export const fetchCalendarFeeds = async (): Promise<CalendarFeed[]> => {
+const fetchFeedList = async (): Promise<{
+    feeds: CalendarFeed[];
+    has_birthdays?: boolean;
+}> => {
     const response = await fetch(getApiPath('calendar-feeds'), {
         credentials: 'include',
         headers: getDefaultHeaders(),
     });
     await handleAuthResponse(response, 'Failed to load calendars.');
-    const data = await response.json();
-    return data.feeds;
+    return response.json();
+};
+
+export const fetchCalendarFeeds = async (): Promise<CalendarFeed[]> =>
+    (await fetchFeedList()).feeds;
+
+// Whether any calendar is connected, and whether there are events to show.
+// Counts read-only links and linked Google calendars alike. Birthdays from
+// People are shown even without a calendar.
+export const fetchCalendarStatus = async (): Promise<{
+    connected: boolean;
+    shown: boolean;
+}> => {
+    const [list, google] = await Promise.all([
+        fetchFeedList().catch(() => ({ feeds: [], has_birthdays: false })),
+        fetchGoogleOverview().catch(() => NO_GOOGLE),
+    ]);
+    const calendars = [
+        ...list.feeds,
+        ...google.calendars.filter((calendar) => calendar.selected),
+    ];
+    return {
+        connected: calendars.length > 0 || google.account !== null,
+        shown:
+            !!list.has_birthdays ||
+            calendars.some((calendar) => calendar.show_on_calendar),
+    };
 };
 
 export const createCalendarFeed = async (data: {

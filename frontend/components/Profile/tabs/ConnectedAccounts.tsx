@@ -26,9 +26,7 @@ const ConnectedAccounts: React.FC<ConnectedAccountsProps> = ({
     const [identities, setIdentities] = useState<OIDCIdentity[]>([]);
     const [loading, setLoading] = useState(true);
     const [unlinkingId, setUnlinkingId] = useState<number | null>(null);
-    const [confirmUnlinkId, setConfirmUnlinkId] = useState<number | null>(
-        null
-    );
+    const [confirmUnlinkId, setConfirmUnlinkId] = useState<number | null>(null);
     const [error, setError] = useState<string | null>(null);
 
     useEffect(() => {
@@ -49,7 +47,10 @@ const ConnectedAccounts: React.FC<ConnectedAccountsProps> = ({
             setError(
                 err instanceof Error
                     ? err.message
-                    : t('profile.connected.loadError', 'Failed to load connected accounts')
+                    : t(
+                          'profile.connected.loadError',
+                          'Failed to load connected accounts'
+                      )
             );
         } finally {
             setLoading(false);
@@ -64,7 +65,10 @@ const ConnectedAccounts: React.FC<ConnectedAccountsProps> = ({
             setError(
                 err instanceof Error
                     ? err.message
-                    : t('profile.connected.linkError', 'Failed to initiate account linking')
+                    : t(
+                          'profile.connected.linkError',
+                          'Failed to initiate account linking'
+                      )
             );
         }
     };
@@ -85,7 +89,7 @@ const ConnectedAccounts: React.FC<ConnectedAccountsProps> = ({
             setError(
                 t(
                     'profile.connectedAccounts.cannotUnlinkLast',
-                    'Cannot unlink your last authentication method. Please set a password first.'
+                    'This is your only way to sign in. Set a password before you unlink it.'
                 )
             );
             setConfirmUnlinkId(null);
@@ -102,7 +106,10 @@ const ConnectedAccounts: React.FC<ConnectedAccountsProps> = ({
             setError(
                 err instanceof Error
                     ? err.message
-                    : t('profile.connected.unlinkError', 'Failed to unlink account')
+                    : t(
+                          'profile.connected.unlinkError',
+                          'Failed to unlink account'
+                      )
             );
         } finally {
             setUnlinkingId(null);

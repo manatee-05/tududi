@@ -15,6 +15,7 @@ import {
 } from '../../../utils/webhooksService';
 import { useTrialLock } from '../../../hooks/useTrialStatus';
 import TrialLockNotice from '../../Billing/TrialLockNotice';
+import { formatHour } from '../../../utils/timeFormat';
 
 const inputClass =
     'w-full rounded-md bg-white dark:bg-gray-700 px-3 py-2 text-sm text-gray-900 dark:text-gray-100 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500';
@@ -203,7 +204,7 @@ const WebhookForm: React.FC<WebhookFormProps> = ({
 
             {WEBHOOK_EVENT_GROUPS.map((group) => (
                 <fieldset key={group.key}>
-                    <legend className="text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400 mb-2">
+                    <legend className="text-xs font-semibold text-gray-500 dark:text-gray-400 mb-2">
                         {groupLabel(t, group.key)}
                     </legend>
                     <div className="flex flex-wrap gap-2">
@@ -247,7 +248,7 @@ const WebhookForm: React.FC<WebhookFormProps> = ({
                                     >
                                         {Array.from({ length: 24 }, (_, h) => (
                                             <option key={h} value={h}>
-                                                {`${String(h).padStart(2, '0')}:00`}
+                                                {formatHour(h)}
                                             </option>
                                         ))}
                                     </select>
@@ -305,7 +306,7 @@ const DeliveryList: React.FC<{ uid: string }> = ({ uid }) => {
     if (rows.length === 0) {
         return (
             <p className="mt-2 text-xs text-gray-500 dark:text-gray-400">
-                {t('notifications.webhooks.noDeliveries', 'Nothing sent yet.')}
+                {t('notifications.webhooks.noDeliveries', 'Nothing sent.')}
             </p>
         );
     }
@@ -488,7 +489,7 @@ const WebhooksCard: React.FC = () => {
                 }
             );
         }
-        return t('notifications.webhooks.notUsed', 'Nothing sent yet.');
+        return t('notifications.webhooks.notUsed', 'Nothing sent.');
     };
 
     const formFor = (webhook?: Webhook): FormState =>

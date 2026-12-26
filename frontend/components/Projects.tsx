@@ -734,7 +734,7 @@ const Projects: React.FC = () => {
         <button
             type="button"
             onClick={() => handleSortChange(value)}
-            className={`flex items-center gap-1 uppercase tracking-wide hover:text-gray-800 dark:hover:text-gray-200 transition-colors ${
+            className={`flex items-center gap-1 hover:text-gray-800 dark:hover:text-gray-200 transition-colors ${
                 orderBy === value ? 'text-gray-800 dark:text-gray-200' : ''
             }`}
             aria-pressed={orderBy === value}
@@ -747,7 +747,7 @@ const Projects: React.FC = () => {
     const tableHeader =
         viewMode === 'list' ? (
             <div
-                className={`${PROJECT_TABLE_GRID} px-4 py-2.5 mb-1 rounded-md bg-gray-100 dark:bg-gray-800/60 text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400`}
+                className={`${PROJECT_TABLE_GRID} px-4 py-2.5 mb-1 rounded-md bg-gray-100 dark:bg-gray-800/60 text-[12px] font-semibold text-gray-500 dark:text-gray-400`}
                 role="row"
             >
                 {sortHeader(t('projects.table.name', 'Name'), 'name:asc')}
@@ -795,7 +795,7 @@ const Projects: React.FC = () => {
         <div className="w-full px-4 sm:px-6 lg:px-8 pt-4 pb-8">
             <div className="w-full max-w-7xl mx-auto">
                 <div className="flex items-center justify-between gap-3 mb-8">
-                    <h2 className="text-2xl font-light">
+                    <h2 className="text-2xl font-normal">
                         {t('projects.title')}
                     </h2>
                     <div className="flex items-center gap-3">
@@ -992,10 +992,7 @@ const Projects: React.FC = () => {
                 {displayProjects.length === 0 ? (
                     projects.length === 0 ? (
                         <BlankSlate
-                            title={t(
-                                'projects.noProjectsYet',
-                                'No projects yet.'
-                            )}
+                            title={t('projects.noProjectsYet', 'No projects.')}
                             hint={t(
                                 'projects.blankSlateHint',
                                 'A project groups the tasks and notes that lead to one outcome, like planning a trip or launching a website. Keep them tidy by grouping them into areas like Work or Home.'

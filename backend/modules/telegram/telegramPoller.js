@@ -125,7 +125,7 @@ const createMessageParams = (
         params.parse_mode = parseMode;
     } else if (
         typeof text === 'string' &&
-        text.startsWith("📋 *Today's Task Summary*")
+        text.startsWith("*Today's Task Summary*")
     ) {
         // Ensure Task Summary messages render as MarkdownV2
         params.parse_mode = 'MarkdownV2';
@@ -353,7 +353,7 @@ const handleBotCommand = async (command, user, chatId, messageId) => {
             await sendTelegramMessage(
                 botToken,
                 chatId,
-                `🎉 Welcome to Tasks!\n\nYour personal task management bot is now connected and ready to help!\n\n📝 Simply send me any message and I'll add it to your Tasks inbox as an item.\n\n✨ Commands:\n• /help - Show help information\n• /start - Show welcome message\n• Just type any text - Add it as an inbox item\n\nLet's get organized! 🚀`,
+                'Tasks is connected to this chat.\n\nAny message you send here is added to your inbox.\n\n/help lists the commands.',
                 messageId
             );
             break;
@@ -361,7 +361,7 @@ const handleBotCommand = async (command, user, chatId, messageId) => {
             await sendTelegramMessage(
                 botToken,
                 chatId,
-                `📋 tududi Bot Help\n\nSend me any text message and I'll add it to your Tasks inbox as an inbox item.\n\nCommands:\n/start - Welcome message\n/help - Show this help message\n\nJust type your item and I'll take care of the rest!`,
+                'Any message you send here is added to your Tasks inbox.\n\n/start shows the welcome message\n/help shows this message',
                 messageId
             );
             break;
@@ -369,7 +369,7 @@ const handleBotCommand = async (command, user, chatId, messageId) => {
             await sendTelegramMessage(
                 botToken,
                 chatId,
-                `❓ Unknown command: ${command}\n\nUse /help to see available commands or just send a regular message to add it to your inbox.`,
+                `Unknown command: ${command}\n\n/help lists the commands. Any other message is added to your inbox.`,
                 messageId
             );
             break;
@@ -426,7 +426,7 @@ const processMessage = async (user, update) => {
         await sendTelegramMessage(
             user.telegram_bot_token,
             chatId,
-            `🎉 Welcome to Tasks!\n\nYour personal task management bot is now connected and ready to help!\n\n📝 Simply send me any message and I'll add it to your Tasks inbox as an inbox item.\n\n✨ Commands:\n• /help - Show help information\n• /start - Show welcome message\n• Just type any text - Add it as an inbox item\n\nLet's get organized! 🚀`
+            'Tasks is connected to this chat.\n\nAny message you send here is added to your inbox.\n\n/help lists the commands.'
         );
 
         console.log(
@@ -456,7 +456,7 @@ const processMessage = async (user, update) => {
         await sendTelegramMessage(
             user.telegram_bot_token,
             chatId,
-            `✅ Added to tududi inbox: "${text}"`,
+            `Added to your inbox: "${text}"`,
             messageId
         );
 
@@ -468,7 +468,7 @@ const processMessage = async (user, update) => {
         await sendTelegramMessage(
             user.telegram_bot_token,
             chatId,
-            `❌ Failed to add to inbox: ${error.message}`,
+            `Could not add this to your inbox: ${error.message}`,
             messageId
         );
     }

@@ -342,7 +342,7 @@ const Areas: React.FC = () => {
             <div className="w-full max-w-7xl mx-auto">
                 {/* Areas Header */}
                 <div className="flex items-center justify-between gap-2 mb-8">
-                    <h2 className="text-2xl font-light">{t('areas.title')}</h2>
+                    <h2 className="text-2xl font-normal">{t('areas.title')}</h2>
                     {canCreateAreas && (
                         <NewItemButton
                             label={t('areas.new', 'New Area')}
@@ -354,7 +354,7 @@ const Areas: React.FC = () => {
 
                 {areas.length === 0 ? (
                     <BlankSlate
-                        title={t('areas.noAreasYet', 'No areas yet.')}
+                        title={t('areas.noAreasYet', 'No areas.')}
                         hint={t(
                             'areas.blankSlateHint',
                             'Areas are the parts of your life you keep up over time, like Work, Health or Home. Put your projects and goals in them to see each part in one place.'
@@ -443,7 +443,7 @@ const Areas: React.FC = () => {
                                             testIdPrefix="sortable-area"
                                         >
                                             <div
-                                                className={`relative flex items-center gap-4 -ml-1.5 py-2.5 pl-[2.375rem] pr-2 border-l-4 border-gray-300 dark:border-gray-600 group ${
+                                                className={`relative flex items-center gap-4 -ml-1.5 py-2.5 pl-[2.375rem] pr-2 border-l-4 border-transparent group ${
                                                     dropdownOpen === area.uid
                                                         ? 'z-50'
                                                         : ''
@@ -507,7 +507,7 @@ const Areas: React.FC = () => {
                                                                 newDropdownState
                                                             );
                                                         }}
-                                                        className="focus:outline-none opacity-0 group-hover:opacity-100 transition-opacity duration-200 p-1 rounded text-gray-400 hover:text-gray-600 dark:text-gray-500 dark:hover:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-600"
+                                                        className="focus:outline-none opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 touch:opacity-100 transition-opacity duration-200 p-1 rounded text-gray-400 hover:text-gray-600 dark:text-gray-500 dark:hover:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-600"
                                                         aria-label={t(
                                                             'areas.toggleDropdownMenu'
                                                         )}

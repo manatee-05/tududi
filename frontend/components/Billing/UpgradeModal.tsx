@@ -1,7 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
-import { SparklesIcon } from '@heroicons/react/24/outline';
+import { buttonClass } from '../../constants/formClasses';
+import Button from '../Shared/Button';
+import Dialog from '../Shared/Dialog';
 import {
     PLAN_LIMIT_EVENT,
     PlanLimitDetail,
@@ -91,15 +93,15 @@ const UpgradeModal: React.FC = () => {
                   seats: (details?.limit || 0) + 1,
               })
             : details?.limit === 0
-            ? t(
-                  'billing.membersNeedTeam',
-                  'Pro is for one person. A Team plan lets you add members, from 3 seats up.'
-              )
-            : t('billing.seatsFull', {
-                  defaultValue:
-                      'All {{seats}} seats of your plan are in use. Move to a bigger Team plan to add more people.',
-                  seats: (details?.limit || 0) + 1,
-              });
+              ? t(
+                    'billing.membersNeedTeam',
+                    'Pro is for one person. A Team plan lets you add members, from 3 seats up.'
+                )
+              : t('billing.seatsFull', {
+                    defaultValue:
+                        'All {{seats}} seats of your plan are in use. Move to a bigger Team plan to add more people.',
+                    seats: (details?.limit || 0) + 1,
+                });
 
     const message =
         code === 'PLAN_LIMIT_REACHED' && details?.resource === 'member'
@@ -126,76 +128,64 @@ const UpgradeModal: React.FC = () => {
                             : details?.current,
                 });
 
+    const close = () => setDetail(null);
+
     return (
-        <div
-            className="fixed inset-0 z-[60] flex items-center justify-center bg-gray-900 bg-opacity-70"
-            onClick={() => setDetail(null)}
-            data-testid="upgrade-modal"
-        >
-            <div
-                className="bg-white dark:bg-gray-800 rounded-lg shadow-xl w-full max-w-md mx-4"
-                onClick={(e) => e.stopPropagation()}
-            >
-                <div className="px-6 py-5 border-b border-gray-200 dark:border-gray-700 flex items-center">
-                    <SparklesIcon className="w-6 h-6 mr-3 text-blue-500" />
-                    <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
-                        {contactForSeats
-                            ? t('billing.seatsFullTitle', 'Every seat is taken')
-                            : t('billing.upgradeTitle', 'Upgrade to keep going')}
-                    </h3>
-                </div>
-                <div className="px-6 py-4 space-y-3 text-sm text-gray-700 dark:text-gray-300">
-                    <p>{message}</p>
-                    {contactForSeats ? (
-                        <p data-testid="upgrade-modal-contact">
-                            {t('billing.seatsContactHint', {
-                                defaultValue:
-                                    'Email {{email}} and we will add seats to your plan.',
-                                email: CONTACT_EMAIL,
-                            })}
-                        </p>
-                    ) : (
-                        <p>
-                            {t(
-                                'billing.upgradeHint',
-                                'Everything you already have stays exactly as it is. Upgrading lifts the limit right away.'
-                            )}
-                        </p>
-                    )}
-                </div>
-                <div className="px-6 py-4 flex justify-end space-x-2">
-                    <button
-                        type="button"
-                        onClick={() => setDetail(null)}
-                        className="px-4 py-2 rounded bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200"
-                    >
+        <Dialog
+            title={
+                contactForSeats
+                    ? t('billing.seatsFullTitle', 'Every seat is taken')
+                    : t('billing.upgradeTitle', 'Plan limit reached')
+            }
+            description={message}
+            onClose={close}
+            size="sm"
+            backdropTestId="upgrade-modal"
+            footer={
+                <>
+                    <Button variant="secondary" onClick={close}>
                         {t('common.close', 'Close')}
-                    </button>
+                    </Button>
                     {contactForSeats ? (
                         <a
                             href={`mailto:${CONTACT_EMAIL}`}
-                            onClick={() => setDetail(null)}
-                            className="px-4 py-2 rounded bg-blue-600 text-white hover:bg-blue-700"
+                            onClick={close}
+                            className={buttonClass()}
                             data-testid="upgrade-modal-contact-cta"
                         >
                             {t('billing.contactUs', 'Contact us')}
                         </a>
                     ) : (
-                        <button
-                            type="button"
+                        <Button
                             onClick={() => {
-                                setDetail(null);
+                                close();
                                 navigate('/profile?section=billing');
                             }}
-                            className="px-4 py-2 rounded bg-blue-600 text-white hover:bg-blue-700"
                             data-testid="upgrade-modal-cta"
                         >
                             {t('billing.seePlans', 'See plans')}
-                        </button>
+                        </Button>
                     )}
-                </div>
-            </div>
-        </div>
+                </>
+            }
+        >
+            {contactForSeats ? (
+                <p data-testid="upgrade-modal-contact">
+                    {t('billing.seatsContactHint', {
+                        defaultValue:
+                            'Email {{email}} and we will add seats to your plan.',
+                        email: CONTACT_EMAIL,
+                    })}
+                </p>
+            ) : (
+                <p>
+                    {t(
+                        'billing.upgradeHint',
+                        'What you already have stays as it is.'
+                    )}
+                </p>
+            )}
+        </Dialog>
     );
 };
 

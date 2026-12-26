@@ -302,6 +302,7 @@ See [docs/architecture.md](docs/architecture.md) for full diagrams; the essentia
     - Members without an email (no sign-in yet), adding members from the People page, and turning a contact into a member
     - The Everyone board
     - Admin, user and guest roles with capabilities, and the admin Access page
+    - Birthdays on the calendar, with a reminder ahead
 
 29. **[Daily Plan](docs/20-daily-plan.md)**
     - Today in two modes: planning (`/today/plan`) and doing (`/today`); `/today_legacy` redirects to `/today`
@@ -370,7 +371,18 @@ See [docs/architecture.md](docs/architecture.md) for full diagrams; the essentia
     - The `/mobile/connect` page and the `tududi://` links
     - Offline sync: client-picked task uids on `POST /api/task` make retried creates idempotent
 
-42. **[Admin Area](docs/33-admin-area.md)**
+42. **[Google Calendar](docs/33-google-calendar.md)**
+    - Each person links their own Google account and picks calendars; events are added, changed and deleted from the Calendar page
+    - `TUDUDI_GOOGLE_CLIENT_ID` / `TUDUDI_GOOGLE_CLIENT_SECRET`, Google Cloud setup steps
+    - Sync every 5 minutes, conflicts, repeating events and guests
+    - Birthdays from Google Contacts (`contacts.readonly`, asked for separately on People)
+    - Google events and birthdays never go to the AI features
+
+43. **[Weekly review](docs/34-weekly-review.md)**
+    - `/insights/weekly-review`: inbox, stalled projects, waiting, areas, the week ahead and goals, one step at a time
+    - `GET /api/reports/weekly-review`; no AI
+
+44. **[Admin Area](docs/35-admin-area.md)**
     - `/admin/*` has its own layout outside the app shell; which pages a server admin, a hosted account admin and a self-hosted instance see
     - Suspending accounts, signing them out, revoking keys, the activity log, system checks and the test email
     - Every rule is enforced in `backend/modules/admin`, not in the interface

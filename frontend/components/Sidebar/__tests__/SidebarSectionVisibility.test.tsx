@@ -125,7 +125,22 @@ describe('Sidebar section visibility', () => {
                 },
             }));
         });
+        // Views is off by default for someone who works alone.
+        act(() => {
+            useStore.getState().userSettingsStore.setHasCollaborators(true);
+        });
         setVisibleSections({});
+    });
+
+    it('leaves Views out until it is switched on for someone working alone', () => {
+        act(() => {
+            useStore.getState().userSettingsStore.setHasCollaborators(false);
+        });
+        renderSidebar();
+        expect(screen.queryByTestId('views')).toBeNull();
+
+        setVisibleSections({ views: true });
+        expect(screen.getByTestId('views')).toBeInTheDocument();
     });
 
     it('shows every section when nothing has been turned off', () => {

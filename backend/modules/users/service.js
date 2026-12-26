@@ -44,12 +44,14 @@ function maskAiSettings(user) {
 const usersRepository = require('./repository');
 const {
     validateFirstDayOfWeek,
+    validateTimeFormat,
     validatePassword,
     validateFrequency,
     validateApiKeyId,
     validateApiKeyName,
     validateExpiresAt,
     validateSidebarSettings,
+    validateBirthdayReminderDays,
     validateAiSettings,
 } = require('./validation');
 const {
@@ -251,6 +253,8 @@ class UsersService {
             language,
             timezone,
             first_day_of_week,
+            time_format,
+            birthday_reminder_days,
             avatar_image,
             telegram_bot_token,
             telegram_allowed_users,
@@ -274,6 +278,14 @@ class UsersService {
         if (first_day_of_week !== undefined) {
             validateFirstDayOfWeek(first_day_of_week);
             allowedUpdates.first_day_of_week = first_day_of_week;
+        }
+        if (time_format !== undefined) {
+            validateTimeFormat(time_format);
+            allowedUpdates.time_format = time_format;
+        }
+        if (birthday_reminder_days !== undefined) {
+            validateBirthdayReminderDays(birthday_reminder_days);
+            allowedUpdates.birthday_reminder_days = birthday_reminder_days;
         }
         // The avatar path is only ever set by the upload endpoint. Accepting a
         // client-supplied path would let a user claim another user's avatar

@@ -486,7 +486,7 @@ const ProjectItem: React.FC<ProjectItemProps> = ({
                             />
                         ) : (
                             <span
-                                className={`inline-flex ${size} items-center justify-center rounded-full text-[10px] font-semibold ring-2 ${ring} ${avatarTint(
+                                className={`inline-flex ${size} items-center justify-center rounded-full text-[12px] font-semibold ring-2 ${ring} ${avatarTint(
                                     share.email || String(share.user_id)
                                 )}`}
                             >
@@ -504,7 +504,7 @@ const ProjectItem: React.FC<ProjectItemProps> = ({
                         )}
                     >
                         <span
-                            className={`inline-flex ${size} items-center justify-center rounded-full bg-gray-200 text-[10px] font-semibold text-gray-700 dark:bg-gray-700 dark:text-gray-200 ring-2 ${ring}`}
+                            className={`inline-flex ${size} items-center justify-center rounded-full bg-gray-200 text-[12px] font-semibold text-gray-700 dark:bg-gray-700 dark:text-gray-200 ring-2 ${ring}`}
                         >
                             +{shareAvatars.remaining}
                         </span>
@@ -531,7 +531,7 @@ const ProjectItem: React.FC<ProjectItemProps> = ({
                 details={
                     <>
                         {dueInfo.isOverdue ? (
-                            <span className="inline-flex min-w-0 items-center gap-1 rounded-full bg-red-100 px-2 py-0.5 text-[11px] font-semibold text-red-700 dark:bg-red-900/40 dark:text-red-300">
+                            <span className="inline-flex min-w-0 items-center gap-1 rounded-full bg-red-100 px-2 py-0.5 text-[12px] font-semibold text-red-700 dark:bg-red-900/40 dark:text-red-300">
                                 <ExclamationTriangleIcon className="h-3 w-3 flex-shrink-0" />
                                 <span className="truncate">{dueInfo.text}</span>
                             </span>

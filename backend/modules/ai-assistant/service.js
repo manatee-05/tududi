@@ -531,6 +531,10 @@ function languageName(language) {
     }
 }
 
+// Added to every prompt whose text people read.
+const PLAIN_WRITING =
+    'Write plain, factual text. No praise, encouragement, greetings, slogans or exclamation marks. Do not use dashes to join sentences.';
+
 async function generateDailyBrief(userId) {
     const client = await getOpenAIClient(userId);
 
@@ -543,20 +547,20 @@ async function generateDailyBrief(userId) {
     await entitlements.consumeUsage(userId, 'ai_requests');
     await entitlements.consumeMonthlyUsage(userId, 'ai_credits');
 
-    const systemPrompt = `You are a productivity assistant in Tududi. Return a daily brief as JSON. Keep every field very short — no full sentences, no filler words.
+    const systemPrompt = `You write a daily brief for the planning app Tasks and return it as JSON. Keep every field very short. ${PLAIN_WRITING}
 
 LANGUAGE RULE: Write every text field of your JSON response in ${languageName(context.user.language)}, except task and project names, which stay exactly as given. Never mix languages.
 
 Return a JSON object with exactly this shape:
 {
-  "overview": "≤20 words. One honest pulse on momentum — what's progressing, what's stalling, relative to goals.",
+  "overview": "≤20 words. What is moving and what is not, relative to goals.",
   "focus": "≤10 words. The one most important task today. Include project name.",
   "priority_actions": [
     {
       "action": "Exact task name",
       "project": "Project name or null",
-      "reason": "≤6 words — why this matters now.",
-      "suggestion": "≤12 words. Guess what this task involves and give one motivating tip or next step. Be specific and human."
+      "reason": "≤6 words. Why it matters now.",
+      "suggestion": "≤12 words. One concrete first step, or an empty string if the task name says too little."
     }
   ],
   "watch_out": ["≤8 words. Name the at-risk task or project."]
@@ -565,7 +569,7 @@ Return a JSON object with exactly this shape:
 Rules:
 - overview: reference actual task/project/goal counts or patterns from the data; no filler
 - priority_actions: exactly 3 items, ordered by importance
-- suggestion: infer the task's nature from its name, then motivate — e.g. for "Write test cases" say "Start with the happy path, the rest will flow." Don't be generic.
+- suggestion: name a physical first step, e.g. for "Write test cases" say "List the inputs the form accepts." Leave it empty rather than guess.
 - watch_out: 0–2 items; empty array [] if nothing urgent
 - Plain text only — no markdown, no ** formatting
 - Return only the JSON object, no other text`;
@@ -744,7 +748,7 @@ async function generateTaskInsights(taskContext, userId) {
             );
     }
 
-    const systemPrompt = `You are a productivity assistant in Tududi. A user is viewing a task and needs real, specific help — not a paraphrase of the task name. Use the task name, project, tags, and notes to infer what this work actually involves, then give guidance that would only apply to THIS specific task.
+    const systemPrompt = `A person is viewing a task in the planning app Tasks and needs specific help, not a paraphrase of the task name. ${PLAIN_WRITING} Use the task name, project, tags, and notes to infer what this work actually involves, then give guidance that would only apply to THIS specific task.
 
 LANGUAGE RULE: Detect the language of the task name and write every text field of your JSON response in that same language. If the task name is in Greek, respond in Greek. If in Spanish, respond in Spanish. If in English, respond in English. Never mix languages.
 
@@ -778,7 +782,7 @@ EXAMPLE of BAD output (too generic — never do this):
 EXAMPLE of GOOD output for task "Write deployment procedures" in project "E-commerce platform":
 {
   "insight": "Deployment procedures for an e-commerce platform need to cover the full release lifecycle: pre-deploy checks, the exact sequence of commands to push code and run migrations, how to verify the deploy succeeded, and a rollback plan if something breaks. Done means a team member with no prior context could follow the doc and deploy successfully without asking questions. The tricky part is usually capturing the implicit knowledge that lives in people's heads — things like 'always restart the worker queue after migrations' or 'check the Stripe webhook endpoint is still pointed at prod'.",
-  "next_step": "Open a doc and write a section called 'Pre-deployment checklist' first — this is usually the most forgotten part. List things like: feature flags off, migrations tested on staging, cache warmed, CDN purge queued. Once the checklist exists, the rest of the doc almost writes itself.",
+  "next_step": "Open a doc and write a section called 'Pre-deployment checklist' first — this is usually the most forgotten part. List things like: feature flags off, migrations tested on staging, cache warmed, CDN purge queued. ",
   "breakdown": ["List all environments and who can deploy to each", "Document pre-deploy checklist (migrations, flags, dependencies)", "Write step-by-step deploy commands with expected output", "Add rollback procedure with exact revert steps", "Include post-deploy smoke tests to confirm success"],
   "links": [
     { "label": "GitHub Actions: Deploy", "url": "https://docs.github.com/en/actions/deployment/about-deployments/about-continuous-deployment" },
@@ -953,7 +957,7 @@ async function generateProjectInsights(projectContext, userId) {
     );
     if (overdueTaskCount > 0) lines.push(`Overdue tasks: ${overdueTaskCount}`);
 
-    const systemPrompt = `You are a productivity assistant in Tududi. A user is viewing a project and needs specific, actionable guidance — not generic advice. Use the project name, description, status, and task data to infer what this project is actually about, then give insights that only apply to THIS specific project.
+    const systemPrompt = `A person is viewing a project in the planning app Tasks and needs specific guidance, not general advice. ${PLAIN_WRITING} Use the project name, description, status, and task data to infer what this project is actually about, then give suggestions that only apply to THIS specific project.
 
 LANGUAGE RULE: Detect the language of the project name and description and write every text field of your JSON response in that same language. If the project name is in Greek, respond in Greek. If in Spanish, respond in Spanish. If in English, respond in English. Never mix languages.
 
@@ -1032,6 +1036,7 @@ module.exports = {
     isAIConfigured,
     // Shared with other AI features (daily plan) so they call the provider
     // the same way: same client, fallbacks, JSON handling and accounting.
+    PLAIN_WRITING,
     getOpenAIClient,
     getAIModel,
     getMaxTokens,

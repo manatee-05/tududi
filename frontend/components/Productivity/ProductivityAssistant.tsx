@@ -210,12 +210,10 @@ const ProductivityAssistant: React.FC<ProductivityAssistantProps> = ({
 
             // 6. Stuck projects (not updated in a month)
             const stuckProjects = projects.filter((project) => {
-                if (
-                    !(
-                        project.status === 'planned' ||
-                        project.status === 'in_progress'
-                    )
-                )
+                if (!(
+                    project.status === 'planned' ||
+                    project.status === 'in_progress'
+                ))
                     return false;
 
                 // Projects don't have date fields in the interface, so we'll check if they have recent tasks
@@ -300,7 +298,7 @@ const ProductivityAssistant: React.FC<ProductivityAssistantProps> = ({
     if (tasks.length === 0 && projects.length === 0) {
         return (
             <BlankSlate
-                title={t('productivity.nothingYet', 'Nothing to review yet.')}
+                title={t('productivity.nothingYet', 'Nothing to review.')}
                 hint={t(
                     'productivity.blankSlateHint',
                     'The assistant looks over your tasks and projects for things that need attention, like vague tasks, stale work or stuck projects. Add some tasks and check back.'
@@ -324,7 +322,7 @@ const ProductivityAssistant: React.FC<ProductivityAssistantProps> = ({
     if (totalIssues === 0) {
         return (
             <BlankSlate
-                title={t('productivity.noIssues', 'Everything looks good!')}
+                title={t('productivity.noIssues', 'No issues found')}
                 hint={t(
                     'productivity.allClearHint',
                     'No vague tasks, stale work or stuck projects right now. A good moment to plan what comes next.'
@@ -353,7 +351,9 @@ const ProductivityAssistant: React.FC<ProductivityAssistantProps> = ({
                     className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-4"
                 >
                     <div className="flex items-start space-x-3 mb-3">
-                        <insight.icon className={`h-5 w-5 mt-0.5 flex-shrink-0 ${insight.color}`} />
+                        <insight.icon
+                            className={`h-5 w-5 mt-0.5 flex-shrink-0 ${insight.color}`}
+                        />
                         <div>
                             <h4 className="font-medium text-gray-900 dark:text-gray-100">
                                 {insight.title}{' '}
@@ -387,14 +387,21 @@ const ProductivityAssistant: React.FC<ProductivityAssistantProps> = ({
                             >
                                 {expandedInsights.has(index)
                                     ? t('common.showLess', 'Show less')
-                                    : t('productivity.andMore', '... and {{count}} more', { count: insight.items.length - 3 })}
+                                    : t(
+                                          'productivity.andMore',
+                                          '... and {{count}} more',
+                                          { count: insight.items.length - 3 }
+                                      )}
                             </button>
                         )}
                     </div>
                 </div>
             ))}
             <p className="text-xs text-gray-400 dark:text-gray-500 pt-2">
-                {t('productivity.suggestion', 'Click on any item above to open it and make improvements.')}
+                {t(
+                    'productivity.suggestion',
+                    'Click on any item above to open it and make improvements.'
+                )}
             </p>
         </div>
     );

@@ -59,6 +59,7 @@ import EisenhowerMatrix from './components/Eisenhower/EisenhowerMatrix';
 import KanbanBoard from './components/Kanban/KanbanBoard';
 import ProductivityPage from './components/Insights/ProductivityPage';
 import ReportsPage from './components/Insights/ReportsPage';
+import WeeklyReviewPage from './components/Review/WeeklyReviewPage';
 import DailyBriefPage from './components/Insights/DailyBriefPage';
 import PeopleList from './components/People/PeopleList';
 import PersonDetails from './components/People/PersonDetails';
@@ -67,6 +68,7 @@ import Roadmap from './components/Roadmap/Roadmap';
 import GroupPage from './components/Groups/GroupPage';
 import Templates from './components/Templates/Templates';
 import { setCurrentUser as setUserInStorage } from './utils/userUtils';
+import { setTimeFormat } from './utils/timeFormat';
 import type { StarterResult } from './utils/onboardingService';
 import { getApiPath, getLocalesPath } from './config/paths';
 import { useStore } from './store/useStore';
@@ -194,6 +196,7 @@ const App: React.FC = () => {
 
             const data = await response.json();
             if (data.user) {
+                setTimeFormat(data.user.time_format);
                 setCurrentUser(data.user);
                 setUserInStorage(data.user);
                 notifySwSession(data.user.id);
@@ -283,6 +286,7 @@ const App: React.FC = () => {
             invalidateProfileCache();
             resetSessionState();
             const user = event.detail;
+            setTimeFormat(user?.time_format);
             setCurrentUser(user);
             setUserInStorage(user);
             // The login payload carries no feature flags or has_collaborators,
@@ -649,6 +653,10 @@ const App: React.FC = () => {
                             <Route
                                 path="/insights/productivity"
                                 element={<ProductivityPage />}
+                            />
+                            <Route
+                                path="/insights/weekly-review"
+                                element={<WeeklyReviewPage />}
                             />
                             <Route
                                 path="/insights/reports"

@@ -58,7 +58,7 @@ const HabitModal: React.FC<HabitModalProps> = ({ isOpen, onClose }) => {
 
     const handleSubmit = async () => {
         if (!name.trim()) {
-            setError(t('habits.nameRequired', 'Please enter a habit name'));
+            setError(t('habits.nameRequired', 'Enter a habit name'));
             return;
         }
         setSubmitting(true);
@@ -78,7 +78,6 @@ const HabitModal: React.FC<HabitModalProps> = ({ isOpen, onClose }) => {
         <EntitySidePanel
             isOpen={isOpen}
             onClose={onClose}
-            eyebrow={t('habits.title', 'Habits')}
             title={t('habits.newHabit', 'New habit')}
             submitLabel={t('habits.create', 'Create habit')}
             submitTestId="habit-create-button"

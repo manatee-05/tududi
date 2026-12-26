@@ -339,9 +339,7 @@ const TaskDetails: React.FC = () => {
                 }
             }
 
-            showSuccessToast(
-                t('task.recurrenceUpdated', 'Recurrence updated successfully')
-            );
+            showSuccessToast(t('task.recurrenceUpdated', 'Recurrence updated'));
             setIsEditingRecurrence(false);
             setTimelineRefreshKey((prev) => prev + 1);
         } catch (error) {
@@ -459,9 +457,7 @@ const TaskDetails: React.FC = () => {
                 }
             }
 
-            showSuccessToast(
-                t('task.dueDateUpdated', 'Due date updated successfully')
-            );
+            showSuccessToast(t('task.dueDateUpdated', 'Due date updated'));
             setIsEditingDueDate(false);
 
             setTimelineRefreshKey((prev) => prev + 1);
@@ -616,7 +612,7 @@ const TaskDetails: React.FC = () => {
             }
 
             showSuccessToast(
-                t('task.deferUntilUpdated', 'Defer until successfully updated')
+                t('task.deferUntilUpdated', 'Defer until updated')
             );
             setIsEditingDeferUntil(false);
             setTimelineRefreshKey((prev) => prev + 1);
@@ -921,9 +917,7 @@ const TaskDetails: React.FC = () => {
                 tasksStore.setTasks(updatedTasks);
                 lastKnownSubtaskCount.current = updatedSubtasks.length;
             }
-            showSuccessToast(
-                t('task.deleteSuccess', 'Task deleted successfully')
-            );
+            showSuccessToast(t('task.deleteSuccess', 'Task deleted'));
         } catch (error) {
             console.error('Error deleting subtask:', error);
             showErrorToast(t('task.deleteError', 'Failed to delete task'));
@@ -1032,9 +1026,7 @@ const TaskDetails: React.FC = () => {
                 }
             }
 
-            showSuccessToast(
-                t('task.projectUpdated', 'Project updated successfully')
-            );
+            showSuccessToast(t('task.projectUpdated', 'Project updated'));
 
             setTimelineRefreshKey((prev) => prev + 1);
         } catch (error) {
@@ -1064,9 +1056,7 @@ const TaskDetails: React.FC = () => {
                 }
             }
 
-            showSuccessToast(
-                t('task.projectCleared', 'Project cleared successfully')
-            );
+            showSuccessToast(t('task.projectCleared', 'Project cleared'));
 
             setTimelineRefreshKey((prev) => prev + 1);
         } catch (error) {
@@ -1152,9 +1142,7 @@ const TaskDetails: React.FC = () => {
 
             await refreshRecurringSetup(mergedTask);
             setTimelineRefreshKey((prev) => prev + 1);
-            showSuccessToast(
-                t('task.statusUpdated', 'Status updated successfully')
-            );
+            showSuccessToast(t('task.statusUpdated', 'Status updated'));
         } catch (error) {
             console.error('Error toggling task completion:', error);
             showErrorToast(
@@ -1227,9 +1215,7 @@ const TaskDetails: React.FC = () => {
                 }
             }
 
-            showSuccessToast(
-                t('task.statusUpdated', 'Status updated successfully')
-            );
+            showSuccessToast(t('task.statusUpdated', 'Status updated'));
 
             setTimelineRefreshKey((prev) => prev + 1);
         } catch (error) {
@@ -1252,9 +1238,7 @@ const TaskDetails: React.FC = () => {
             try {
                 taskModifiedRef.current = true;
                 await deleteTask(taskToDelete.uid);
-                showSuccessToast(
-                    t('task.deleteSuccess', 'Task deleted successfully')
-                );
+                showSuccessToast(t('task.deleteSuccess', 'Task deleted'));
                 navigate(location.state?.from || '/today');
             } catch (error) {
                 console.error('Error deleting task:', error);
@@ -1326,9 +1310,7 @@ const TaskDetails: React.FC = () => {
                 }
             }
 
-            showSuccessToast(
-                t('task.titleUpdated', 'Task title updated successfully')
-            );
+            showSuccessToast(t('task.titleUpdated', 'Task title updated'));
 
             setTimelineRefreshKey((prev) => prev + 1);
         } catch (error) {
@@ -1367,9 +1349,7 @@ const TaskDetails: React.FC = () => {
                 }
             }
 
-            showSuccessToast(
-                t('task.contentUpdated', 'Task content updated successfully')
-            );
+            showSuccessToast(t('task.contentUpdated', 'Task content updated'));
 
             setTimelineRefreshKey((prev) => prev + 1);
         } catch (error) {
@@ -1430,9 +1410,7 @@ const TaskDetails: React.FC = () => {
                 tasksStore.updateTaskInStore(updatedTask);
             }
 
-            showSuccessToast(
-                t('task.areaUpdated', 'Area updated successfully')
-            );
+            showSuccessToast(t('task.areaUpdated', 'Area updated'));
             setTimelineRefreshKey((prev) => prev + 1);
         } catch (error) {
             console.error('Error updating area:', error);
@@ -1452,9 +1430,7 @@ const TaskDetails: React.FC = () => {
                 tasksStore.updateTaskInStore(updatedTask);
             }
 
-            showSuccessToast(
-                t('task.areaCleared', 'Area cleared successfully')
-            );
+            showSuccessToast(t('task.areaCleared', 'Area cleared'));
             setTimelineRefreshKey((prev) => prev + 1);
         } catch (error) {
             console.error('Error clearing area:', error);
@@ -1573,9 +1549,7 @@ const TaskDetails: React.FC = () => {
                 }
             }
 
-            showSuccessToast(
-                t('task.tagsUpdated', 'Tags updated successfully')
-            );
+            showSuccessToast(t('task.tagsUpdated', 'Tags updated'));
 
             setTimelineRefreshKey((prev) => prev + 1);
         } catch (error: any) {
@@ -1604,9 +1578,7 @@ const TaskDetails: React.FC = () => {
             const updatedTask = await fetchTaskByUid(uid!);
             tasksStore.updateTaskInStore(updatedTask);
             setTimelineRefreshKey((prev) => prev + 1);
-            showSuccessToast(
-                t('task.priorityUpdated', 'Priority updated successfully')
-            );
+            showSuccessToast(t('task.priorityUpdated', 'Priority updated'));
         } catch (error) {
             console.error('Error updating priority:', error);
             showErrorToast(

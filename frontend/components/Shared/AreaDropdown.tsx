@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { ChevronDownIcon, Squares2X2Icon } from '@heroicons/react/24/outline';
 import { Area } from '../../entities/Area';
+import { FORM } from '../../constants/formClasses';
 import { useTranslation } from 'react-i18next';
 
 interface AreaDropdownProps {
@@ -88,7 +89,7 @@ const AreaDropdown: React.FC<AreaDropdownProps> = ({
         >
             <button
                 type="button"
-                className="inline-flex justify-between w-full px-3 py-2 bg-white dark:bg-gray-900 text-sm text-gray-900 dark:text-gray-100 border border-gray-300 dark:border-gray-900 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors hover:bg-gray-50 dark:hover:bg-gray-800"
+                className={`${FORM.trigger}`}
                 onClick={handleToggle}
             >
                 <span className="flex items-center space-x-2">

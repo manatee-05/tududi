@@ -14,6 +14,8 @@ const {
     dayNumber,
     eventsForRange,
 } = require('./icsEvents');
+const birthdayEvents = require('../people/birthdayEvents');
+const googleCalendar = require('../google-calendar/service');
 const moment = require('moment-timezone');
 
 const CACHE_TTL_MS = 15 * 60 * 1000;
@@ -252,6 +254,24 @@ async function eventsBetween(
         })
     );
 
+    const google = await googleCalendar.eventsBetween(
+        user,
+        startDate,
+        endDate,
+        timezone,
+        { shownOnly }
+    );
+    const birthdays = await birthdayEvents.eventsBetween(
+        user.id,
+        startDate,
+        endDate
+    );
+    events.push(
+        ...birthdays,
+        ...birthdayEvents.withoutDuplicates(google.events, birthdays)
+    );
+    errors.push(...google.errors);
+
     events.sort((a, b) => {
         if (a.date !== b.date) return a.date < b.date ? -1 : 1;
         if (a.all_day !== b.all_day) return a.all_day ? -1 : 1;
@@ -284,7 +304,7 @@ async function eventsForRangeOfDays(
     user,
     start,
     end,
-    { refresh = false } = {}
+    { refresh = false, shownOnly = false } = {}
 ) {
     validDay(start, 'start');
     validDay(end, 'end');
@@ -297,7 +317,10 @@ async function eventsForRangeOfDays(
             `Ask for at most ${MAX_RANGE_DAYS} days at a time`
         );
     }
-    const result = await eventsBetween(user, start, end, { refresh });
+    const result = await eventsBetween(user, start, end, {
+        refresh,
+        shownOnly,
+    });
     return { start, end, ...result };
 }
 

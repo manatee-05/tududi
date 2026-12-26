@@ -39,6 +39,7 @@ const {
     CalDAVRemoteCalendar,
     CalendarToken,
     CalendarFeed,
+    GoogleAccount,
     DailyPlan,
     DailyPlanItem,
     Person,
@@ -330,6 +331,8 @@ async function eraseUserAccount(userId, { beforeErase } = {}) {
         }
         await DailyPlan.destroy(byUser);
         await CalendarFeed.destroy(byUser);
+        // Takes the linked calendars and their copied events with it.
+        await GoogleAccount.destroy(byUser);
 
         const calendars = await CalDAVCalendar.findAll({
             where: { user_id: userId },

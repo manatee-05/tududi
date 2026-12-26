@@ -272,13 +272,9 @@ const ProjectModal: React.FC<ProjectModalProps> = ({
             <EntitySidePanel
                 isOpen={isOpen}
                 onClose={onClose}
-                eyebrow={
-                    project?.id ? t('projects.title', 'Projects') : undefined
-                }
                 title={
                     project?.id
-                        ? formData.name ||
-                          t('project.name', 'Enter project name')
+                        ? formData.name || t('project.name', 'Project name')
                         : t('modals.createProject', 'Create Project')
                 }
                 submitLabel={
@@ -311,7 +307,6 @@ const ProjectModal: React.FC<ProjectModalProps> = ({
                         onChange={handleChange}
                         required
                         className={sidePanelInputClass}
-                        placeholder={t('project.name', 'Enter project name')}
                         data-testid="project-name-input"
                     />
                 </SidePanelField>
@@ -327,10 +322,6 @@ const ProjectModal: React.FC<ProjectModalProps> = ({
                         onChange={handleChange}
                         rows={3}
                         className={`${sidePanelInputClass} resize-none`}
-                        placeholder={t(
-                            'forms.projectDescriptionPlaceholder',
-                            'Enter project description (optional)'
-                        )}
                     />
                 </SidePanelField>
 
@@ -400,7 +391,7 @@ const ProjectModal: React.FC<ProjectModalProps> = ({
                         onChange={handleStartChange}
                         placeholder={t(
                             'forms.task.startDatePlaceholder',
-                            'Select start date'
+                            'None'
                         )}
                     />
                 </SidePanelSection>

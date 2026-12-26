@@ -92,6 +92,60 @@ class PeopleRepository {
         });
     }
 
+    // The viewer's own people who have a birthday.
+    async findWithBirthday(userId) {
+        return Person.findAll({
+            where: {
+                user_id: userId,
+                archived: false,
+                birthday: { [Op.ne]: null },
+            },
+            order: [['name', 'ASC']],
+        });
+    }
+
+    async findBirthdaysToRemind() {
+        return Person.findAll({
+            where: { archived: false, birthday: { [Op.ne]: null } },
+            include: [
+                {
+                    model: User,
+                    required: true,
+                    where: { birthday_reminder_days: { [Op.gte]: 0 } },
+                    attributes: [
+                        'id',
+                        'timezone',
+                        'notification_preferences',
+                        'telegram_bot_token',
+                        'telegram_chat_id',
+                        'birthday_reminder_days',
+                    ],
+                },
+            ],
+        });
+    }
+
+    // People whose birthday follows a Google contact.
+    async findFromGoogle(userId) {
+        return Person.findAll({
+            where: { user_id: userId, google_contact_id: { [Op.ne]: null } },
+        });
+    }
+
+    async forgetGoogle(userId) {
+        await Person.update(
+            { google_contact_id: null },
+            { where: { user_id: userId, google_contact_id: { [Op.ne]: null } } }
+        );
+    }
+
+    async findContactByName(userId, name) {
+        const people = await Person.findAll({ where: { user_id: userId } });
+        return people.find(
+            (person) => person.name.toLowerCase() === name.toLowerCase()
+        );
+    }
+
     async nameExists(userId, name, excludeUid = null) {
         const where = { user_id: userId, name };
         if (excludeUid) {

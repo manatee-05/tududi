@@ -63,7 +63,7 @@ const SyncStatusIndicator: React.FC<SyncStatusIndicatorProps> = ({
         return (
             <span
                 className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300"
-                title={t('profile.caldav.syncSuccess', 'Synced successfully')}
+                title={t('profile.caldav.syncSuccess', 'Synced')}
             >
                 <CheckCircleIcon className="w-4 h-4 mr-1" />
                 {t('profile.caldav.synced', 'Synced')}

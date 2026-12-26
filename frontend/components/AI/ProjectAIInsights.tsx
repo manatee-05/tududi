@@ -7,7 +7,6 @@ import React, {
 } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
-    SparklesIcon,
     ArrowPathIcon,
     ExclamationCircleIcon,
     LightBulbIcon,
@@ -26,6 +25,7 @@ import {
 } from '../../utils/aiAssistantService';
 import TrialLockNotice from '../Billing/TrialLockNotice';
 import { useTrialLock } from '../../hooks/useTrialStatus';
+import { formatTimeOfDay } from '../../utils/timeFormat';
 
 export interface ProjectAIInsightsHandle {
     activate: () => void;
@@ -79,7 +79,9 @@ const ProjectAIInsights = forwardRef<
         projectGoal: project.Goal?.title || project.goal?.title || undefined,
         projectArea: (project.area as any)?.name || undefined,
         totalTasks: taskStats?.total,
-        openTasks: taskStats ? taskStats.total - taskStats.completed : undefined,
+        openTasks: taskStats
+            ? taskStats.total - taskStats.completed
+            : undefined,
         completedTasks: taskStats?.completed,
         inProgressTasks: taskStats?.inProgress,
         overdueTaskCount: taskStats?.overdue,
@@ -88,12 +90,14 @@ const ProjectAIInsights = forwardRef<
     const dismiss = () => {
         setIsVisible(false);
         setDismissed(true);
-        if (project.uid) updateProjectInsightsDismissed(project.uid, true).catch(() => {});
+        if (project.uid)
+            updateProjectInsightsDismissed(project.uid, true).catch(() => {});
     };
 
     const show = () => {
         setDismissed(false);
-        if (project.uid) updateProjectInsightsDismissed(project.uid, false).catch(() => {});
+        if (project.uid)
+            updateProjectInsightsDismissed(project.uid, false).catch(() => {});
     };
 
     const generate = async () => {
@@ -135,7 +139,8 @@ const ProjectAIInsights = forwardRef<
     const prevActiveRef = useRef<boolean | null>(null);
     useEffect(() => {
         if (isInitializing) return;
-        const isActive = isVisible && !dismissed && (!!insights || isLoading || !!error);
+        const isActive =
+            isVisible && !dismissed && (!!insights || isLoading || !!error);
         if (prevActiveRef.current !== isActive) {
             prevActiveRef.current = isActive;
             onActiveChange?.(isActive);
@@ -156,7 +161,9 @@ const ProjectAIInsights = forwardRef<
         const init = async () => {
             if (project.uid) {
                 try {
-                    const cached = await fetchCachedProjectInsights(project.uid);
+                    const cached = await fetchCachedProjectInsights(
+                        project.uid
+                    );
                     if (cancelled) return;
                     setIsInitializing(false);
                     if (cached) {
@@ -192,9 +199,8 @@ const ProjectAIInsights = forwardRef<
         return (
             <div className="rounded-lg shadow-sm bg-white dark:bg-gray-900 border-2 border-gray-50 dark:border-gray-800 overflow-hidden">
                 <div className="flex items-center gap-2 px-4 py-2">
-                    <SparklesIcon className="h-3.5 w-3.5 text-indigo-500 flex-shrink-0" />
-                    <span className="text-xs font-semibold uppercase text-gray-500 dark:text-gray-400">
-                        {t('aiAssistant.projectInsightsTitle', 'AI Insights')}
+                    <span className="text-sm font-semibold text-gray-700 dark:text-gray-400">
+                        {t('aiAssistant.projectInsightsTitle', 'Suggestions')}
                     </span>
                     <ArrowPathIcon className="h-3 w-3 text-gray-300 dark:text-gray-600 animate-spin ml-1" />
                 </div>
@@ -207,17 +213,18 @@ const ProjectAIInsights = forwardRef<
             <div className="rounded-lg shadow-sm bg-white dark:bg-gray-900 border-2 border-gray-50 dark:border-gray-800 overflow-hidden">
                 <div className="flex items-center justify-between px-4 py-2">
                     <div className="flex items-center gap-2">
-                        <SparklesIcon className="h-3.5 w-3.5 text-indigo-500 flex-shrink-0" />
-                        <span className="text-xs font-semibold uppercase text-gray-500 dark:text-gray-400">
-                            {t('aiAssistant.projectInsightsTitle', 'AI Insights')}
+                        <span className="text-sm font-semibold text-gray-700 dark:text-gray-400">
+                            {t(
+                                'aiAssistant.projectInsightsTitle',
+                                'Suggestions'
+                            )}
                         </span>
                     </div>
                     <button
                         onClick={generate}
-                        className="flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium rounded bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 transition-colors"
+                        className="flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium rounded bg-gray-50 dark:bg-gray-800/60 text-blue-600 dark:text-blue-400 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
                     >
-                        <SparklesIcon className="h-3 w-3" />
-                        {t('aiAssistant.generate', 'Generate Brief')}
+                        {t('aiAssistant.generate', 'Write brief')}
                     </button>
                 </div>
                 {taskStats && <TaskStatsBar taskStats={taskStats} t={t} />}
@@ -233,16 +240,12 @@ const ProjectAIInsights = forwardRef<
         <div className="rounded-lg shadow-sm bg-white dark:bg-gray-900 border-2 border-gray-50 dark:border-gray-800 overflow-hidden">
             <div className="flex items-center justify-between px-4 py-2 border-b border-gray-200 dark:border-gray-800">
                 <div className="flex items-center gap-2">
-                    <SparklesIcon className="h-3.5 w-3.5 text-indigo-500 flex-shrink-0" />
-                    <span className="text-xs font-semibold uppercase text-gray-500 dark:text-gray-400">
-                        {t('aiAssistant.projectInsightsTitle', 'AI Insights')}
+                    <span className="text-sm font-semibold text-gray-700 dark:text-gray-400">
+                        {t('aiAssistant.projectInsightsTitle', 'Suggestions')}
                     </span>
                     {insights && !isLoading && insights.generated_at && (
                         <span className="text-xs text-gray-400 dark:text-gray-500">
-                            {new Date(insights.generated_at).toLocaleTimeString([], {
-                                hour: '2-digit',
-                                minute: '2-digit',
-                            })}
+                            {formatTimeOfDay(new Date(insights.generated_at))}
                         </span>
                     )}
                 </div>
@@ -250,7 +253,7 @@ const ProjectAIInsights = forwardRef<
                     <button
                         onClick={generate}
                         disabled={isLoading}
-                        className="flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium rounded bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium rounded bg-gray-50 dark:bg-gray-800/60 text-blue-600 dark:text-blue-400 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                         {isLoading ? (
                             <>
@@ -308,28 +311,34 @@ const ProjectAIInsights = forwardRef<
                         {insights.insight && (
                             <InsightCard
                                 icon={LightBulbIcon}
-                                label={t('aiAssistant.projectInsight', 'About this project')}
+                                label={t(
+                                    'aiAssistant.projectInsight',
+                                    'About this project'
+                                )}
                                 text={insights.insight}
-                                colorClass="bg-indigo-50 dark:bg-indigo-900/20 border-indigo-100 dark:border-indigo-800/40 text-indigo-500 dark:text-indigo-400 [&_p:last-child]:text-indigo-900 [&_p:last-child]:dark:text-indigo-100"
-                                delay={0}
+                                colorClass="bg-gray-50 dark:bg-gray-800/60 border-gray-200 dark:border-gray-700 text-blue-500 dark:text-blue-400 [&_p:last-child]:text-gray-800 [&_p:last-child]:dark:text-gray-200"
                             />
                         )}
                         {insights.next_action && (
                             <InsightCard
                                 icon={ArrowRightIcon}
-                                label={t('aiAssistant.projectNextAction', 'Next action')}
+                                label={t(
+                                    'aiAssistant.projectNextAction',
+                                    'Next action'
+                                )}
                                 text={insights.next_action}
                                 colorClass="bg-blue-50 dark:bg-blue-900/20 border-blue-100 dark:border-blue-800/40 text-blue-500 dark:text-blue-400 [&_p:last-child]:text-blue-900 [&_p:last-child]:dark:text-blue-100"
-                                delay={100}
                             />
                         )}
                         {insights.health && (
                             <InsightCard
                                 icon={HeartIcon}
-                                label={t('aiAssistant.projectHealth', 'Project health')}
+                                label={t(
+                                    'aiAssistant.projectHealth',
+                                    'Project health'
+                                )}
                                 text={insights.health}
                                 colorClass="bg-green-50 dark:bg-green-900/10 border-green-100 dark:border-green-800/30 text-green-600 dark:text-green-400 [&_p:last-child]:text-green-900 [&_p:last-child]:dark:text-green-100"
-                                delay={200}
                             />
                         )}
                         {insights.watch_out && (
@@ -338,7 +347,6 @@ const ProjectAIInsights = forwardRef<
                                 label={t('aiAssistant.watchOut')}
                                 text={insights.watch_out}
                                 colorClass="bg-amber-50 dark:bg-amber-900/10 border-amber-100 dark:border-amber-800/30 text-amber-500 dark:text-amber-400 [&_p:last-child]:text-amber-900 [&_p:last-child]:dark:text-amber-200"
-                                delay={300}
                             />
                         )}
                     </>
@@ -361,7 +369,7 @@ const TaskStatsBar: React.FC<{
             <p className="text-2xl font-bold text-gray-800 dark:text-gray-100 tabular-nums">
                 {taskStats.total}
             </p>
-            <p className="text-[10px] uppercase tracking-wide text-gray-400 dark:text-gray-500 mt-0.5">
+            <p className="text-[12px] text-gray-400 dark:text-gray-500 mt-0.5">
                 {t('aiAssistant.statTotal', 'Total')}
             </p>
         </div>
@@ -369,7 +377,7 @@ const TaskStatsBar: React.FC<{
             <p className="text-2xl font-bold text-green-600 dark:text-green-400 tabular-nums">
                 {taskStats.completed}
             </p>
-            <p className="text-[10px] uppercase tracking-wide text-gray-400 dark:text-gray-500 mt-0.5">
+            <p className="text-[12px] text-gray-400 dark:text-gray-500 mt-0.5">
                 {t('aiAssistant.statDone', 'Done')}
             </p>
         </div>
@@ -377,15 +385,17 @@ const TaskStatsBar: React.FC<{
             <p className="text-2xl font-bold text-blue-600 dark:text-blue-400 tabular-nums">
                 {taskStats.inProgress}
             </p>
-            <p className="text-[10px] uppercase tracking-wide text-gray-400 dark:text-gray-500 mt-0.5">
+            <p className="text-[12px] text-gray-400 dark:text-gray-500 mt-0.5">
                 {t('aiAssistant.statActive', 'Active')}
             </p>
         </div>
         <div className="px-3 py-3 text-center">
-            <p className={`text-2xl font-bold tabular-nums ${taskStats.overdue > 0 ? 'text-red-500 dark:text-red-400' : 'text-gray-400 dark:text-gray-600'}`}>
+            <p
+                className={`text-2xl font-bold tabular-nums ${taskStats.overdue > 0 ? 'text-red-500 dark:text-red-400' : 'text-gray-400 dark:text-gray-600'}`}
+            >
                 {taskStats.overdue}
             </p>
-            <p className="text-[10px] uppercase tracking-wide text-gray-400 dark:text-gray-500 mt-0.5">
+            <p className="text-[12px] text-gray-400 dark:text-gray-500 mt-0.5">
                 {t('aiAssistant.statOverdue', 'Overdue')}
             </p>
         </div>
@@ -397,25 +407,14 @@ const InsightCard: React.FC<{
     label: string;
     text: string;
     colorClass: string;
-    delay: number;
-}> = ({ icon: Icon, label, text, colorClass, delay }) => {
-    const [visible, setVisible] = useState(false);
-    useEffect(() => {
-        const id = setTimeout(() => setVisible(true), delay);
-        return () => clearTimeout(id);
-    }, [delay]);
-
+}> = ({ icon: Icon, label, text, colorClass }) => {
     return (
         <div
-            className={`flex items-start gap-3 px-3 py-3 rounded-lg border transition-all duration-500 ${colorClass} ${
-                visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2'
-            }`}
+            className={`flex items-start gap-3 px-3 py-3 rounded-lg border ${colorClass}`}
         >
             <Icon className="h-4 w-4 flex-shrink-0 mt-0.5" />
             <div>
-                <p className="text-[10px] font-semibold uppercase tracking-wider mb-1">
-                    {label}
-                </p>
+                <p className="text-[12px] font-semibold mb-1">{label}</p>
                 <p className="text-sm leading-relaxed">{text}</p>
             </div>
         </div>

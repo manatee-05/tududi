@@ -313,7 +313,7 @@ const ShareModal: React.FC<ShareModalProps> = ({
     );
 
     const sectionLabel =
-        'text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400';
+        'text-xs font-semibold text-gray-500 dark:text-gray-400';
     const fieldLabel =
         'block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1';
     const revokeButton =
@@ -321,14 +321,14 @@ const ShareModal: React.FC<ShareModalProps> = ({
 
     return (
         <div
-            className="fixed inset-0 z-50 flex items-center justify-center bg-gray-900/70 backdrop-blur-sm px-4"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-gray-900/70 px-4"
             onClick={onClose}
         >
             <div
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="share-modal-title"
-                className="bg-white dark:bg-gray-800 rounded-xl shadow-2xl w-full max-w-lg flex flex-col max-h-[90vh]"
+                className="bg-white dark:bg-gray-900 dark:ring-1 dark:ring-white/10 rounded-xl shadow-xl w-full max-w-lg flex flex-col max-h-[90vh]"
                 onClick={(e) => e.stopPropagation()}
             >
                 <div className="flex items-start justify-between gap-4 px-6 pt-5 pb-3">
@@ -564,7 +564,7 @@ const ShareModal: React.FC<ShareModalProps> = ({
                             </div>
                         ) : sortedRows.length === 0 ? (
                             <div className="py-2 text-sm text-gray-500">
-                                {t('shares.noShares', 'Not shared yet')}
+                                {t('shares.noShares', 'Not shared')}
                             </div>
                         ) : (
                             <ul className="space-y-1">
@@ -607,7 +607,7 @@ const ShareModal: React.FC<ShareModalProps> = ({
                                                         r.access_level
                                                     )}
                                                     {r.status === 'pending' && (
-                                                        <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-medium leading-none bg-amber-100 text-amber-800 dark:bg-amber-500/15 dark:text-amber-300">
+                                                        <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[12px] font-medium leading-none bg-amber-100 text-amber-800 dark:bg-amber-500/15 dark:text-amber-300">
                                                             {t(
                                                                 'shares.pending',
                                                                 'Pending'

@@ -1,5 +1,9 @@
 // Jest setup for frontend tests
 import '@testing-library/jest-dom';
+import { setTimeFormat } from '../utils/timeFormat';
+
+// Tests read times in 24-hour format unless they choose another.
+setTimeFormat('24');
 
 // jsdom doesn't expose TextEncoder/TextDecoder, but react-router-dom requires
 // them at import time. Polyfill from Node's util module.

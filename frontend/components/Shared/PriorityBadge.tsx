@@ -32,13 +32,13 @@ const STYLES: Record<
     },
     medium: {
         Icon: ArrowUpIcon,
-        tone: 'bg-orange-50 text-orange-600 dark:bg-orange-900/25 dark:text-orange-300',
+        tone: 'bg-orange-50 text-orange-700 dark:bg-orange-900/25 dark:text-orange-300',
         labelKey: 'priority.medium',
         label: 'Medium',
     },
     high: {
         Icon: FireIcon,
-        tone: 'bg-red-50 text-red-600 dark:bg-red-900/25 dark:text-red-300',
+        tone: 'bg-red-50 text-red-700 dark:bg-red-900/25 dark:text-red-300',
         labelKey: 'priority.high',
         label: 'High',
     },
@@ -64,7 +64,7 @@ const PriorityBadge: React.FC<PriorityBadgeProps> = ({
     const sizing =
         size === 'md'
             ? 'h-8 px-2 gap-1 rounded-md text-xs'
-            : 'h-[18px] px-1.5 gap-0.5 rounded-full text-[10.5px]';
+            : 'h-[18px] px-1.5 gap-0.5 rounded-full text-[12px]';
     return (
         <span
             className={`inline-flex items-center font-medium whitespace-nowrap ${sizing} ${tone} ${className}`}

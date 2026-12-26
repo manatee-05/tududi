@@ -226,7 +226,7 @@ const Goals: React.FC = () => {
         <div className="w-full px-4 sm:px-6 lg:px-8 pt-4 pb-8">
             <div className="w-full max-w-7xl mx-auto">
                 <div className="flex items-center justify-between gap-2 mb-6">
-                    <h2 className="text-2xl font-light">
+                    <h2 className="text-2xl font-normal">
                         {t('goals.title', 'Goals')}
                     </h2>
                     {canCreateGoals && (
@@ -295,7 +295,7 @@ const Goals: React.FC = () => {
                 {filteredGoals.length === 0 ? (
                     hasLoaded && (
                         <BlankSlate
-                            title={t('goals.noGoalsYet', 'No goals yet.')}
+                            title={t('goals.noGoalsYet', 'No goals.')}
                             hint={t(
                                 'goals.blankSlateHint',
                                 'A goal is an outcome you want to reach this season or this year, like running a half marathon. Link projects to it to see the work that gets you there.'

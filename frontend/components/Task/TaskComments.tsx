@@ -245,7 +245,7 @@ const CommentRow: React.FC<CommentRowProps> = ({
             <span
                 // Same person, same color: drawn from the shared palette.
                 className={`flex-shrink-0 rounded-full flex items-center justify-center font-semibold text-white ${
-                    isReply ? 'h-8 w-8 text-[10px]' : 'h-10 w-10 text-xs'
+                    isReply ? 'h-8 w-8 text-[12px]' : 'h-10 w-10 text-xs'
                 }`}
                 style={{ backgroundColor: hashColor(authorName).value }}
                 title={authorName}
@@ -333,7 +333,7 @@ const CommentRow: React.FC<CommentRowProps> = ({
                             <button
                                 type="button"
                                 onClick={onDelete}
-                                className="text-xs font-medium text-gray-400 dark:text-gray-500 opacity-0 group-hover:opacity-100 transition-opacity hover:text-red-500"
+                                className="text-xs font-medium text-gray-400 dark:text-gray-500 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 touch:opacity-100 transition-opacity hover:text-red-500"
                                 aria-label={t(
                                     'comments.delete',
                                     'Delete comment'

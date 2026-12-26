@@ -35,6 +35,7 @@ const getCronExpression = (frequency) => {
         due_projects: '*/15 * * * *',
         task_reminders: '* * * * *',
         habit_reminders: '*/5 * * * *',
+        birthday_reminders: '10 * * * *',
         account_lifecycle: '0 3 * * *',
         webhook_deliveries: '* * * * *',
         webhook_summaries: '*/5 * * * *',
@@ -64,6 +65,11 @@ const runJob = async (frequency) => {
             checkHabitReminders,
         } = require('../habits/habitReminderService');
         await checkHabitReminders();
+    } else if (frequency === 'birthday_reminders') {
+        const {
+            checkBirthdayReminders,
+        } = require('../people/birthdayReminderService');
+        await checkBirthdayReminders();
     } else if (frequency === 'webhook_deliveries') {
         const { processDue } = require('../webhooks/dispatcher');
         await processDue();
@@ -98,6 +104,7 @@ const createJobEntries = () => {
         'due_projects',
         'task_reminders',
         'habit_reminders',
+        'birthday_reminders',
         'account_lifecycle',
         'webhook_deliveries',
         'webhook_summaries',

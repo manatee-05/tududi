@@ -139,7 +139,7 @@ const BoardTaskRow: React.FC<BoardTaskRowProps> = ({
                             />
                         )}
                         {statusLabel && (
-                            <span className="shrink-0 rounded bg-gray-100 px-1 text-[11px] text-gray-600 dark:bg-gray-700 dark:text-gray-300">
+                            <span className="shrink-0 rounded bg-gray-100 px-1 text-[12px] text-gray-600 dark:bg-gray-700 dark:text-gray-300">
                                 {statusLabel}
                             </span>
                         )}

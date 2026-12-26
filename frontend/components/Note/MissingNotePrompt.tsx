@@ -62,7 +62,7 @@ const MissingNotePrompt: React.FC<MissingNotePromptProps> = ({
             <p className="text-sm text-gray-700 dark:text-gray-300 break-words">
                 {t(
                     'notes.linkedNoteMissing',
-                    'No note called "{{title}}" yet. Create it?',
+                    'No note is called "{{title}}". Create it?',
                     { title }
                 )}
             </p>

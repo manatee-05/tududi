@@ -117,7 +117,7 @@ const GoalModal: React.FC<GoalModalProps> = ({
                 const result = await updateGoal(goal!.uid!, payload);
                 onSaved?.(result.goal);
                 loadGoals(true);
-                showSuccessToast(t('success.goalUpdated', 'Goal updated!'));
+                showSuccessToast(t('success.goalUpdated', 'Goal updated'));
                 onClose();
             } else {
                 const result = await createGoal(payload as any);
@@ -125,7 +125,7 @@ const GoalModal: React.FC<GoalModalProps> = ({
                 useStore
                     .getState()
                     .goalsStore.setGoals([...current, result.goal]);
-                showSuccessToast(t('success.goalCreated', 'Goal created!'));
+                showSuccessToast(t('success.goalCreated', 'Goal created'));
                 onClose();
                 navigate(
                     createGoalUrl({
@@ -148,7 +148,6 @@ const GoalModal: React.FC<GoalModalProps> = ({
         <EntitySidePanel
             isOpen={isOpen}
             onClose={onClose}
-            eyebrow={t('goals.singular', 'Goal')}
             title={
                 isEdit
                     ? formData.title || t('goals.editGoal', 'Edit Goal')
@@ -178,7 +177,6 @@ const GoalModal: React.FC<GoalModalProps> = ({
                     onChange={handleChange}
                     required
                     className={sidePanelInputClass}
-                    placeholder={t('forms.goalTitlePlaceholder', 'Goal title')}
                     data-testid="goal-title-input"
                 />
             </SidePanelField>
@@ -246,7 +244,6 @@ const GoalModal: React.FC<GoalModalProps> = ({
                     onChange={(value) =>
                         setFormData((prev) => ({ ...prev, target_date: value }))
                     }
-                    placeholder={t('forms.goalTargetDate', 'Target Date')}
                 />
             </SidePanelField>
 

@@ -10,7 +10,7 @@ import {
 } from '../../../utils/dailyPlanService';
 import {
     fetchCalendarEvents,
-    fetchCalendarFeeds,
+    fetchCalendarStatus,
 } from '../../../utils/calendarFeedsService';
 
 // A stable t, like i18next's: the page reloads when t changes.
@@ -67,13 +67,22 @@ jest.mock('../../Task/TaskRow', () => ({
 }));
 
 let mockCalendarEnabled = true;
+let mockHabits: any[] = [];
+const mockLogCompletion = jest.fn();
+const mockLoadHabits = jest.fn();
 jest.mock('../../../store/useStore', () => ({
     useStore: (selector: any) =>
         selector({
             projectsStore: { projects: [] },
+            habitsStore: {
+                habits: mockHabits,
+                loadHabits: mockLoadHabits,
+                logCompletion: mockLogCompletion,
+            },
             userSettingsStore: {
                 aiAssistantEnabled: false,
                 calendarEnabled: mockCalendarEnabled,
+                habitsEnabled: true,
             },
         }),
 }));
@@ -103,7 +112,7 @@ jest.mock('../../../utils/dailyPlanService', () => ({
 }));
 
 jest.mock('../../../utils/calendarFeedsService', () => ({
-    fetchCalendarFeeds: jest.fn(),
+    fetchCalendarStatus: jest.fn(),
     fetchCalendarEvents: jest.fn(),
 }));
 
@@ -120,8 +129,12 @@ describe('TodayPage', () => {
     beforeEach(() => {
         jest.clearAllMocks();
         mockCalendarEnabled = true;
+        mockHabits = [];
         (fetchPlanCandidates as jest.Mock).mockResolvedValue(candidates);
-        (fetchCalendarFeeds as jest.Mock).mockResolvedValue([]);
+        (fetchCalendarStatus as jest.Mock).mockResolvedValue({
+            connected: false,
+            shown: false,
+        });
         (fetchCalendarEvents as jest.Mock).mockResolvedValue({
             events: [],
             errors: [],
@@ -137,7 +150,7 @@ describe('TodayPage', () => {
         render(<TodayPage />);
 
         expect(
-            await screen.findByText("You haven't planned today yet")
+            await screen.findByText('No plan for today')
         ).toBeInTheDocument();
         expect(screen.getByTestId('plan-your-day')).toHaveAttribute(
             'href',
@@ -147,6 +160,47 @@ describe('TodayPage', () => {
             screen.queryByText('Skip and show everything')
         ).not.toBeInTheDocument();
         await waitFor(() => expect(screen.getByText('4')).toBeInTheDocument());
+    });
+
+    it("lists today's habits and checks one in with a tap", async () => {
+        const progress = {
+            met: false,
+            skipped: false,
+            scheduled_today: true,
+            today_check_ins: 0,
+        };
+        mockHabits = [
+            { uid: 'h1', name: 'Stretch', habit_progress: progress },
+            {
+                uid: 'h2',
+                name: 'Weekend run',
+                habit_progress: { ...progress, scheduled_today: false },
+            },
+            {
+                uid: 'h3',
+                name: 'No sugar',
+                habit_polarity: 'quit',
+                habit_progress: progress,
+            },
+        ];
+        (fetchDailyPlan as jest.Mock).mockResolvedValue({
+            date: '2026-09-24',
+            plan: null,
+        });
+
+        render(<TodayPage />);
+
+        expect(await screen.findByText('Stretch')).toBeInTheDocument();
+        expect(screen.queryByText('Weekend run')).not.toBeInTheDocument();
+        expect(screen.queryByText('No sugar')).not.toBeInTheDocument();
+        fireEvent.click(screen.getByTitle('Complete habit'));
+        await waitFor(() =>
+            expect(mockLogCompletion).toHaveBeenCalledWith(
+                'h1',
+                undefined,
+                undefined
+            )
+        );
     });
 
     it('offers to connect a calendar when the Calendar feature is on', async () => {
@@ -164,9 +218,10 @@ describe('TodayPage', () => {
 
     it('leaves calendars out when the Calendar feature is off', async () => {
         mockCalendarEnabled = false;
-        (fetchCalendarFeeds as jest.Mock).mockResolvedValue([
-            { uid: 'f1', name: 'Work' },
-        ]);
+        (fetchCalendarStatus as jest.Mock).mockResolvedValue({
+            connected: true,
+            shown: true,
+        });
         (fetchDailyPlan as jest.Mock).mockResolvedValue({
             date: '2026-09-24',
             plan: null,
@@ -175,7 +230,7 @@ describe('TodayPage', () => {
         render(<TodayPage />);
 
         await waitFor(() => expect(screen.getByText('4')).toBeInTheDocument());
-        expect(fetchCalendarFeeds).not.toHaveBeenCalled();
+        expect(fetchCalendarStatus).not.toHaveBeenCalled();
         expect(fetchCalendarEvents).not.toHaveBeenCalled();
         expect(
             screen.queryByText('Connect a calendar')
@@ -186,9 +241,10 @@ describe('TodayPage', () => {
     });
 
     it('leaves out calendars switched off in Profile', async () => {
-        (fetchCalendarFeeds as jest.Mock).mockResolvedValue([
-            { uid: 'f1', name: 'Work', show_on_calendar: false },
-        ]);
+        (fetchCalendarStatus as jest.Mock).mockResolvedValue({
+            connected: true,
+            shown: false,
+        });
         (fetchDailyPlan as jest.Mock).mockResolvedValue({
             date: '2026-09-24',
             plan: null,
@@ -196,7 +252,7 @@ describe('TodayPage', () => {
 
         render(<TodayPage />);
 
-        await waitFor(() => expect(fetchCalendarFeeds).toHaveBeenCalled());
+        await waitFor(() => expect(fetchCalendarStatus).toHaveBeenCalled());
         await waitFor(() => expect(screen.getByText('4')).toBeInTheDocument());
         expect(fetchCalendarEvents).not.toHaveBeenCalled();
         expect(

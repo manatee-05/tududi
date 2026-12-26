@@ -73,7 +73,7 @@ const BillingTab: React.FC<BillingTabProps> = ({ isActive }) => {
                 .then((s) => {
                     setStatus(s);
                     showSuccessToast(
-                        t('billing.checkoutSuccess', 'Welcome to Pro!')
+                        t('billing.checkoutSuccess', 'Pro plan started')
                     );
                 })
                 .catch(() => load())
@@ -593,7 +593,7 @@ const BillingTab: React.FC<BillingTabProps> = ({ isActive }) => {
                         <p className="text-sm text-gray-500 dark:text-gray-400">
                             {t(
                                 'billing.notConfigured',
-                                'Upgrades are not available on this instance yet.'
+                                'Upgrades are not available on this instance.'
                             )}
                         </p>
                     )}

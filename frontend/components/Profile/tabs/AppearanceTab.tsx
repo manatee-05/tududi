@@ -69,7 +69,7 @@ const BackgroundCard: React.FC<BackgroundCardProps> = ({
             {label}
         </p>
         {caption && (
-            <p className="text-[11px] text-gray-500 dark:text-gray-400 truncate">
+            <p className="text-[12px] text-gray-500 dark:text-gray-400 truncate">
                 {caption}
             </p>
         )}
@@ -96,7 +96,7 @@ const AppearanceTab: React.FC<AppearanceTabProps> = ({
 
             {/* Theme */}
             <div className="mb-8">
-                <h4 className="text-sm font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-4">
+                <h4 className="text-sm font-semibold text-gray-500 dark:text-gray-400 mb-4">
                     {t('profile.theme', 'Theme')}
                 </h4>
                 <div className="inline-flex rounded-md border border-gray-300 dark:border-gray-600 overflow-hidden">
@@ -141,7 +141,7 @@ const AppearanceTab: React.FC<AppearanceTabProps> = ({
 
             {/* Background */}
             <div className="mb-8">
-                <h4 className="text-sm font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2 flex items-center gap-2">
+                <h4 className="text-sm font-semibold text-gray-500 dark:text-gray-400 mb-2 flex items-center gap-2">
                     <PhotoIcon className="w-4 h-4" />
                     {t('profile.contentBackground', 'Background')}
                 </h4>

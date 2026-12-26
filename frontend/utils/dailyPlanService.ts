@@ -23,9 +23,7 @@ export interface DailyPlanItem {
 
 export interface AiWrapUp {
     summary: string;
-    wins: string[];
     carry_over: { task_uid: string; name?: string; reason: string }[];
-    pattern: string;
     generated_at: string;
 }
 

@@ -17,15 +17,15 @@ const SidebarHabits: React.FC<SidebarHabitsProps> = ({
     const { t } = useTranslation();
     const isActiveHabit = (path: string) => {
         return location.pathname.startsWith(path)
-            ? 'bg-gray-100 dark:bg-[oklch(24%_0.015_250)] text-gray-900 dark:text-white'
-            : 'text-gray-400 dark:text-[oklch(58%_0.006_95)]';
+            ? 'bg-gray-100 dark:bg-gray-700 text-gray-900 dark:text-white'
+            : 'text-gray-400 dark:text-gray-500';
     };
 
     return (
         <>
             <ul className="flex flex-col">
                 <li
-                    className={`group flex items-center rounded-[8px] px-[10px] py-[4px] max-sm:min-h-[44px] text-[10.5px] max-sm:text-[13px] tracking-[0.01em] font-semibold uppercase cursor-pointer hover:bg-gray-100 dark:hover:bg-[oklch(24%_0.015_250)] hover:text-gray-900 dark:hover:text-white ${isActiveHabit(
+                    className={`group flex items-center rounded-[8px] px-[10px] py-[4px] max-sm:min-h-[44px] text-[12px] max-sm:text-[13px] font-semibold cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-900 dark:hover:text-white ${isActiveHabit(
                         '/habits'
                     )}`}
                     onClick={() =>

@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { clearCsrfToken } from '../../utils/csrfService';
 import { peekSignInLink, redeemSignInLink } from '../../utils/membersService';
 import AuthPageShell from './AuthPageShell';
+import { AUTH_PRIMARY } from './AuthField';
 
 type Stage = 'checking' | 'ready' | 'invalid';
 
@@ -68,14 +69,14 @@ const SignInLink: React.FC = () => {
     return (
         <AuthPageShell title={t('signInLink.pageTitle', 'Sign in')}>
             {stage === 'checking' && (
-                <p className="text-center text-gray-600 dark:text-gray-300">
+                <p className="text-gray-600 dark:text-gray-300">
                     {t('common.loading', 'Loading...')}
                 </p>
             )}
 
             {stage === 'invalid' && (
-                <div className="text-center" data-testid="sign-in-link-invalid">
-                    <p className="text-red-500 mb-2">
+                <div data-testid="sign-in-link-invalid">
+                    <p className="text-red-700 dark:text-red-300 mb-2">
                         {t(
                             'signInLink.invalid',
                             'This sign-in link does not work any more.'
@@ -91,7 +92,7 @@ const SignInLink: React.FC = () => {
             )}
 
             {stage === 'ready' && (
-                <div className="text-center space-y-4">
+                <div className="space-y-4">
                     <p
                         className="text-gray-800 dark:text-gray-100"
                         data-testid="sign-in-link-question"
@@ -112,7 +113,7 @@ const SignInLink: React.FC = () => {
                         onClick={handleSignIn}
                         disabled={submitting}
                         data-testid="sign-in-link-submit"
-                        className="w-full px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-60"
+                        className={AUTH_PRIMARY}
                     >
                         {submitting
                             ? t('signInLink.signingIn', 'Signing in...')

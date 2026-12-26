@@ -14,6 +14,7 @@ import {
     DEFAULT_LINK_ORDER,
     DEFAULT_SECTION_ORDER,
     resolveOrder,
+    resolveVisibleSections,
 } from '../utils/sidebarLayout';
 import {
     SIDEBAR_DEFAULT_PERCENT,
@@ -139,6 +140,9 @@ interface UserSettingsStore {
     setAiAssistantEnabled: (enabled: boolean) => void;
     contentBackground: string | null;
     setContentBackground: (background: string | null) => void;
+    // The switches the person has set themselves
+    sidebarSavedSections: SidebarVisibleSections;
+    // Those plus the defaults (see resolveVisibleSections)
     sidebarVisibleSections: SidebarVisibleSections;
     setSidebarVisibleSections: (sections: SidebarVisibleSections) => void;
     sidebarLinkOrder: string[];
@@ -206,6 +210,17 @@ interface StoreState {
     habitsStore: HabitsStore;
     userSettingsStore: UserSettingsStore;
 }
+
+// Goes over every change of what the sidebar's defaults depend on.
+const withVisibleSections = (
+    settings: UserSettingsStore
+): UserSettingsStore => ({
+    ...settings,
+    sidebarVisibleSections: resolveVisibleSections(
+        settings.sidebarSavedSections,
+        settings
+    ),
+});
 
 export const useStore = create<StoreState>((set: any) => ({
     notesStore: {
@@ -1078,18 +1093,18 @@ export const useStore = create<StoreState>((set: any) => ({
         calendarEnabled: false,
         setCalendarEnabled: (enabled) =>
             set((state) => ({
-                userSettingsStore: {
+                userSettingsStore: withVisibleSections({
                     ...state.userSettingsStore,
                     calendarEnabled: enabled,
-                },
+                }),
             })),
         hasCollaborators: false,
         setHasCollaborators: (enabled) =>
             set((state) => ({
-                userSettingsStore: {
+                userSettingsStore: withVisibleSections({
                     ...state.userSettingsStore,
                     hasCollaborators: enabled,
-                },
+                }),
             })),
         role: null,
         setRole: (role) =>
@@ -1131,13 +1146,17 @@ export const useStore = create<StoreState>((set: any) => ({
                     contentBackground: background,
                 },
             })),
-        sidebarVisibleSections: {},
+        sidebarSavedSections: {},
+        sidebarVisibleSections: resolveVisibleSections(
+            {},
+            { hasCollaborators: false, calendarEnabled: false }
+        ),
         setSidebarVisibleSections: (sections) =>
             set((state) => ({
-                userSettingsStore: {
+                userSettingsStore: withVisibleSections({
                     ...state.userSettingsStore,
-                    sidebarVisibleSections: sections,
-                },
+                    sidebarSavedSections: sections,
+                }),
             })),
         sidebarLinkOrder: [...DEFAULT_LINK_ORDER],
         sidebarSectionOrder: [...DEFAULT_SECTION_ORDER],

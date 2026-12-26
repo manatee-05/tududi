@@ -81,7 +81,7 @@ const BlogIndexPage: React.FC<BlogPageProps> = (props) => {
                 )}
                 {stage === 'unavailable' && (
                     <BlogMessage
-                        title={t('blog.emptyTitle', 'Nothing here yet')}
+                        title={t('blog.emptyTitle', 'Nothing here')}
                         body={t(
                             'blog.emptyBody',
                             'The first posts are on their way. Come back soon.'
@@ -140,7 +140,7 @@ const BlogIndexPage: React.FC<BlogPageProps> = (props) => {
                             </div>
                         ) : (
                             <BlogMessage
-                                title={t('blog.emptyTitle', 'Nothing here yet')}
+                                title={t('blog.emptyTitle', 'Nothing here')}
                                 body={t(
                                     'blog.emptyBody',
                                     'The first posts are on their way. Come back soon.'

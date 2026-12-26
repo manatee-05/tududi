@@ -222,7 +222,7 @@ const SubscriptionRequired: React.FC = () => {
                         <p className="text-gray-600 dark:text-gray-400">
                             {t(
                                 'subscription.notConfigured',
-                                'Subscriptions are not available on this instance yet. Please contact support.'
+                                'Subscriptions are not available on this server. Contact support.'
                             )}
                         </p>
                     ) : (

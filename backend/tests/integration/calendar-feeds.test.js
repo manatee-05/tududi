@@ -192,6 +192,21 @@ describe('Calendar feed routes', () => {
         });
     });
 
+    it('leaves hidden feeds out of a range only when asked to', async () => {
+        const created = await agent
+            .post('/api/calendar-feeds')
+            .send({ name: 'Google', url: SECRET_URL });
+        await agent
+            .patch(`/api/calendar-feeds/${created.body.feed.uid}`)
+            .send({ show_on_calendar: false });
+        const range = `/api/calendar-feeds/events?start=${today}&end=${today}`;
+
+        expect((await agent.get(range)).body.events).toHaveLength(1);
+        expect((await agent.get(`${range}&shown=1`)).body.events).toHaveLength(
+            0
+        );
+    });
+
     it('rejects a range that is reversed, malformed or too long', async () => {
         const get = (query) => agent.get(`/api/calendar-feeds/events?${query}`);
 

@@ -233,7 +233,7 @@ const AreaDetails: React.FC = () => {
             await leaveShare('area', area.uid);
         } catch {
             showErrorToast(
-                t('shares.leave.failed', 'Could not leave. Please try again.')
+                t('shares.leave.failed', 'Could not leave. Try again.')
             );
             return;
         }

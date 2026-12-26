@@ -6,6 +6,7 @@ import {
     ClipboardDocumentListIcon,
 } from '@heroicons/react/24/outline';
 import TelegramIcon from '../../Shared/Icons/TelegramIcon';
+import { FORM } from '../../../constants/formClasses';
 import type { Profile, ProfileFormData, TelegramBotInfo } from '../types';
 
 interface TelegramTabProps {
@@ -82,7 +83,7 @@ const TelegramTab: React.FC<TelegramTabProps> = ({
                             value={formData.telegram_bot_token || ''}
                             onChange={onChange}
                             placeholder={t('profile.telegramTokenPlaceholder')}
-                            className="mt-1 block w-full border border-gray-300 dark:border-gray-700 rounded-md shadow-sm px-3 py-2 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100"
+                            className={`${FORM.input} w-full mt-1 block`}
                         />
                         <p className="mt-2 text-xs text-gray-500 dark:text-gray-400">
                             {t(
@@ -101,8 +102,10 @@ const TelegramTab: React.FC<TelegramTabProps> = ({
                             name="telegram_allowed_users"
                             value={formData.telegram_allowed_users || ''}
                             onChange={onChange}
-                            placeholder={t('profile.telegramAllowedUsersPlaceholder')}
-                            className="mt-1 block w-full border border-gray-300 dark:border-gray-700 rounded-md shadow-sm px-3 py-2 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100"
+                            placeholder={t(
+                                'profile.telegramAllowedUsersPlaceholder'
+                            )}
+                            className={`${FORM.input} w-full mt-1 block`}
                         />
                         <div className="mt-2 text-xs text-gray-500 dark:text-gray-400 space-y-1">
                             <p>
@@ -156,7 +159,7 @@ const TelegramTab: React.FC<TelegramTabProps> = ({
                             <p className="text-sm">
                                 {t(
                                     'profile.telegramConnected',
-                                    'Your Telegram account is connected! Send messages to your bot to add items to your tududi inbox.'
+                                    'Telegram is connected. Messages you send to your bot go to your inbox.'
                                 )}
                             </p>
                         </div>
@@ -165,16 +168,16 @@ const TelegramTab: React.FC<TelegramTabProps> = ({
                     {(telegramBotInfo || profile?.telegram_bot_token) && (
                         <div className="p-2 bg-blue-50 dark:bg-blue-900 border border-blue-200 dark:border-blue-800 rounded text-blue-800 dark:text-blue-200">
                             <p className="font-medium mb-2">
-                                {t(
-                                    'profile.botConfigured',
-                                    'Bot configured successfully!'
-                                )}
+                                {t('profile.botConfigured', 'Bot connected')}
                             </p>
                             <div className="text-sm space-y-1">
                                 {telegramBotInfo?.first_name && (
                                     <p>
                                         <span className="font-semibold">
-                                            {t('profile.telegram.botName', 'Bot Name:')}{' '}
+                                            {t(
+                                                'profile.telegram.botName',
+                                                'Bot Name:'
+                                            )}{' '}
                                         </span>
                                         {telegramBotInfo.first_name}
                                     </p>
@@ -287,10 +290,7 @@ const TelegramTab: React.FC<TelegramTabProps> = ({
                                 />
                             </svg>
                             <span className="text-sm font-medium">
-                                {t(
-                                    'profile.botConfigured',
-                                    'Bot configured successfully!'
-                                )}
+                                {t('profile.botConfigured', 'Bot connected')}
                             </span>
                         </div>
                     )}

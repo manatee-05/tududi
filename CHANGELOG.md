@@ -9,7 +9,7 @@ Notable changes to tududi. Versions match the git tags and the
 
 - The admin pages are an area of their own, with their own navigation and a
   way back to the app. It opens on what needs attention. See
-  [docs/33-admin-area.md](docs/33-admin-area.md).
+  [docs/35-admin-area.md](docs/35-admin-area.md).
 - Suspend and reactivate an account. A suspended account keeps its data and
   cannot sign in or use an API key, and gets no notifications.
 - An account page with its sign-in methods, open sessions, API keys, connected

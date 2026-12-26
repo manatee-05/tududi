@@ -12,7 +12,8 @@ const {
 
 async function sendWelcomeMessage(token, chatId) {
     return new Promise((resolve) => {
-        const welcomeText = `🎉 Welcome to Tasks!\n\nYour personal task management bot is now connected and ready to help!\n\n📝 Simply send me any message and I'll add it to your Tasks inbox as an item.\n\n✨ Commands:\n• /help - Show help information\n• Just type any text - Add it as an inbox item\n\nLet's get organized! 🚀`;
+        const welcomeText =
+            'Tasks is connected to this chat.\n\nAny message you send here is added to your inbox.\n\n/help lists the commands.';
 
         const postData = JSON.stringify({
             chat_id: chatId,

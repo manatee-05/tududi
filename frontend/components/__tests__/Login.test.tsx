@@ -124,6 +124,44 @@ describe('Login', () => {
         expect(screen.queryByTestId('login-password')).not.toBeInTheDocument();
     });
 
+    it('keeps the email form behind a button when there is an SSO provider', async () => {
+        global.fetch = jest.fn((url: string) => {
+            if (String(url).includes('oidc/providers'))
+                return okJson({
+                    providers: [{ slug: 'manatee-id', name: 'Manatee ID' }],
+                });
+            return okJson({ enabled: true });
+        }) as unknown as typeof fetch;
+
+        render(
+            <MemoryRouter>
+                <Login />
+            </MemoryRouter>
+        );
+
+        const useEmail = await screen.findByTestId('login-use-email');
+        expect(screen.getByTestId('oidc-manatee-id')).toBeInTheDocument();
+        expect(screen.queryByTestId('login-password')).not.toBeInTheDocument();
+        fireEvent.click(useEmail);
+        expect(screen.getByTestId('login-password')).toBeInTheDocument();
+    });
+
+    it('credits the original project with a link to its repository', () => {
+        render(
+            <MemoryRouter>
+                <Login />
+            </MemoryRouter>
+        );
+
+        expect(screen.getByTestId('upstream-credit')).toHaveTextContent(
+            'Built on tududi by Chris Veleris and the Tududi Developers. MIT License.'
+        );
+        expect(screen.getByRole('link', { name: 'tududi' })).toHaveAttribute(
+            'href',
+            'https://github.com/chrisvel/tududi'
+        );
+    });
+
     it('does not fall back to the password form when the server cannot be read', async () => {
         const answers = { failing: true };
         // What a proxy sign-in page or a dropped connection looks like: a

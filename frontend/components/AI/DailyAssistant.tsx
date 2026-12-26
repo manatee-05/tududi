@@ -2,7 +2,6 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
-    SparklesIcon,
     ArrowPathIcon,
     ExclamationCircleIcon,
     BoltIcon,
@@ -20,6 +19,7 @@ import {
     DailyBrief,
 } from '../../utils/aiAssistantService';
 import { openTaskPanel } from '../../store/taskPanelStore';
+import { formatTimeOfDay } from '../../utils/timeFormat';
 
 function isBriefFromToday(generatedAt: string): boolean {
     const briefDate = new Date(generatedAt);
@@ -89,17 +89,15 @@ const DailyAssistant: React.FC = () => {
             {/* Header */}
             <div className="flex items-center justify-between px-4 py-2 border-b border-gray-200 dark:border-gray-800">
                 <div className="flex items-center gap-2">
-                    <SparklesIcon className="h-3.5 w-3.5 text-indigo-500 flex-shrink-0" />
-                    <span className="text-xs font-semibold uppercase text-gray-500 dark:text-gray-400">
-                        {t('aiAssistant.title', 'AI Daily Brief')}
+                    <span className="text-sm font-semibold text-gray-700 dark:text-gray-200">
+                        {t('aiAssistant.title', 'Daily brief')}
                     </span>
                     {brief && (
                         <span className="text-xs text-gray-400 dark:text-gray-500">
                             {t('aiAssistant.generatedAt', {
-                                time: new Date(brief.generated_at).toLocaleTimeString([], {
-                                    hour: '2-digit',
-                                    minute: '2-digit',
-                                }),
+                                time: formatTimeOfDay(
+                                    new Date(brief.generated_at)
+                                ),
                             })}
                         </span>
                     )}
@@ -108,7 +106,7 @@ const DailyAssistant: React.FC = () => {
                     <button
                         onClick={generate}
                         disabled={isLoading}
-                        className="flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium rounded bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium rounded bg-gray-50 dark:bg-gray-800/60 text-blue-600 dark:text-blue-400 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                         {isLoading ? (
                             <>
@@ -117,8 +115,9 @@ const DailyAssistant: React.FC = () => {
                             </>
                         ) : (
                             <>
-                                <SparklesIcon className="h-3 w-3" />
-                                {brief ? t('aiAssistant.regenerate') : t('aiAssistant.generate')}
+                                {brief
+                                    ? t('aiAssistant.regenerate')
+                                    : t('aiAssistant.generate')}
                             </>
                         )}
                     </button>
@@ -131,7 +130,9 @@ const DailyAssistant: React.FC = () => {
                     <ClockIcon className="h-3.5 w-3.5 flex-shrink-0 text-amber-500" />
                     <span className="text-xs text-amber-700 dark:text-amber-400">
                         {t('aiAssistant.pastBriefWarning', {
-                            date: new Date(brief.generated_at).toLocaleDateString([], {
+                            date: new Date(
+                                brief.generated_at
+                            ).toLocaleDateString([], {
                                 weekday: 'long',
                                 month: 'short',
                                 day: 'numeric',
@@ -175,10 +176,13 @@ const DailyAssistant: React.FC = () => {
                 {/* Skeleton */}
                 {(isLoading || isLoadingCached) && (
                     <div className="space-y-3 animate-pulse">
-                        <div className="h-10 bg-indigo-50 dark:bg-indigo-900/20 rounded-lg" />
+                        <div className="h-10 bg-gray-50 dark:bg-gray-800/60 rounded-lg" />
                         <div className="space-y-2">
                             {[...Array(3)].map((_, i) => (
-                                <div key={i} className="flex items-center gap-2">
+                                <div
+                                    key={i}
+                                    className="flex items-center gap-2"
+                                >
                                     <div className="w-5 h-5 rounded-full bg-gray-200 dark:bg-gray-700 flex-shrink-0" />
                                     <div className="h-3 bg-gray-100 dark:bg-gray-700/60 rounded flex-1" />
                                     <div className="h-3 bg-gray-100 dark:bg-gray-700/60 rounded w-16" />
@@ -203,13 +207,13 @@ const DailyAssistant: React.FC = () => {
 
                         {/* Focus */}
                         {brief.focus && (
-                            <div className="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-indigo-50 dark:bg-indigo-900/20 border border-indigo-100 dark:border-indigo-800/40">
-                                <BoltIcon className="h-4 w-4 flex-shrink-0 text-indigo-500 dark:text-indigo-400" />
+                            <div className="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-gray-50 dark:bg-gray-800/60 border border-gray-200 dark:border-gray-700">
+                                <BoltIcon className="h-4 w-4 flex-shrink-0 text-blue-500 dark:text-blue-400" />
                                 <div>
-                                    <p className="text-[10px] font-semibold uppercase tracking-wider text-indigo-500 dark:text-indigo-400 mb-0.5">
+                                    <p className="text-[12px] font-semibold text-blue-500 dark:text-blue-400 mb-0.5">
                                         {t('aiAssistant.focusForToday')}
                                     </p>
-                                    <p className="text-sm font-medium text-indigo-900 dark:text-indigo-100">
+                                    <p className="text-sm font-medium text-gray-800 dark:text-gray-200">
                                         {brief.focus}
                                     </p>
                                 </div>
@@ -221,61 +225,75 @@ const DailyAssistant: React.FC = () => {
                             <div>
                                 <div className="flex items-center gap-1.5 mb-2">
                                     <FlagIcon className="h-3.5 w-3.5 text-blue-500" />
-                                    <span className="text-[10px] font-semibold uppercase tracking-wider text-blue-500 dark:text-blue-400">
+                                    <span className="text-[12px] font-semibold text-blue-500 dark:text-blue-400">
                                         {t('aiAssistant.priorityActions')}
                                     </span>
                                 </div>
                                 <ol className="space-y-2">
-                                    {(brief.priority_actions ?? []).map((item, i) => (
-                                        <li key={i} className="flex items-start gap-2.5">
-                                            <span className="mt-0.5 flex-shrink-0 w-4 h-4 rounded-full bg-blue-100 dark:bg-blue-900/40 text-blue-600 dark:text-blue-400 text-[10px] font-bold flex items-center justify-center leading-none">
-                                                {i + 1}
-                                            </span>
-                                            <div className="min-w-0 flex-1">
-                                                {item.task_uid ? (
-                                                    <button
-                                                        type="button"
-                                                        onClick={() => openTaskPanel(item.task_uid)}
-                                                        className="text-left text-sm font-medium text-gray-800 dark:text-gray-200 leading-snug hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
-                                                    >
-                                                        {item.action}
-                                                    </button>
-                                                ) : (
-                                                    <p className="text-sm font-medium text-gray-800 dark:text-gray-200 leading-snug">
-                                                        {item.action}
-                                                    </p>
-                                                )}
-                                                <div className="flex items-center gap-2 mt-0.5 flex-wrap">
-                                                    {item.project && item.project !== 'null' && (
-                                                        item.project_uid ? (
-                                                            <Link
-                                                                to={`/project/${item.project_uid}`}
-                                                                className="inline-flex items-center gap-1 text-[10px] font-medium text-blue-600 dark:text-blue-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
-                                                            >
-                                                                <FolderIcon className="h-2.5 w-2.5" />
-                                                                {item.project}
-                                                            </Link>
-                                                        ) : (
-                                                            <span className="inline-flex items-center gap-1 text-[10px] font-medium text-blue-600 dark:text-blue-400">
-                                                                <FolderIcon className="h-2.5 w-2.5" />
-                                                                {item.project}
-                                                            </span>
-                                                        )
+                                    {(brief.priority_actions ?? []).map(
+                                        (item, i) => (
+                                            <li
+                                                key={i}
+                                                className="flex items-start gap-2.5"
+                                            >
+                                                <span className="mt-0.5 flex-shrink-0 w-4 h-4 rounded-full bg-blue-100 dark:bg-blue-900/40 text-blue-600 dark:text-blue-400 text-[12px] font-bold flex items-center justify-center leading-none">
+                                                    {i + 1}
+                                                </span>
+                                                <div className="min-w-0 flex-1">
+                                                    {item.task_uid ? (
+                                                        <button
+                                                            type="button"
+                                                            onClick={() =>
+                                                                openTaskPanel(
+                                                                    item.task_uid
+                                                                )
+                                                            }
+                                                            className="text-left text-sm font-medium text-gray-800 dark:text-gray-200 leading-snug hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+                                                        >
+                                                            {item.action}
+                                                        </button>
+                                                    ) : (
+                                                        <p className="text-sm font-medium text-gray-800 dark:text-gray-200 leading-snug">
+                                                            {item.action}
+                                                        </p>
                                                     )}
-                                                    {item.reason && (
-                                                        <span className="text-xs text-gray-400 dark:text-gray-500">
-                                                            {item.reason}
-                                                        </span>
+                                                    <div className="flex items-center gap-2 mt-0.5 flex-wrap">
+                                                        {item.project &&
+                                                            item.project !==
+                                                                'null' &&
+                                                            (item.project_uid ? (
+                                                                <Link
+                                                                    to={`/project/${item.project_uid}`}
+                                                                    className="inline-flex items-center gap-1 text-[12px] font-medium text-blue-600 dark:text-blue-400 hover:underline"
+                                                                >
+                                                                    <FolderIcon className="h-2.5 w-2.5" />
+                                                                    {
+                                                                        item.project
+                                                                    }
+                                                                </Link>
+                                                            ) : (
+                                                                <span className="inline-flex items-center gap-1 text-[12px] font-medium text-blue-600 dark:text-blue-400">
+                                                                    <FolderIcon className="h-2.5 w-2.5" />
+                                                                    {
+                                                                        item.project
+                                                                    }
+                                                                </span>
+                                                            ))}
+                                                        {item.reason && (
+                                                            <span className="text-xs text-gray-400 dark:text-gray-500">
+                                                                {item.reason}
+                                                            </span>
+                                                        )}
+                                                    </div>
+                                                    {item.suggestion && (
+                                                        <p className="mt-1 text-xs text-blue-600 dark:text-blue-400 leading-snug">
+                                                            {item.suggestion}
+                                                        </p>
                                                     )}
                                                 </div>
-                                                {item.suggestion && (
-                                                    <p className="mt-1 text-xs text-indigo-600 dark:text-indigo-400 italic leading-snug">
-                                                        {item.suggestion}
-                                                    </p>
-                                                )}
-                                            </div>
-                                        </li>
-                                    ))}
+                                            </li>
+                                        )
+                                    )}
                                 </ol>
                             </div>
                         )}
@@ -285,15 +303,20 @@ const DailyAssistant: React.FC = () => {
                             <div className="flex items-start gap-2.5 px-3 py-2 rounded-lg bg-amber-50 dark:bg-amber-900/10 border border-amber-100 dark:border-amber-800/30">
                                 <ExclamationTriangleIcon className="h-4 w-4 flex-shrink-0 text-amber-500 mt-0.5" />
                                 <div>
-                                    <p className="text-[10px] font-semibold uppercase tracking-wider text-amber-500 dark:text-amber-400 mb-0.5">
+                                    <p className="text-[12px] font-semibold text-amber-500 dark:text-amber-400 mb-0.5">
                                         {t('aiAssistant.watchOut')}
                                     </p>
                                     <ul className="space-y-0.5">
-                                        {(brief.watch_out ?? []).map((item, i) => (
-                                            <li key={i} className="text-sm text-amber-900 dark:text-amber-200">
-                                                {item}
-                                            </li>
-                                        ))}
+                                        {(brief.watch_out ?? []).map(
+                                            (item, i) => (
+                                                <li
+                                                    key={i}
+                                                    className="text-sm text-amber-900 dark:text-amber-200"
+                                                >
+                                                    {item}
+                                                </li>
+                                            )
+                                        )}
                                     </ul>
                                 </div>
                             </div>

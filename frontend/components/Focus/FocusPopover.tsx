@@ -21,8 +21,7 @@ interface FocusPopoverProps {
     onClose: () => void;
 }
 
-const LABEL =
-    'mb-1 block text-xs font-medium uppercase tracking-wide text-gray-500 dark:text-gray-400';
+const LABEL = 'mb-1 block text-xs font-medium text-gray-500 dark:text-gray-400';
 
 // Picks the area, the project inside it and the tags of a Focus. Apply
 // saves it for the account; Clear removes it.

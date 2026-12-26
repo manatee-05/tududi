@@ -19,7 +19,7 @@ export async function login(page: Page, baseURL: string | undefined): Promise<st
 
     await page.getByLabel('Email').fill(email);
     await page.getByLabel('Password').fill(password);
-    await page.getByRole('button', { name: /login/i }).click();
+    await page.getByTestId('login-submit').click();
 
     await expect(page).toHaveURL(/\/today$/);
 

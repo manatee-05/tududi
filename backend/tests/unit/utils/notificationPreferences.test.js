@@ -55,6 +55,13 @@ describe('notificationPreferences utils', () => {
                     telegram: false,
                     apprise: false,
                 },
+                birthdays: {
+                    inApp: true,
+                    email: false,
+                    push: false,
+                    telegram: false,
+                    apprise: false,
+                },
                 habitReminders: {
                     inApp: true,
                     email: false,
@@ -388,6 +395,13 @@ describe('notificationPreferences utils', () => {
                     email: true,
                     push: false,
                     telegram: false,
+                    apprise: false,
+                },
+                birthdays: {
+                    inApp: false,
+                    email: false,
+                    push: false,
+                    telegram: true,
                     apprise: false,
                 },
                 habitReminders: {

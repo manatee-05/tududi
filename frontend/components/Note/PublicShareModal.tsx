@@ -179,7 +179,7 @@ const PublicShareModal: React.FC<PublicShareModalProps> = ({
 
     return (
         <div
-            className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50"
+            className="fixed inset-0 flex items-center justify-center bg-black/50 z-50"
             onClick={onClose}
             data-testid="public-share-modal"
         >
@@ -187,7 +187,7 @@ const PublicShareModal: React.FC<PublicShareModalProps> = ({
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="public-share-title"
-                className="bg-white dark:bg-gray-800 rounded-lg shadow-xl w-full max-w-lg mx-4"
+                className="bg-white dark:bg-gray-900 dark:ring-1 dark:ring-white/10 rounded-xl shadow-xl w-full max-w-lg mx-4"
                 onClick={(e) => e.stopPropagation()}
             >
                 <div className="px-6 pt-5 pb-3">

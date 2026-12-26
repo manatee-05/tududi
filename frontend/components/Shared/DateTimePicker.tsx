@@ -17,6 +17,7 @@ import {
     DateShortcut,
     shortcutDate,
 } from '../../utils/dateShortcuts';
+import { formatClock, formatTimeOfDay } from '../../utils/timeFormat';
 
 interface DateTimePickerProps {
     value: string; // ISO string
@@ -132,12 +133,9 @@ const DateTimePicker: React.FC<DateTimePickerProps> = ({
             day: 'numeric',
         });
 
-        const timeStr = displayDate.toLocaleTimeString(displayLocale, {
-            hour: 'numeric',
-            minute: '2-digit',
-        });
+        const timeStr = formatTimeOfDay(displayDate);
 
-        return `${dateStr} at ${timeStr}`;
+        return `${dateStr}, ${timeStr}`;
     };
 
     useEffect(() => {
@@ -340,7 +338,7 @@ const DateTimePicker: React.FC<DateTimePickerProps> = ({
                 <div className="relative">
                     <button
                         type="button"
-                        className={`inline-flex justify-between w-full px-3 py-2 bg-white dark:bg-gray-800 text-sm text-gray-900 dark:text-gray-100 border border-gray-300 dark:border-gray-700 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors ${
+                        className={`${FORM.trigger} ${
                             disabled
                                 ? 'opacity-50 cursor-not-allowed'
                                 : 'hover:bg-gray-50 dark:hover:bg-gray-700'
@@ -481,22 +479,11 @@ const DateTimePicker: React.FC<DateTimePickerProps> = ({
                                 }
                                 className={`${FORM.select} w-full`}
                             >
-                                {timeOptions.map((time) => {
-                                    const [h, m] = time.split(':');
-                                    const hour = parseInt(h);
-                                    const ampm = hour >= 12 ? 'PM' : 'AM';
-                                    const displayHour =
-                                        hour === 0
-                                            ? 12
-                                            : hour > 12
-                                              ? hour - 12
-                                              : hour;
-                                    return (
-                                        <option key={time} value={time}>
-                                            {displayHour}:{m} {ampm}
-                                        </option>
-                                    );
-                                })}
+                                {timeOptions.map((time) => (
+                                    <option key={time} value={time}>
+                                        {formatClock(time)}
+                                    </option>
+                                ))}
                             </select>
                         </div>
 

@@ -60,12 +60,12 @@ const SidebarNotesTree: React.FC<SidebarNotesTreeProps> = ({
     );
 
     const itemClass = (isActive: boolean) =>
-        `flex justify-between items-center gap-2 rounded-[8px] py-[4px] max-sm:min-h-[44px] pr-[10px] text-[13.5px] max-sm:text-[16px] cursor-pointer text-gray-500 dark:text-[oklch(82%_0.006_95)] hover:bg-gray-100 dark:hover:bg-[oklch(24%_0.015_250)] ${
-            isActive ? 'bg-gray-100 dark:bg-[oklch(24%_0.015_250)]' : ''
+        `flex justify-between items-center gap-2 rounded-[8px] py-[4px] max-sm:min-h-[44px] pr-[10px] text-[13.5px] max-sm:text-[16px] cursor-pointer text-gray-500 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 ${
+            isActive ? 'bg-gray-100 dark:bg-gray-700' : ''
         }`;
 
     const sectionLabelClass =
-        'pt-2 pb-0.5 pr-[10px] text-[10px] font-semibold uppercase tracking-[0.04em] text-gray-400 dark:text-gray-500';
+        'pt-2 pb-0.5 pr-[10px] text-[12px] font-semibold text-gray-400 dark:text-gray-500';
 
     const renderNoteRow = (note: Note) => {
         const path = getNotePath(note);

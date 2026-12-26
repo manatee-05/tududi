@@ -58,7 +58,7 @@ function generateConclusion(areas: AreaStats[]): string {
     }
 
     if (lightAreas.length > 0 && lightPct > 0) {
-        text += ` ${formatList(lightAreas.map((a) => a.name))} ${lightAreas.length === 1 ? 'has' : 'together have'} only ${lightPct}%.`;
+        text += ` ${formatList(lightAreas.map((a) => a.name))} ${lightAreas.length === 1 ? 'has' : 'have'} ${lightPct}%.`;
     }
 
     return text;
@@ -66,7 +66,9 @@ function generateConclusion(areas: AreaStats[]): string {
 
 const LifeBalance: React.FC<Props> = ({ projects }) => {
     const navigate = useNavigate();
-    const [areaMetaMap, setAreaMetaMap] = useState<Map<string, { color: string; uid: string }>>(new Map());
+    const [areaMetaMap, setAreaMetaMap] = useState<
+        Map<string, { color: string; uid: string }>
+    >(new Map());
 
     useEffect(() => {
         fetchAreas()
@@ -74,7 +76,10 @@ const LifeBalance: React.FC<Props> = ({ projects }) => {
                 const map = new Map<string, { color: string; uid: string }>();
                 fetched.forEach((a) => {
                     if (a.name && a.uid != null) {
-                        map.set(a.name, { color: a.color ?? FALLBACK_COLOR, uid: a.uid });
+                        map.set(a.name, {
+                            color: a.color ?? FALLBACK_COLOR,
+                            uid: a.uid,
+                        });
                     }
                 });
                 setAreaMetaMap(map);
@@ -83,13 +88,23 @@ const LifeBalance: React.FC<Props> = ({ projects }) => {
     }, []);
 
     const areas = useMemo<AreaStats[]>(() => {
-        const map = new Map<string, { color: string; areaUid: string | null; total: number; done: number; inProgress: number }>();
+        const map = new Map<
+            string,
+            {
+                color: string;
+                areaUid: string | null;
+                total: number;
+                done: number;
+                inProgress: number;
+            }
+        >();
 
         projects.forEach((p) => {
             const areaObj = (p as any).Area ?? p.area;
             const name = areaObj?.name ?? 'No Area';
             const meta = areaMetaMap.get(name);
-            const color: string = meta?.color ?? areaObj?.color ?? FALLBACK_COLOR;
+            const color: string =
+                meta?.color ?? areaObj?.color ?? FALLBACK_COLOR;
             const areaUid: string | null = meta?.uid ?? areaObj?.uid ?? null;
             const total = p.task_status?.total ?? 0;
             const done = p.task_status?.done ?? 0;
@@ -104,7 +119,10 @@ const LifeBalance: React.FC<Props> = ({ projects }) => {
             }
         });
 
-        const totalAll = Array.from(map.values()).reduce((s, a) => s + a.total, 0);
+        const totalAll = Array.from(map.values()).reduce(
+            (s, a) => s + a.total,
+            0
+        );
 
         return Array.from(map.entries())
             .filter(([, a]) => a.total > 0)
@@ -127,7 +145,7 @@ const LifeBalance: React.FC<Props> = ({ projects }) => {
     return (
         <div className="bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 rounded-xl p-4 shadow-sm h-full">
             <div>
-                <h3 className="text-xs font-semibold uppercase tracking-wider text-gray-400 dark:text-gray-500 mb-3">
+                <h3 className="text-xs font-semibold text-gray-400 dark:text-gray-500 mb-3">
                     Area Balance
                 </h3>
                 <div className="space-y-2">
@@ -135,7 +153,12 @@ const LifeBalance: React.FC<Props> = ({ projects }) => {
                         <div
                             key={area.name}
                             className={`flex items-center gap-3 ${area.areaUid != null ? 'cursor-pointer group' : ''}`}
-                            onClick={() => area.areaUid != null && navigate(`/area/${area.areaUid}-${area.name.toLowerCase().replace(/\s+/g, '-')}`)}
+                            onClick={() =>
+                                area.areaUid != null &&
+                                navigate(
+                                    `/area/${area.areaUid}-${area.name.toLowerCase().replace(/\s+/g, '-')}`
+                                )
+                            }
                         >
                             <div className="w-36 flex-shrink-0 flex items-center justify-end gap-1.5 min-w-0">
                                 <span className="text-xs text-gray-600 dark:text-gray-400 truncate group-hover:text-blue-500 transition-colors">
@@ -143,7 +166,7 @@ const LifeBalance: React.FC<Props> = ({ projects }) => {
                                 </span>
                                 {area.inProgress > 0 && (
                                     <span
-                                        className="text-[10px] font-medium px-1 py-0.5 rounded flex-shrink-0"
+                                        className="text-[12px] font-medium px-1 py-0.5 rounded flex-shrink-0"
                                         style={{
                                             backgroundColor: area.color
                                                 ? `${area.color}22`
@@ -157,7 +180,7 @@ const LifeBalance: React.FC<Props> = ({ projects }) => {
                             </div>
                             <div className="flex-1 relative h-3.5 bg-gray-100 dark:bg-gray-800 rounded-full overflow-hidden">
                                 <div
-                                    className="absolute inset-y-0 left-0 rounded-full transition-all duration-500"
+                                    className="absolute inset-y-0 left-0 rounded-full transition-all duration-200"
                                     style={{
                                         width: `${area.share}%`,
                                         backgroundColor: area.color,
@@ -165,7 +188,7 @@ const LifeBalance: React.FC<Props> = ({ projects }) => {
                                     }}
                                 />
                                 <div
-                                    className="absolute inset-y-0 left-0 rounded-full transition-all duration-500"
+                                    className="absolute inset-y-0 left-0 rounded-full transition-all duration-200"
                                     style={{
                                         width: `${area.total > 0 ? (area.done / area.total) * area.share : 0}%`,
                                         backgroundColor: area.color,
@@ -182,7 +205,7 @@ const LifeBalance: React.FC<Props> = ({ projects }) => {
                     ))}
                 </div>
                 {conclusion && (
-                    <p className="text-xs text-gray-500 dark:text-gray-400 mt-3 leading-relaxed italic border-t border-gray-100 dark:border-gray-800 pt-3">
+                    <p className="text-xs text-gray-500 dark:text-gray-400 mt-3 leading-relaxed">
                         {conclusion}
                     </p>
                 )}

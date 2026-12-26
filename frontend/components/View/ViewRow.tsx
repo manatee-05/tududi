@@ -73,7 +73,7 @@ const ViewRow: React.FC<ViewRowProps> = ({
 
     return (
         <div
-            className={`relative flex items-center gap-4 -ml-1.5 py-2.5 pl-5 pr-2 border-l-4 border-gray-300 dark:border-gray-600 group ${
+            className={`relative flex items-center gap-4 -ml-1.5 py-2.5 pl-5 pr-2 border-l-4 border-transparent group ${
                 menuOpen ? 'z-50' : ''
             }`}
         >
@@ -113,7 +113,7 @@ const ViewRow: React.FC<ViewRowProps> = ({
                         e.stopPropagation();
                         setMenuOpen((open) => !open);
                     }}
-                    className="focus:outline-none opacity-0 group-hover:opacity-100 transition-opacity duration-200 p-1 rounded text-gray-400 hover:text-gray-600 dark:text-gray-500 dark:hover:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-600"
+                    className="focus:outline-none opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 touch:opacity-100 transition-opacity duration-200 p-1 rounded text-gray-400 hover:text-gray-600 dark:text-gray-500 dark:hover:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-600"
                 >
                     <EllipsisVerticalIcon className="h-4 w-4" />
                 </button>

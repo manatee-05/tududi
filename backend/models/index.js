@@ -45,6 +45,9 @@ const CalDAVOccurrenceOverride = require('./caldav_occurrence_override')(
 const CalDAVRemoteCalendar = require('./caldav_remote_calendar')(sequelize);
 const CalendarToken = require('./calendar_token')(sequelize);
 const CalendarFeed = require('./calendar_feed')(sequelize);
+const GoogleAccount = require('./google_account')(sequelize);
+const GoogleCalendar = require('./google_calendar')(sequelize);
+const GoogleEvent = require('./google_event')(sequelize);
 const DailyPlan = require('./daily_plan')(sequelize);
 const DailyPlanItem = require('./daily_plan_item')(sequelize);
 const Goal = require('./goal')(sequelize);
@@ -403,6 +406,26 @@ Task.hasMany(DailyPlanItem, { foreignKey: 'task_id', as: 'DailyPlanItems' });
 DailyPlanItem.belongsTo(Task, { foreignKey: 'task_id', as: 'Task' });
 User.hasMany(CalendarFeed, { foreignKey: 'user_id', as: 'CalendarFeeds' });
 CalendarFeed.belongsTo(User, { foreignKey: 'user_id', as: 'User' });
+User.hasOne(GoogleAccount, { foreignKey: 'user_id', as: 'GoogleAccount' });
+GoogleAccount.belongsTo(User, { foreignKey: 'user_id', as: 'User' });
+GoogleAccount.hasMany(GoogleCalendar, {
+    foreignKey: 'google_account_id',
+    as: 'Calendars',
+    onDelete: 'CASCADE',
+});
+GoogleCalendar.belongsTo(GoogleAccount, {
+    foreignKey: 'google_account_id',
+    as: 'Account',
+});
+GoogleCalendar.hasMany(GoogleEvent, {
+    foreignKey: 'google_calendar_id',
+    as: 'Events',
+    onDelete: 'CASCADE',
+});
+GoogleEvent.belongsTo(GoogleCalendar, {
+    foreignKey: 'google_calendar_id',
+    as: 'Calendar',
+});
 
 // UserProjectArea associations (per-user area placement for shared projects)
 User.hasMany(UserProjectArea, {
@@ -671,6 +694,9 @@ module.exports = {
     CalDAVRemoteCalendar,
     CalendarToken,
     CalendarFeed,
+    GoogleAccount,
+    GoogleCalendar,
+    GoogleEvent,
     DailyPlan,
     DailyPlanItem,
     Person,

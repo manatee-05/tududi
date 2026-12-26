@@ -86,7 +86,7 @@ const AreaHero: React.FC<AreaHeroProps> = ({
                         </div>
 
                         <h1
-                            className="line-clamp-2 text-xl font-semibold uppercase leading-tight tracking-wide text-gray-900 sm:text-2xl dark:text-gray-100"
+                            className="line-clamp-2 text-xl font-semibold leading-tight text-gray-900 sm:text-2xl dark:text-gray-100"
                             data-testid="area-name"
                         >
                             {area.name}

@@ -158,6 +158,7 @@ describe('AppLauncherModal', () => {
                 'views',
                 'eisenhower',
                 'kanban',
+                'weeklyReview',
                 'productivity',
                 'reports',
             ]);
@@ -175,7 +176,8 @@ describe('AppLauncherModal', () => {
             renderModal();
 
             expect(idsIn('links').slice(0, 2)).toEqual(['tasks', 'today']);
-            expect(idsIn('sections').slice(0, 5)).toEqual([
+            expect(idsIn('sections').slice(0, 6)).toEqual([
+                'weeklyReview',
                 'productivity',
                 'reports',
                 'notes',

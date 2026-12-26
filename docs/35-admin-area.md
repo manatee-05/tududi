@@ -36,7 +36,8 @@ A suspended account keeps its data and is locked out:
 - It is signed out at once, and password, single sign-on, sign-in link, app
   pairing, two-factor and CalDAV sign-in are refused.
 - Its API keys, connected apps and MCP access stop working.
-- It gets no notifications, webhooks, Telegram messages or calendar syncs.
+- It gets no notifications, webhooks, Telegram messages, CalDAV syncs or Google
+  syncs.
 
 Reactivating undoes all of it. Admins cannot suspend themselves.
 The rule is `users.suspended_at`, read through
