@@ -28,12 +28,10 @@ const EMAIL_NAMES: Record<string, string> = {
     deletionWarning: 'Account will be deleted',
 };
 
-const BADGE = 'inline-flex px-2 py-0.5 rounded-full text-xs font-medium';
-const SENT =
-    'bg-green-100 text-green-800 dark:bg-green-900/40 dark:text-green-200';
-const FAILED = 'bg-red-100 text-red-800 dark:bg-red-900/40 dark:text-red-200';
-const NOT_SENT =
-    'bg-gray-100 text-gray-700 dark:bg-gray-700 dark:text-gray-200';
+const BADGE = 'text-xs font-medium';
+const SENT = 'text-gray-700 dark:text-gray-300';
+const FAILED = 'text-red-700 dark:text-red-400';
+const NOT_SENT = 'text-gray-600 dark:text-gray-400';
 
 const formatDateTime = (value: string) =>
     new Date(value).toLocaleString(undefined, {

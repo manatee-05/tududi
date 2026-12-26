@@ -382,6 +382,11 @@ See [docs/architecture.md](docs/architecture.md) for full diagrams; the essentia
     - `/insights/weekly-review`: inbox, stalled projects, waiting, areas, the week ahead and goals, one step at a time
     - `GET /api/reports/weekly-review`; no AI
 
+44. **[Admin Area](docs/35-admin-area.md)**
+    - `/admin/*` has its own layout outside the app shell; which pages a server admin, a hosted account admin and a self-hosted instance see
+    - Suspending accounts, signing them out, revoking keys, the activity log, system checks and the test email
+    - Every rule is enforced in `backend/modules/admin`, not in the interface
+
 ---
 
 ## Project Overview

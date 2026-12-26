@@ -16,7 +16,7 @@ Groups are managed by admins and belong to the instance, not to a user. Any sign
 
 ### Managing groups (admin only)
 
-Admin > Access has a **Users**, a **Groups** and a **Roles** tab on one page, served at `/admin/users`. The Groups tab (`/admin/users?tab=groups`) lists every group with its member and shared-item counts. An admin can create, rename and delete groups and add or remove members. The old `/admin/groups` URL redirects to the Groups tab.
+Admin > Groups (`/admin/groups`) lists every group with its member and shared-item counts. An admin can create, rename and delete groups and add or remove members. The old `/admin/users?tab=groups` URL redirects there.
 
 ### The group page
 
@@ -140,5 +140,5 @@ Anything that goes through `permissionsService.getAccess`, `getSharedUidsForUser
 - Reading shared access: `/backend/services/permissionSources.js`
 - Container mirroring: `/backend/services/containerShareSync.js`
 - Unassigning after access ends: `/backend/services/assignmentCleanup.js`
-- Admin page: `/frontend/components/Admin/AdminUsersPage.tsx` (tab shell), `/frontend/components/Admin/AdminGroupsPanel.tsx` (Groups tab)
+- Admin page: `/frontend/components/Admin/AdminGroupsPanel.tsx`
 - Share dialog: `/frontend/components/Shared/ShareModal.tsx`

@@ -604,6 +604,7 @@ async function exportInstance(userId) {
                     'surname',
                     'password_digest',
                     'email_verified',
+                    'suspended_at',
                     'created_by_user_id',
                 ],
                 raw: true,
@@ -630,6 +631,7 @@ async function exportInstance(userId) {
                 surname: u.surname,
                 password_digest: u.password_digest,
                 email_verified: u.email_verified,
+                suspended_at: u.suspended_at,
                 created_by_uid: uidOf[u.created_by_user_id] || null,
                 role: roleData(roleOf[u.id]),
             },
@@ -1431,6 +1433,7 @@ async function restoreAccounts(userId, backupData, ctx, stats) {
                         surname: a.surname,
                         password_digest: a.password_digest || null,
                         email_verified: a.email_verified !== false,
+                        suspended_at: a.suspended_at || null,
                     },
                     { transaction }
                 );

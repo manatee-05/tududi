@@ -20,17 +20,10 @@ import { getApiPath, getAssetPath } from '../config/paths';
 import { getFeatureFlags, FeatureFlags } from '../utils/featureFlags';
 import PlanBadge from './Billing/PlanBadge';
 import { setUserTimezone } from '../utils/dateUtils';
-import {
-    fetchProfile as fetchProfileFromService,
-    invalidateProfileCache,
-} from '../utils/profileService';
-import {
-    clearBillingStatusCache,
-    refreshBillingStatus,
-} from '../utils/billingService';
-import { notifySwClearCache } from '../utils/swUtils';
-import { detachPushForLogout } from '../utils/pushService';
-import { resetSessionState } from '../utils/sessionReset';
+import { fetchProfile as fetchProfileFromService } from '../utils/profileService';
+import { refreshBillingStatus } from '../utils/billingService';
+import { canOpenAccess } from '../entities/Role';
+import { signOut } from '../utils/signOut';
 import { toggleCapture, useCaptureUi } from '../utils/captureUi';
 
 interface NavbarProps {
@@ -40,6 +33,7 @@ interface NavbarProps {
         email: string;
         avatar_image?: string;
         is_admin?: boolean;
+        role?: string;
     };
     setCurrentUser: React.Dispatch<React.SetStateAction<any>>;
     isSidebarOpen: boolean;
@@ -171,25 +165,9 @@ const Navbar: React.FC<NavbarProps> = ({
     };
 
     const handleLogout = async () => {
-        invalidateProfileCache();
-        clearBillingStatusCache();
-        await detachPushForLogout();
-        try {
-            const response = await fetch(getApiPath('logout'), {
-                method: 'GET',
-                credentials: 'include',
-            });
-
-            if (response.ok) {
-                notifySwClearCache();
-                resetSessionState();
-                setCurrentUser(null);
-                navigate('/login');
-            } else {
-                console.error('Logout failed:', await response.json());
-            }
-        } catch (error) {
-            console.error('Error during logout:', error);
+        if (await signOut()) {
+            setCurrentUser(null);
+            navigate('/login');
         }
     };
 
@@ -299,7 +277,7 @@ const Navbar: React.FC<NavbarProps> = ({
                                     </div>
                                 )}
                                 {featureFlags.hosted && <PlanBadge />}
-                                {currentUser?.is_admin && (
+                                {canOpenAccess(currentUser) && (
                                     <Link
                                         to="/admin"
                                         className="flex items-center justify-between px-4 py-2 max-md:min-h-12 max-md:text-[17px] text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
@@ -308,18 +286,10 @@ const Navbar: React.FC<NavbarProps> = ({
                                     >
                                         <span className="flex items-center">
                                             <ShieldCheckIcon className="h-4 w-4 max-md:h-5 max-md:w-5 mr-2 shrink-0" />
-                                            {t('navigation.admin', 'Admin')}
-                                        </span>
-                                        <span className="ml-3 px-1.5 py-0.5 rounded text-[12px] font-semibold bg-amber-100 text-amber-800 dark:bg-amber-900 dark:text-amber-200">
-                                            {featureFlags.hosted
-                                                ? t(
-                                                      'admin.roles.names.superadmin',
-                                                      'Superadmin'
-                                                  )
-                                                : t(
-                                                      'navigation.adminBadge',
-                                                      'Admin'
-                                                  )}
+                                            {t(
+                                                'adminArea.title',
+                                                'Administration'
+                                            )}
                                         </span>
                                     </Link>
                                 )}

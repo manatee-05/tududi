@@ -265,7 +265,46 @@ function validateOidcConfig(body) {
     return { enabled, providers: validated };
 }
 
+function validateId(value, label) {
+    if (!/^[1-9]\d{0,8}$/.test(String(value))) {
+        throw new ValidationError(`Invalid ${label} id`);
+    }
+    return Number(value);
+}
+
+function validateIssuerUrl(value) {
+    const text = String(value ?? '').trim();
+    let url = null;
+    try {
+        url = new URL(text);
+    } catch {
+        // Reported below, with the wrong protocols.
+    }
+    if (!url || !['https:', 'http:'].includes(url.protocol)) {
+        throw new ValidationError('Enter the full issuer URL');
+    }
+    return text;
+}
+
+const ACTIVITY_PAGE_MAX = 100;
+
+function validateActivityQuery(query = {}) {
+    const limit =
+        query.limit === undefined
+            ? undefined
+            : Math.min(validateId(query.limit, 'limit'), ACTIVITY_PAGE_MAX);
+    return {
+        category: query.category ? String(query.category) : null,
+        userId: query.user_id ? validateId(query.user_id, 'user') : null,
+        before: query.before ? validateId(query.before, 'event') : null,
+        limit,
+    };
+}
+
 module.exports = {
+    validateId,
+    validateIssuerUrl,
+    validateActivityQuery,
     validateRoleChange,
     validateUserId,
     validatePersonName,

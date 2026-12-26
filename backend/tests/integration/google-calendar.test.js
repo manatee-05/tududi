@@ -265,6 +265,19 @@ describe('Google Calendar', () => {
         });
     });
 
+    it('leaves the calendars of a suspended account alone', async () => {
+        await linkAccount();
+        axios.request.mockClear();
+
+        await user.update({ suspended_at: new Date() });
+        await sync.syncAllAccounts();
+        expect(axios.request).not.toHaveBeenCalled();
+
+        await user.update({ suspended_at: null });
+        await sync.syncAllAccounts();
+        expect(axios.request).toHaveBeenCalled();
+    });
+
     describe('changes made in Google', () => {
         const weekly = {
             summary: 'Choir',

@@ -15,8 +15,20 @@ class GoogleCalendarRepository {
         return GoogleAccount.findOne({ where: { user_id: userId } });
     }
 
+    // The accounts the background jobs read. A suspended person's Google
+    // account is left alone until they are reactivated.
     findLinkedAccounts() {
-        return GoogleAccount.findAll({ where: { needs_relink: false } });
+        return GoogleAccount.findAll({
+            where: { needs_relink: false },
+            include: [
+                {
+                    model: User,
+                    as: 'User',
+                    attributes: [],
+                    where: { suspended_at: null },
+                },
+            ],
+        });
     }
 
     async saveAccount(userId, values) {

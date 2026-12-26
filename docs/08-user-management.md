@@ -10,7 +10,7 @@ This document explains how user management works in tududi from a user behavior 
 
 1. **Registration is controlled by admins**
     - By default, registration is disabled
-    - Admins toggle registration on/off through `POST /api/admin/toggle-registration` (the Access page no longer has a switch for it)
+    - Admins toggle registration on/off in Admin > Sign-In (`POST /api/admin/toggle-registration`)
     - When disabled, only admins can create new user accounts
 
 2. **Email verification is required**
@@ -147,6 +147,7 @@ This document explains how user management works in tududi from a user behavior 
     - Admins see only their own and shared resources, like any other user
     - System maintenance goes through the dedicated `/api/admin/*` endpoints
     - Only admins can list the user directory (`GET /api/users`)
+    - An admin can suspend an account, sign it out or revoke its API keys, see [Admin Area](35-admin-area.md)
 
 15a. **Sharing requires the recipient's consent** - Sharing creates a pending invitation; the resource stays invisible to the
 recipient until they accept (in-app notification or `GET /api/shares/invitations`) - `POST /api/shares` responds the same way whether or not the email belongs

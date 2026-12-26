@@ -72,26 +72,19 @@ describe('Admin feedback page', () => {
             offset: 0,
         });
         expect(screen.getByText('Ana Lee')).toBeInTheDocument();
-        expect(screen.queryByText('ana@example.com')).toBeNull();
-
-        fireEvent.click(screen.getByTestId('admin-feedback-row'));
-
         expect(screen.getByText('ana@example.com')).toBeInTheDocument();
         const link = screen
             .getAllByText('/today')
             .map((el) => el.closest('a'))
             .find(Boolean);
         expect(link).toHaveAttribute('href', '/today');
-        expect(screen.getByTestId('admin-feedback-tab-open')).toHaveTextContent(
-            'Open (1)'
-        );
+        expect(screen.getByTestId('admin-feedback-filter')).toHaveValue('open');
     });
 
     it('marks an item resolved and reloads', async () => {
         render(<AdminFeedbackPage />);
         await screen.findByText('Search is slow');
 
-        fireEvent.click(screen.getByTestId('admin-feedback-row'));
         fireEvent.click(screen.getByTestId('admin-feedback-toggle'));
 
         await waitFor(() =>
@@ -100,11 +93,13 @@ describe('Admin feedback page', () => {
         await waitFor(() => expect(fetchFeedback).toHaveBeenCalledTimes(2));
     });
 
-    it('switches to the resolved tab', async () => {
+    it('filters to resolved items', async () => {
         render(<AdminFeedbackPage />);
         await screen.findByText('Search is slow');
 
-        fireEvent.click(screen.getByTestId('admin-feedback-tab-resolved'));
+        fireEvent.change(screen.getByTestId('admin-feedback-filter'), {
+            target: { value: 'resolved' },
+        });
 
         await waitFor(() =>
             expect(fetchFeedback).toHaveBeenLastCalledWith({
@@ -125,7 +120,7 @@ describe('Admin feedback page', () => {
         });
         render(<AdminFeedbackPage />);
 
-        fireEvent.click(await screen.findByTestId('admin-feedback-row'));
+        await screen.findByTestId('admin-feedback-item');
 
         for (const el of screen.getAllByText('javascript:alert(1)')) {
             expect(el.closest('a')).toBeNull();
@@ -138,6 +133,6 @@ describe('Admin feedback page', () => {
 
         expect(
             await screen.findByTestId('admin-feedback-empty')
-        ).toHaveTextContent('Nothing open. Nice.');
+        ).toHaveTextContent('No open feedback.');
     });
 });

@@ -6,6 +6,7 @@ const { sequelize, User, Role, MemberSignInLink } = require('../../models');
 const rolesService = require('../../services/rolesService');
 const accounts = require('../../services/accountsService');
 const { destroyUserSessions } = require('../../services/sessionService');
+const { isSuspended } = require('../../services/accountSuspension');
 const { getConfig } = require('../../config/config');
 const {
     NotFoundError,
@@ -172,7 +173,9 @@ class SignInLinkService {
     // name only, and says the same thing for an unknown, used or expired link.
     async peek(token) {
         const link = await this.findLiveLink(token);
-        if (!link || !link.Member) throw new NotFoundError(INVALID_LINK);
+        if (!link || !link.Member || isSuspended(link.Member)) {
+            throw new NotFoundError(INVALID_LINK);
+        }
         return { name: link.Member.name || link.Member.surname || null };
     }
 
@@ -182,7 +185,9 @@ class SignInLinkService {
     async consume(token) {
         const link = await this.findLiveLink(token);
         const member = link && link.Member;
-        if (!member) throw new NotFoundError(INVALID_LINK);
+        if (!member || isSuspended(member)) {
+            throw new NotFoundError(INVALID_LINK);
+        }
 
         // The account may have been given an email or made an admin since.
         const memberRole = await Role.findOne({

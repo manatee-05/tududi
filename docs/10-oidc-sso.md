@@ -231,13 +231,15 @@ Without this setting, you may experience:
 
 ### Admin UI Configuration
 
-Everything above can also be configured from **Profile Settings → OIDC/SSO**, in a "Provider Configuration" panel visible to admins. This is the only way to configure OIDC on a hosted instance, where nobody has shell access to edit `.env` and restart — but it works for self-hosted instances too.
+Everything above can also be configured from **Admin > Sign-In**, under Single Sign-On. This is the only way to configure OIDC on a hosted instance, where nobody has shell access to edit `.env` and restart — but it works for self-hosted instances too.
 
-Opening the panel for the first time shows whatever is currently loaded from `.env` as a starting point; nothing is written to the database until you click **Save changes**. Once saved, that configuration **fully replaces** the `OIDC_*` / `OIDC_PROVIDER_N_*` environment variables — it is an override, not a merge, so editing `.env` afterwards has no effect until you either update the same panel or delete the saved configuration. Changes made in the panel take effect within about 30 seconds, with no restart required.
+Opening the page for the first time shows whatever is currently loaded from `.env` as a starting point; nothing is written to the database until you click **Save Single Sign-On**. Once saved, that configuration **fully replaces** the `OIDC_*` / `OIDC_PROVIDER_N_*` environment variables — it is an override, not a merge, so editing `.env` afterwards has no effect until you either update the same page or delete the saved configuration. Changes made in the panel take effect within about 30 seconds, with no restart required.
 
 A provider's client secret is never shown back in full — only whether one is set and its last four characters. Leaving the secret field blank when editing a provider keeps the secret that's already stored; type a new value only to replace it. Client secrets saved this way are encrypted at rest, using `TUDUDI_ENCRYPTION_KEY` (or, without it, `TUDUDI_SESSION_SECRET`; see `.env.example`) as key material — at least one of those must be set before a secret can be saved from the panel.
 
-`PASSWORD_AUTH_ENABLED` is not part of this panel and remains `.env`-only.
+**Test Connection** reads the provider's discovery document from the server, so a wrong issuer address or a blocked network shows up before anyone tries to sign in.
+
+`PASSWORD_AUTH_ENABLED` is not part of this page and remains `.env`-only. While it is `false`, a save that would leave no enabled provider is refused, because nobody could sign in afterwards.
 
 ---
 
@@ -373,7 +375,7 @@ OIDC_SCOPE=openid profile email
 OIDC_AUTO_PROVISION=true
 ```
 
-`OIDC_PROVIDER_NAME` and `OIDC_PROVIDER_SLUG` can be left out: with an issuer set and no name, they default to `Manatee ID` and `manatee-id`. The same values can be entered in the admin panel (Profile Settings, OIDC/SSO) instead. The login page then shows "Manatee ID", and the Android app's browser sign-in goes straight to it.
+`OIDC_PROVIDER_NAME` and `OIDC_PROVIDER_SLUG` can be left out: with an issuer set and no name, they default to `Manatee ID` and `manatee-id`. The same values can be entered in Admin > Sign-In instead. The login page then shows "Manatee ID", and the Android app's browser sign-in goes straight to it.
 
 ### Authentik
 
