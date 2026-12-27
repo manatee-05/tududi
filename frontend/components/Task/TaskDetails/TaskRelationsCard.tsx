@@ -251,7 +251,7 @@ const TaskRelationsCard: React.FC<TaskRelationsCardProps> = ({
                             {typeOpen && (
                                 <ul
                                     role="listbox"
-                                    className="absolute left-0 top-full z-20 mt-1 min-w-[10rem] rounded-md bg-white dark:bg-gray-800 py-1 shadow-lg ring-1 ring-black/5 dark:ring-white/10"
+                                    className="absolute animate-menu-in left-0 top-full z-20 mt-1 min-w-[10rem] rounded-md bg-white dark:bg-gray-800 py-1 shadow-lg ring-1 ring-black/5 dark:ring-white/10"
                                 >
                                     {RELATION_TYPES.map((relationType) => (
                                         <li key={relationType}>

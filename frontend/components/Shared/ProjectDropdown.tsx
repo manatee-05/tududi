@@ -245,7 +245,7 @@ const ProjectDropdown: React.FC<ProjectDropdownProps> = ({
             {dropdownOpen && !selectedProject && (
                 <div
                     ref={dropdownRef}
-                    className="absolute mt-1 bg-white dark:bg-gray-800 shadow-lg rounded-md w-full z-50 border border-gray-200 dark:border-gray-700 max-h-80 overflow-y-auto"
+                    className="absolute animate-menu-in mt-1 bg-white dark:bg-gray-800 shadow-lg rounded-md w-full z-50 border border-gray-200 dark:border-gray-700 max-h-80 overflow-y-auto"
                 >
                     {(() => {
                         // Show filtered projects if user is typing, otherwise show all projects

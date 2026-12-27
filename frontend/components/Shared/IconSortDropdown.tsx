@@ -85,7 +85,7 @@ const IconSortDropdown: React.FC<IconSortDropdownProps> = ({
             </button>
             {isOpen && (
                 <div
-                    className={`absolute ${align === 'left' ? 'left-0' : 'right-0'} mt-1 w-56 max-h-[70vh] overflow-y-auto bg-white dark:bg-gray-800 rounded-md shadow-lg border border-gray-200 dark:border-gray-700 z-50`}
+                    className={`absolute animate-menu-in ${align === 'left' ? 'left-0' : 'right-0'} mt-1 w-56 max-h-[70vh] overflow-y-auto bg-white dark:bg-gray-800 rounded-md shadow-lg border border-gray-200 dark:border-gray-700 z-50`}
                 >
                     {dropdownLabel && (
                         <div className="px-3 py-2 text-xs font-bold text-gray-500 dark:text-gray-400 bg-gray-50 dark:bg-gray-900/50 border-b border-gray-200 dark:border-gray-700">

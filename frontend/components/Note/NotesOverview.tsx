@@ -484,7 +484,7 @@ const NotesOverview: React.FC<NotesOverviewProps> = ({ onNewNote }) => {
                                 {isColumnsMenuOpen && (
                                     <div
                                         role="menu"
-                                        className="absolute left-0 z-30 mt-1 w-48 rounded-lg bg-white py-1 shadow-lg ring-1 ring-black/5 dark:bg-gray-800 dark:ring-white/10"
+                                        className="absolute animate-menu-in left-0 z-30 mt-1 w-48 rounded-lg bg-white py-1 shadow-lg ring-1 ring-black/5 dark:bg-gray-800 dark:ring-white/10"
                                     >
                                         {HIDEABLE_COLUMNS.map((id) => {
                                             const [key, fallback] =
@@ -611,7 +611,10 @@ const NotesOverview: React.FC<NotesOverviewProps> = ({ onNewNote }) => {
 
                     {rows.length === 0 ? (
                         <p className="py-8 text-center text-sm text-gray-500 dark:text-gray-400">
-                            {t('notes.noNotesFound', 'No notes found')}
+                            {t(
+                                'notes.noNotesFound',
+                                'No notes match. Try other words or clear the filters.'
+                            )}
                         </p>
                     ) : (
                         <div className="overflow-x-auto rounded-lg bg-gray-50 p-1.5 shadow-sm dark:bg-gray-900">

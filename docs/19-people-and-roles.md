@@ -50,7 +50,7 @@ For sign-up, login, profiles and API tokens see [User Management](08-user-manage
 A person can have a birthday, with or without the year. Type it on the person's form, or bring it over from [Google Contacts](33-google-calendar.md#birthdays-from-google-contacts). The age shows only when the year is known.
 
 - Birthdays show as all-day events on the Calendar page, on Today and in the Android app. They never count as busy. The **Birthdays** button on the Calendar page hides them in that browser.
-- A reminder arrives a week ahead, from 8 in the morning. Profile → **Notifications** changes how far ahead, turns it off, and picks the channels.
+- A reminder arrives a week ahead, from 8 in the morning. Account → **Notifications** changes how far ahead, turns it off, and picks the channels.
 - Birthdays are private to whoever typed them. Other members do not see them.
 - February 29 is kept on the 28th in other years.
 - They are not sent to the AI features and not returned by the MCP tools. Names on People, including those of chosen contacts, are.
@@ -125,7 +125,7 @@ A person can have a birthday, with or without the year. Type it on the person's 
 
 ### The Everyone board
 
-18. **`/everyone` shows what each person in your workspace has on.** The sidebar link appears once you share with someone or are in a group with someone, and can be hidden under Profile > Sidebar.
+18. **`/everyone` shows what each person in your workspace has on.** The sidebar link appears once you share with someone or are in a group with someone, and can be hidden under Account > Sidebar.
 
 19. **There is one column per person.** You come first, then members, then contacts that have tasks. Drag a column by its header to put people in your own order; it is saved to your account (`ui_settings.everyone.column_order`) and used on group boards too, with people not in it following in the default order. A member with nothing to do still gets a column. Each column groups tasks into Overdue, Today, Tomorrow, Upcoming (the next seven days) and No date. Tasks due more than a week away are left off until they get closer.
 
@@ -133,7 +133,7 @@ A person can have a birthday, with or without the year. Type it on the person's 
 
 21. **Each person has a colour, and dragging a task onto another column assigns it to them.** A person's own colour is used when set; others get distinct colours from a fixed set. The task keeps its due date. The drop goes through the same assignee check as the task page, so a person who can't see the task's project is refused and the board reloads. Group pages use the same board.
 
-22. **The Timeline view lays the same people out over time.** Switch the Everyone page from Board to Timeline to see a lane per person for 2 or 4 weeks: bars run from a task's start date to its due date, and a row under each lane adds up task estimates per day (each estimate spread evenly over its days), turning orange past your planning day (Profile > Planning). Your own lane also holds your private tasks, which only you see; other people's lanes follow the board's rules. Drag a bar sideways to move its dates or onto another lane to assign it.
+22. **The Timeline view lays the same people out over time.** Switch the Everyone page from Board to Timeline to see a lane per person for 2 or 4 weeks: bars run from a task's start date to its due date, and a row under each lane adds up task estimates per day (each estimate spread evenly over its days), turning orange past your planning day (Account > Planning). Your own lane also holds your private tasks, which only you see; other people's lanes follow the board's rules. Drag a bar sideways to move its dates or onto another lane to assign it.
 
 ---
 

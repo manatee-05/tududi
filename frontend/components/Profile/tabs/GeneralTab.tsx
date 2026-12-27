@@ -83,7 +83,7 @@ const GeneralTab: React.FC<GeneralTabProps> = ({
         <div>
             <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-6 flex items-center">
                 <UserIcon className="w-6 h-6 mr-3 text-blue-500" />
-                {t('profile.accountSettings', 'Account & Preferences')}
+                {t('profile.accountSettings', 'Profile & Preferences')}
             </h3>
 
             <div className="mb-8 flex flex-col items-center">

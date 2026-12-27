@@ -339,10 +339,7 @@ const TelegramTab: React.FC<TelegramTabProps> = ({
 
                 <div className="mb-4 flex items-center justify-between">
                     <label className="text-sm font-medium text-gray-700 dark:text-gray-300">
-                        {t(
-                            'profile.enableTaskSummary',
-                            'Enable Task Summaries'
-                        )}
+                        {t('profile.enableTaskSummary', 'Task Summaries')}
                     </label>
                     <div
                         className={`relative inline-block w-12 h-6 transition-colors duration-200 ease-in-out rounded-full cursor-pointer ${

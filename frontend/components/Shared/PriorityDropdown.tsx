@@ -165,7 +165,7 @@ const PriorityDropdown: React.FC<PriorityDropdownProps> = ({
                     <div
                         ref={menuRef}
                         data-portal-menu
-                        className="fixed z-[10050] whitespace-nowrap bg-white dark:bg-gray-700 shadow-lg rounded-md border border-gray-200 dark:border-gray-600"
+                        className="fixed animate-menu-in z-[10050] whitespace-nowrap bg-white dark:bg-gray-700 shadow-lg rounded-md border border-gray-200 dark:border-gray-600"
                         style={{
                             top: `${position.top}px`,
                             left: `${position.left}px`,

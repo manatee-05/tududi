@@ -346,7 +346,7 @@ const HistoryRow: React.FC<HistoryRowProps> = ({ project, onReopen }) => {
             <button
                 type="button"
                 onClick={() => onReopen(project)}
-                className="flex-shrink-0 rounded-md p-1.5 text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-700 sm:opacity-0 sm:group-hover:opacity-100 sm:focus:opacity-100 dark:hover:bg-gray-800 dark:hover:text-gray-200"
+                className="flex-shrink-0 rounded-md p-1.5 text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-700 sm:opacity-0 sm:group-hover:opacity-100 sm:focus:opacity-100 touch:!opacity-100 dark:hover:bg-gray-800 dark:hover:text-gray-200"
                 aria-label={t('projects.reopen', 'Reopen Project')}
                 title={t('projects.reopen', 'Reopen Project')}
                 data-testid={`history-reopen-${project.uid}`}

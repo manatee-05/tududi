@@ -146,7 +146,7 @@ const FilterDropdown: React.FC<FilterDropdownProps> = ({
             </button>
             {isOpen && (
                 <div
-                    className={`origin-top-right absolute right-0 mt-1 ${fill ? 'min-w-full' : ''} ${fullWidth ? 'left-0 w-full' : !autoWidth ? (isMobile ? 'w-36' : 'w-40') : ''} rounded-md shadow-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 focus:outline-none z-50`}
+                    className={`origin-top-right absolute animate-menu-in right-0 mt-1 ${fill ? 'min-w-full' : ''} ${fullWidth ? 'left-0 w-full' : !autoWidth ? (isMobile ? 'w-36' : 'w-40') : ''} rounded-md shadow-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 focus:outline-none z-50`}
                     style={autoWidth && !fullWidth ? dynamicStyles : {}}
                 >
                     {searchable && (
@@ -176,7 +176,7 @@ const FilterDropdown: React.FC<FilterDropdownProps> = ({
                     >
                         {visibleOptions.length === 0 && (
                             <div className="px-4 py-2 text-sm text-gray-500 dark:text-gray-400">
-                                {t('search.noResults', 'No results found')}
+                                {t('common.noMatches', 'No matches')}
                             </div>
                         )}
                         {visibleOptions.map((option, index) =>

@@ -1,4 +1,6 @@
 import React, { useEffect, useState } from 'react';
+import BlankSlate from '../Shared/BlankSlate';
+import { QueueListIcon } from '@heroicons/react/24/outline';
 import { Skeleton } from '../Shared/Skeleton';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -408,11 +410,23 @@ const PersonDetails: React.FC = () => {
             {/* Assigned Tasks */}
             <div>
                 {assignedTasks.length === 0 ? (
-                    <p className="text-sm text-gray-400 dark:text-gray-500">
-                        {t('people.noTasks', 'No tasks for {{name}}', {
+                    <BlankSlate
+                        section
+                        title={t('people.noTasks', 'No Tasks for {{name}}', {
                             name: person.name,
                         })}
-                    </p>
+                        hint={t(
+                            'people.noTasksHint',
+                            'Tasks you assign to this person show here. Assign one from the task itself.'
+                        )}
+                        actions={[
+                            {
+                                label: t('goals.openTasks', 'Open All Tasks'),
+                                icon: QueueListIcon,
+                                to: '/tasks?status=active',
+                            },
+                        ]}
+                    />
                 ) : (
                     <TaskList
                         tasks={assignedTasks}

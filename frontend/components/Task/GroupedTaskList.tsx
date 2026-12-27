@@ -1,4 +1,7 @@
 import React, { useState, useMemo } from 'react';
+import { PlusIcon } from '@heroicons/react/24/outline';
+import BlankSlate from '../Shared/BlankSlate';
+import { openCapture } from '../../utils/captureUi';
 import {
     ChevronRightIcon,
     ChevronDownIcon,
@@ -341,35 +344,20 @@ const GroupedTaskList: React.FC<GroupedTaskListProps> = ({
         return (
             <div className="task-board-container">
                 {Object.keys(filteredGroupedTasks).length === 0 ? (
-                    <div className="flex justify-center items-center mt-4">
-                        <div className="w-full max-w bg-black/2 dark:bg-gray-900/25 rounded-l px-10 py-24 flex flex-col items-center opacity-95">
-                            <svg
-                                className="h-20 w-20 text-gray-400 opacity-30 mb-6"
-                                fill="none"
-                                stroke="currentColor"
-                                strokeWidth="1.5"
-                                viewBox="0 0 24 24"
-                            >
-                                <path
-                                    strokeLinecap="round"
-                                    strokeLinejoin="round"
-                                    d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z"
-                                />
-                            </svg>
-                            <p className="text-2xl font-normal text-center text-gray-600 dark:text-gray-300 mb-2">
-                                {t(
-                                    'tasks.noTasksAvailable',
-                                    'No tasks available.'
-                                )}
-                            </p>
-                            <p className="text-base text-center text-gray-400 dark:text-gray-400">
-                                {t(
-                                    'tasks.blankSlateHint',
-                                    'Start by creating a new task or changing your filters.'
-                                )}
-                            </p>
-                        </div>
-                    </div>
+                    <BlankSlate
+                        title={t('tasks.noTasksAvailable', 'No Tasks Here')}
+                        hint={t(
+                            'tasks.blankSlateHint',
+                            'Tasks that fit your filters show here. Add one, or change the filters.'
+                        )}
+                        actions={[
+                            {
+                                label: t('tasks.addTask', 'Add Task'),
+                                icon: PlusIcon,
+                                onClick: () => openCapture('task'),
+                            },
+                        ]}
+                    />
                 ) : (
                     /* Responsive board layout */
                     <div className="pb-4">
@@ -710,32 +698,20 @@ const GroupedTaskList: React.FC<GroupedTaskListProps> = ({
             })}
 
             {standaloneTask.length === 0 && recurringGroups.length === 0 && (
-                <div className="flex justify-center items-center mt-4">
-                    <div className="w-full max-w bg-black/2 dark:bg-gray-900/25 rounded-l px-10 py-24 flex flex-col items-center opacity-95">
-                        <svg
-                            className="h-20 w-20 text-gray-400 opacity-30 mb-6"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="1.5"
-                            viewBox="0 0 24 24"
-                        >
-                            <path
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z"
-                            />
-                        </svg>
-                        <p className="text-2xl font-normal text-center text-gray-600 dark:text-gray-300 mb-2">
-                            {t('tasks.noTasksAvailable', 'No tasks available.')}
-                        </p>
-                        <p className="text-base text-center text-gray-400 dark:text-gray-400">
-                            {t(
-                                'tasks.blankSlateHint',
-                                'Start by creating a new task or changing your filters.'
-                            )}
-                        </p>
-                    </div>
-                </div>
+                <BlankSlate
+                    title={t('tasks.noTasksAvailable', 'No Tasks Here')}
+                    hint={t(
+                        'tasks.blankSlateHint',
+                        'Tasks that fit your filters show here. Add one, or change the filters.'
+                    )}
+                    actions={[
+                        {
+                            label: t('tasks.addTask', 'Add Task'),
+                            icon: PlusIcon,
+                            onClick: () => openCapture('task'),
+                        },
+                    ]}
+                />
             )}
         </div>
     );

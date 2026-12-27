@@ -140,7 +140,6 @@ const HabitCard: React.FC<HabitCardProps> = ({ habit, onCheckIn, onOpen }) => {
             onClick={() => onOpen(habit)}
             style={habitAccentStyle(habit)}
         >
-            <div className={`h-1 ${ACCENT.bg}`} aria-hidden="true" />
             <div className="px-5 pt-4 pb-3 flex items-start justify-between gap-3">
                 <div className="flex-1 min-w-0">
                     <h3

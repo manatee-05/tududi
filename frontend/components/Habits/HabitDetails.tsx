@@ -5,7 +5,6 @@ import { Skeleton } from '../Shared/Skeleton';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
-    ArrowLeftIcon,
     ArchiveBoxIcon,
     ArrowUturnLeftIcon,
     TrashIcon,
@@ -274,14 +273,6 @@ const HabitDetails: React.FC = () => {
             className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-12"
             style={habitAccentStyle(habit)}
         >
-            <button
-                onClick={() => navigate('/habits')}
-                className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white mb-4"
-            >
-                <ArrowLeftIcon className="h-4 w-4" />
-                {t('habits.backToHabits', 'Habits')}
-            </button>
-
             <div className="flex items-start justify-between flex-wrap gap-4 mb-6">
                 <div className="flex-1 min-w-0">
                     {editingName ? (

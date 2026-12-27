@@ -1,4 +1,5 @@
 import React from 'react';
+import ColorDot from '../Shared/ColorDot';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { CakeIcon, UserIcon } from '@heroicons/react/24/outline';
@@ -31,14 +32,12 @@ const PersonRow: React.FC<PersonRowProps> = ({ person }) => {
         : RELATIONSHIP_LABELS[person.relationship_type ?? 'other'];
 
     return (
-        <div
-            className="flex items-center gap-4 -ml-1.5 py-2.5 pl-5 pr-2 border-l-4 border-transparent"
-            style={{ borderLeftColor: person.color || undefined }}
-        >
+        <div className="flex items-center gap-4 py-2.5 pl-4 pr-2">
             <Link
                 to={`/person/${person.uid}`}
                 className="flex flex-1 min-w-0 items-center gap-2"
             >
+                <ColorDot color={person.color} />
                 <h4 className="text-[15px] font-normal tracking-tight text-gray-900 dark:text-gray-100 truncate">
                     {person.name}
                 </h4>

@@ -298,7 +298,7 @@ const ProductivityAssistant: React.FC<ProductivityAssistantProps> = ({
     if (tasks.length === 0 && projects.length === 0) {
         return (
             <BlankSlate
-                title={t('productivity.nothingYet', 'Nothing to review.')}
+                title={t('productivity.nothingYet', 'Nothing to Review')}
                 hint={t(
                     'productivity.blankSlateHint',
                     'The assistant looks over your tasks and projects for things that need attention, like vague tasks, stale work or stuck projects. Add some tasks and check back.'

@@ -73,15 +73,23 @@ const AreaHero: React.FC<AreaHeroProps> = ({
                                 className={statClass}
                             >
                                 {projectsCount}{' '}
-                                {t('areas.projects', 'projects')}
+                                {t('areas.projects', 'projects', {
+                                    count: projectsCount,
+                                })}
                             </Link>
                             <span>·</span>
                             <span>
-                                {goalsCount} {t('areas.goals', 'goals')}
+                                {goalsCount}{' '}
+                                {t('areas.goals', 'goals', {
+                                    count: goalsCount,
+                                })}
                             </span>
                             <span>·</span>
                             <span>
-                                {tasksCount} {t('areas.tasks', 'tasks')}
+                                {tasksCount}{' '}
+                                {t('areas.tasks', 'tasks', {
+                                    count: tasksCount,
+                                })}
                             </span>
                         </div>
 

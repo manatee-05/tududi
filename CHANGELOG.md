@@ -14,6 +14,23 @@ Notable changes to tududi. Versions match the git tags and the
 - The version number in the sidebar and on the About page. Admins find it under
   Admin, System.
 
+### Changed
+
+- All English texts, emails and notifications follow the Manatee Labs copy
+  rules: short, no exclamation marks, Title Case on buttons and titles, and
+  errors that say what to do next. The other languages were cleaned the same
+  way where the rules apply to them.
+- Pages load as skeletons instead of spinners, and problems that last, such as
+  being offline, show as a notice in the page.
+- An action that cannot be saved now always says so. About 50 of them failed
+  in silence before.
+- Archiving, unpinning, completing a project, moving to Someday and taking
+  something off a list can be undone from the message that confirms it.
+- Empty pages say what goes there and offer the button that adds it.
+- Areas, tags, goals and people show their color as a dot instead of a stripe,
+  and tasks show their priority only as a badge.
+- Profile Settings is called Account.
+
 ### Added
 
 - On phones a bar at the bottom holds Today, Calendar, Browse and Account, with

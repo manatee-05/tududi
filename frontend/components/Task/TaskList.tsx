@@ -30,7 +30,6 @@ interface TaskListProps {
     hideAreaName?: boolean;
     onToggleToday?: (taskId: number, task?: Task) => Promise<void>;
     showCompletedTasks?: boolean;
-    isInCompletedSection?: boolean;
     isUpcomingView?: boolean;
     showSuggestionChips?: boolean;
     // Makes the rows draggable; called with the shown task uids in their
@@ -48,7 +47,6 @@ const TaskList: React.FC<TaskListProps> = ({
     hideAreaName = false,
     onToggleToday,
     showCompletedTasks = false,
-    isInCompletedSection = false,
     isUpcomingView = false,
     showSuggestionChips = false,
     onReorder,
@@ -71,7 +69,6 @@ const TaskList: React.FC<TaskListProps> = ({
             hideProjectName={hideProjectName}
             hideAreaName={hideAreaName}
             onToggleToday={onToggleToday}
-            isInCompletedSection={isInCompletedSection}
             isUpcomingView={isUpcomingView}
             showCompletedTasks={showCompletedTasks}
             showSuggestionChips={showSuggestionChips}

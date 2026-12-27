@@ -269,7 +269,7 @@ const SecurityTab: React.FC<SecurityTabProps> = ({
                                     ? t('common.deleting', 'Deleting…')
                                     : t(
                                           'profile.deleteAccountConfirm',
-                                          'Permanently Delete My Account'
+                                          'Permanently Delete Your Account'
                                       )}
                             </button>
                             <button

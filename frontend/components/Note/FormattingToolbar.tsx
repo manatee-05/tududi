@@ -62,7 +62,7 @@ const FormattingToolbar: React.FC<FormattingToolbarProps> = ({
 
     return ReactDOM.createPortal(
         <div
-            className="fixed z-[200] flex items-center gap-0.5 px-1.5 py-1 rounded-lg shadow-xl bg-gray-800 border border-gray-700"
+            className="fixed animate-menu-in z-[200] flex items-center gap-0.5 px-1.5 py-1 rounded-lg shadow-xl bg-gray-800 border border-gray-700"
             style={{
                 left: x,
                 top: y - TOOLBAR_HEIGHT - GAP,

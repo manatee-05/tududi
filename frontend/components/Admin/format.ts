@@ -1,5 +1,6 @@
 import { formatTimeOfDay } from '../../utils/timeFormat';
 import { getIntlLocale } from '../../utils/dateUtils';
+import { timeAgo } from '../../utils/timeAgo';
 
 export const formatDate = (value: string) =>
     new Date(value).toLocaleDateString(getIntlLocale(), {
@@ -9,14 +10,17 @@ export const formatDate = (value: string) =>
 export const formatDateTime = (value: string) =>
     `${formatDate(value)}, ${formatTimeOfDay(new Date(value))}`;
 
-// Minutes for the last hour, the date and time before that.
-export const formatWhen = (value: string, now = Date.now()) => {
-    const minutes = Math.round((now - new Date(value).getTime()) / 60000);
-    if (minutes < 0 || minutes >= 60) return formatDateTime(value);
-    return new Intl.RelativeTimeFormat(undefined, { numeric: 'auto' }).format(
-        -minutes,
-        'minute'
-    );
+// How long ago or the time for today and yesterday, the date and time before
+// that. Inside a sentence, `inline` keeps the first word in lower case.
+export const formatWhen = (
+    value: string,
+    now = Date.now(),
+    options: { inline?: boolean } = {}
+) => {
+    const age = now - new Date(value).getTime();
+    return age < 0 || age >= 48 * 3600000
+        ? formatDateTime(value)
+        : timeAgo(value, now, options);
 };
 
 export const formatBytes = (bytes: number) => {
@@ -33,7 +37,7 @@ export const formatBytes = (bytes: number) => {
 
 export const formatUptime = (seconds: number) => {
     const format = (value: number, unit: 'day' | 'hour' | 'minute') =>
-        new Intl.NumberFormat(undefined, {
+        new Intl.NumberFormat(getIntlLocale(), {
             style: 'unit',
             unit,
             unitDisplay: 'long',

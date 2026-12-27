@@ -265,7 +265,7 @@ npm start              # For standalone
 
 **Configure in Web UI:**
 
-1. Navigate to **Profile > Settings > CalDAV** tab
+1. Navigate to **Account > Settings > CalDAV** tab
 2. Click **Add Calendar** to create a local calendar
 3. Click **Add Remote Calendar** to sync with external servers
 4. Follow the setup wizard
@@ -413,7 +413,7 @@ When configured as a CalDAV client, Tududi periodically fetches changes from rem
 
 **Setup Instructions:**
 
-1. In Tududi, go to **Profile > Settings > CalDAV** tab
+1. In Tududi, go to **Account > Settings > CalDAV** tab
 2. Click **Add Remote Calendar**
 3. Select **Nextcloud** as server type
 4. Enter connection details:
@@ -444,7 +444,7 @@ When configured as a CalDAV client, Tududi periodically fetches changes from rem
 
 **Setup Instructions:**
 
-1. In Tududi, go to **Profile > Settings > CalDAV** tab
+1. In Tududi, go to **Account > Settings > CalDAV** tab
 2. Click **Add Remote Calendar**
 3. Select **Baikal** as server type
 4. Enter connection details:
@@ -461,7 +461,7 @@ When configured as a CalDAV client, Tududi periodically fetches changes from rem
 
 **Setup Instructions:**
 
-1. In Tududi, go to **Profile > Settings > CalDAV** tab
+1. In Tududi, go to **Account > Settings > CalDAV** tab
 2. Click **Add Remote Calendar**
 3. Select **Generic CalDAV** as server type
 4. Enter connection details:
@@ -715,7 +715,7 @@ No, you can use Tududi directly as a CalDAV server. Clients like tasks.org, Appl
 
 ### How do I resolve sync conflicts?
 
-Navigate to **Profile > Settings > CalDAV** tab and click **View Conflicts**. The conflict resolver shows side-by-side comparison and lets you choose which version to keep.
+Navigate to **Account > Settings > CalDAV** tab and click **View Conflicts**. The conflict resolver shows side-by-side comparison and lets you choose which version to keep.
 
 ### Can I disable automatic sync?
 
@@ -729,7 +729,7 @@ Yes, set sync interval to "Manual only" in calendar settings. You can still trig
 
 **View Calendars:**
 
-Navigate to **Profile > Settings > CalDAV** tab to see:
+Navigate to **Account > Settings > CalDAV** tab to see:
 - Local calendars (Tududi as CalDAV server)
 - Remote calendars (syncing with external servers)
 - Sync status (last sync time, errors)
@@ -767,7 +767,7 @@ Navigate to **Profile > Settings > CalDAV** tab to see:
 
 **Trigger Manual Sync:**
 
-1. Go to **Profile > Settings > CalDAV** tab
+1. Go to **Account > Settings > CalDAV** tab
 2. Find the calendar you want to sync
 3. Click **Sync Now** button
 4. Sync status updates in real-time
@@ -797,7 +797,7 @@ By default, `last_write_wins` strategy is used:
 
 If conflict strategy is set to `manual`:
 
-1. Navigate to **Profile > Settings > CalDAV** tab
+1. Navigate to **Account > Settings > CalDAV** tab
 2. Click **View Conflicts** (if conflicts exist)
 3. See side-by-side comparison:
    - **Local Version:** Current Tududi state

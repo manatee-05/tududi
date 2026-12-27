@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import BlankSlate from '../Shared/BlankSlate';
 import { Skeleton } from '../Shared/Skeleton';
 import { useSearchParams } from 'react-router-dom';
 import { CakeIcon, PlusIcon } from '@heroicons/react/24/outline';
@@ -277,20 +278,20 @@ const PeopleList: React.FC = () => {
                 {isLoading ? (
                     <Skeleton kind="list" />
                 ) : displayPeople.length === 0 ? (
-                    <div className="text-center py-16">
-                        <p className="text-gray-500 dark:text-gray-400 text-sm">
-                            {t(
-                                'people.empty',
-                                'No people. Add family, colleagues or friends.'
-                            )}
-                        </p>
-                        <button
-                            onClick={openCreate}
-                            className="mt-4 text-blue-600 dark:text-blue-400 text-sm hover:underline"
-                        >
-                            {t('people.addFirst', 'Add Your First Person')}
-                        </button>
-                    </div>
+                    <BlankSlate
+                        title={t('people.empty', 'No People')}
+                        hint={t(
+                            'people.emptyHint',
+                            'Add family, colleagues or friends, then assign them tasks and see their birthdays on the calendar.'
+                        )}
+                        actions={[
+                            {
+                                label: t('people.newContact', 'New Contact'),
+                                icon: PlusIcon,
+                                onClick: openCreate,
+                            },
+                        ]}
+                    />
                 ) : (
                     <div className="space-y-8">
                         {sortedGroupKeys.map((letter) => (

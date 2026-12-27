@@ -52,7 +52,7 @@ const PublicNoteArticle: React.FC<PublicNoteArticleProps> = ({
     return (
         <article
             data-testid="public-note"
-            className={`shadow-md rounded-lg px-6 md:px-8 py-6 break-words backdrop-blur-sm ${noteColor ? '' : 'bg-white/90 dark:bg-gray-800/90'}`}
+            className={`shadow-md rounded-lg px-6 md:px-8 py-6 break-words ${noteColor ? '' : 'bg-white/90 dark:bg-gray-800/90'}`}
             style={
                 noteColor
                     ? {

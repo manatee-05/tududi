@@ -246,7 +246,7 @@ const Login: React.FC = () => {
                     setError(
                         t(
                             'auth.email_not_verified',
-                            'Verify your email address before logging in.'
+                            'Verify your email address before signing in.'
                         )
                     );
                 } else {

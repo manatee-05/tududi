@@ -121,7 +121,6 @@ const ProfileSettings: React.FC<ProfileSettingsProps> = ({
             'security',
             'oidc',
             'api-keys',
-            'productivity',
             'notifications',
             'telegram',
             'keyboard-shortcuts',
@@ -1395,7 +1394,7 @@ const ProfileSettings: React.FC<ProfileSettingsProps> = ({
 
             const successMessage = isPasswordChange
                 ? t('profile.passwordChangeSuccess', 'Password changed')
-                : t('profile.successMessage', 'Profile updated');
+                : t('profile.successMessage', 'Changes saved');
             showSuccessToast(successMessage);
 
             if (avatarFile || removeAvatar) {
@@ -1506,6 +1505,18 @@ const ProfileSettings: React.FC<ProfileSettingsProps> = ({
             icon: <ViewColumnsIcon className="w-5 h-5" />,
         },
     ];
+
+    // A link to a section this server has turned off opens the first section
+    // instead of an empty panel.
+    const isSectionAvailable = tabs.some(
+        (tab) =>
+            tab.id === activeTab &&
+            (!tab.featureFlag ||
+                featureFlags[tab.featureFlag as keyof FeatureFlags])
+    );
+    if (!isSectionAvailable) {
+        setActiveTab('general');
+    }
 
     // Filter tabs based on feature flags, then sort alphabetically by name
     const visibleTabs = tabs

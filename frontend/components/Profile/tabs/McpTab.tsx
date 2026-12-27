@@ -305,7 +305,7 @@ const McpTab: React.FC<McpTabProps> = ({ isActive }) => {
                         href="/profile?section=api-keys"
                         className="inline-flex items-center px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
                     >
-                        {t('profile.mcp.step1.button', 'API keys')}
+                        {t('profile.mcp.step1.button', 'Open API Keys')}
                     </a>
                 </section>
 
@@ -377,7 +377,7 @@ const McpTab: React.FC<McpTabProps> = ({ isActive }) => {
                         <p className="text-xs font-medium text-gray-900 dark:text-white mb-2">
                             {t(
                                 'profile.mcp.remote.title',
-                                'Remote Access Enabled'
+                                'Remote Access Is On'
                             )}
                         </p>
                         <p className="text-xs text-gray-600 dark:text-gray-300">

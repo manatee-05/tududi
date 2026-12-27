@@ -34,7 +34,7 @@ const ColorPicker: React.FC<ColorPickerProps> = ({
         <div
             role="radiogroup"
             aria-label={t('colors.label', 'Color')}
-            className="flex flex-wrap gap-2"
+            className="flex flex-wrap gap-2 p-1"
         >
             {options.map((color) => {
                 const isSelected = selected === color.value.toLowerCase();

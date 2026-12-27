@@ -138,7 +138,7 @@ const CalendarCard: React.FC<CalendarCardProps> = ({
                                 <ExclamationTriangleIcon className="w-4 h-4 mr-2" />
                                 {t(
                                     'profile.caldav.conflictsCount',
-                                    '{{count}} conflict(s)',
+                                    '{{count}} conflicts',
                                     { count: calendar.stats.conflicts }
                                 )}
                             </button>

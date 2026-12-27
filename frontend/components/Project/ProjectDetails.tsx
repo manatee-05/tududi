@@ -907,7 +907,7 @@ const ProjectDetails: React.FC = () => {
                                         : 'max-h-0 opacity-0 mb-0'
                                 } overflow-hidden`}
                             >
-                                <div className="flex items-center bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded-md shadow-sm px-4 py-3">
+                                <div className="flex items-center bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded-md shadow-sm px-4 py-3 focus-within:border-blue-500 focus-within:ring-1 focus-within:ring-blue-500">
                                     <MagnifyingGlassIcon className="h-5 w-5 text-gray-600 dark:text-gray-400 mr-2" />
                                     <input
                                         type="text"
@@ -949,6 +949,9 @@ const ProjectDetails: React.FC = () => {
                                                 taskStatusFilter !== 'active'
                                             }
                                             taskSearchQuery={taskSearchQuery}
+                                            onAddTask={() =>
+                                                openCaptureForProject()
+                                            }
                                             onTaskReorder={handleTaskReorder}
                                             t={t}
                                         />

@@ -230,7 +230,7 @@ const TaskStatusControl: React.FC<TaskStatusControlProps> = ({
                 label: t('task.status.notStarted', 'Not Started'),
                 Icon: PauseCircleIcon,
                 activeClasses:
-                    'bg-gray-200 dark:bg-gray-700 text-gray-900 dark:text-gray-100 font-semibold border-l-2 border-gray-500 dark:border-gray-400',
+                    'bg-gray-200 dark:bg-gray-700 text-gray-900 dark:text-gray-100 font-semibold',
                 inactiveClasses:
                     'text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800',
                 activeIconClass: 'text-gray-600 dark:text-gray-300',
@@ -241,7 +241,7 @@ const TaskStatusControl: React.FC<TaskStatusControlProps> = ({
                 label: t('task.status.planned', 'Planned'),
                 Icon: ClockIcon,
                 activeClasses:
-                    'bg-purple-100 dark:bg-purple-900/50 text-purple-900 dark:text-purple-100 font-semibold border-l-2 border-purple-500 dark:border-purple-400',
+                    'bg-purple-100 dark:bg-purple-900/50 text-purple-900 dark:text-purple-100 font-semibold',
                 inactiveClasses:
                     'text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800',
                 activeIconClass: 'text-purple-600 dark:text-purple-300',
@@ -252,7 +252,7 @@ const TaskStatusControl: React.FC<TaskStatusControlProps> = ({
                 label: t('task.status.inProgress', 'In Progress'),
                 Icon: PlayIcon,
                 activeClasses:
-                    'bg-blue-100 dark:bg-blue-900/50 text-blue-900 dark:text-blue-100 font-semibold border-l-2 border-blue-500 dark:border-blue-400',
+                    'bg-blue-100 dark:bg-blue-900/50 text-blue-900 dark:text-blue-100 font-semibold',
                 inactiveClasses:
                     'text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800',
                 activeIconClass: 'text-blue-600 dark:text-blue-300',
@@ -263,7 +263,7 @@ const TaskStatusControl: React.FC<TaskStatusControlProps> = ({
                 label: t('task.status.waiting', 'Waiting'),
                 Icon: ClockIcon,
                 activeClasses:
-                    'bg-yellow-100 dark:bg-yellow-900/50 text-yellow-900 dark:text-yellow-100 font-semibold border-l-2 border-yellow-500 dark:border-yellow-400',
+                    'bg-yellow-100 dark:bg-yellow-900/50 text-yellow-900 dark:text-yellow-100 font-semibold',
                 inactiveClasses:
                     'text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800',
                 activeIconClass: 'text-yellow-600 dark:text-yellow-300',
@@ -274,7 +274,7 @@ const TaskStatusControl: React.FC<TaskStatusControlProps> = ({
                 label: t('task.status.cancelled', 'Cancelled'),
                 Icon: XCircleIcon,
                 activeClasses:
-                    'bg-red-100 dark:bg-red-900/50 text-red-900 dark:text-red-100 font-semibold border-l-2 border-red-500 dark:border-red-400',
+                    'bg-red-100 dark:bg-red-900/50 text-red-900 dark:text-red-100 font-semibold',
                 inactiveClasses:
                     'text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800',
                 activeIconClass: 'text-red-600 dark:text-red-300',
@@ -285,7 +285,7 @@ const TaskStatusControl: React.FC<TaskStatusControlProps> = ({
                 label: t('task.status.setAsDone', 'Set as Done'),
                 Icon: CheckIcon,
                 activeClasses:
-                    'bg-green-100 dark:bg-green-900/50 text-green-900 dark:text-green-100 font-semibold border-l-2 border-green-500 dark:border-green-400',
+                    'bg-green-100 dark:bg-green-900/50 text-green-900 dark:text-green-100 font-semibold',
                 inactiveClasses:
                     'text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800',
                 activeIconClass: 'text-green-600 dark:text-green-300',
@@ -477,7 +477,7 @@ const TaskStatusControl: React.FC<TaskStatusControlProps> = ({
             </div>
             {completionMenuOpen === 'desktop' && (
                 <div
-                    className={`absolute ${menuPlacementClass} max-h-[70vh] w-48 overflow-y-auto bg-white dark:bg-gray-900 border ${statusBorderColorClass} rounded-lg shadow-lg z-[9999] opacity-100`}
+                    className={`absolute animate-menu-in ${menuPlacementClass} max-h-[70vh] w-48 overflow-y-auto bg-white dark:bg-gray-900 border ${statusBorderColorClass} rounded-lg shadow-lg z-[9999] opacity-100`}
                 >
                     {renderStatusMenuOptions('desktop')}
                 </div>
@@ -565,7 +565,7 @@ const TaskStatusControl: React.FC<TaskStatusControlProps> = ({
                     </div>
                     {completionMenuOpen === 'mobile' && (
                         <div
-                            className={`absolute ${menuPlacementClass} max-h-[70vh] w-48 overflow-y-auto bg-white dark:bg-gray-900 border ${statusBorderColorClass} rounded-lg shadow-lg z-[9999] opacity-100`}
+                            className={`absolute animate-menu-in ${menuPlacementClass} max-h-[70vh] w-48 overflow-y-auto bg-white dark:bg-gray-900 border ${statusBorderColorClass} rounded-lg shadow-lg z-[9999] opacity-100`}
                         >
                             {renderStatusMenuOptions('mobile')}
                         </div>

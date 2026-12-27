@@ -273,7 +273,7 @@ const Templates: React.FC = () => {
                                     ),
                                     label: t(
                                         'templates.myTemplates',
-                                        'My Templates'
+                                        'Your Templates'
                                     ),
                                 },
                                 {
@@ -311,7 +311,7 @@ const Templates: React.FC = () => {
                                 <BlankSlate
                                     title={t(
                                         'templates.noTemplatesYet',
-                                        'No templates.'
+                                        'No Templates'
                                     )}
                                     hint={t(
                                         'templates.blankSlateHint',

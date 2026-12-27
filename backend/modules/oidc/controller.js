@@ -130,7 +130,7 @@ async function handleCallback(req, res) {
                 Number(result.linkUserId) !== Number(sessionUserId)
             ) {
                 throw new OidcUserError(
-                    'Sign-in session mismatch. Please start again from your profile.'
+                    'Sign-in session mismatch. Start again from your profile.'
                 );
             }
 

@@ -108,7 +108,7 @@ describe('authService edge cases', () => {
                 'password123'
             );
 
-            expect(result.message).toMatch(/Registration successful/);
+            expect(result.message).toMatch(/Check your email/);
             expect(logError).toHaveBeenCalled();
         });
 

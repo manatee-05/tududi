@@ -53,7 +53,12 @@ const ProjectNotesSection: React.FC<ProjectNotesSectionProps> = ({
                 </div>
             ) : (
                 <div className="text-gray-500 dark:text-gray-400">
-                    <p>{t('project.noNotes', 'No notes for this project.')}</p>
+                    <p>
+                        {t(
+                            'project.noNotes',
+                            'No notes. Notes you link to this project show here.'
+                        )}
+                    </p>
                 </div>
             )}
         </div>

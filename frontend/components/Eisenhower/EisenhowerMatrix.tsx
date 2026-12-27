@@ -481,7 +481,7 @@ const EisenhowerMatrix: React.FC = () => {
                                       )
                                     : t(
                                           'tasks.eisenhower.empty',
-                                          'No tasks here'
+                                          'No tasks. Add one above or drag one here.'
                                       )}
                             </p>
                         ) : (

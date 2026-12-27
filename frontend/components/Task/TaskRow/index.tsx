@@ -46,25 +46,6 @@ import {
     TaskPanelDeletedDetail,
 } from '../../../store/taskPanelStore';
 
-const getPriorityBorderClassName = (
-    priority?: Task['priority'] | number
-): string => {
-    let p = priority;
-    if (typeof p === 'number') {
-        p = (['low', 'medium', 'high'] as const)[p] || undefined;
-    }
-    switch (p) {
-        case 'high':
-            return 'border-l-[3px] border-l-red-500';
-        case 'medium':
-            return 'border-l-[3px] border-l-yellow-400';
-        case 'low':
-            return 'border-l-[3px] border-l-blue-400';
-        default:
-            return 'border-l-[3px] border-l-transparent';
-    }
-};
-
 export interface TaskRowProps {
     task: Task;
     onTaskUpdate: (task: Task) => Promise<void>;
@@ -77,7 +58,6 @@ export interface TaskRowProps {
     onToggleToday?: (taskId: number, task?: Task) => Promise<void>;
     isUpcomingView?: boolean;
     showCompletedTasks?: boolean;
-    isInCompletedSection?: boolean;
     hideStatusControl?: boolean;
     isKanbanView?: boolean;
     showSuggestionChips?: boolean;
@@ -99,7 +79,6 @@ const TaskRow: React.FC<TaskRowProps> = ({
     hideAreaName = false,
     isUpcomingView = false,
     showCompletedTasks = false,
-    isInCompletedSection = false,
     hideStatusControl = false,
     compact = false,
     showSuggestionChips = false,
@@ -527,11 +506,6 @@ const TaskRow: React.FC<TaskRowProps> = ({
 
     void isTaskOverdueInTodayPlan;
 
-    const priorityBorderClass =
-        isInCompletedSection || isTaskCompleted(task.status)
-            ? 'border-l-[3px] border-l-green-500'
-            : getPriorityBorderClassName(task.priority);
-
     const hasInitialSubtasks = !!(task.subtasks && task.subtasks.length > 0);
     const shouldShowSubtasksIcon =
         hasInitialSubtasks || subtasks.length > 0 || loadingSubtasks;
@@ -551,7 +525,7 @@ const TaskRow: React.FC<TaskRowProps> = ({
             }`}
         >
             <div
-                className={`rounded-lg shadow-sm bg-white dark:bg-gray-900 relative overflow-visible transition-colors duration-200 ease-in-out hover:ring-1 hover:ring-gray-200 dark:hover:ring-gray-700 [.task-sheet_&]:rounded-[10px] [.task-sheet_&]:bg-transparent [.task-sheet_&]:shadow-none [.task-sheet_&]:border-l-0 [.task-sheet_&]:ring-0 [.task-sheet_&]:hover:ring-0 dark:[.task-sheet_&]:bg-transparent ${priorityBorderClass} ${
+                className={`rounded-lg shadow-sm bg-white dark:bg-gray-900 relative overflow-visible transition-colors duration-200 ease-in-out hover:ring-1 hover:ring-gray-200 dark:hover:ring-gray-700 [.task-sheet_&]:rounded-[10px] [.task-sheet_&]:bg-transparent [.task-sheet_&]:shadow-none [.task-sheet_&]:ring-0 [.task-sheet_&]:hover:ring-0 dark:[.task-sheet_&]:bg-transparent ${
                     isExpanded
                         ? 'ring-1 ring-blue-400/70 dark:ring-blue-600/70'
                         : ''

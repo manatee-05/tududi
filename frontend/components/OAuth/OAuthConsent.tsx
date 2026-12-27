@@ -125,7 +125,7 @@ const OAuthConsent: React.FC<OAuthConsentProps> = ({
                             <p className="text-gray-500 dark:text-gray-400">
                                 {t(
                                     'oauthConsent.revoke',
-                                    'You can disconnect it at any time under Profile, MCP.'
+                                    'You can disconnect it at any time under Account > MCP Integration.'
                                 )}
                             </p>
                         </div>

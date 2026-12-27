@@ -444,7 +444,7 @@ const HabitSettings: React.FC<HabitSettingsProps> = ({
                 label={t('habits.settings.reminder', 'Reminder')}
                 hint={t(
                     'habits.settings.reminderHint',
-                    'Sent while the habit is still open. Channels are set in Profile > Notifications.'
+                    'Sent while the habit is still open. Channels are set in Account > Notifications.'
                 )}
             >
                 <TimeInput

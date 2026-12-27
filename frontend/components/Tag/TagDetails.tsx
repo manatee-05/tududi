@@ -1,4 +1,8 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
+import BlankSlate from '../Shared/BlankSlate';
+import { onCaptureSaved, openCapture } from '../../utils/captureUi';
+import { formatTokenName } from '../../utils/inboxTokens';
+import { PlusIcon } from '@heroicons/react/24/outline';
 import LoadError from '../Shared/LoadError';
 import { Skeleton } from '../Shared/Skeleton';
 import { useParams, Link, useNavigate } from 'react-router-dom';
@@ -48,6 +52,7 @@ const TagDetails: React.FC = () => {
     const storeTags = useStore((state) => state.tagsStore.tags);
     const setStoreTags = useStore((state) => state.tagsStore.setTags);
     const [loading, setLoading] = useState(true);
+    const [reloadKey, setReloadKey] = useState(0);
     const [error, setError] = useState<string | null>(null);
 
     // Search, filter, and sort state
@@ -272,7 +277,10 @@ const TagDetails: React.FC = () => {
             }
         };
         fetchTagData();
-    }, [uidSlug, t]);
+    }, [uidSlug, t, reloadKey]);
+
+    // A task added with the capture box shows up without a reload
+    useEffect(() => onCaptureSaved(() => setReloadKey((key) => key + 1)), []);
 
     useEffect(() => {
         const savedOrderBy =
@@ -569,7 +577,7 @@ const TagDetails: React.FC = () => {
                         : 'max-h-0 opacity-0 mb-0'
                 } overflow-hidden`}
             >
-                <div className="flex items-center bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded-md shadow-sm px-4 py-3">
+                <div className="flex items-center bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded-md shadow-sm px-4 py-3 focus-within:border-blue-500 focus-within:ring-1 focus-within:ring-blue-500">
                     <MagnifyingGlassIcon className="h-5 w-5 text-gray-600 dark:text-gray-400 mr-2" />
                     <input
                         type="text"
@@ -824,10 +832,39 @@ const TagDetails: React.FC = () => {
                                 showCompletedTasks={showCompletedTasks}
                             />
                         )
+                    ) : taskSearchQuery.trim() ? (
+                        <BlankSlate
+                            section
+                            title={t('tasks.noMatchTitle', 'No Tasks Found')}
+                            hint={t(
+                                'tasks.noMatchHint',
+                                'Try a different search.'
+                            )}
+                        />
                     ) : (
-                        <p className="text-sm text-gray-500 dark:text-gray-400">
-                            {t('tasks.noTasksAvailable', 'No tasks available.')}
-                        </p>
+                        <BlankSlate
+                            section
+                            title={t(
+                                'tags.noTasksTitle',
+                                'No Tasks With This Tag'
+                            )}
+                            hint={t(
+                                'tags.noTasksHint',
+                                'Add this tag to a task, a note or a project to see it here.'
+                            )}
+                            actions={[
+                                {
+                                    label: t('tasks.addTask', 'Add Task'),
+                                    icon: PlusIcon,
+                                    onClick: () =>
+                                        openCapture(
+                                            'task',
+                                            null,
+                                            `#${formatTokenName(tag.name)} `
+                                        ),
+                                },
+                            ]}
+                        />
                     )}
                 </div>
             )}
@@ -961,7 +998,7 @@ const TagDetails: React.FC = () => {
                                     <div className="flex space-x-2 pt-1">
                                         <button
                                             onClick={() => handleEditNote(note)}
-                                            className={`text-gray-500 hover:text-blue-700 dark:hover:text-blue-300 focus:outline-none transition-opacity ${hoveredNoteId === note.uid ? 'opacity-100' : 'opacity-0'}`}
+                                            className={`text-gray-500 hover:text-blue-700 dark:hover:text-blue-300 focus:outline-none transition-opacity focus-visible:opacity-100 touch:opacity-100 ${hoveredNoteId === note.uid ? 'opacity-100' : 'opacity-0'}`}
                                             aria-label={t(
                                                 'actions.editNamed',
                                                 'Edit {{name}}',
@@ -979,7 +1016,7 @@ const TagDetails: React.FC = () => {
                                             onClick={() =>
                                                 handleDeleteNoteClick(note)
                                             }
-                                            className={`text-gray-500 hover:text-red-700 dark:hover:text-red-300 focus:outline-none transition-opacity ${hoveredNoteId === note.uid ? 'opacity-100' : 'opacity-0'}`}
+                                            className={`text-gray-500 hover:text-red-700 dark:hover:text-red-300 focus:outline-none transition-opacity focus-visible:opacity-100 touch:opacity-100 ${hoveredNoteId === note.uid ? 'opacity-100' : 'opacity-0'}`}
                                             aria-label={t(
                                                 'actions.deleteNamed',
                                                 'Delete {{name}}',
@@ -1034,26 +1071,6 @@ const TagDetails: React.FC = () => {
                     </div>
                 </div>
             )}
-
-            {/* Empty State */}
-            {displayTasks.length === 0 &&
-                notes.length === 0 &&
-                projects.length === 0 && (
-                    <div className="text-center py-8">
-                        <TagIcon className="h-16 w-16 text-gray-400 mx-auto mb-4" />
-                        <p className="text-gray-600 dark:text-gray-400 text-lg">
-                            {taskSearchQuery.trim()
-                                ? t(
-                                      'tasks.noTasksAvailable',
-                                      'No tasks available.'
-                                  )
-                                : t(
-                                      'tags.noItemsWithTag',
-                                      `No items found with the tag "${tag.name}"`
-                                  )}
-                        </p>
-                    </div>
-                )}
 
             {/* Tag Modal */}
             {isTagModalOpen && tag && (

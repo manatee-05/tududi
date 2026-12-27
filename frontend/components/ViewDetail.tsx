@@ -5,6 +5,7 @@ import React, {
     useMemo,
     useCallback,
 } from 'react';
+import BlankSlate from './Shared/BlankSlate';
 import { useToast } from './Shared/ToastContext';
 import { Skeleton } from './Shared/Skeleton';
 import { useParams, useNavigate, Link, useLocation } from 'react-router-dom';
@@ -976,7 +977,7 @@ const ViewDetail: React.FC = () => {
                             : 'max-h-0 opacity-0 mb-0'
                     } overflow-hidden`}
                 >
-                    <div className="flex items-center bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded-md shadow-sm px-4 py-3">
+                    <div className="flex items-center bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded-md shadow-sm px-4 py-3 focus-within:border-blue-500 focus-within:ring-1 focus-within:ring-blue-500">
                         <MagnifyingGlassIcon className="h-5 w-5 text-gray-600 dark:text-gray-400 mr-2" />
                         <input
                             type="text"
@@ -1395,7 +1396,7 @@ const ViewDetail: React.FC = () => {
                                                     onClick={
                                                         () => {} // Edit functionality not implemented yet
                                                     }
-                                                    className={`text-gray-500 hover:text-blue-700 dark:hover:text-blue-300 focus:outline-none transition-opacity ${hoveredNoteId === note.uid ? 'opacity-100' : 'opacity-0'}`}
+                                                    className={`text-gray-500 hover:text-blue-700 dark:hover:text-blue-300 focus:outline-none transition-opacity focus-visible:opacity-100 touch:opacity-100 ${hoveredNoteId === note.uid ? 'opacity-100' : 'opacity-0'}`}
                                                     aria-label={t(
                                                         'actions.editNamed',
                                                         'Edit {{name}}',
@@ -1413,7 +1414,7 @@ const ViewDetail: React.FC = () => {
                                                     onClick={
                                                         () => {} // Delete functionality not implemented yet
                                                     }
-                                                    className={`text-gray-500 hover:text-red-700 dark:hover:text-red-300 focus:outline-none transition-opacity ${hoveredNoteId === note.uid ? 'opacity-100' : 'opacity-0'}`}
+                                                    className={`text-gray-500 hover:text-red-700 dark:hover:text-red-300 focus:outline-none transition-opacity focus-visible:opacity-100 touch:opacity-100 ${hoveredNoteId === note.uid ? 'opacity-100' : 'opacity-0'}`}
                                                     aria-label={t(
                                                         'actions.deleteNamed',
                                                         'Delete {{name}}',
@@ -1482,22 +1483,29 @@ const ViewDetail: React.FC = () => {
                 {/* Empty State */}
                 {displayTasks.length === 0 &&
                     notes.length === 0 &&
-                    projects.length === 0 && (
-                        <div className="text-center py-8">
-                            <QueueListIcon className="h-16 w-16 text-gray-400 mx-auto mb-4" />
-                            <p className="text-gray-600 dark:text-gray-400 text-lg">
-                                {taskSearchQuery.trim()
-                                    ? t(
-                                          'tasks.noTasksAvailable',
-                                          'No tasks available.'
-                                      )
-                                    : t(
-                                          'views.noMatches',
-                                          'Nothing matches this view'
-                                      )}
-                            </p>
-                        </div>
-                    )}
+                    projects.length === 0 &&
+                    (taskSearchQuery.trim() ? (
+                        <BlankSlate
+                            section
+                            title={t('tasks.noMatchTitle', 'No Tasks Found')}
+                            hint={t(
+                                'tasks.noMatchHint',
+                                'Try a different search.'
+                            )}
+                        />
+                    ) : (
+                        <BlankSlate
+                            section
+                            title={t(
+                                'views.noMatches',
+                                'Nothing Matches This View'
+                            )}
+                            hint={t(
+                                'views.noMatchesHint',
+                                'Tasks, notes and projects that fit its filters show here.'
+                            )}
+                        />
+                    ))}
 
                 {/* Confirm Delete Dialog */}
                 {isConfirmDialogOpen && (

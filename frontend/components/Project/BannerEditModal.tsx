@@ -271,7 +271,7 @@ const BannerEditModal: React.FC<BannerEditModalProps> = ({
                                                         'project.removeImage',
                                                         'Remove Image'
                                                     )}
-                                                    className="absolute top-2 right-2 bg-red-600 text-white rounded-full w-8 h-8 flex items-center justify-center hover:bg-red-700 shadow-lg"
+                                                    className="absolute animate-menu-in top-2 right-2 bg-red-600 text-white rounded-full w-8 h-8 flex items-center justify-center hover:bg-red-700 shadow-lg"
                                                 >
                                                     <XMarkIcon className="h-3.5 w-3.5" />
                                                 </button>

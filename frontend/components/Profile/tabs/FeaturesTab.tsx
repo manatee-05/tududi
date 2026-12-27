@@ -132,7 +132,7 @@ const FeaturesTab: React.FC<FeaturesTabProps> = ({
                     onToggle={onToggleTemplates}
                 />
                 <ToggleRow
-                    label={t('profile.enablePomodoro', 'Enable Pomodoro Timer')}
+                    label={t('profile.enablePomodoro', 'Pomodoro Timer')}
                     description={t(
                         'profile.pomodoroDescription',
                         'Show a Pomodoro timer in the top bar.'

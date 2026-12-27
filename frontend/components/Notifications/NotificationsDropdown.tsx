@@ -344,7 +344,7 @@ const NotificationsDropdown: React.FC<NotificationsDropdownProps> = ({
 
             {isOpen && (
                 <div
-                    className={`absolute right-0 mt-2 w-96 max-md:fixed max-md:left-2 max-md:right-2 max-md:w-auto rounded-lg shadow-lg z-50 ${
+                    className={`absolute animate-menu-in right-0 mt-2 w-96 max-md:fixed max-md:left-2 max-md:right-2 max-md:w-auto rounded-lg shadow-lg z-50 ${
                         isDarkMode ? 'bg-gray-800' : 'bg-white'
                     } border ${
                         isDarkMode ? 'border-gray-700' : 'border-gray-200'
@@ -378,7 +378,7 @@ const NotificationsDropdown: React.FC<NotificationsDropdownProps> = ({
                                 <p className="text-sm text-gray-500 dark:text-gray-400">
                                     {t(
                                         'notifications.noNotifications',
-                                        'No notifications'
+                                        'No notifications. Reminders and shared items show here.'
                                     )}
                                 </p>
                             </div>

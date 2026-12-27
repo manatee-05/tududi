@@ -246,7 +246,7 @@ const AIAssistantTab: React.FC<AIAssistantTabProps> = ({
             {/* Enable toggle */}
             <div className="mb-8">
                 <h4 className="text-base font-semibold text-gray-900 dark:text-white mb-3">
-                    {t('profile.aiEnableSection', 'Enable')}
+                    {t('profile.aiEnableSection', 'Turn On')}
                 </h4>
                 <div className="rounded-lg border border-gray-200 dark:border-gray-700">
                     <div className="flex items-center justify-between px-4 py-4">

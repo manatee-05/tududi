@@ -177,10 +177,11 @@ describe('EveryoneDashboard', () => {
 
         const first = await screen.findByTestId('person-column-p1');
         const second = screen.getByTestId('person-column-p2');
-        const strip = (el: HTMLElement) =>
-            (el.firstElementChild as HTMLElement).style.backgroundColor;
-        expect(strip(first)).not.toBe('');
-        expect(strip(first)).not.toBe(strip(second));
+        const avatar = (el: HTMLElement) =>
+            (el.querySelector('[style*="background-color"]') as HTMLElement)
+                .style.backgroundColor;
+        expect(avatar(first)).not.toBe('');
+        expect(avatar(first)).not.toBe(avatar(second));
     });
 
     it('drops a task from the board when its done circle is clicked', async () => {

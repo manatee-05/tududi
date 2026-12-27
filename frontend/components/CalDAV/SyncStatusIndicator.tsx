@@ -27,10 +27,10 @@ const SyncStatusIndicator: React.FC<SyncStatusIndicatorProps> = ({
         return (
             <span
                 className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-400"
-                title={t('profile.caldav.disabled', 'Disabled')}
+                title={t('profile.caldav.disabled', 'Off')}
             >
                 <MinusCircleIcon className="w-4 h-4 mr-1" />
-                {t('profile.caldav.disabled', 'Disabled')}
+                {t('profile.caldav.disabled', 'Off')}
             </span>
         );
     }

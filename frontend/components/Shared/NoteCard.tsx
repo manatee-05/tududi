@@ -62,7 +62,7 @@ const NoteCard: React.FC<NoteCardProps> = ({
                     .toLowerCase()
                     .replace(/[^a-z0-9]+/g, '-')
                     .replace(/^-|-$/g, '')}`}
-                className="bg-gray-50 dark:bg-gray-900 rounded-lg shadow-md relative flex flex-col hover:opacity-80 transition-opacity duration-300 ease-in-out cursor-pointer border-l-4 border-l-blue-400 dark:border-l-blue-500"
+                className="bg-gray-50 dark:bg-gray-900 rounded-lg shadow-md relative flex flex-col hover:opacity-80 transition-opacity duration-300 ease-in-out cursor-pointer"
                 style={{
                     minHeight: '280px',
                     maxHeight: '280px',
@@ -209,7 +209,7 @@ const NoteCard: React.FC<NoteCardProps> = ({
                     </button>
 
                     {dropdownOpen && (
-                        <div className="absolute right-0 top-full mt-1 w-40 bg-white dark:bg-gray-700 shadow-lg rounded-md z-[9999]">
+                        <div className="absolute animate-menu-in right-0 top-full mt-1 w-40 bg-white dark:bg-gray-700 shadow-lg rounded-md z-[9999]">
                             {onTogglePin && (
                                 <button
                                     onClick={(e) => {

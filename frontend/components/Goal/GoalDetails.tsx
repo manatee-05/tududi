@@ -1,4 +1,6 @@
 import React, { useEffect, useState } from 'react';
+import BlankSlate from '../Shared/BlankSlate';
+import { FolderIcon, QueueListIcon } from '@heroicons/react/24/outline';
 import LoadError from '../Shared/LoadError';
 import { Skeleton } from '../Shared/Skeleton';
 import { useParams, useNavigate } from 'react-router-dom';
@@ -223,9 +225,21 @@ const GoalDetails: React.FC = () => {
 
             {activeTab === 'tasks' ? (
                 tasks.length === 0 ? (
-                    <p className="text-sm text-gray-500 dark:text-gray-400 px-2">
-                        {t('goals.noTasks', 'No tasks assigned to this goal.')}
-                    </p>
+                    <BlankSlate
+                        section
+                        title={t('goals.noTasks', 'No Tasks for This Goal')}
+                        hint={t(
+                            'goals.noTasksHint',
+                            'Open a task and choose this goal to see it here.'
+                        )}
+                        actions={[
+                            {
+                                label: t('goals.openTasks', 'Open All Tasks'),
+                                icon: QueueListIcon,
+                                to: '/tasks?status=active',
+                            },
+                        ]}
+                    />
                 ) : (
                     <div className="space-y-6">
                         {activeTasks.length > 0 && (
@@ -254,9 +268,21 @@ const GoalDetails: React.FC = () => {
                     </div>
                 )
             ) : goalProjects.length === 0 ? (
-                <p className="text-sm text-gray-500 dark:text-gray-400 px-2">
-                    {t('goals.noProjects', 'No projects linked to this goal.')}
-                </p>
+                <BlankSlate
+                    section
+                    title={t('goals.noProjects', 'No Projects for This Goal')}
+                    hint={t(
+                        'goals.noProjectsHint',
+                        'Open a project and choose this goal to see its progress here.'
+                    )}
+                    actions={[
+                        {
+                            label: t('goals.openProjects', 'Open Projects'),
+                            icon: FolderIcon,
+                            to: '/projects',
+                        },
+                    ]}
+                />
             ) : (
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                     {goalProjectCards.map((project) => (

@@ -122,7 +122,7 @@ const FocusPopover: React.FC<FocusPopoverProps> = ({ focus, onClose }) => {
         <div
             role="dialog"
             aria-label={t('focus.title', 'Focus On')}
-            className="fixed inset-x-3 top-[62px] z-50 rounded-xl bg-white p-4 shadow-xl dark:bg-gray-900 sm:absolute sm:inset-x-auto sm:left-0 sm:top-full sm:mt-2 sm:w-80"
+            className="fixed animate-menu-in inset-x-3 top-[62px] z-50 rounded-xl bg-white p-4 shadow-xl dark:bg-gray-900 sm:absolute sm:inset-x-auto sm:left-0 sm:top-full sm:mt-2 sm:w-80"
             data-testid="focus-popover"
         >
             <div className="mb-3 text-sm font-semibold text-gray-900 dark:text-gray-100">

@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import ColorDot from '../Shared/ColorDot';
 import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { EllipsisVerticalIcon } from '@heroicons/react/24/outline';
@@ -61,14 +62,14 @@ const GoalRow: React.FC<GoalRowProps> = ({
 
     return (
         <div
-            className={`relative flex items-center gap-4 -ml-1.5 py-2.5 pl-5 pr-2 border-l-4 border-transparent group ${
+            className={`relative flex items-center gap-4 py-2.5 pl-4 pr-2 group ${
                 menuOpen ? 'z-50' : ''
             }`}
-            style={{ borderLeftColor: effectiveColor || undefined }}
         >
             <Link to={goalUrl} className="flex-1 min-w-0">
-                <h3 className="text-[15px] font-normal tracking-tight text-gray-900 dark:text-gray-100 truncate">
-                    {goal.title}
+                <h3 className="flex min-w-0 items-center gap-2 text-[15px] font-normal tracking-tight text-gray-900 dark:text-gray-100">
+                    <ColorDot color={effectiveColor} />
+                    <span className="truncate">{goal.title}</span>
                 </h3>
                 {goal.why && (
                     <p className="text-xs text-gray-500 dark:text-gray-400 truncate mt-0.5">
@@ -97,10 +98,14 @@ const GoalRow: React.FC<GoalRowProps> = ({
 
             <div className="hidden md:flex items-center gap-3 text-xs text-gray-500 dark:text-gray-400 flex-shrink-0 w-40 justify-end">
                 <span>
-                    {projectsCount} {t('goals.stats.projects', 'projects')}
+                    {projectsCount}{' '}
+                    {t('goals.stats.projects', 'projects', {
+                        count: projectsCount,
+                    })}
                 </span>
                 <span>
-                    {tasksCount} {t('goals.stats.tasks', 'tasks')}
+                    {tasksCount}{' '}
+                    {t('goals.stats.tasks', 'tasks', { count: tasksCount })}
                 </span>
             </div>
 
@@ -117,7 +122,7 @@ const GoalRow: React.FC<GoalRowProps> = ({
                     <EllipsisVerticalIcon className="h-4 w-4" />
                 </button>
                 {menuOpen && (
-                    <div className="absolute right-0 top-full mt-1 w-40 bg-white dark:bg-gray-700 shadow-lg rounded-md z-[60] overflow-hidden">
+                    <div className="absolute animate-menu-in right-0 top-full mt-1 w-40 bg-white dark:bg-gray-700 shadow-lg rounded-md z-[60] overflow-hidden">
                         <button
                             type="button"
                             onClick={(e) => {

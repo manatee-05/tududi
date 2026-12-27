@@ -298,7 +298,7 @@ const TagInput: React.FC<TagInputProps> = ({
             {isDropdownOpen && (
                 <div
                     ref={dropdownRef}
-                    className="absolute z-[60] mt-1 w-full bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded-md shadow-lg max-h-60 overflow-auto"
+                    className="absolute animate-menu-in z-[60] mt-1 w-full bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded-md shadow-lg max-h-60 overflow-auto"
                     role="listbox"
                     id="tag-suggestions"
                     style={{ position: 'absolute', top: '100%' }}

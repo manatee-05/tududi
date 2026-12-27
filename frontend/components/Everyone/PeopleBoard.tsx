@@ -220,7 +220,6 @@ const PersonColumn: React.FC<PersonColumnProps> = ({
                     : {}),
             }}
         >
-            <div className="h-1 shrink-0" style={{ backgroundColor: color }} />
             <div
                 ref={setActivatorNodeRef}
                 {...attributes}

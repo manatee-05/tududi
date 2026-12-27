@@ -450,7 +450,10 @@ const ProjectTimeline: React.FC<ProjectTimelineProps> = ({
                             className="px-3 text-sm italic text-gray-500 dark:text-gray-400"
                             style={{ height: ROW_HEIGHT }}
                         >
-                            {t('projectTimeline.empty', 'No tasks with dates')}
+                            {t(
+                                'projectTimeline.empty',
+                                'No tasks with dates. Give a task a start or due date to see it here.'
+                            )}
                         </div>
                     )}
                 </div>

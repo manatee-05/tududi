@@ -137,7 +137,7 @@ const MobileConnect: React.FC<MobileConnectProps> = ({
                             <p className="text-gray-500 dark:text-gray-400">
                                 {t(
                                     'mobileConnect.revoke',
-                                    'You can revoke it at any time under Profile, API Keys.'
+                                    'You can revoke it at any time under Account > API Keys.'
                                 )}
                             </p>
                         </div>

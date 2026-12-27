@@ -301,7 +301,7 @@ const Goals: React.FC = () => {
                 {filteredGoals.length === 0 ? (
                     hasLoaded && (
                         <BlankSlate
-                            title={t('goals.noGoalsYet', 'No goals.')}
+                            title={t('goals.noGoalsYet', 'No Goals')}
                             hint={t(
                                 'goals.blankSlateHint',
                                 'A goal is an outcome you want to reach this season or this year, like running a half marathon. Link projects to it to see the work that gets you there.'

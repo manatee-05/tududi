@@ -97,7 +97,7 @@ const BoardTaskRow: React.FC<BoardTaskRowProps> = ({
                 title={t('tasks.markAsDone', 'Mark as Done')}
                 className="group/check mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full ring-1 ring-inset ring-gray-300 transition-colors hover:bg-green-50 hover:ring-green-500 dark:ring-gray-600 dark:hover:bg-green-900/30"
             >
-                <CheckIcon className="h-2.5 w-2.5 text-green-600 opacity-0 group-hover/check:opacity-100" />
+                <CheckIcon className="h-2.5 w-2.5 text-green-600 opacity-0 group-hover/check:opacity-100 group-focus-visible/check:opacity-100" />
             </button>
             <div className="min-w-0 flex-1">
                 <p className="line-clamp-2 text-sm leading-snug text-gray-900 dark:text-gray-100">

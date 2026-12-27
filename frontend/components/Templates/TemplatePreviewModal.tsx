@@ -65,7 +65,8 @@ const TemplatePreviewModal: React.FC<TemplatePreviewModalProps> = ({
             footer={
                 <>
                     <span className="mr-auto text-xs text-gray-500 dark:text-gray-400">
-                        {tasks.length} {t('templates.tasks', 'tasks')}
+                        {tasks.length}{' '}
+                        {t('templates.tasks', 'tasks', { count: tasks.length })}
                         {template.clone_count !== undefined &&
                             template.clone_count > 0 && (
                                 <>

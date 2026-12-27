@@ -75,11 +75,6 @@ const TemplateCard: React.FC<TemplateCardProps> = ({
             onClick={() => onPreview(template)}
             className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl flex flex-col group hover:shadow-lg hover:border-gray-300 dark:hover:border-gray-600 transition-all duration-200 cursor-pointer"
         >
-            <div
-                className={`h-1.5 w-full flex-shrink-0 rounded-t-xl ${ACCENT.bg}`}
-                style={accentVars(accent)}
-            />
-
             <div className="p-4 flex flex-col gap-2.5 flex-1 relative">
                 <div className="absolute top-2 right-2 z-10" ref={dropdownRef}>
                     <button
@@ -95,7 +90,7 @@ const TemplateCard: React.FC<TemplateCardProps> = ({
                     </button>
 
                     {dropdownOpen && (
-                        <div className="absolute right-0 top-full mt-1 w-36 bg-white dark:bg-gray-700 shadow-lg rounded-lg border border-gray-100 dark:border-gray-600 z-[60] py-1">
+                        <div className="absolute animate-menu-in right-0 top-full mt-1 w-36 bg-white dark:bg-gray-700 shadow-lg rounded-lg border border-gray-100 dark:border-gray-600 z-[60] py-1">
                             <button
                                 onClick={(e) => {
                                     e.stopPropagation();

@@ -196,13 +196,13 @@ const Habits: React.FC = () => {
 
     const overview = [
         {
-            label: t('habits.doneNow', 'Done for Now'),
+            label: t('habits.doneNow', 'Done for now'),
             value: `${stats.doneNow}/${stats.building.length}`,
             icon: <CheckCircleIcon className="h-4 w-4" />,
             sub: t('habits.doneNowHint', 'habits with their goal met'),
         },
         {
-            label: t('habits.activeStreaks', 'Active Streaks'),
+            label: t('habits.activeStreaks', 'Active streaks'),
             value: stats.activeStreaks,
             icon: <FireIcon className="h-4 w-4" />,
             sub: t('habits.ofHabits', 'of {{count}} habits', {
@@ -210,7 +210,7 @@ const Habits: React.FC = () => {
             }),
         },
         {
-            label: t('habits.avgStrength', 'Average Strength'),
+            label: t('habits.avgStrength', 'Average strength'),
             value: `${stats.strength}%`,
             icon: <BoltIcon className="h-4 w-4" />,
             sub: t('habits.strengthHint', 'rises with repetition'),
@@ -258,7 +258,10 @@ const Habits: React.FC = () => {
                     </h3>
                     {archived.length === 0 ? (
                         <p className="text-sm text-gray-500 dark:text-gray-400">
-                            {t('habits.noArchived', 'No archived habits.')}
+                            {t(
+                                'habits.noArchived',
+                                'No archived habits. Archive a habit to stop tracking it and keep its history.'
+                            )}
                         </p>
                     ) : (
                         <ul
@@ -307,7 +310,7 @@ const Habits: React.FC = () => {
 
             {habits.length === 0 ? (
                 <BlankSlate
-                    title={t('habits.noHabitsYet', 'No habits.')}
+                    title={t('habits.noHabitsYet', 'No Habits')}
                     hint={t(
                         'habits.blankSlateHint',
                         'A habit is something you want to do regularly, like a morning walk, or something you want to quit. Check in each time to build a streak.'

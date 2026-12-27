@@ -342,7 +342,7 @@ const ProjectItem: React.FC<ProjectItemProps> = ({
                 <EllipsisVerticalIcon className="h-5 w-5" />
             </button>
             {project.id !== undefined && activeDropdown === project.id && (
-                <div className="absolute right-0 top-8 w-48 bg-white dark:bg-gray-800 shadow-lg rounded-md z-30">
+                <div className="absolute animate-menu-in right-0 top-8 w-48 bg-white dark:bg-gray-800 shadow-lg rounded-md z-30">
                     <button
                         onClick={(e) => {
                             e.preventDefault();
@@ -458,7 +458,7 @@ const ProjectItem: React.FC<ProjectItemProps> = ({
             </button>
             {statusDropdownOpen && (
                 <div
-                    className={`absolute ${menuPosition} z-50 min-w-[10rem] bg-white dark:bg-gray-800 shadow-xl rounded-md overflow-hidden`}
+                    className={`absolute animate-menu-in ${menuPosition} z-50 min-w-[10rem] bg-white dark:bg-gray-800 shadow-xl rounded-md overflow-hidden`}
                 >
                     {statusOptions.map(({ value, label, Icon }) => (
                         <button

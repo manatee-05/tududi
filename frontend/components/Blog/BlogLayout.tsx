@@ -102,11 +102,18 @@ const BlogLayout: React.FC<BlogLayoutProps> = ({
 
             <footer className="relative mt-16">
                 <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row gap-4 sm:items-center sm:justify-between text-sm text-gray-500 dark:text-gray-400">
-                    <p>
-                        &copy; {new Date().getFullYear()}{' '}
-                        <span className="font-semibold text-gray-700 dark:text-gray-200">
+                    <p data-testid="upstream-credit">
+                        {t('auth.creditBefore', 'Built on')}{' '}
+                        <a
+                            href="https://github.com/chrisvel/tududi"
+                            className="underline hover:text-gray-900 dark:hover:text-white"
+                        >
                             tududi
-                        </span>
+                        </a>{' '}
+                        {t(
+                            'auth.creditAfter',
+                            'by Chris Veleris and the Tududi Developers. MIT License.'
+                        )}
                     </p>
                     {links && (
                         <div className="flex flex-wrap gap-x-5 gap-y-2">

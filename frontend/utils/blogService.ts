@@ -54,10 +54,9 @@ export interface BlogStatus {
 
 // The blog's name and tagline, and the name for the browser tab.
 // The server repeats the tagline and full name in modules/blog/hostSwitch.js.
-export const BLOG_TITLE = 'Small things, sorted.';
-export const BLOG_TAGLINE =
-    'Ideas and stories for running a busy home, or a busy team, with less in your head.';
-export const BLOG_NAME = 'Small things, sorted.';
+export const BLOG_TITLE = 'Blog';
+export const BLOG_TAGLINE = 'Notes published from Tasks.';
+export const BLOG_NAME = 'Blog';
 
 // null means there is nothing to show: no front page note is picked, it is
 // not shared, or the post is not on the blog.

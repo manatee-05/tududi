@@ -72,11 +72,17 @@ const TagHero: React.FC<TagHeroProps> = ({
                                     : t('tags.tag', 'Tag')}
                             </span>
                             <span>
-                                {tasksCount} {t('tags.stats.tasks', 'tasks')}
+                                {tasksCount}{' '}
+                                {t('tags.stats.tasks', 'tasks', {
+                                    count: tasksCount,
+                                })}
                             </span>
                             <span>·</span>
                             <span>
-                                {notesCount} {t('tags.stats.notes', 'notes')}
+                                {notesCount}{' '}
+                                {t('tags.stats.notes', 'notes', {
+                                    count: notesCount,
+                                })}
                             </span>
                             {projectsCount > 0 && (
                                 <>

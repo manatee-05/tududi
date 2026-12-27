@@ -167,7 +167,10 @@ const ApiKeysTab: React.FC<ApiKeysTabProps> = ({
 
                 {!apiKeysLoading && apiKeys.length === 0 && (
                     <p className="text-sm text-gray-600 dark:text-gray-300">
-                        {t('profile.apiKeys.empty', 'No API keys.')}
+                        {t(
+                            'profile.apiKeys.empty',
+                            'No API keys. Create one above to connect a script or an app.'
+                        )}
                     </p>
                 )}
 

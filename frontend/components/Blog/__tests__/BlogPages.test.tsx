@@ -104,13 +104,9 @@ describe('Blog front page', () => {
         });
         renderAt('/blog');
 
-        expect(screen.getByTestId('blog-title')).toHaveTextContent(
-            'Small things, sorted.'
-        );
+        expect(screen.getByTestId('blog-title')).toHaveTextContent('Blog');
         expect(
-            screen.getByText(
-                'Ideas and stories for running a busy home, or a busy team, with less in your head.'
-            )
+            screen.getByText('Notes published from Tasks.')
         ).toBeInTheDocument();
 
         const cards = await screen.findAllByTestId('blog-post-card');

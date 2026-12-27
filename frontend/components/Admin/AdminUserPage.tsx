@@ -510,7 +510,9 @@ const AdminUserPage: React.FC = () => {
                                           'API key, last used {{when}}',
                                           {
                                               when: formatWhen(
-                                                  key.last_used_at
+                                                  key.last_used_at,
+                                                  Date.now(),
+                                                  { inline: true }
                                               ),
                                           }
                                       )

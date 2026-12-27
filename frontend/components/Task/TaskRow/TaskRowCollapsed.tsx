@@ -366,7 +366,7 @@ const TaskRowCollapsed: React.FC<TaskRowCollapsedProps> = ({
                             className="ml-1 flex items-center gap-0.5 h-5 px-1.5 rounded-full bg-orange-50 dark:bg-orange-900/30 text-orange-600 dark:text-orange-400 flex-shrink-0"
                             title={t(
                                 'relations.blockedTooltip',
-                                'Blocked by {{count}} open task(s)',
+                                'Blocked by {{count}} open tasks',
                                 { count: task.blocked_by_count || 1 }
                             )}
                             data-testid="task-blocked-badge"
@@ -561,7 +561,7 @@ const TaskRowCollapsed: React.FC<TaskRowCollapsedProps> = ({
                     {isActionsMenuOpen && (
                         <div
                             role="menu"
-                            className="absolute right-0 top-full mt-1 w-52 py-1 bg-white dark:bg-gray-800 rounded-lg shadow-lg z-50 overflow-hidden"
+                            className="absolute animate-menu-in right-0 top-full mt-1 w-52 py-1 bg-white dark:bg-gray-800 rounded-lg shadow-lg z-50 overflow-hidden"
                         >
                             {onEdit && (
                                 <button

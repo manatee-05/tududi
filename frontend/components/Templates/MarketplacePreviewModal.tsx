@@ -46,7 +46,10 @@ const MarketplacePreviewModal: React.FC<MarketplacePreviewModalProps> = ({
                     <span className="mr-auto text-xs text-gray-500 dark:text-gray-400">
                         {tasks.length > 0 && (
                             <>
-                                {tasks.length} {t('templates.tasks', 'tasks')}
+                                {tasks.length}{' '}
+                                {t('templates.tasks', 'tasks', {
+                                    count: tasks.length,
+                                })}
                             </>
                         )}
                         {full.clone_count !== undefined &&

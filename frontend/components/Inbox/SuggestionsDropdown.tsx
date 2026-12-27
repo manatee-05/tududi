@@ -28,7 +28,7 @@ const SuggestionsDropdown = <T,>({
     return (
         <div
             data-testid={rich ? 'slash-menu' : undefined}
-            className={`fixed bg-white dark:bg-gray-700 border border-gray-200 dark:border-gray-600 shadow-lg z-50 ${
+            className={`fixed animate-menu-in bg-white dark:bg-gray-700 border border-gray-200 dark:border-gray-600 shadow-lg z-50 ${
                 rich
                     ? 'rounded-lg dark:bg-gray-800 dark:border-gray-700 overflow-y-auto'
                     : 'rounded-md'

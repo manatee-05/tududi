@@ -9,6 +9,12 @@ jest.mock('../../utils/projectsService', () => ({
     ...jest.requireActual('../../utils/projectsService'),
     fetchProjects: (...args: unknown[]) => mockFetchProjects(...args),
 }));
+jest.mock('react-i18next', () => ({
+    useTranslation: () => ({
+        t: (_key: string, fallback: string, options: any = {}) =>
+            fallback.replace(/{{(\w+)}}/g, (_m, name) => options[name]),
+    }),
+}));
 jest.mock('../Shared/ToastContext', () => ({
     useToast: () => ({
         showSuccessToast: jest.fn(),

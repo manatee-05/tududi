@@ -1,13 +1,13 @@
 {
     "common": {
         "greeting": "Hej,",
-        "signoff": "Vänliga hälsningar,\nTududi-teamet",
+        "signoff": "Vänliga hälsningar,\nTasks-teamet",
         "copyLink": "Eller kopiera och klistra in den här länken i webbläsaren:",
         "trialUntil": "Din gratis provperiod pågår till {{date}}."
     },
     "verification": {
-        "subject": "Välkommen till Tasks - bekräfta din e-postadress",
-        "welcome": "Välkommen till Tasks!",
+        "subject": "Välkommen till Tasks: bekräfta din e-postadress",
+        "welcome": "Välkommen till Tasks.",
         "opening": "Tack för att du registrerade dig. Bekräfta din e-postadress via länken nedan för att slutföra registreringen och börja använda Tasks:",
         "button": "Bekräfta e-postadress",
         "expires_one": "Den här bekräftelselänken slutar gälla om {{count}} timme.",
@@ -29,15 +29,15 @@
     },
     "passwordReset": {
         "subject": "Återställ ditt lösenord för Tasks",
-        "intro": "Någon har bett om att återställa lösenordet för ditt Tududi-konto.",
+        "intro": "Någon har bett om att återställa lösenordet för ditt Tasks-konto.",
         "action": "Öppna den här länken för att välja ett nytt lösenord:",
         "button": "Välj ett nytt lösenord",
         "expires_one": "Länken slutar gälla om {{count}} minut. Om du inte bad om en återställning kan du bortse från det här mejlet; ditt lösenord förblir oförändrat.",
         "expires_other": "Länken slutar gälla om {{count}} minuter. Om du inte bad om en återställning kan du bortse från det här mejlet; ditt lösenord förblir oförändrat."
     },
     "memberInvite": {
-        "subject": "Du har lagts till i en Tududi-arbetsyta",
-        "intro": "Du har lagts till i en Tududi-arbetsyta.",
+        "subject": "Du har lagts till i en Tasks-arbetsyta",
+        "intro": "Du har lagts till i en Tasks-arbetsyta.",
         "action": "Välj ett lösenord för att aktivera ditt konto och logga in:",
         "button": "Välj lösenord",
         "expires_one": "Länken slutar gälla om {{count}} timme. Om du inte väntade dig detta kan du bortse från det här mejlet.",
@@ -47,18 +47,18 @@
         "subjectTomorrow": "Din provperiod för Tasks slutar i morgon",
         "subjectDays_one": "Din provperiod för Tasks slutar om {{count}} dag",
         "subjectDays_other": "Din provperiod för Tasks slutar om {{count}} dagar",
-        "endsTomorrow": "Din provperiod för tududi Cloud slutar i morgon, {{date}}.",
-        "endsInDays_one": "Din provperiod för tududi Cloud slutar om {{count}} dag, {{date}}.",
-        "endsInDays_other": "Din provperiod för tududi Cloud slutar om {{count}} dagar, {{date}}.",
+        "endsTomorrow": "Din provperiod för Tasks slutar i morgon, {{date}}.",
+        "endsInDays_one": "Din provperiod för Tasks slutar om {{count}} dag, {{date}}.",
+        "endsInDays_other": "Din provperiod för Tasks slutar om {{count}} dagar, {{date}}.",
         "afterReadOnly_one": "Därefter blir ditt konto skrivskyddat i {{count}} dag, så att du fortfarande kan exportera dina data, och sedan raderas det.",
         "afterReadOnly_other": "Därefter blir ditt konto skrivskyddat i {{count}} dagar, så att du fortfarande kan exportera dina data, och sedan raderas det.",
         "afterFree": "Därefter flyttas ditt konto till gratisplanen.",
-        "keep": "Prenumerera för att fortsätta använda tududi Cloud som nu, med AI-assistent och medlemmar:",
+        "keep": "Prenumerera för att fortsätta använda Tasks som nu, med AI-assistent och medlemmar:",
         "button": "Prenumerera"
     },
     "deletionWarning": {
-        "subject": "Ditt tududi-konto raderas {{date}}",
-        "ended": "Din provperiod för tududi Cloud har tagit slut, och sedan dess har ditt konto varit skrivskyddat.",
+        "subject": "Ditt Tasks-konto raderas {{date}}",
+        "ended": "Din provperiod för Tasks har tagit slut, och sedan dess har ditt konto varit skrivskyddat.",
         "deleteOn": "{{date}} raderas kontot och allt som finns i det.",
         "keep": "Prenumerera för att behålla det:",
         "button": "Behåll mitt konto",
@@ -67,7 +67,7 @@
     },
     "emptyAccount": {
         "subject": "Din Tasks är fortfarande tom",
-        "intro": "Du har haft ett tududi-konto i ett par dagar, men det finns inget i det än. De flesta börjar med något av det här, och varje sak tar under en minut:",
+        "intro": "Du har haft ett Tasks-konto i ett par dagar, men det finns inget i det än. De flesta börjar med något av det här, och varje sak tar under en minut:",
         "ideas": [
             "Skriv ner allt du har i huvudet i Inkorgen och sortera det senare.",
             "Öppna Planera, välj tre saker för i dag och låt resten vara.",
@@ -86,23 +86,23 @@
     "securityNotice": {
         "mfaEnabled": {
             "subject": "Tvåfaktorsautentisering är på",
-            "body": "Tvåfaktorsautentisering har slagits på för ditt Tududi-konto. Inloggning kräver nu en kod från din autentiseringsapp, och alla andra enheter har loggats ut."
+            "body": "Tvåfaktorsautentisering har slagits på för ditt Tasks-konto. Inloggning kräver nu en kod från din autentiseringsapp, och alla andra enheter har loggats ut."
         },
         "mfaDisabled": {
             "subject": "Tvåfaktorsautentisering är av",
-            "body": "Tvåfaktorsautentisering har stängts av för ditt Tududi-konto. Inloggning kräver nu bara ditt lösenord."
+            "body": "Tvåfaktorsautentisering har stängts av för ditt Tasks-konto. Inloggning kräver nu bara ditt lösenord."
         },
         "mfaReset": {
             "subject": "Din tvåfaktorsautentisering har återställts",
-            "body": "En administratör har återställt tvåfaktorsautentiseringen för ditt Tududi-konto, och alla enheter har loggats ut. Du kan logga in med ditt lösenord och slå på den igen."
+            "body": "En administratör har återställt tvåfaktorsautentiseringen för ditt Tasks-konto, och alla enheter har loggats ut. Du kan logga in med ditt lösenord och slå på den igen."
         },
         "recoveryCodeUsed": {
             "subject": "En återställningskod har använts",
-            "body": "Någon loggade in på ditt Tududi-konto med en av dina återställningskoder. Varje kod fungerar en gång."
+            "body": "Någon loggade in på ditt Tasks-konto med en av dina återställningskoder. Varje kod fungerar en gång."
         },
         "recoveryCodesRegenerated": {
             "subject": "Nya återställningskoder har skapats",
-            "body": "Nya återställningskoder har skapats för ditt Tududi-konto. De gamla fungerar inte längre."
+            "body": "Nya återställningskoder har skapats för ditt Tasks-konto. De gamla fungerar inte längre."
         },
         "button": "Öppna säkerhetsinställningar",
         "notYou": "Om det inte var du, byt lösenord nu och meddela din administratör."

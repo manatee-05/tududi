@@ -8,9 +8,8 @@ const { NotFoundError } = require('../../shared/errors');
 const { escapeHtml, renderMarkdown } = require('./render');
 
 // The blog's name, as the frontend header shows it (utils/blogService.ts).
-const BLOG_TAGLINE =
-    'Ideas and stories for running a busy home, or a busy team, with less in your head.';
-const BLOG_NAME = 'Small things, sorted.';
+const BLOG_TAGLINE = 'Notes published from Tasks.';
+const BLOG_NAME = 'Blog';
 const BLOG_AUTHOR = 'Chris Veleris';
 
 const SLUG = /^\/([a-z0-9-]{1,200})$/;
@@ -62,7 +61,7 @@ const postLinks = (posts) =>
 // readers without scripts. React replaces the body when it mounts.
 async function pageFor(req, origin) {
     const tags = ['<meta name="tududi-site" content="blog">', STATS_TAG];
-    let title = `${BLOG_NAME} | tududi`;
+    let title = `${BLOG_NAME} | Tasks`;
     let description = BLOG_TAGLINE;
     let image = null;
     let type = 'website';

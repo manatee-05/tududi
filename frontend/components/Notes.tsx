@@ -620,7 +620,7 @@ const Notes: React.FC = () => {
             >
                 <div className="flex flex-1 min-h-0 overflow-hidden">
                     <div
-                        className={`relative flex flex-1 flex-col overflow-hidden h-full ${showsList ? '' : 'backdrop-blur-sm'} ${activeNoteColor || showsList ? '' : 'bg-white/85 dark:bg-gray-900/85'} ${activeNotePhoto ? 'bg-cover bg-center [--note-tint:rgb(255_255_255/0.75)] dark:[--note-tint:rgb(var(--gray-900)/0.75)]' : ''}`}
+                        className={`relative flex flex-1 flex-col overflow-hidden h-full ${activeNoteColor || showsList ? '' : 'bg-white dark:bg-gray-900'} ${activeNotePhoto ? 'bg-cover bg-center [--note-tint:rgb(255_255_255/0.75)] dark:[--note-tint:rgb(var(--gray-900)/0.75)]' : ''}`}
                         style={activeNoteStyle}
                     >
                         {activeNotePhoto && (
@@ -662,7 +662,7 @@ const Notes: React.FC = () => {
                                         <BlankSlate
                                             title={t(
                                                 'notes.noNotesYet',
-                                                'No notes.'
+                                                'No Notes'
                                             )}
                                             hint={t(
                                                 'notes.blankSlateHint',

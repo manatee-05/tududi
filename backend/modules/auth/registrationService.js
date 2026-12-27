@@ -48,9 +48,9 @@ const getTokenExpirationDate = () => {
 };
 
 const DISPOSABLE_EMAIL_MESSAGE =
-    'Please sign up with a permanent email address. Temporary or disposable addresses are not accepted.';
+    'Sign up with a permanent email address. Temporary or disposable addresses are not accepted.';
 const UNDELIVERABLE_EMAIL_MESSAGE =
-    'This email address cannot receive mail. Please check it and try again.';
+    'This email address cannot receive mail. Check it and try again.';
 
 // Returns why the address cannot be used for a new account, or null. A
 // malformed address passes here and is reported by createUnverifiedUser.

@@ -104,7 +104,7 @@ const MarketplaceTemplates: React.FC<MarketplaceTemplatesProps> = ({
                 <p className="text-sm">
                     {t(
                         'templates.marketplace.empty',
-                        'No templates in the marketplace.'
+                        'No templates in the marketplace. Templates shared by others show here.'
                     )}
                 </p>
             </div>

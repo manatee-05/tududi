@@ -1,4 +1,7 @@
 import React, { useEffect, useState, useRef, useMemo } from 'react';
+import { PlusIcon } from '@heroicons/react/24/outline';
+import BlankSlate from './Shared/BlankSlate';
+import { openCapture } from '../utils/captureUi';
 import { formatDate } from '../utils/dateUtils';
 import LoadError from './Shared/LoadError';
 import { Skeleton } from './Shared/Skeleton';
@@ -967,7 +970,7 @@ const Tasks: React.FC = () => {
                                 : 'max-h-0 opacity-0 mb-0'
                         } overflow-hidden`}
                     >
-                        <div className="flex items-center bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded-md shadow-sm px-4 py-3">
+                        <div className="flex items-center bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded-md shadow-sm px-4 py-3 focus-within:border-blue-500 focus-within:ring-1 focus-within:ring-blue-500">
                             <MagnifyingGlassIcon className="h-5 w-5 text-gray-600 dark:text-gray-400 mr-2" />
                             <input
                                 type="text"
@@ -1180,24 +1183,25 @@ const Tasks: React.FC = () => {
                                 )}
                             </>
                         ) : (
-                            <div className="flex justify-center items-center mt-4">
-                                <div className="w-full max-w bg-black/2 dark:bg-gray-900/25 rounded-l px-10 py-24 flex flex-col items-center opacity-95">
-                                    <InformationCircleIcon className="h-20 w-20 text-gray-400 opacity-30 mb-6" />
-                                    <p className="text-2xl font-normal text-center text-gray-600 dark:text-gray-300 mb-2">
-                                        {t(
-                                            'tasks.noTasksAvailable',
-                                            'No tasks available.'
-                                        )}
-                                    </p>
-                                    <p className="text-base text-center text-gray-400 dark:text-gray-400">
-                                        {t(
-                                            'tasks.blankSlateHint',
-                                            'Start by creating a new task or changing your filters.'
-                                        )}
-                                    </p>
-                                    <FocusEmptyHint className="mt-6" />
-                                </div>
-                            </div>
+                            <BlankSlate
+                                title={t(
+                                    'tasks.noTasksAvailable',
+                                    'No Tasks Here'
+                                )}
+                                hint={t(
+                                    'tasks.blankSlateHint',
+                                    'Tasks that fit your filters show here. Add one, or change the filters.'
+                                )}
+                                actions={[
+                                    {
+                                        label: t('tasks.addTask', 'Add Task'),
+                                        icon: PlusIcon,
+                                        onClick: () => openCapture('task'),
+                                    },
+                                ]}
+                            >
+                                <FocusEmptyHint className="mt-6" />
+                            </BlankSlate>
                         )}
                     </>
                 )}

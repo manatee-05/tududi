@@ -6,8 +6,8 @@
         "trialUntil": "Perioada ta de probă gratuită durează până pe {{date}}."
     },
     "verification": {
-        "subject": "Bun venit la Tasks - Verifică-ți adresa de e-mail",
-        "welcome": "Bun venit la Tasks!",
+        "subject": "Bun venit la Tasks: Verifică-ți adresa de e-mail",
+        "welcome": "Bun venit la Tasks.",
         "opening": "Îți mulțumim că te-ai înregistrat. Pentru a finaliza înregistrarea și a începe să folosești Tasks, verifică-ți adresa de e-mail apăsând pe linkul de mai jos:",
         "button": "Verifică adresa de e-mail",
         "expires_one": "Acest link de verificare expiră în {{count}} oră.",
@@ -52,20 +52,20 @@
         "subjectDays_one": "Perioada ta de probă Tasks se încheie în {{count}} zi",
         "subjectDays_few": "Perioada ta de probă Tasks se încheie în {{count}} zile",
         "subjectDays_other": "Perioada ta de probă Tasks se încheie în {{count}} de zile",
-        "endsTomorrow": "Perioada ta de probă tududi Cloud se încheie mâine, pe {{date}}.",
-        "endsInDays_one": "Perioada ta de probă tududi Cloud se încheie în {{count}} zi, pe {{date}}.",
-        "endsInDays_few": "Perioada ta de probă tududi Cloud se încheie în {{count}} zile, pe {{date}}.",
-        "endsInDays_other": "Perioada ta de probă tududi Cloud se încheie în {{count}} de zile, pe {{date}}.",
+        "endsTomorrow": "Perioada ta de probă Tasks se încheie mâine, pe {{date}}.",
+        "endsInDays_one": "Perioada ta de probă Tasks se încheie în {{count}} zi, pe {{date}}.",
+        "endsInDays_few": "Perioada ta de probă Tasks se încheie în {{count}} zile, pe {{date}}.",
+        "endsInDays_other": "Perioada ta de probă Tasks se încheie în {{count}} de zile, pe {{date}}.",
         "afterReadOnly_one": "După aceea, contul tău devine doar în citire timp de {{count}} zi, ca să îți poți exporta datele, apoi este șters.",
         "afterReadOnly_few": "După aceea, contul tău devine doar în citire timp de {{count}} zile, ca să îți poți exporta datele, apoi este șters.",
         "afterReadOnly_other": "După aceea, contul tău devine doar în citire timp de {{count}} de zile, ca să îți poți exporta datele, apoi este șters.",
         "afterFree": "După aceea, contul tău trece la planul gratuit.",
-        "keep": "Pentru a folosi în continuare tududi Cloud așa cum este acum, cu asistentul AI și membrii incluși, abonează-te:",
+        "keep": "Pentru a folosi în continuare Tasks așa cum este acum, cu asistentul AI și membrii incluși, abonează-te:",
         "button": "Abonează-te"
     },
     "deletionWarning": {
         "subject": "Contul tău Tasks va fi șters pe {{date}}",
-        "ended": "Perioada ta de probă tududi Cloud s-a încheiat, iar de atunci contul tău este doar în citire.",
+        "ended": "Perioada ta de probă Tasks s-a încheiat, iar de atunci contul tău este doar în citire.",
         "deleteOn": "Pe {{date}}, contul și tot ce conține vor fi șterse.",
         "keep": "Pentru a-l păstra, abonează-te:",
         "button": "Păstrează-mi contul",
@@ -73,7 +73,7 @@
         "final": "Dacă nu faci nimic, contul va fi șters pe {{date}}, iar acesta este ultimul e-mail pe care ți-l trimitem despre asta."
     },
     "emptyAccount": {
-        "subject": "tududi-ul tău este încă gol",
+        "subject": "Tasks-ul tău este încă gol",
         "intro": "Ai un cont Tasks de câteva zile, dar încă nu e nimic în el. Cei mai mulți încep cu unul dintre acești pași, și fiecare durează mai puțin de un minut:",
         "ideas": [
             "Notează în Inbox tot ce ai în minte și organizează mai târziu.",

@@ -653,7 +653,7 @@ const CalendarForm: React.FC<CalendarFormProps> = ({
                         <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
                             {t(
                                 'profile.editCalendar.enableSync',
-                                'Enable synchronization'
+                                'Synchronize this calendar'
                             )}
                         </span>
                     </label>

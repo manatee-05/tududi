@@ -108,6 +108,10 @@ module.exports = {
                     '0%': { opacity: '0' },
                     '100%': { opacity: '1' },
                 },
+                'menu-in': {
+                    '0%': { opacity: '0', transform: 'translateY(-4px)' },
+                    '100%': { opacity: '1', transform: 'translateY(0)' },
+                },
                 'inbox-row-in': {
                     '0%': { opacity: '0', transform: 'translateY(-5px)' },
                     '100%': { opacity: '1', transform: 'translateY(0)' },
@@ -123,6 +127,7 @@ module.exports = {
             animation: {
                 'scale-in': `scale-in 250ms ${EASE_STANDARD}`,
                 'fade-in': `fade-in 150ms ${EASE_STANDARD}`,
+                'menu-in': `menu-in 150ms ${EASE_STANDARD}`,
                 'inbox-row-in': `inbox-row-in 250ms ${EASE_STANDARD}`,
                 'inbox-detach': `inbox-detach 250ms ${EASE_STANDARD}`,
                 'toast-in': `toast-in 250ms ${EASE_STANDARD}`,

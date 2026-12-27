@@ -95,13 +95,13 @@ Tududi's MCP server works with any MCP-compatible client:
 ### Prerequisites
 
 1. **Tududi installed and running** — v1.0.0 or later
-2. **An API token** — Generate one at `Profile → API Keys`
+2. **An API token** — Generate one at `Account → API Keys`
 3. **An MCP-compatible client** — Claude Desktop, Cursor, etc.
 
 ### Quick Setup
 
 1. **Generate an API token:**
-    - Navigate to `Profile → API Keys` in Tududi
+    - Navigate to `Account → API Keys` in Tududi
     - Create a new token (keep it secure)
 
 2. **Choose your transport mode:**
@@ -116,11 +116,11 @@ Tududi's MCP server works with any MCP-compatible client:
 
 Clients that sign in with OAuth need no API key, only the server address. tududi is its own OAuth 2.1 authorization server for MCP, with dynamic client registration (RFC 7591), PKCE (S256), and discovery documents (RFC 9728 and RFC 8414).
 
-1. Copy the server address from `Profile → MCP` (it is `https://your-tududi/api/mcp`).
+1. Copy the server address from `Account → MCP` (it is `https://your-tududi/api/mcp`).
 2. Add it as a custom connector. In claude.ai: Settings → Connectors → Add custom connector.
 3. The app opens tududi in the browser. Sign in if asked (password, SSO and two-factor all apply), check the app name and the address it returns to, and press **Allow**.
 
-Connected apps are listed under `Profile → MCP`, where **Disconnect** cuts an app off at once.
+Connected apps are listed under `Account → MCP`, where **Disconnect** cuts an app off at once.
 
 **What a connection can do:** the same MCP tools as an API key, as you. Its tokens open `/api/mcp` and nothing else in the API.
 
@@ -1233,7 +1233,7 @@ Universal search across tasks, projects, and notes.
 ### Step 1: Generate an API Token
 
 1. Log into Tududi
-2. Navigate to `Profile → API Keys`
+2. Navigate to `Account → API Keys`
 3. Click "Generate New Token"
 4. Copy and securely store the token
 
@@ -1402,7 +1402,7 @@ const result = await client.callTool({
 
 - All MCP tools authenticate via API tokens or OAuth access tokens
 - Tokens are scoped to a single user — no cross-user data access
-- API tokens can be revoked at any time from `Profile → API Keys`; OAuth connections from `Profile → MCP`
+- API tokens can be revoked at any time from `Account → API Keys`; OAuth connections from `Account → MCP`
 - OAuth access tokens only open `/api/mcp`, never the rest of the API
 - Only a signed-in browser session can allow an OAuth connection; an API key or OAuth token cannot
 - HTTP mode uses Bearer token in the `Authorization` header
@@ -1431,7 +1431,7 @@ Every MCP tool query includes `user_id` filtering:
 
 **Fix:**
 
-1. Go to `Profile → API Keys`
+1. Go to `Account → API Keys`
 2. Generate a new token
 3. Update your MCP client configuration
 

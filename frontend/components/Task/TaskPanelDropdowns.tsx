@@ -64,7 +64,7 @@ const usePortalMenu = () => {
 };
 
 const menuClass =
-    'fixed z-[10050] max-h-64 overflow-y-auto rounded-lg bg-white py-1 shadow-lg ring-1 ring-black/5 dark:bg-gray-800 dark:ring-white/10';
+    'fixed animate-menu-in z-[10050] max-h-64 overflow-y-auto rounded-lg bg-white py-1 shadow-lg ring-1 ring-black/5 dark:bg-gray-800 dark:ring-white/10';
 
 type StatusOption = {
     value: number;

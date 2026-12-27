@@ -153,7 +153,7 @@ const DailyAssistant: React.FC = () => {
                             <p className="mt-0.5 text-xs text-gray-400 dark:text-gray-500">
                                 {t(
                                     'aiAssistant.notConfiguredHint',
-                                    'Set LLM_API_KEY (or OPENAI_API_KEY) to enable the daily brief.'
+                                    'Set LLM_API_KEY (or OPENAI_API_KEY) to turn on the daily brief.'
                                 )}
                             </p>
                         </div>

@@ -85,7 +85,7 @@ export const useAccountMenu = (
     const items = [
         {
             id: 'settings',
-            label: t('navigation.profileSettings', 'Profile Settings'),
+            label: t('navigation.profileSettings', 'Account Settings'),
             Icon: Cog6ToothIcon,
             run: () => go('/profile'),
         },

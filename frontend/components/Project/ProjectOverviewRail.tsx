@@ -575,7 +575,10 @@ const ProjectOverviewRail: React.FC<ProjectOverviewRailProps> = ({
             >
                 {recentNotes.length === 0 ? (
                     <p className="text-sm text-gray-500 dark:text-gray-400">
-                        {t('project.noNotesYet', 'No notes.')}
+                        {t(
+                            'project.noNotesYet',
+                            'No notes. Add one with the plus button.'
+                        )}
                     </p>
                 ) : (
                     <ul className={divided}>

@@ -44,7 +44,7 @@ class InvalidCodeError extends AppError {
 class TooManyAttemptsError extends AppError {
     constructor() {
         super(
-            'Too many incorrect codes. Please try again in 15 minutes.',
+            'Too many incorrect codes. Try again in 15 minutes.',
             429,
             'TOO_MANY_ATTEMPTS'
         );

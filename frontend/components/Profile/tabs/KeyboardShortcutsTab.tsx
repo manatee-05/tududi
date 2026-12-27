@@ -178,7 +178,7 @@ const KeyboardShortcutsTab: React.FC<KeyboardShortcutsTabProps> = ({
                     <label className="text-sm font-medium text-gray-700 dark:text-gray-300">
                         {t(
                             'profile.shortcuts.enableShortcuts',
-                            'Enable Keyboard Shortcuts'
+                            'Keyboard Shortcuts'
                         )}
                     </label>
                     <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">

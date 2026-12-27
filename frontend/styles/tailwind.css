@@ -115,6 +115,24 @@
     }
 }
 
+/* Every control shows where the keyboard is. Controls that draw their own ring
+   keep it; the rest get this outline, even when they turn the browser's off. */
+:is(
+        a,
+        button,
+        summary,
+        [role='button'],
+        [role='menuitem'],
+        [role='option']
+    ):focus-visible:not(
+        [class*='focus-visible:ring'],
+        [class*='focus-visible:bg'],
+        [class*='focus:ring-2']
+    ) {
+    outline: 2px solid rgb(var(--blue-500)) !important;
+    outline-offset: 2px;
+}
+
 /* Hide scrollbar for mobile tab navigation */
 .scrollbar-hide {
     scrollbar-width: none; /* Firefox */

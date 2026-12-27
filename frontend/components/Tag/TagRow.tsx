@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import ColorDot from '../Shared/ColorDot';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
@@ -53,31 +54,37 @@ const TagRow: React.FC<TagRowProps> = ({ tag, onEdit, onDelete }) => {
         {
             icon: <CheckCircleIcon className="h-3.5 w-3.5" />,
             count: tag.tasks_count ?? 0,
-            label: t('tags.stats.tasks', 'tasks'),
+            label: t('tags.stats.tasks', 'tasks', {
+                count: tag.tasks_count ?? 0,
+            }),
         },
         {
             icon: <DocumentTextIcon className="h-3.5 w-3.5" />,
             count: tag.notes_count ?? 0,
-            label: t('tags.stats.notes', 'notes'),
+            label: t('tags.stats.notes', 'notes', {
+                count: tag.notes_count ?? 0,
+            }),
         },
         {
             icon: <FolderIcon className="h-3.5 w-3.5" />,
             count: tag.projects_count ?? 0,
-            label: t('tags.stats.projects', 'projects'),
+            label: t('tags.stats.projects', 'projects', {
+                count: tag.projects_count ?? 0,
+            }),
         },
     ];
 
     return (
         <div
-            className={`relative flex items-center gap-4 -ml-1.5 py-2.5 pl-5 pr-2 border-l-4 border-transparent group ${
+            className={`relative flex items-center gap-4 py-2.5 pl-4 pr-2 group ${
                 menuOpen ? 'z-50' : ''
             }`}
-            style={{ borderLeftColor: tag.color || undefined }}
         >
             <Link
                 to={tagPath}
                 className="flex flex-1 min-w-0 items-center gap-2"
             >
+                <ColorDot color={tag.color} />
                 <h4 className="text-[15px] font-normal tracking-tight text-gray-900 dark:text-gray-100 truncate">
                     {tag.name}
                 </h4>
@@ -119,7 +126,7 @@ const TagRow: React.FC<TagRowProps> = ({ tag, onEdit, onDelete }) => {
                     <EllipsisVerticalIcon className="h-4 w-4" />
                 </button>
                 {menuOpen && (
-                    <div className="absolute right-0 top-full mt-1 w-28 bg-white dark:bg-gray-700 shadow-lg rounded-md z-[60] overflow-hidden">
+                    <div className="absolute animate-menu-in right-0 top-full mt-1 w-28 bg-white dark:bg-gray-700 shadow-lg rounded-md z-[60] overflow-hidden">
                         <button
                             type="button"
                             onClick={(e) => {

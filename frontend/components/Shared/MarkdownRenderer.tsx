@@ -137,7 +137,7 @@ const NotSharedNoteBadge: React.FC<{ title: string }> = ({ title }) => {
                 ReactDOM.createPortal(
                     <span
                         role="status"
-                        className="fixed z-[300] whitespace-nowrap rounded bg-gray-900 px-2 py-1 text-xs text-white shadow-lg dark:bg-gray-700"
+                        className="fixed animate-menu-in z-[300] whitespace-nowrap rounded bg-gray-900 px-2 py-1 text-xs text-white shadow-lg dark:bg-gray-700"
                         style={{ left: anchor.left, top: anchor.bottom + 4 }}
                     >
                         {t(

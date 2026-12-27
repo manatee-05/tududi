@@ -1430,7 +1430,7 @@ const ImportWizard: React.FC<ImportWizardProps> = ({
                                         0 && <br />}
                                     {t(
                                         'spreadsheet.import.undoHint',
-                                        'You can undo this import for 7 days in Profile, under Import & export.'
+                                        'You can undo this import for 7 days under Account > Import & Export.'
                                     )}
                                 </p>
                             )}

@@ -4,7 +4,7 @@ Users can turn on a second step at sign-in: a 6-digit code from an authenticator
 
 ## For users
 
-- **Turn it on:** Profile > Security > Two-factor sign-in. Scan the QR code, enter a code, and save the 10 recovery codes (shown once). Every other device is signed out. The card then lists the API keys that still work without a code, so old ones can be revoked.
+- **Turn it on:** Account > Security > Two-factor sign-in. Scan the QR code, enter a code, and save the 10 recovery codes (shown once). Every other device is signed out. The card then lists the API keys that still work without a code, so old ones can be revoked.
 - **Signing in:** after the password, or after single sign-on, the sign-in page asks for a code. "Use a recovery code" takes one of the saved codes instead. Each code works once.
 - **New recovery codes:** made from the same card. The old ones stop working.
 - **Turn it off:** needs a current code or a recovery code, even straight after signing in.

@@ -1020,7 +1020,7 @@ const Projects: React.FC = () => {
                 {displayProjects.length === 0 ? (
                     projects.length === 0 ? (
                         <BlankSlate
-                            title={t('projects.noProjectsYet', 'No projects.')}
+                            title={t('projects.noProjectsYet', 'No Projects')}
                             hint={t(
                                 'projects.blankSlateHint',
                                 'A project groups the tasks and notes that lead to one outcome, like planning a trip or launching a website. Keep them tidy by grouping them into areas like Work or Home.'

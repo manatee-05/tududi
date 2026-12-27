@@ -80,7 +80,8 @@ const ProjectInsightsPanel: React.FC<ProjectInsightsPanelProps> = ({
                         </h3>
                     </div>
                     <span className="text-xs font-medium text-gray-600 dark:text-gray-300">
-                        {taskStats.total} {t('tasks.tasks', 'tasks')}
+                        {taskStats.total}{' '}
+                        {t('tasks.tasks', 'tasks', { count: taskStats.total })}
                     </span>
                 </div>
 

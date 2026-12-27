@@ -1,4 +1,5 @@
 import React, { useEffect, useState, useRef } from 'react';
+import ColorDot from './Shared/ColorDot';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { DndContext, closestCenter, DragEndEvent } from '@dnd-kit/core';
@@ -378,7 +379,7 @@ const Areas: React.FC = () => {
 
                 {areas.length === 0 ? (
                     <BlankSlate
-                        title={t('areas.noAreasYet', 'No areas.')}
+                        title={t('areas.noAreasYet', 'No Areas')}
                         hint={t(
                             'areas.blankSlateHint',
                             'Areas are the parts of your life you keep up over time, like Work, Health or Home. Put your projects and goals in them to see each part in one place.'
@@ -467,22 +468,23 @@ const Areas: React.FC = () => {
                                             testIdPrefix="sortable-area"
                                         >
                                             <div
-                                                className={`relative flex items-center gap-4 -ml-1.5 py-2.5 pl-[2.375rem] pr-2 border-l-4 border-transparent group ${
+                                                className={`relative flex items-center gap-4 py-2.5 pl-9 pr-2 group ${
                                                     dropdownOpen === area.uid
                                                         ? 'z-50'
                                                         : ''
                                                 }`}
-                                                style={{
-                                                    borderLeftColor:
-                                                        area.color || undefined,
-                                                }}
                                             >
                                                 <Link
                                                     to={areaPath(area)}
                                                     className="flex-1 min-w-0"
                                                 >
-                                                    <h3 className="text-[15px] font-normal tracking-tight text-gray-900 dark:text-gray-100 truncate">
-                                                        {area.name}
+                                                    <h3 className="flex min-w-0 items-center gap-2 text-[15px] font-normal tracking-tight text-gray-900 dark:text-gray-100">
+                                                        <ColorDot
+                                                            color={area.color}
+                                                        />
+                                                        <span className="truncate">
+                                                            {area.name}
+                                                        </span>
                                                     </h3>
                                                     {area.description && (
                                                         <p className="text-xs text-gray-500 dark:text-gray-400 truncate mt-0.5">
@@ -542,7 +544,7 @@ const Areas: React.FC = () => {
 
                                                     {dropdownOpen ===
                                                         area.uid && (
-                                                        <div className="absolute right-0 top-full mt-1 w-28 bg-white dark:bg-gray-700 shadow-lg rounded-md z-[60]">
+                                                        <div className="absolute animate-menu-in right-0 top-full mt-1 w-28 bg-white dark:bg-gray-700 shadow-lg rounded-md z-[60]">
                                                             <button
                                                                 onClick={(
                                                                     e

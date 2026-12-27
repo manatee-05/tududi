@@ -171,7 +171,7 @@ const Views: React.FC = () => {
                             : 'max-h-0 opacity-0 mb-0'
                     } overflow-hidden`}
                 >
-                    <div className="flex items-center bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded-md shadow-sm px-4 py-3">
+                    <div className="flex items-center bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded-md shadow-sm px-4 py-3 focus-within:border-blue-500 focus-within:ring-1 focus-within:ring-blue-500">
                         <MagnifyingGlassIcon className="h-5 w-5 text-gray-600 dark:text-gray-400 mr-2" />
                         <input
                             type="text"
@@ -187,7 +187,7 @@ const Views: React.FC = () => {
                 {filteredViews.length === 0 ? (
                     views.length === 0 ? (
                         <BlankSlate
-                            title={t('views.noViewsYet', 'No saved views.')}
+                            title={t('views.noViewsYet', 'No Saved Views')}
                             hint={t(
                                 'views.blankSlateHint',
                                 'A view is a saved search, like high priority tasks due this week or notes tagged ideas. Search, set your filters and choose Save as view. Pin a view to keep it in the sidebar.'
