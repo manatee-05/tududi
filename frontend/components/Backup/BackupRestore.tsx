@@ -34,6 +34,8 @@ interface ConfirmDialogState {
     message: string;
     onConfirm: () => void;
     confirmButtonText?: string;
+    keepButtonText?: string;
+    destructive?: boolean;
 }
 
 const BackupRestore: React.FC<BackupRestoreProps> = ({
@@ -122,12 +124,14 @@ const BackupRestore: React.FC<BackupRestoreProps> = ({
     const handleRestoreBackup = (backupUid: string) => {
         setConfirmDialog({
             isOpen: true,
-            title: t('backup.confirmRestore', 'Restore Backup'),
+            title: t('backup.confirmRestore', 'Restore This Backup?'),
             message: t(
                 'backup.confirmRestoreMessage',
-                'Are you sure you want to restore this backup? This will merge the backed up data with your current data.'
+                'What is in the backup is added to what you have now.'
             ),
-            confirmButtonText: t('backup.restoreButton', 'Restore'),
+            confirmButtonText: t('confirm.restoreBackup', 'Restore Backup'),
+            keepButtonText: t('confirm.keepCurrent', 'Keep Current Data'),
+            destructive: false,
             onConfirm: async () => {
                 setConfirmDialog({ ...confirmDialog, isOpen: false });
                 try {
@@ -155,11 +159,13 @@ const BackupRestore: React.FC<BackupRestoreProps> = ({
     const handleDeleteBackup = (backupUid: string) => {
         setConfirmDialog({
             isOpen: true,
-            title: t('backup.confirmDelete', 'Delete Backup'),
+            title: t('backup.confirmDelete', 'Delete This Backup?'),
             message: t(
                 'backup.confirmDeleteMessage',
-                'Are you sure you want to delete this backup? This action cannot be undone.'
+                "You will not be able to restore from it. This can't be undone."
             ),
+            confirmButtonText: t('confirm.deleteBackup', 'Delete Backup'),
+            keepButtonText: t('confirm.keepBackup', 'Keep Backup'),
             onConfirm: async () => {
                 setConfirmDialog({ ...confirmDialog, isOpen: false });
                 try {
@@ -263,6 +269,8 @@ const BackupRestore: React.FC<BackupRestoreProps> = ({
                         setConfirmDialog({ ...confirmDialog, isOpen: false })
                     }
                     confirmButtonText={confirmDialog.confirmButtonText}
+                    keepButtonText={confirmDialog.keepButtonText}
+                    destructive={confirmDialog.destructive}
                 />
             )}
             <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">

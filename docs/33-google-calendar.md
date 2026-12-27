@@ -9,7 +9,7 @@ Linking is separate from signing in. Someone who signs in with a password or SSO
 Until both variables below are set, nothing about linking Google shows anywhere.
 
 1. In the [Google Cloud console](https://console.cloud.google.com/), create a project and enable the **Google Calendar API**. For birthdays from Google Contacts, enable the **Google People API** as well.
-2. Open **Google Auth Platform** and fill in **Branding** (app name, support email). Under **Audience** choose **External**.
+2. Open **Google Auth Platform** and fill in **Branding**: the app name `Tasks`, a support email, and the addresses under [What to enter at Google](37-public-pages.md#what-to-enter-at-google). Under **Audience** choose **External**.
 3. Under **Data Access** add the scopes `openid`, `email`, `.../auth/calendar.events` and `.../auth/calendar.calendarlist.readonly`. For birthdays add `.../auth/contacts.readonly`.
 4. Under **Audience**, publish the app so its status is **In production**. While it is in **Testing**, Google ends every link after 7 days.
 5. Under **Clients**, create a client of the type **Web application** with this authorized redirect URI:
@@ -34,7 +34,7 @@ An app Google has not verified shows a warning page before the permissions, and 
 Profile → **Calendars**, or the **Calendars** button on the Calendar page.
 
 - Every calendar of the account is listed. Only the main one is used until others are ticked.
-- **Counts as busy when I plan my day** decides if its events block time in Plan my day. It is on by default.
+- **Counts as busy time** decides if its events count as busy time for API clients that plan around them. It is on by default.
 - **New events go to** picks the calendar for new events. Calendars shared for viewing only are marked and cannot be picked.
 - If a calendar is also connected by a read-only link, its events would show twice, and the page offers to remove the link.
 - When Google stops accepting the link, for example after a password change, the Calendar page and Profile show **Link again**. Events already here stay visible.

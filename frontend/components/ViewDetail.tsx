@@ -1451,10 +1451,19 @@ const ViewDetail: React.FC = () => {
                 {/* Confirm Delete Dialog */}
                 {isConfirmDialogOpen && (
                     <ConfirmDialog
-                        title={t('views.deleteView')}
-                        message={t('views.confirmDelete', {
+                        title={t('views.deleteTitle', 'Delete {{viewName}}?', {
                             viewName: view.name,
                         })}
+                        message={t(
+                            'views.confirmDelete',
+                            'Only the saved view goes. The items it shows stay.',
+                            { viewName: view.name }
+                        )}
+                        confirmButtonText={t(
+                            'confirm.deleteView',
+                            'Delete View'
+                        )}
+                        keepButtonText={t('confirm.keepView', 'Keep View')}
                         onConfirm={handleDeleteView}
                         onCancel={closeConfirmDialog}
                     />

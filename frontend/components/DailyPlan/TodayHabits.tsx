@@ -15,11 +15,11 @@ import HabitCheckIn from '../Habits/HabitCheckIn';
 import { useToast } from '../Shared/ToastContext';
 
 interface TodayHabitsProps {
-    // Habits that are on the day's plan are ticked there instead.
-    plannedUids: string[];
+    // Habits picked for today are ticked in that list instead.
+    pickedUids: string[];
 }
 
-const TodayHabits: React.FC<TodayHabitsProps> = ({ plannedUids }) => {
+const TodayHabits: React.FC<TodayHabitsProps> = ({ pickedUids }) => {
     const { t } = useTranslation();
     const { showErrorToast } = useToast();
     const { habits, loadHabits, logCompletion } = useStore(
@@ -33,7 +33,7 @@ const TodayHabits: React.FC<TodayHabitsProps> = ({ plannedUids }) => {
     const today = habits.filter(
         (habit) =>
             habit.uid &&
-            !plannedUids.includes(habit.uid) &&
+            !pickedUids.includes(habit.uid) &&
             isHabitForToday(habit)
     );
     if (today.length === 0) return null;

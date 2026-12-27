@@ -325,13 +325,13 @@ const ProductivityAssistant: React.FC<ProductivityAssistantProps> = ({
                 title={t('productivity.noIssues', 'No issues found')}
                 hint={t(
                     'productivity.allClearHint',
-                    'No vague tasks, stale work or stuck projects right now. A good moment to plan what comes next.'
+                    'No vague tasks, stale work or stuck projects right now.'
                 )}
                 actions={[
                     {
-                        label: t('productivity.planDay', 'Plan your day'),
+                        label: t('productivity.openCalendar', 'Open Calendar'),
                         icon: CalendarDaysIcon,
-                        to: '/today/plan',
+                        to: '/calendar',
                     },
                     {
                         label: t('productivity.goToTasks', 'Go to tasks'),

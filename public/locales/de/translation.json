@@ -1004,7 +1004,6 @@
     },
     "planning": {
       "title": "Planung",
-      "description": "So ordnet „Was könntest du heute tun?“ deine Aufgaben, wenn du deinen Tag planst. Zieh die Zeilen in die gewünschte Reihenfolge; dieselben Aufgaben erscheinen immer in derselben Reihenfolge.",
       "orderTitle": "Reihenfolge (zum Ändern ziehen)",
       "reset": "Auf Standard zurücksetzen",
       "overdue": "Überfällig",
@@ -1024,11 +1023,9 @@
       "moveDown": "{{name}} nach unten",
       "loadError": "Die Planungsreihenfolge konnte nicht geladen werden",
       "saveError": "Die Planungsreihenfolge konnte nicht gespeichert werden",
-      "open": "Meinen Tag planen",
       "hoursLoadError": "Deine Tageszeiten konnten nicht geladen werden",
       "hoursSaveError": "Deine Tageszeiten konnten nicht gespeichert werden",
       "hoursTitle": "Dein Tag",
-      "hoursDescription": "Die Stunden, die die Zeitleiste unter Heute und beim Planen zeigt. Neue Aufgaben und KI-Entwürfe bekommen eine Zeit darin. Zeiten in deiner Zeitzone ({{timezone}}).",
       "hoursFrom": "Von",
       "hoursTo": "bis",
       "suggestionsLoadError": "Deine Vorschlagseinstellungen konnten nicht geladen werden",
@@ -1068,7 +1065,6 @@
       "maxTitle": "Bis zu",
       "maxDescription": "Die maximale Anzahl an Aufgaben, die unter Alles andere vorgeschlagen werden.",
       "maxOption": "{{count}} Aufgaben",
-      "intro": "Wie Meinen Tag planen deinen Tag aufbaut und welche Aufgaben es dir anbietet.",
       "suggestedTitle": "Was vorgeschlagen wird",
       "suggestedDescription": "Welche offenen Aufgaben unter Alles andere erscheinen können und wie viele. Überfällige, heute fällige und laufende Aufgaben werden immer angezeigt."
     },
@@ -1363,7 +1359,6 @@
     "upcoming": "bevorstehend",
     "assigneeUpdateError": "Fehler beim Aktualisieren des Zuweisenden",
     "estimate": "Schätzung",
-    "estimateHint": "Wie lange ungefähr? Wird bei der Tagesplanung verwendet.",
     "estimateClearHint": "Zum Entfernen erneut klicken",
     "estimateError": "Die Schätzung konnte nicht aktualisiert werden",
     "noGoal": "Einem Ziel zuordnen",
@@ -1454,10 +1449,8 @@
     "nothingYet": "Noch nichts zu prüfen.",
     "blankSlateHint": "Der Assistent sieht deine Aufgaben und Projekte auf Dinge durch, die Aufmerksamkeit brauchen, etwa vage Aufgaben, liegengebliebene Arbeit oder festgefahrene Projekte. Lege ein paar Aufgaben an und schau wieder vorbei.",
     "noIssues": "Alles sieht gut aus!",
-    "allClearHint": "Gerade keine vagen Aufgaben, liegengebliebene Arbeit oder festgefahrenen Projekte. Ein guter Moment, das Nächste zu planen.",
     "goToTasks": "Zu den Aufgaben",
-    "goToProjects": "Zu den Projekten",
-    "planDay": "Tag planen"
+    "goToProjects": "Zu den Projekten"
   },
   "auth": {
     "login": "Anmelden",
@@ -1879,11 +1872,8 @@
   },
   "about": {
     "title": "Über",
-    "version": "Version",
     "description": "Selbstgehostetes Aufgabenmanagement mit hierarchischer Organisation und Mehrsprachigkeit. Mit Liebe für Produktivitätsenthusiasten entwickelt.",
     "madeWithLove": "Mit Liebe gemacht",
-    "appreciation": "Danke, dass Sie tududi verwenden! Ihre Unterstützung hilft, dieses Projekt am Leben zu erhalten und wachsen zu lassen. Wenn Sie es nützlich finden, ziehen Sie in Betracht, die Entwicklung zu unterstützen.",
-    "supportDevelopment": "Entwicklung unterstützen",
     "community": "Gemeinschaft",
     "viewOnGitHub": "Auf GitHub ansehen",
     "license": "Lizenz für die persönliche Nutzung",
@@ -2883,7 +2873,6 @@
     "anytime": "Jederzeit",
     "markDone": "Erledigt",
     "loadError": "Heute konnte nicht geladen werden.",
-    "saveError": "Der Plan konnte nicht gespeichert werden.",
     "noFreeSlot": "Heute ist kein freier Platz mehr, daher wurde sie ohne Uhrzeit hinzugefügt.",
     "slotTaken": "Diese Zeit überschneidet sich mit einer anderen Aufgabe.",
     "planTitle": "Plan für {{date}}",

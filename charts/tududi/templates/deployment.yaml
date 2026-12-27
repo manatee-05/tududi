@@ -19,6 +19,7 @@ spec:
     metadata:
       annotations:
         checksum/secret: {{ include (print $.Template.BasePath "/secret.yaml") . | sha256sum }}
+        checksum/legal: {{ include (print $.Template.BasePath "/legal.yaml") . | sha256sum }}
         {{- with .Values.podAnnotations }}
         {{- toYaml . | nindent 8 }}
         {{- end }}
@@ -87,6 +88,14 @@ spec:
               value: {{ .Values.config.swaggerEnabled | quote }}
             - name: TUDUDI_UPLOAD_PATH
               value: /app/uploads
+            {{- if .Values.legal.privacyPolicy }}
+            - name: TUDUDI_PRIVACY_FILE
+              value: /app/legal/privacy.md
+            {{- end }}
+            {{- if .Values.legal.terms }}
+            - name: TUDUDI_TERMS_FILE
+              value: /app/legal/terms.md
+            {{- end }}
             {{- with .Values.extraEnv }}
             {{- toYaml . | nindent 12 }}
             {{- end }}
@@ -101,6 +110,11 @@ spec:
               mountPath: /app/uploads
             - name: backups
               mountPath: /app/backups
+            {{- if or .Values.legal.privacyPolicy .Values.legal.terms }}
+            - name: legal
+              mountPath: /app/legal
+              readOnly: true
+            {{- end }}
           {{- with .Values.startupProbe }}
           startupProbe:
             {{- toYaml . | nindent 12 }}
@@ -128,6 +142,11 @@ spec:
         # Per-user JSON exports land here before you download them.
         - name: backups
           emptyDir: {}
+        {{- if or .Values.legal.privacyPolicy .Values.legal.terms }}
+        - name: legal
+          configMap:
+            name: {{ include "tududi.fullname" . }}-legal
+        {{- end }}
       {{- with .Values.nodeSelector }}
       nodeSelector:
         {{- toYaml . | nindent 8 }}

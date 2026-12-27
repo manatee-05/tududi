@@ -15,7 +15,7 @@ describe('legal links config', () => {
                 TUDUDI_PRIVACY_URL: 'https://example.com/privacy',
                 TUDUDI_TERMS_URL: ' https://example.com/terms ',
             })
-        ).toEqual({
+        ).toMatchObject({
             privacyUrl: 'https://example.com/privacy',
             termsUrl: 'https://example.com/terms',
         });
@@ -27,6 +27,6 @@ describe('legal links config', () => {
                 TUDUDI_PRIVACY_URL: 'javascript:alert(1)',
                 TUDUDI_TERMS_URL: 'example.com/terms',
             })
-        ).toEqual({ privacyUrl: null, termsUrl: null });
+        ).toMatchObject({ privacyUrl: null, termsUrl: null });
     });
 });

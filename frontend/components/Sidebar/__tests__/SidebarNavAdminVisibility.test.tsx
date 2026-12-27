@@ -137,7 +137,7 @@ describe('SidebarNav link order and visibility', () => {
         ['allTasks', 'All Tasks'],
         ['someday', 'Someday'],
         ['upcomingTasks', 'Upcoming'],
-        ['assignedToMe', 'Assigned to me'],
+        ['assignedToMe', 'Assigned to Me'],
     ])('hides %s when it is turned off', (key, label) => {
         setSettings({ calendarEnabled: true }, { [key]: false });
 

@@ -1054,8 +1054,29 @@ const ProjectDetails: React.FC = () => {
 
                     {isConfirmDialogOpen && noteToDelete && (
                         <ConfirmDialog
-                            title={t('modals.deleteNote.title')}
-                            message={`Are you sure you want to delete the note "${noteToDelete.title}"?`}
+                            title={t(
+                                'modals.deleteNote.title',
+                                'Delete {{noteTitle}}?',
+                                {
+                                    noteTitle:
+                                        noteToDelete.title ||
+                                        t('notes.untitled', 'Untitled'),
+                                }
+                            )}
+                            message={t(
+                                'modals.deleteNote.message',
+                                "The note is gone for good. This can't be undone.",
+                                {
+                                    noteTitle:
+                                        noteToDelete.title ||
+                                        t('notes.untitled', 'Untitled'),
+                                }
+                            )}
+                            confirmButtonText={t(
+                                'confirm.deleteNote',
+                                'Delete Note'
+                            )}
+                            keepButtonText={t('confirm.keepNote', 'Keep Note')}
                             onConfirm={() => {
                                 const identifier =
                                     noteToDelete?.uid ??
@@ -1074,12 +1095,21 @@ const ProjectDetails: React.FC = () => {
                         <ConfirmDialog
                             title={t(
                                 'modals.deleteProject.title',
-                                'Delete Project'
+                                'Delete {{projectName}}?',
+                                { projectName: project?.name }
                             )}
                             message={t(
                                 'modals.deleteProject.message',
-                                'Deleting this project will remove the project only. All items inside will be retained but will no longer belong to any project. Continue?',
+                                "Its tasks and notes stay, without a project. This can't be undone.",
                                 { projectName: project?.name }
+                            )}
+                            confirmButtonText={t(
+                                'confirm.deleteProject',
+                                'Delete Project'
+                            )}
+                            keepButtonText={t(
+                                'confirm.keepProject',
+                                'Keep Project'
                             )}
                             onConfirm={handleDeleteProject}
                             onCancel={() => setIsConfirmDialogOpen(false)}
@@ -1089,35 +1119,43 @@ const ProjectDetails: React.FC = () => {
                         <ConfirmDialog
                             title={t(
                                 'modals.saveAsTemplate.title',
-                                'Save as Template'
+                                'Save {{name}} as a Template?',
+                                { name: project?.name }
                             )}
                             message={t(
                                 'modals.saveAsTemplate.message',
-                                'Save "{{name}}" as a template? This will create a reusable template based on this project.',
+                                'The template copies this project. The project itself does not change.',
                                 { name: project?.name }
                             )}
+                            confirmButtonText={t(
+                                'confirm.saveTemplate',
+                                'Save Template'
+                            )}
+                            keepButtonText={t('confirm.notNow', 'Not Now')}
+                            destructive={false}
                             onConfirm={handleConfirmSaveAsTemplate}
                             onCancel={() => setIsTemplateConfirmOpen(false)}
-                            confirmButtonText={t('common.save', 'Save')}
                         />
                     )}
                     {isLeaveConfirmOpen && (
                         <ConfirmDialog
                             title={t(
                                 'shares.leave.projectTitle',
-                                'Leave project'
+                                'Leave {{name}}?',
+                                { name: project?.name }
                             )}
                             message={t(
                                 'shares.leave.projectMessage',
                                 'You will no longer see "{{name}}" or its tasks, and your open tasks there will be unassigned. The person who shared it will be told.',
                                 { name: project?.name }
                             )}
+                            confirmButtonText={t(
+                                'confirm.leaveProject',
+                                'Leave Project'
+                            )}
+                            keepButtonText={t('confirm.stay', 'Stay')}
                             onConfirm={handleLeaveProject}
                             onCancel={() => setIsLeaveConfirmOpen(false)}
-                            confirmButtonText={t(
-                                'shares.leave.action',
-                                'Leave'
-                            )}
                         />
                     )}
                     {completeDialog}

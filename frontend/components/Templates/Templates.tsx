@@ -402,12 +402,19 @@ const Templates: React.FC = () => {
 
             {deleteTarget && (
                 <ConfirmDialog
-                    title={t('templates.confirmDelete', 'Delete Template')}
+                    title={t('templates.confirmDelete', 'Delete {{name}}?', {
+                        name: deleteTarget.name,
+                    })}
                     message={t(
                         'templates.confirmDeleteMessage',
-                        'Delete "{{name}}"? Projects created from it will not be affected.',
+                        "Projects made from it stay as they are. This can't be undone.",
                         { name: deleteTarget.name }
                     )}
+                    confirmButtonText={t(
+                        'confirm.deleteTemplate',
+                        'Delete Template'
+                    )}
+                    keepButtonText={t('confirm.keepTemplate', 'Keep Template')}
                     onConfirm={handleDelete}
                     onCancel={() => setDeleteTarget(null)}
                 />

@@ -28,12 +28,6 @@ More screenshots are [available here](#screenshots).
 
 ---
 
-## 💖 Enjoying tududi?
-
-Help keep it free and actively developed by [buying me a coffee](https://coff.ee/chrisveleris) ☕, [becoming a sponsor](https://github.com/sponsors/chrisvel), or [supporting on Patreon](https://www.patreon.com/ChrisVeleris). You can also support the project by purchasing a **hosted subscription** for a hassle-free, managed solution. Every contribution helps maintain this project and build new features!
-
----
-
 ## 🚀 How It Works
 
 This app allows users to manage their tasks, projects, areas, notes, and tags in an organized way. Users can create tasks, projects, areas (to group projects), notes, and tags. Each task can be associated with a project, and both tasks and notes can be tagged for better organization. Projects can belong to areas and can also have multiple notes and tags. This structure helps users categorize and track their work efficiently, whether they’re managing individual tasks, larger projects, or keeping detailed notes.
@@ -235,7 +229,7 @@ tududi runs on PostgreSQL only. Set `DATABASE_URL` (for example `postgres://tudu
 
 ### Kubernetes and Helm
 
-A Helm chart lives in [`charts/tududi`](charts/tududi). Build the image first with `docker build -t tududi-fork:2.1.7 .` and load it into your cluster (`kind load docker-image`, `minikube image load`, `k3s ctr images import`; see [docs/22-kubernetes.md](docs/22-kubernetes.md#building-the-image)). The chart runs the app against PostgreSQL outside the cluster (a managed database or one you already run) or, for a quick try, a small bundled PostgreSQL:
+A Helm chart lives in [`charts/tududi`](charts/tududi). Build the image first with `docker build -t tududi-fork:2.2.0 .` and load it into your cluster (`kind load docker-image`, `minikube image load`, `k3s ctr images import`; see [docs/22-kubernetes.md](docs/22-kubernetes.md#building-the-image)). The chart runs the app against PostgreSQL outside the cluster (a managed database or one you already run) or, for a quick try, a small bundled PostgreSQL:
 
 ```bash
 # External PostgreSQL
@@ -391,4 +385,4 @@ README created by [Chris Veleris](https://github.com/chrisvel) for `tududi`.
 
 Tasks is built on [tududi](https://github.com/chrisvel/tududi), created by [Chris Veleris](https://github.com/chrisvel) and the Tududi Developers and released under the MIT License. The original LICENSE and copyright notice are kept unchanged in this repository.
 
-If you find tududi useful, please consider supporting the original project through the links in [Enjoying tududi?](#-enjoying-tududi), and report issues that are not specific to this fork [upstream](https://github.com/chrisvel/tududi/issues).
+Please report issues that are not specific to this fork [upstream](https://github.com/chrisvel/tududi/issues).

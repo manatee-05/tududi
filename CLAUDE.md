@@ -304,9 +304,9 @@ See [docs/architecture.md](docs/architecture.md) for full diagrams; the essentia
     - Admin, user and guest roles with capabilities, and the admin Access page
     - Birthdays on the calendar, with a reminder ahead
 
-29. **[Daily Plan](docs/20-daily-plan.md)**
-    - Today in two modes: planning (`/today/plan`) and doing (`/today`); `/today_legacy` redirects to `/today`
-    - Timeline and list planning, task estimates, the Now card
+29. **[Today and Work Time](docs/20-daily-plan.md)**
+    - Today is a dashboard; scheduling happens on the calendar. `/today/plan` and `/today_legacy` redirect to `/today`
+    - The For Today list, task order and suggestions, task estimates
     - Read-only iCal calendar feeds (Google secret address), encrypted and SSRF-guarded
     - Daily plan API and schema
 
@@ -390,6 +390,11 @@ See [docs/architecture.md](docs/architecture.md) for full diagrams; the essentia
 45. **[Eisenhower Matrix](docs/36-eisenhower-matrix.md)**
     - Four categories from two questions, urgent and important; names, colors and rules are per user in `ui_settings.eisenhower`
     - What moving a task or adding one to a category changes on it
+
+46. **[Public Pages](docs/37-public-pages.md)**
+    - The main page signed-out visitors see at `/`, and the operator's policies at `/privacy` and `/terms`; written by the server in `backend/modules/public-pages`
+    - `TUDUDI_PRIVACY_FILE` / `TUDUDI_TERMS_FILE` (Markdown) or `TUDUDI_PRIVACY_URL` / `TUDUDI_TERMS_URL`
+    - Which addresses Google asks for when an app links Google accounts
 
 ---
 

@@ -1153,7 +1153,9 @@ describe('Landing page', () => {
     });
 
     it('serves the app on every other host', async () => {
-        const res = await request(app).get('/').set('Host', 'app.tududi.com');
+        const res = await request(app)
+            .get('/login')
+            .set('Host', 'app.tududi.com');
         expect(res.status).toBe(200);
         expect(res.text).not.toContain('landing-assets');
         expect(res.text).toContain('<div id="root"');

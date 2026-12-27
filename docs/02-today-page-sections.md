@@ -1,6 +1,6 @@
 # Today Page Sections - Behavior Rules
 
-> The default Today page is now the day plan (see [Daily Plan](20-daily-plan.md)). The classic page that showed these sections was removed. The section lists below are still computed by the backend and feed the planner's candidates, the AI brief and the MCP tools.
+> Today is now a dashboard (see [Today and Work Time](20-daily-plan.md)). The classic page that showed these sections was removed. The section lists below are still computed by the backend and feed the lists on Today, the AI brief and the MCP tools.
 
 This document explains how the four main sections of the Today page work in tududi. For technical implementation details, see `/backend/modules/tasks/queries/metrics-queries.js` and `/backend/modules/tasks/queries/metrics-computation.js`.
 
@@ -17,7 +17,7 @@ The Today page is divided into **four main sections** that organize your tasks:
 
 Each section follows specific rules to show the right tasks without duplication.
 
-**Only your own work.** Every section and its count, the Today and Upcoming lists, the planner's suggestions and the AI brief take tasks assigned to you (whoever created them) and tasks you own that are not assigned to another member. A task you assign to another member counts for them only, so setting up work for others does not fill your own Overdue. A task assigned to a contact without an account (a child, a plumber) is only a label and stays yours. Tasks you can see only because a project or area is shared with you stay on that project or area page, the Tasks page and search, so a shared area does not fill everyone's day with each other's tasks. Assign a task to yourself to bring it into your Today.
+**Only your own work.** Every section and its count, the Today and Upcoming lists, the suggestions and the AI brief take tasks assigned to you (whoever created them) and tasks you own that are not assigned to another member. A task you assign to another member counts for them only, so setting up work for others does not fill your own Overdue. A task assigned to a contact without an account (a child, a plumber) is only a label and stays yours. Tasks you can see only because a project or area is shared with you stay on that project or area page, the Tasks page and search, so a shared area does not fill everyone's day with each other's tasks. Assign a task to yourself to bring it into your Today.
 
 Around these sections the page can also show panels that do not own tasks: the AI Daily Brief, the daily quote, metrics, Area Balance and Active Projects (see [Other Panels](#other-panels)).
 

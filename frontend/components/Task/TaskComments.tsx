@@ -544,11 +544,19 @@ const TaskComments: React.FC<TaskCommentsProps> = ({
 
             {commentToDelete && (
                 <ConfirmDialog
-                    title={t('comments.deleteConfirmTitle', 'Delete Comment')}
+                    title={t(
+                        'comments.deleteConfirmTitle',
+                        'Delete This Comment?'
+                    )}
                     message={t(
                         'comments.deleteConfirmMessage',
-                        'Are you sure you want to delete this comment? This action cannot be undone.'
+                        "The comment is gone for everyone. This can't be undone."
                     )}
+                    confirmButtonText={t(
+                        'confirm.deleteComment',
+                        'Delete Comment'
+                    )}
+                    keepButtonText={t('confirm.keepComment', 'Keep Comment')}
                     onConfirm={handleConfirmDelete}
                     onCancel={() => setCommentToDelete(null)}
                 />

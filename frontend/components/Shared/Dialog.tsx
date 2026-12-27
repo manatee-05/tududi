@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { XMarkIcon } from '@heroicons/react/24/outline';
 
 const WIDTHS = {
+    xs: 'max-w-[420px]',
     sm: 'max-w-md',
     md: 'max-w-lg',
     lg: 'max-w-2xl',
@@ -30,6 +31,9 @@ interface DialogProps {
     onSubmit?: (event: React.FormEvent) => void;
     // Stacks above a side panel or another dialog.
     raised?: boolean;
+    // Slides up from the bottom edge at phone width.
+    sheet?: boolean;
+    role?: 'dialog' | 'alertdialog';
     testId?: string;
     backdropTestId?: string;
 }
@@ -48,6 +52,8 @@ const Dialog: React.FC<DialogProps> = ({
     initialFocusRef,
     onSubmit,
     raised = false,
+    sheet = false,
+    role = 'dialog',
     testId,
     backdropTestId,
 }) => {
@@ -123,7 +129,13 @@ const Dialog: React.FC<DialogProps> = ({
                 </div>
             )}
             {footer && (
-                <div className="flex flex-shrink-0 flex-wrap items-center justify-end gap-2 px-6 pb-6">
+                <div
+                    className={`flex flex-shrink-0 flex-wrap items-center justify-end gap-2 px-6 pb-6 ${
+                        sheet
+                            ? 'max-phone:flex-col-reverse max-phone:flex-nowrap max-phone:items-stretch max-phone:pb-[calc(1.5rem+env(safe-area-inset-bottom))] max-phone:[&>button]:min-h-11'
+                            : ''
+                    }`}
+                >
                     {footer}
                 </div>
             )}
@@ -132,7 +144,9 @@ const Dialog: React.FC<DialogProps> = ({
 
     return createPortal(
         <div
-            className={`fixed inset-0 flex items-center justify-center bg-black/50 p-4 animate-fade-in motion-reduce:animate-none ${raised ? 'z-[70]' : 'z-[60]'}`}
+            className={`fixed inset-0 flex items-center justify-center bg-black/50 p-4 animate-fade-in ${
+                sheet ? 'max-phone:items-end max-phone:p-0' : ''
+            } ${raised ? 'z-[70]' : 'z-[60]'}`}
             // React events bubble through portals, so a click in here would
             // otherwise reach the row or card that opened the dialog.
             onClick={(event) => {
@@ -143,14 +157,24 @@ const Dialog: React.FC<DialogProps> = ({
         >
             <div
                 ref={boxRef}
-                role="dialog"
+                role={role}
                 aria-modal="true"
                 aria-labelledby={`${id}-title`}
                 aria-describedby={description ? `${id}-description` : undefined}
                 data-dialog
                 data-testid={testId}
-                className={`flex max-h-full w-full flex-col rounded-xl bg-white shadow-xl dark:bg-gray-900 dark:ring-1 dark:ring-white/10 ${WIDTHS[size]}`}
+                className={`flex max-h-full w-full flex-col rounded-nav bg-white shadow-xl animate-dialog-in dark:bg-gray-900 dark:ring-1 dark:ring-white/10 ${WIDTHS[size]} ${
+                    sheet
+                        ? 'max-phone:max-w-none max-phone:rounded-b-none max-phone:animate-sheet-in'
+                        : ''
+                }`}
             >
+                {sheet && (
+                    <div
+                        aria-hidden="true"
+                        className="mx-auto mt-2 h-1 w-9 shrink-0 rounded-full bg-gray-300 dark:bg-gray-600 phone:hidden"
+                    />
+                )}
                 <div className="flex flex-shrink-0 items-start justify-between gap-4 px-6 pb-4 pt-6">
                     <div className="min-w-0">
                         <h2

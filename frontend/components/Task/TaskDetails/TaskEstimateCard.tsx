@@ -31,7 +31,7 @@ const TaskEstimateCard: React.FC<TaskEstimateCardProps> = ({
                     {value === null
                         ? t(
                               'task.estimateHint',
-                              'Roughly how long? Used when you plan your day.'
+                              'Roughly how long? Sets the length of its work time on the calendar.'
                           )
                         : t('task.estimateClearHint', 'Click again to clear')}
                 </span>

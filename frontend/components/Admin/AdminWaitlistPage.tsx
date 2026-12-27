@@ -312,12 +312,21 @@ const AdminWaitlistPage: React.FC = () => {
 
             {entryToDelete && (
                 <ConfirmDialog
-                    title={t('admin.waitlist.removeTitle', 'Remove Address')}
-                    message={t(
-                        'admin.waitlist.confirmRemove',
-                        'Remove {{email}} from the waitlist? This cannot be undone.',
+                    title={t(
+                        'admin.waitlist.removeTitle',
+                        'Remove {{email}}?',
                         { email: entryToDelete.email }
                     )}
+                    message={t(
+                        'admin.waitlist.confirmRemove',
+                        "The address comes off the waitlist. This can't be undone.",
+                        { email: entryToDelete.email }
+                    )}
+                    confirmButtonText={t(
+                        'confirm.removeAddress',
+                        'Remove Address'
+                    )}
+                    keepButtonText={t('confirm.keepAddress', 'Keep Address')}
                     onConfirm={handleDelete}
                     onCancel={() => setEntryToDelete(null)}
                 />

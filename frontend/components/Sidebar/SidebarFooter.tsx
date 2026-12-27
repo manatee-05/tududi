@@ -103,7 +103,8 @@ const SidebarFooter: React.FC<SidebarFooterProps> = ({
         };
     }, [isDropdownOpen]);
 
-    // Fetch version from API
+    // The version is not shown here (admins find it under System); it goes
+    // along with feedback.
     useEffect(() => {
         fetch(getApiPath('version'))
             .then((response) => response.json())
@@ -215,13 +216,6 @@ const SidebarFooter: React.FC<SidebarFooterProps> = ({
 
     return (
         <div className="flex-shrink-0" ref={dropdownRef}>
-            {/* Version */}
-            <div className="px-[14px] pt-[10px] flex justify-end">
-                <span className="text-[12px] text-gray-400 dark:text-gray-500">
-                    {version || '\u00a0'}
-                </span>
-            </div>
-
             {/* Toolbar row: + create, all entities | dark mode */}
             <div className="border-t border-gray-100 dark:border-white/10 px-[14px] py-[10px] flex items-center justify-between">
                 {/* Plus / Create dropdown + all entities launcher */}
@@ -271,8 +265,8 @@ const SidebarFooter: React.FC<SidebarFooterProps> = ({
                     <button
                         onClick={() => setIsLauncherOpen(true)}
                         className="flex items-center justify-center w-[22px] h-[22px] max-sm:w-11 max-sm:h-11 max-sm:[&>svg]:h-6 max-sm:[&>svg]:w-6 rounded-[5px] focus:outline-none text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/5 transition-colors duration-150"
-                        aria-label={t('sidebar.allEntities', 'All pages')}
-                        title={t('sidebar.allEntities', 'All pages')}
+                        aria-label={t('sidebar.allEntities', 'All Pages')}
+                        title={t('sidebar.allEntities', 'All Pages')}
                         data-testid="app-launcher-button"
                     >
                         <AppsGridIcon className="h-4 w-4" />

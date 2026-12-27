@@ -306,19 +306,21 @@ const CalendarFeedsManager: React.FC<CalendarFeedsManagerProps> = ({
                 <ConfirmDialog
                     title={t(
                         'profile.calendars.removeTitle',
-                        'Remove calendar'
+                        'Remove {{name}}?',
+                        { name: toDelete.name }
                     )}
                     message={t(
                         'profile.calendars.removeMessage',
-                        'Stop showing "{{name}}" on Today? The calendar itself is not touched.',
+                        'Its events stop showing on Today and the Calendar page. The calendar itself is not touched.',
                         { name: toDelete.name }
                     )}
+                    confirmButtonText={t(
+                        'confirm.removeCalendar',
+                        'Remove Calendar'
+                    )}
+                    keepButtonText={t('confirm.keepCalendar', 'Keep Calendar')}
                     onConfirm={handleDelete}
                     onCancel={() => setToDelete(null)}
-                    confirmButtonText={t(
-                        'profile.calendars.removeConfirm',
-                        'Remove'
-                    )}
                 />
             )}
         </>

@@ -18,27 +18,27 @@ This fork runs its own image, built from this repository. It isn't published to 
 ```bash
 git clone https://github.com/manatee-05/tududi.git
 cd tududi
-docker build -t tududi-fork:2.1.7 .
+docker build -t tududi-fork:2.2.0 .
 ```
 
-Use the version you are deploying as the tag (the chart's `appVersion`, or your own like `2.1.7-fork.3`), and a new tag for every build. Kubernetes keeps using an image it already has for a given tag, so rebuilding under the same tag won't roll out.
+Use the version you are deploying as the tag (the chart's `appVersion`, or your own like `2.2.0-fork.3`), and a new tag for every build. Kubernetes keeps using an image it already has for a given tag, so rebuilding under the same tag won't roll out.
 
 Then put the image on the cluster's node:
 
 | Cluster | Load the image |
 |---------|----------------|
-| k3s | `docker save tududi-fork:2.1.7 \| sudo k3s ctr images import -` (on the node; copy the tar over with `scp` if you built elsewhere) |
-| MicroK8s | `docker save tududi-fork:2.1.7 \| microk8s images import` |
-| kind | `kind load docker-image tududi-fork:2.1.7` |
-| minikube | `minikube image load tududi-fork:2.1.7` |
+| k3s | `docker save tududi-fork:2.2.0 \| sudo k3s ctr images import -` (on the node; copy the tar over with `scp` if you built elsewhere) |
+| MicroK8s | `docker save tududi-fork:2.2.0 \| microk8s images import` |
+| kind | `kind load docker-image tududi-fork:2.2.0` |
+| minikube | `minikube image load tududi-fork:2.2.0` |
 | Docker Desktop | Nothing to do: the cluster shares Docker's images |
-| containerd node (kubeadm) | `docker save tududi-fork:2.1.7 -o tududi.tar`, copy it over, then `sudo ctr -n k8s.io images import tududi.tar` |
+| containerd node (kubeadm) | `docker save tududi-fork:2.2.0 -o tududi.tar`, copy it over, then `sudo ctr -n k8s.io images import tududi.tar` |
 
 Both the chart and the plain manifests use `imagePullPolicy: IfNotPresent`, so the node uses the loaded image and never reaches out to a registry.
 
-**More than one node.** A loaded image only exists on the node you loaded it into, and the pod can be scheduled anywhere. Either load it on every node, pin the pod with `nodeSelector`, or run a private registry inside your network (the `registry:2` image, Harbor, Gitea's or GitLab's built-in registry) and push to it: `docker tag tududi-fork:2.1.7 registry.lan:5000/tududi-fork:2.1.7 && docker push registry.lan:5000/tududi-fork:2.1.7`, then set `image.repository=registry.lan:5000/tududi-fork`. That registry stays private to you, nothing is published. Add `imagePullSecrets` if it needs a login.
+**More than one node.** A loaded image only exists on the node you loaded it into, and the pod can be scheduled anywhere. Either load it on every node, pin the pod with `nodeSelector`, or run a private registry inside your network (the `registry:2` image, Harbor, Gitea's or GitLab's built-in registry) and push to it: `docker tag tududi-fork:2.2.0 registry.lan:5000/tududi-fork:2.2.0 && docker push registry.lan:5000/tududi-fork:2.2.0`, then set `image.repository=registry.lan:5000/tududi-fork`. That registry stays private to you, nothing is published. Add `imagePullSecrets` if it needs a login.
 
-**Different CPU.** Build on the same architecture as the nodes, or cross-build with `docker buildx build --platform linux/arm64 -t tududi-fork:2.1.7 --load .` for a Raspberry Pi cluster.
+**Different CPU.** Build on the same architecture as the nodes, or cross-build with `docker buildx build --platform linux/arm64 -t tududi-fork:2.2.0 --load .` for a Raspberry Pi cluster.
 
 ## Helm
 
@@ -115,6 +115,8 @@ extraEnvFrom:              # OIDC, SMTP, LLM keys and anything else from .env.ex
   - secretRef:
       name: tasks-extra
 ```
+
+To publish your own [privacy policy and terms](37-public-pages.md), keep them in Markdown files and add `--set-file legal.privacyPolicy=privacy.md --set-file legal.terms=terms.md` to the install or upgrade command.
 
 `helm show values ./charts/tududi` lists everything. `helm test tasks -n tasks` checks that the service answers `/api/health`.
 

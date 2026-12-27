@@ -62,7 +62,7 @@ const CodeBlock: React.FC<React.HTMLAttributes<HTMLPreElement>> = ({
                 className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 touch:opacity-100 transition-opacity bg-gray-700 dark:bg-gray-600 text-white text-xs px-2 py-1 rounded"
                 aria-label="Copy code"
             >
-                {copied ? 'Copied!' : 'Copy'}
+                {copied ? 'Copied' : 'Copy'}
             </button>
         </div>
     );

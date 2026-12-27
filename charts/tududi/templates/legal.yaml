@@ -1,0 +1,17 @@
+{{- if or .Values.legal.privacyPolicy .Values.legal.terms }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "tududi.fullname" . }}-legal
+  labels:
+    {{- include "tududi.labels" . | nindent 4 }}
+data:
+  {{- with .Values.legal.privacyPolicy }}
+  privacy.md: |
+    {{- . | nindent 4 }}
+  {{- end }}
+  {{- with .Values.legal.terms }}
+  terms.md: |
+    {{- . | nindent 4 }}
+  {{- end }}
+{{- end }}

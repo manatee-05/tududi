@@ -10,7 +10,7 @@ A Focus is an area, optionally one project inside it, and optionally a set of ta
 
 While a Focus is set:
 
-- **Today and the planner** suggest only tasks in the Focus. Tasks already placed in the day's plan are never removed; the ones outside the Focus are dimmed.
+- **Today** suggests only tasks in the Focus. Tasks already picked for today or with work time are never removed; the ones outside the Focus are dimmed.
 - **Upcoming** and **Tasks** show only tasks in the Focus, including the projects due in the week on Upcoming.
 - **Projects** is locked to the Focus area (the area filter shows the area instead of a dropdown) and narrowed to the Focus project and tags.
 - **Notes** shows the notes of projects in the Focus, narrowed by tags.

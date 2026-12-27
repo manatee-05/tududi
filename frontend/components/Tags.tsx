@@ -252,8 +252,18 @@ const Tags: React.FC = () => {
                 {/* ConfirmDialog */}
                 {isConfirmDialogOpen && tagToDelete && (
                     <ConfirmDialog
-                        title={t('modals.deleteTag.title')}
-                        message={`Are you sure you want to delete the tag "${tagToDelete.name}"?`}
+                        title={t(
+                            'modals.deleteTag.title',
+                            'Delete {{tagName}}?',
+                            { tagName: tagToDelete.name }
+                        )}
+                        message={t(
+                            'modals.deleteTag.message',
+                            "It comes off every task, note and project that has it. This can't be undone.",
+                            { tagName: tagToDelete.name }
+                        )}
+                        confirmButtonText={t('confirm.deleteTag', 'Delete Tag')}
+                        keepButtonText={t('confirm.keepTag', 'Keep Tag')}
                         onConfirm={handleDeleteTag}
                         onCancel={closeConfirmDialog}
                     />

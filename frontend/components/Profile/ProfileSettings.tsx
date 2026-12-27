@@ -916,9 +916,7 @@ const ProfileSettings: React.FC<ProfileSettingsProps> = ({
 
             const data = await response.json();
             setIsPolling(false);
-            showSuccessToast(
-                t('profile.pollingStopped', 'Polling stopped successfully.')
-            );
+            showSuccessToast(t('profile.pollingStopped', 'Polling stopped'));
 
             dispatchTelegramStatusChange('problem');
 
@@ -1005,7 +1003,7 @@ const ProfileSettings: React.FC<ProfileSettingsProps> = ({
                 setProfile({ ...profile, avatar_image: null });
             }
 
-            showSuccessToast('Avatar removed successfully');
+            showSuccessToast('Photo removed');
         } catch (error) {
             showErrorToast(
                 (error as Error).message || 'Failed to remove avatar'
@@ -1961,11 +1959,21 @@ const ProfileSettings: React.FC<ProfileSettingsProps> = ({
             </div>
             {apiKeyToDelete && (
                 <ConfirmDialog
-                    title={t('profile.apiKeys.deleteTitle', 'Delete API key')}
+                    title={t(
+                        'profile.apiKeys.deleteTitle',
+                        'Delete {{name}}?',
+                        { name: apiKeyToDelete.name }
+                    )}
                     message={t(
                         'profile.apiKeys.deleteConfirm',
-                        'Delete this API key? This action cannot be undone.'
+                        "Anything that signs in with this key stops working. This can't be undone.",
+                        { name: apiKeyToDelete.name }
                     )}
+                    confirmButtonText={t(
+                        'confirm.deleteApiKey',
+                        'Delete API Key'
+                    )}
+                    keepButtonText={t('confirm.keepApiKey', 'Keep API Key')}
                     onConfirm={confirmDeleteApiKey}
                     onCancel={closeDeleteDialog}
                 />

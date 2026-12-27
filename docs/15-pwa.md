@@ -124,18 +124,18 @@ sync      → replay queued mutations (Background Sync API)
 
 | Request type | Handler | Behaviour |
 |---|---|---|
-| Static assets (same-origin, non-API) | cache-first | Serve from `tududi-v2` cache; populate on first network hit |
+| Static assets (same-origin, non-API) | cache-first | Serve from `tududi-v4` cache; populate on first network hit |
 | API `GET` `/api/*` | `handleApiGet` | Network-first; on success write to `tududi-api-v1`; on network failure serve stale cache; if no cache return `503 { offline: true }` |
 | API mutations `/api/*` | `handleApiMutation` | Attempt network; if offline queue to IndexedDB, return `202 { queued: true }` with an `X-Tududi-Queued: 1` header; register Background Sync tag `tududi-sync` |
 | Stateless POST endpoints (e.g. `/api/inbox/analyze-text`) | `handleApiNoQueue` | Network-only; on failure return `503 { offline: true }` — never queued, since there's nothing meaningful to replay |
 | Sign-in endpoints (`/api/login`, `/api/register`, password reset, sign-in links, `/api/oidc/*`, 2FA) | `handleApiNoQueue` | Network-only; never queued, so a password or one-time code is not stored in IndexedDB and an offline sign-in is not answered with a `202` |
-| Navigation (`mode: navigate`) | inline | Network-first; fall back to cached `/` shell for SPA routing |
+| Navigation (`mode: navigate`) | inline | Network-first; fall back to the app shell cached from `/login` for SPA routing |
 
 ### Cache names
 
 | Name | Contents | Cleared when |
 |------|----------|-------------|
-| `tududi-v2` | Static assets (JS, CSS, fonts, icons, manifest) | SW activate removes old versions |
+| `tududi-v4` | Static assets (JS, CSS, fonts, icons, manifest) | SW activate removes old versions |
 | `tududi-api-v1` | API GET responses | 401 from any live fetch; CLEAR_CACHE message; manual SW update. A 403 removes only that request's entry |
 
 ### Offline mutation queue
@@ -298,7 +298,7 @@ async function handleApiGet(request) {
 When making a breaking change to the static asset structure — removing or renaming a cached file, or editing a pre-cached one such as `manifest.json`, since cache-first would otherwise serve the stale copy forever — bump `CACHE_VERSION` at the top of `public/sw.js`:
 
 ```javascript
-const CACHE_VERSION = 'tududi-v4'; // was tududi-v3
+const CACHE_VERSION = 'tududi-v5'; // was tududi-v4
 ```
 
 The `activate` event deletes all caches that don't match the current `CACHE_VERSION` or `API_CACHE`. If the API response format changes significantly, also bump `API_CACHE`:
