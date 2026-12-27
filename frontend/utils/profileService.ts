@@ -1,5 +1,6 @@
 import { handleAuthResponse, getPostHeadersWithCsrf } from './authUtils';
 import { getApiPath } from '../config/paths';
+import type { EisenhowerSettings } from './eisenhower';
 
 interface Profile {
     id: number;
@@ -40,6 +41,7 @@ interface Profile {
         everyone?: {
             column_order?: string[];
         };
+        eisenhower?: EisenhowerSettings | null;
     };
 }
 

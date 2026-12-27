@@ -1,41 +1,101 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ChevronDownIcon, ChevronRightIcon } from '@heroicons/react/24/outline';
+import {
+    AdjustmentsHorizontalIcon,
+    ChevronDownIcon,
+    ChevronRightIcon,
+    PlusIcon,
+} from '@heroicons/react/24/outline';
 import { useStore } from '../../store/useStore';
 import { getApiPath } from '../../config/paths';
+import { ACCENT, accentVars, resolveColor } from '../../constants/colorPalette';
 import { Task } from '../../entities/Task';
 import { Project } from '../../entities/Project';
 import TaskItem from '../Task/TaskItem';
-import { getCsrfToken } from '../../utils/csrfService';
+import Button from '../Shared/Button';
+import { useToast } from '../Shared/ToastContext';
+import { OfflineQueuedError } from '../../utils/authUtils';
+import {
+    changesForQuadrant,
+    DEFAULT_EISENHOWER,
+    DEFAULT_QUADRANT_COLORS,
+    EisenhowerSettings,
+    QUADRANT_KEYS,
+    QuadrantKey,
+    quadrantOf,
+} from '../../utils/eisenhower';
+import { fetchProfile, updateUiSettings } from '../../utils/profileService';
+import { createTask, deleteTask, updateTask } from '../../utils/tasksService';
 import { TASK_SHEET_CLASS } from '../Task/taskSheet';
-
-const URGENT_TAG = 'urgent';
-
-const isUrgent = (task: Task) =>
-    task.tags?.some((tag) => tag.name.toLowerCase() === URGENT_TAG) ?? false;
-
-const isImportant = (task: Task) =>
-    (typeof task.priority === 'number' ? task.priority : 0) >= 1;
+import EisenhowerSettingsDialog from './EisenhowerSettingsDialog';
 
 interface Quadrant {
-    key: string;
+    key: QuadrantKey;
     tasks: Task[];
 }
 
-const QUADRANT_AXES: Record<string, { important: boolean; urgent: boolean }> = {
-    do_now: { important: true, urgent: true },
-    schedule: { important: true, urgent: false },
-    delegate: { important: false, urgent: true },
-    eliminate: { important: false, urgent: false },
+const CELL_BORDERS: Record<QuadrantKey, string> = {
+    do_now: 'border-b md:border-r',
+    schedule: 'border-b',
+    delegate: 'border-b md:border-b-0 md:border-r',
+    eliminate: '',
+};
+
+interface AddTaskRowProps {
+    label: string;
+    // Resolves to false when the task was not created.
+    onAdd: (name: string) => Promise<boolean>;
+}
+
+const AddTaskRow: React.FC<AddTaskRowProps> = ({ label, onAdd }) => {
+    const { t } = useTranslation();
+    const [name, setName] = useState('');
+
+    const handleSubmit = async (event: React.FormEvent) => {
+        event.preventDefault();
+        const taskName = name.trim();
+        if (!taskName) return;
+        setName('');
+        // Keep what was typed when it did not save, unless the next task is
+        // already being written.
+        if (!(await onAdd(taskName))) setName((next) => next || taskName);
+    };
+
+    return (
+        <form
+            onSubmit={handleSubmit}
+            className="mx-3 mb-2 flex flex-shrink-0 items-center rounded-lg bg-white shadow-sm focus-within:ring-2 focus-within:ring-blue-500 dark:bg-gray-700"
+        >
+            <button
+                type="submit"
+                aria-label={label}
+                className="flex-shrink-0 rounded-lg p-2.5 text-gray-500 hover:text-gray-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:text-gray-300 dark:hover:text-gray-100"
+            >
+                <PlusIcon className="h-4 w-4" />
+            </button>
+            <input
+                type="text"
+                value={name}
+                onChange={(event) => setName(event.target.value)}
+                aria-label={label}
+                placeholder={t('tasks.eisenhower.addTask', 'Add a task')}
+                className="w-full min-w-0 bg-transparent py-2 pr-3 text-sm text-gray-900 placeholder-gray-500 focus:outline-none dark:text-gray-100 dark:placeholder-gray-400"
+            />
+        </form>
+    );
 };
 
 const EisenhowerMatrix: React.FC = () => {
     const { t } = useTranslation();
+    const { showErrorToast, showSuccessToast } = useToast();
     const projects: Project[] = useStore(
         (state: any) => state.projectsStore.projects
     );
 
     const [tasks, setTasks] = useState<Task[]>([]);
+    const [settings, setSettings] =
+        useState<EisenhowerSettings>(DEFAULT_EISENHOWER);
+    const [editing, setEditing] = useState(false);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
     const [collapsed, setCollapsed] = useState<Set<string>>(new Set());
@@ -52,13 +112,19 @@ const EisenhowerMatrix: React.FC = () => {
             setLoading(true);
             setError(null);
             try {
-                const res = await fetch(
-                    getApiPath(
-                        'tasks?client_side_filtering=true&status=active&limit=10000&offset=0'
-                    )
-                );
+                const [res, profile] = await Promise.all([
+                    fetch(
+                        getApiPath(
+                            'tasks?client_side_filtering=true&status=active&limit=10000&offset=0'
+                        )
+                    ),
+                    fetchProfile(),
+                ]);
                 if (!res.ok) throw new Error('Failed to fetch tasks');
                 const data = await res.json();
+                setSettings(
+                    profile.ui_settings?.eisenhower ?? DEFAULT_EISENHOWER
+                );
                 setTasks(data.tasks || []);
             } catch (e) {
                 setError((e as Error).message);
@@ -78,25 +144,11 @@ const EisenhowerMatrix: React.FC = () => {
                 t.status === 3;
             return !done;
         });
-        return [
-            {
-                key: 'do_now',
-                tasks: active.filter((t) => isImportant(t) && isUrgent(t)),
-            },
-            {
-                key: 'schedule',
-                tasks: active.filter((t) => isImportant(t) && !isUrgent(t)),
-            },
-            {
-                key: 'delegate',
-                tasks: active.filter((t) => !isImportant(t) && isUrgent(t)),
-            },
-            {
-                key: 'eliminate',
-                tasks: active.filter((t) => !isImportant(t) && !isUrgent(t)),
-            },
-        ];
-    }, [tasks]);
+        return QUADRANT_KEYS.map((key) => ({
+            key,
+            tasks: active.filter((task) => quadrantOf(task, settings) === key),
+        }));
+    }, [tasks, settings]);
 
     const toggleCollapsed = (key: string) => {
         setCollapsed((prev) => {
@@ -107,84 +159,113 @@ const EisenhowerMatrix: React.FC = () => {
         });
     };
 
+    // Rows save their own edits, so this only brings the list up to date.
     const handleTaskUpdate = async (updatedTask: Task) => {
-        try {
-            const res = await fetch(getApiPath(`task/${updatedTask.uid}`), {
-                method: 'PATCH',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'x-csrf-token': await getCsrfToken(),
-                },
-                body: JSON.stringify(updatedTask),
-            });
-            if (res.ok) {
-                const saved = await res.json();
-                setTasks((prev) =>
-                    prev.map((t) =>
-                        t.id === updatedTask.id ? { ...t, ...saved } : t
-                    )
-                );
-            }
-        } catch (e) {
-            console.error('Error updating task:', e);
-        }
-    };
-
-    const handleTaskCompletionToggle = (updatedTask: Task) => {
         setTasks((prev) =>
-            prev.map((t) => (t.id === updatedTask.id ? updatedTask : t))
+            prev.map((t) =>
+                t.id === updatedTask.id ? { ...t, ...updatedTask } : t
+            )
         );
     };
 
     const handleTaskDelete = async (taskUid: string) => {
-        try {
-            const res = await fetch(
-                getApiPath(`task/${encodeURIComponent(taskUid)}`),
-                {
-                    method: 'DELETE',
-                    headers: { 'x-csrf-token': await getCsrfToken() },
-                }
-            );
-            if (res.ok) {
-                setTasks((prev) => prev.filter((t) => t.uid !== taskUid));
-            }
-        } catch (e) {
-            console.error('Error deleting task:', e);
+        await deleteTask(taskUid);
+        setTasks((prev) => prev.filter((t) => t.uid !== taskUid));
+    };
+
+    const rememberTags = (changes: Partial<Task>) => {
+        if (changes.tags?.length) {
+            useStore
+                .getState()
+                .tagsStore.addNewTags(changes.tags.map((tag) => tag.name));
         }
     };
 
-    const moveTaskToQuadrant = async (task: Task, targetKey: string) => {
-        const { important: targetImportant, urgent: targetUrgent } =
-            QUADRANT_AXES[targetKey];
-
-        // Priority: bump to MEDIUM if moving to important and currently LOW; demote to LOW otherwise
-        const currentPriority =
-            typeof task.priority === 'number' ? task.priority : 0;
-        const newPriority = targetImportant ? Math.max(currentPriority, 1) : 0;
-
-        // Tags: add or remove the 'urgent' tag
-        const otherTags = (task.tags || []).filter(
-            (tag) => tag.name.toLowerCase() !== URGENT_TAG
+    const moveTaskToQuadrant = async (task: Task, targetKey: QuadrantKey) => {
+        const { changes, blockedBy } = changesForQuadrant(
+            task,
+            targetKey,
+            settings
         );
-        const newTags = targetUrgent
-            ? [...otherTags, { name: URGENT_TAG }]
-            : otherTags;
+        if (blockedBy || !changes) {
+            showErrorToast(
+                blockedBy === 'due_soon'
+                    ? t(
+                          'tasks.eisenhower.blockedDueSoon',
+                          'This task is urgent because of its due date. Change the date to move it.'
+                      )
+                    : t(
+                          'tasks.eisenhower.blockedDueLater',
+                          'This task is due too late to be urgent. Change the date to move it.'
+                      )
+            );
+            return;
+        }
 
-        // eslint-disable-next-line @typescript-eslint/no-unused-vars
-        const { subtasks: _subtasks, ...taskWithoutSubtasks } = task;
-        const updatedTask: Task = {
-            ...taskWithoutSubtasks,
-            name: task.original_name || task.name,
-            priority: newPriority,
-            tags: newTags,
+        const before: Partial<Task> = {
+            priority: task.priority,
+            tags: task.tags,
+            due_date: task.due_date,
         };
+        // Move it right away, and put it back if the save fails.
+        handleTaskUpdate({ ...task, ...changes });
+        try {
+            const saved = await updateTask(task.uid!, changes);
+            rememberTags(changes);
+            handleTaskUpdate({
+                ...task,
+                ...saved,
+                subtasks: saved.subtasks || task.subtasks || [],
+            });
+        } catch (e) {
+            if (e instanceof OfflineQueuedError) return;
+            console.error('Error moving task:', e);
+            handleTaskUpdate({ ...task, ...before });
+            showErrorToast(
+                t(
+                    'tasks.eisenhower.moveError',
+                    "Couldn't move the task. Try again."
+                )
+            );
+        }
+    };
 
-        // Optimistic update so the task moves instantly
-        setTasks((prev) =>
-            prev.map((t) => (t.id === task.id ? updatedTask : t))
-        );
+    const addTask = async (
+        name: string,
+        key: QuadrantKey
+    ): Promise<boolean> => {
+        const { changes } = changesForQuadrant({}, key, settings);
+        try {
+            const created = await createTask({
+                name,
+                status: 'not_started',
+                completed_at: null,
+                ...changes,
+            });
+            rememberTags(changes ?? {});
+            setTasks((prev) => [created, ...prev]);
+            return true;
+        } catch (e) {
+            if (e instanceof OfflineQueuedError) {
+                showSuccessToast(e.message);
+                return true;
+            }
+            console.error('Error creating task:', e);
+            showErrorToast(
+                t(
+                    'tasks.eisenhower.addError',
+                    "Couldn't add the task. Try again."
+                )
+            );
+            return false;
+        }
+    };
 
-        await handleTaskUpdate(updatedTask);
+    const saveSettings = async (next: EisenhowerSettings) => {
+        const result = await updateUiSettings({ eisenhower: next });
+        setSettings(result.ui_settings?.eisenhower ?? DEFAULT_EISENHOWER);
+        setEditing(false);
+        showSuccessToast(t('tasks.eisenhower.saved', 'Categories saved'));
     };
 
     // ── Drag handlers ──────────────────────────────────────────────────────────
@@ -222,7 +303,7 @@ const EisenhowerMatrix: React.FC = () => {
         }
     };
 
-    const onCellDrop = async (e: React.DragEvent, targetKey: string) => {
+    const onCellDrop = async (e: React.DragEvent, targetKey: QuadrantKey) => {
         e.preventDefault();
         dragEnterCounters.current[targetKey] = 0;
         setDragOverQuadrant(null);
@@ -235,63 +316,80 @@ const EisenhowerMatrix: React.FC = () => {
         const sourceKey = quadrants.find((q) =>
             q.tasks.some((t) => t.id === draggingTaskId)
         )?.key;
+        setDraggingTaskId(null);
         if (sourceKey === targetKey) return;
 
         await moveTaskToQuadrant(task, targetKey);
-        setDraggingTaskId(null);
     };
 
     // ── Config ─────────────────────────────────────────────────────────────────
 
-    const quadrantConfig: Record<
-        string,
-        {
-            label: string;
-            bgColor: string;
-            dragOverBg: string;
-            badgeColor: string;
-            headerColor: string;
-            cellBorder: string;
-        }
-    > = {
+    const labels: Record<QuadrantKey, { name: string; position: string }> = {
         do_now: {
-            label: t('tasks.eisenhower.doNow', 'Do Now'),
-            bgColor: 'bg-red-50 dark:bg-red-900/10',
-            dragOverBg: 'bg-red-100 dark:bg-red-900/20',
-            badgeColor:
-                'bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-300',
-            headerColor: 'text-red-700 dark:text-red-400',
-            cellBorder:
-                'border-r border-b border-gray-200 dark:border-gray-700',
+            name: t('tasks.eisenhower.doNow', 'Do Now'),
+            position: t('tasks.eisenhower.doNowDesc', 'Important & Urgent'),
         },
         schedule: {
-            label: t('tasks.eisenhower.schedule', 'Schedule'),
-            bgColor: 'bg-blue-50 dark:bg-blue-900/10',
-            dragOverBg: 'bg-blue-100 dark:bg-blue-900/20',
-            badgeColor:
-                'bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300',
-            headerColor: 'text-blue-700 dark:text-blue-400',
-            cellBorder: 'border-b border-gray-200 dark:border-gray-700',
+            name: t('tasks.eisenhower.schedule', 'Schedule'),
+            position: t(
+                'tasks.eisenhower.scheduleDesc',
+                'Important, Not Urgent'
+            ),
         },
         delegate: {
-            label: t('tasks.eisenhower.delegate', 'Delegate'),
-            bgColor: 'bg-yellow-50 dark:bg-yellow-900/10',
-            dragOverBg: 'bg-yellow-100 dark:bg-yellow-900/20',
-            badgeColor:
-                'bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-300',
-            headerColor: 'text-yellow-700 dark:text-yellow-400',
-            cellBorder: 'border-r border-gray-200 dark:border-gray-700',
+            name: t('tasks.eisenhower.delegate', 'Delegate'),
+            position: t(
+                'tasks.eisenhower.delegateDesc',
+                'Urgent, Not Important'
+            ),
         },
         eliminate: {
-            label: t('tasks.eisenhower.eliminate', 'Eliminate'),
-            bgColor: 'bg-gray-50 dark:bg-gray-900/20',
-            dragOverBg: 'bg-gray-100 dark:bg-gray-800/40',
-            badgeColor:
-                'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400',
-            headerColor: 'text-gray-600 dark:text-gray-400',
-            cellBorder: '',
+            name: t('tasks.eisenhower.eliminate', 'Eliminate'),
+            position: t(
+                'tasks.eisenhower.eliminateDesc',
+                'Not Important, Not Urgent'
+            ),
         },
     };
+
+    const describeRule = (tags: string[], other: string | null) =>
+        [
+            tags.length > 0
+                ? t('tasks.eisenhower.ruleTagged', {
+                      tags: tags.join(', '),
+                      defaultValue: 'tagged {{tags}}',
+                      interpolation: { escapeValue: false },
+                  })
+                : null,
+            other,
+        ]
+            .filter(Boolean)
+            .join(t('tasks.eisenhower.ruleOr', ' or '));
+
+    const dueDays = settings.urgent.due_within_days;
+    const urgentRule = describeRule(
+        settings.urgent.tags,
+        dueDays === null
+            ? null
+            : dueDays === 0
+              ? t('tasks.eisenhower.ruleDueToday', 'due today or overdue')
+              : dueDays === 1
+                ? t('tasks.eisenhower.ruleDueTomorrow', 'due by tomorrow')
+                : t('tasks.eisenhower.ruleDueWithin', {
+                      days: dueDays,
+                      defaultValue: 'due within {{days}} days',
+                  })
+    );
+    const importantRule = describeRule(
+        settings.important.tags,
+        settings.important.min_priority === null
+            ? null
+            : [
+                  t('tasks.eisenhower.ruleLow', 'low priority or higher'),
+                  t('tasks.eisenhower.ruleMedium', 'medium priority or higher'),
+                  t('tasks.eisenhower.ruleHigh', 'high priority'),
+              ][settings.important.min_priority]
+    );
 
     // Korean, Chinese and Japanese stay upright in vertical text, so the
     // 180 degree turn that makes Latin read bottom-to-top would flip them
@@ -306,7 +404,11 @@ const EisenhowerMatrix: React.FC = () => {
     // ── Cell renderer ──────────────────────────────────────────────────────────
 
     const renderCell = ({ key, tasks: cellTasks }: Quadrant) => {
-        const cfg = quadrantConfig[key];
+        const name = settings.quadrants[key]?.name || labels[key].name;
+        const color = resolveColor(
+            settings.quadrants[key]?.color,
+            DEFAULT_QUADRANT_COLORS[key]
+        );
         const isCollapsed = collapsed.has(key);
         const isDragOver = dragOverQuadrant === key;
         const isDraggingActive = draggingTaskId !== null;
@@ -314,7 +416,9 @@ const EisenhowerMatrix: React.FC = () => {
         return (
             <div
                 key={key}
-                className={`${isDragOver ? cfg.dragOverBg : cfg.bgColor} ${cfg.cellBorder} flex flex-col min-h-0 transition-colors duration-150 relative`}
+                data-testid={`quadrant-${key}`}
+                style={accentVars(color)}
+                className={`${isDragOver ? ACCENT.softBg : ACCENT.softerBg} ${CELL_BORDERS[key]} border-gray-200 dark:border-gray-700 flex flex-col min-h-0 transition-colors duration-150 relative`}
                 onDragEnter={(e) => onCellDragEnter(e, key)}
                 onDragOver={onCellDragOver}
                 onDragLeave={(e) => onCellDragLeave(e, key)}
@@ -326,42 +430,56 @@ const EisenhowerMatrix: React.FC = () => {
                 )}
 
                 <button
+                    type="button"
+                    aria-expanded={!isCollapsed}
                     onClick={() => toggleCollapsed(key)}
                     className="flex items-center justify-between px-4 py-3 text-left w-full flex-shrink-0"
                 >
-                    <div className="flex items-center gap-2">
+                    <div className="flex min-w-0 items-center gap-2">
                         {isCollapsed ? (
                             <ChevronRightIcon className="h-4 w-4 text-gray-400 flex-shrink-0" />
                         ) : (
                             <ChevronDownIcon className="h-4 w-4 text-gray-400 flex-shrink-0" />
                         )}
-                        <span
-                            className={`text-sm font-semibold ${cfg.headerColor}`}
-                        >
-                            {cfg.label}
+                        <span className="min-w-0">
+                            <span className="block truncate text-sm font-semibold text-gray-900 dark:text-gray-100">
+                                {name}
+                            </span>
+                            {/* Stands in for the axis labels on a phone */}
+                            <span className="block text-xs text-gray-600 dark:text-gray-300 md:hidden">
+                                {labels[key].position}
+                            </span>
                         </span>
                     </div>
                     <span
-                        className={`text-xs font-medium px-2 py-0.5 rounded-full ${cfg.badgeColor}`}
+                        className={`ml-2 text-xs font-medium px-2 py-0.5 rounded-full text-gray-900 dark:text-gray-100 ${ACCENT.softBg}`}
                     >
                         {cellTasks.length}
                     </span>
                 </button>
 
                 {!isCollapsed && (
+                    <AddTaskRow
+                        label={t('tasks.eisenhower.addTaskTo', {
+                            name,
+                            defaultValue: 'Add a task to {{name}}',
+                            interpolation: { escapeValue: false },
+                        })}
+                        onAdd={(taskName) => addTask(taskName, key)}
+                    />
+                )}
+                {!isCollapsed && (
                     <div className="flex-1 overflow-y-auto px-3 pb-4 space-y-1.5 min-h-0">
                         {cellTasks.length === 0 ? (
-                            <p
-                                className={`text-xs py-4 text-center ${isDraggingActive ? 'text-gray-400 dark:text-gray-500' : 'text-gray-400 dark:text-gray-600'}`}
-                            >
+                            <p className="py-4 text-center text-xs text-gray-600 dark:text-gray-300">
                                 {isDraggingActive
                                     ? t(
                                           'tasks.eisenhower.dropHere',
                                           'Drop here'
                                       )
                                     : t(
-                                          'tasks.noTasksAvailable',
-                                          'No tasks available.'
+                                          'tasks.eisenhower.empty',
+                                          'No tasks here'
                                       )}
                             </p>
                         ) : (
@@ -380,11 +498,12 @@ const EisenhowerMatrix: React.FC = () => {
                                             task={task}
                                             onTaskUpdate={handleTaskUpdate}
                                             onTaskCompletionToggle={
-                                                handleTaskCompletionToggle
+                                                handleTaskUpdate
                                             }
                                             onTaskDelete={handleTaskDelete}
                                             projects={projects}
                                             hideProjectName={false}
+                                            saveStatusChanges
                                             onToggleToday={undefined}
                                         />
                                     </div>
@@ -400,20 +519,33 @@ const EisenhowerMatrix: React.FC = () => {
     // ── Render ─────────────────────────────────────────────────────────────────
 
     return (
-        <div className="w-full h-[calc(100vh-5rem)] flex flex-col px-4 sm:px-6 lg:px-10 pt-6 pb-4">
+        <div className="w-full md:h-[calc(100vh-5rem)] flex flex-col px-4 sm:px-6 lg:px-10 pt-6 pb-4">
             {/* Page header */}
-            <div className="flex items-center justify-between mb-6 flex-shrink-0">
+            <div className="flex flex-wrap items-start justify-between gap-3 mb-6 flex-shrink-0">
                 <div>
                     <h2 className="text-2xl font-normal text-gray-900 dark:text-gray-100">
                         {t('sidebar.eisenhower', 'Eisenhower Matrix')}
                     </h2>
-                    <p className="text-xs text-gray-400 dark:text-gray-500 mt-1 italic">
-                        {t(
-                            'tasks.eisenhower.urgentHint',
-                            "Tag tasks with 'urgent' to mark them as urgent"
-                        )}
-                    </p>
+                    {!loading && !error && (
+                        <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
+                            {t('tasks.eisenhower.ruleSummary', {
+                                urgent: urgentRule,
+                                important: importantRule,
+                                defaultValue:
+                                    'Urgent: {{urgent}}. Important: {{important}}.',
+                                interpolation: { escapeValue: false },
+                            })}
+                        </p>
+                    )}
                 </div>
+                <Button
+                    variant="secondary"
+                    disabled={loading || Boolean(error)}
+                    onClick={() => setEditing(true)}
+                >
+                    <AdjustmentsHorizontalIcon className="h-4 w-4" />
+                    {t('tasks.eisenhower.editTitle', 'Edit Categories')}
+                </Button>
             </div>
 
             {loading && (
@@ -426,7 +558,7 @@ const EisenhowerMatrix: React.FC = () => {
             {!loading && !error && (
                 <div className="flex-1 flex flex-col min-h-0">
                     {/* Column axis labels */}
-                    <div className="grid grid-cols-[36px_minmax(0,1fr)_minmax(0,1fr)] mb-1 flex-shrink-0">
+                    <div className="hidden md:grid grid-cols-[36px_minmax(0,1fr)_minmax(0,1fr)] mb-1 flex-shrink-0">
                         <div />
                         <div className="text-center text-xs font-semibold text-gray-500 dark:text-gray-400 pb-1">
                             {t('tasks.eisenhower.urgent', 'Urgent')}
@@ -437,9 +569,9 @@ const EisenhowerMatrix: React.FC = () => {
                     </div>
 
                     {/* Matrix */}
-                    <div className="flex-1 grid grid-cols-[36px_minmax(0,1fr)_minmax(0,1fr)] grid-rows-[1fr_1fr] min-h-0 border border-gray-200 dark:border-gray-700 rounded-xl overflow-hidden shadow-sm">
+                    <div className="flex-1 flex flex-col md:grid md:grid-cols-[36px_minmax(0,1fr)_minmax(0,1fr)] md:grid-rows-[1fr_1fr] min-h-0 border border-gray-200 dark:border-gray-700 rounded-xl overflow-hidden shadow-sm">
                         {/* Row 1 axis label */}
-                        <div className="flex items-center justify-center bg-white dark:bg-gray-900 border-r border-b border-gray-200 dark:border-gray-700 min-h-0">
+                        <div className="hidden md:flex items-center justify-center bg-white dark:bg-gray-900 border-r border-b border-gray-200 dark:border-gray-700 min-h-0">
                             <span
                                 style={axisLabelStyle}
                                 className="text-xs font-semibold text-gray-500 dark:text-gray-400"
@@ -452,7 +584,7 @@ const EisenhowerMatrix: React.FC = () => {
                         {renderCell(quadrants[1])}
 
                         {/* Row 2 axis label */}
-                        <div className="flex items-center justify-center bg-white dark:bg-gray-900 border-r border-gray-200 dark:border-gray-700 min-h-0">
+                        <div className="hidden md:flex items-center justify-center bg-white dark:bg-gray-900 border-r border-gray-200 dark:border-gray-700 min-h-0">
                             <span
                                 style={axisLabelStyle}
                                 className="text-xs font-semibold text-gray-500 dark:text-gray-400"
@@ -468,6 +600,15 @@ const EisenhowerMatrix: React.FC = () => {
                         {renderCell(quadrants[3])}
                     </div>
                 </div>
+            )}
+
+            {editing && (
+                <EisenhowerSettingsDialog
+                    settings={settings}
+                    labels={labels}
+                    onSave={saveSettings}
+                    onClose={() => setEditing(false)}
+                />
             )}
         </div>
     );

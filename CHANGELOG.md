@@ -7,6 +7,12 @@ Notable changes to tududi. Versions match the git tags and the
 
 ### Added
 
+- The Eisenhower matrix has an Edit Categories button: rename the four
+  categories, pick their colors, and choose which tags, due dates and
+  priorities make a task urgent or important. See
+  [docs/36-eisenhower-matrix.md](docs/36-eisenhower-matrix.md).
+- Add tasks inside an Eisenhower category. The task gets the tag, priority or
+  due date that keeps it there.
 - The admin pages are an area of their own, with their own navigation and a
   way back to the app. It opens on what needs attention. See
   [docs/35-admin-area.md](docs/35-admin-area.md).
@@ -23,6 +29,7 @@ Notable changes to tududi. Versions match the git tags and the
 
 ### Changed
 
+- On a phone the Eisenhower categories stack in one column.
 - Single sign-on settings moved from Profile to Admin, Sign-In, and can check
   a provider's address before saving. Saving is refused when it would leave
   nobody a way to sign in.
