@@ -1,3 +1,4 @@
+import { isSomedayName } from '../utils/someday';
 import { create } from 'zustand';
 import { Project } from '../entities/Project';
 import { Area } from '../entities/Area';
@@ -514,7 +515,10 @@ export const useStore = create<StoreState>((set: any) => ({
                 (tag: Tag) => tag.name
             );
             const tagsToAdd = newTagNames
-                .filter((name) => !existingTagNames.includes(name))
+                .filter(
+                    (name) =>
+                        !existingTagNames.includes(name) && !isSomedayName(name)
+                )
                 // Temporary ID/optimistic tag. Backend creates the real tag on save.
                 .map((name) => ({ name, id: Date.now() + Math.random() }));
 

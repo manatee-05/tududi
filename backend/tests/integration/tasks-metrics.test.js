@@ -273,9 +273,9 @@ describe('Task Metrics Someday Exclusion', () => {
 
     beforeEach(async () => {
         user = await createTestUser({ email: 'someday-test@example.com' });
-        // The 'someday' system tag is auto-seeded when a user is created
+        // The Someday system tag is auto-seeded when a user is created
         somedayTag = await Tag.findOne({
-            where: { user_id: user.id, name: 'someday' },
+            where: { user_id: user.id, name: 'Someday' },
         });
     });
 

@@ -28,6 +28,8 @@ const PROJECT_STATUSES: ProjectStatus[] = [
 ];
 const MAX_NAME_LENGTH = 150;
 
+import { isSomeday, toggledSomedayTags } from '../../utils/someday';
+
 interface ProjectHeroProps {
     project: Project;
     areas: Area[];
@@ -545,6 +547,29 @@ const ProjectHero: React.FC<ProjectHeroProps> = ({
                                             )}
                                         </button>
                                     )}
+                                    <button
+                                        type="button"
+                                        className={menuItemClass}
+                                        onClick={() => {
+                                            setMenuOpen(false);
+                                            void onUpdate({
+                                                tags: toggledSomedayTags(
+                                                    project
+                                                ).map((name) => ({ name })),
+                                            });
+                                        }}
+                                        data-testid="project-someday"
+                                    >
+                                        {isSomeday(project)
+                                            ? t(
+                                                  'someday.moveOut',
+                                                  'Move Out of Someday'
+                                              )
+                                            : t(
+                                                  'someday.moveIn',
+                                                  'Move to Someday'
+                                              )}
+                                    </button>
                                     {onImportClick && (
                                         <button
                                             type="button"

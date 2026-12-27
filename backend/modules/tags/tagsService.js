@@ -1,3 +1,5 @@
+const { canonicalTagName } = require('./systemTags');
+
 function validateTagName(name) {
     if (!name || !name.trim()) {
         return { valid: false, error: 'Tag name is required' };
@@ -26,7 +28,7 @@ function validateTagName(name) {
         return { valid: false, error: 'Tag name cannot be empty' };
     }
 
-    return { valid: true, name: trimmedName };
+    return { valid: true, name: canonicalTagName(trimmedName) };
 }
 
 module.exports = {

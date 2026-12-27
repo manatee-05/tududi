@@ -623,7 +623,7 @@ A template is a project row with `is_template = true`. Templates live on the **T
 
 - **Cards / list** switch next to search
 - **Status** dropdown also has **Shared**: every project you share or that is shared with you, any status
-- **Cog** menu: **Show someday projects** (projects tagged #someday, hidden by default), saved per user in `ui_settings.project.list.showSomeday`
+- **Cog** menu: **Show Someday projects** (projects parked in Someday, hidden by default), saved per user in `ui_settings.project.list.showSomeday`
 
 **Example URLs:**
 - `/projects?status=in_progress` - Active projects

@@ -65,6 +65,7 @@ import PeopleList from './components/People/PeopleList';
 import PersonDetails from './components/People/PersonDetails';
 import EveryoneDashboard from './components/Everyone/EveryoneDashboard';
 import Roadmap from './components/Roadmap/Roadmap';
+import Someday from './components/Someday';
 import GroupPage from './components/Groups/GroupPage';
 import Templates from './components/Templates/Templates';
 import { setCurrentUser as setUserInStorage } from './utils/userUtils';
@@ -761,6 +762,7 @@ const App: React.FC = () => {
                                 path="/everyone"
                                 element={<EveryoneDashboard />}
                             />
+                            <Route path="/someday" element={<Someday />} />
                             <Route path="/roadmap" element={<Roadmap />} />
                             <Route
                                 path="/groups/:uid"

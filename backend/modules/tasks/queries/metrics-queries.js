@@ -6,6 +6,10 @@ const {
     getTodayBoundsInUTC,
 } = require('../../../utils/timezone-utils');
 const { getTaskIncludeConfigLight } = require('./query-builders');
+const {
+    fetchSomedayTaskIds,
+    fetchSomedayExcludedTaskIds,
+} = require('./someday');
 const permissionsService = require('../../../services/permissionsService');
 
 // Statuses that indicate a task is in the "today plan" (actively being worked on)
@@ -342,45 +346,6 @@ async function fetchOverdueTasks(
             ['project_id', 'ASC NULLS FIRST'],
         ],
     });
-}
-
-async function fetchSomedayTaskIds(userId) {
-    return await sequelize
-        .query(
-            `SELECT DISTINCT task_id FROM tasks_tags
-       JOIN tags ON tasks_tags.tag_id = tags.id
-       WHERE tags.name = 'someday' AND tags.user_id = ?`,
-            {
-                replacements: [userId],
-                type: sequelize.QueryTypes.SELECT,
-            }
-        )
-        .then((results) => results.map((r) => r.task_id));
-}
-
-async function fetchSomedayExcludedTaskIds(userId) {
-    const directTaskIds = await fetchSomedayTaskIds(userId);
-
-    const somedayProjectIds = await sequelize
-        .query(
-            `SELECT DISTINCT project_id FROM projects_tags
-         JOIN tags ON projects_tags.tag_id = tags.id
-         WHERE tags.name = 'someday' AND tags.user_id = ?`,
-            { replacements: [userId], type: sequelize.QueryTypes.SELECT }
-        )
-        .then((results) => results.map((r) => r.project_id));
-
-    if (somedayProjectIds.length === 0) {
-        return directTaskIds;
-    }
-
-    const projectTaskIds = await Task.findAll({
-        where: { project_id: { [Op.in]: somedayProjectIds } },
-        attributes: ['id'],
-        raw: true,
-    }).then((tasks) => tasks.map((t) => t.id));
-
-    return [...new Set([...directTaskIds, ...projectTaskIds])];
 }
 
 async function fetchNonProjectTasks(

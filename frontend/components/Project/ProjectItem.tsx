@@ -30,6 +30,7 @@ import {
     failedShareCache,
     projectShareCache,
 } from '../../utils/projectShareCache';
+import { isSomeday } from '../../utils/someday';
 import { getApiPath } from '../../config/paths';
 
 interface ProjectItemProps {
@@ -47,6 +48,7 @@ interface ProjectItemProps {
         newStatus: ProjectStatus
     ) => Promise<void>;
     onSaveAsTemplate?: (project: Project) => void;
+    onToggleSomeday?: (project: Project) => void;
 }
 
 const getStatusIcon = (status: ProjectStatus | undefined) => {
@@ -112,6 +114,7 @@ const ProjectItem: React.FC<ProjectItemProps> = ({
     onOpenShare,
     onStatusChange,
     onSaveAsTemplate,
+    onToggleSomeday,
 }) => {
     const { t } = useTranslation();
     const { showErrorToast } = useToast();
@@ -389,6 +392,22 @@ const ProjectItem: React.FC<ProjectItemProps> = ({
                                 'projectItem.saveAsTemplate',
                                 'Save as Template'
                             )}
+                        </button>
+                    )}
+                    {isOwner && onToggleSomeday && (
+                        <button
+                            onClick={(e) => {
+                                e.preventDefault();
+                                e.stopPropagation();
+                                setActiveDropdown(null);
+                                onToggleSomeday(project);
+                            }}
+                            className={menuItemClass}
+                            data-testid={`project-someday-${project.id}`}
+                        >
+                            {isSomeday(project)
+                                ? t('someday.moveOut', 'Move Out of Someday')
+                                : t('someday.moveIn', 'Move to Someday')}
                         </button>
                     )}
                     <button

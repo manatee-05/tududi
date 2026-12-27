@@ -71,11 +71,11 @@ const ProjectsListSettings: React.FC<ProjectsListSettingsProps> = ({
                         }
                         label={t(
                             'projects.listSettings.showSomeday',
-                            'Show someday projects'
+                            'Show Someday projects'
                         )}
                         description={t(
                             'projects.listSettings.showSomedayHint',
-                            'Projects tagged #someday.'
+                            'Projects parked in Someday.'
                         )}
                     />
                     <ToggleSwitch
