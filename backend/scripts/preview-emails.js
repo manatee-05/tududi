@@ -82,7 +82,7 @@ const SAMPLES = {
     comeBack: [
         {
             label: 'subscribed',
-            vars: { url: url('/today/plan') },
+            vars: { url: url('/today') },
         },
     ],
     deletionWarning: [

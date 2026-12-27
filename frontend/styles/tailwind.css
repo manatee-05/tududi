@@ -74,108 +74,19 @@
     }
 }
 
-.spinner {
-    border: 4px solid rgba(0, 0, 0, 0.1);
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    border-left-color: #09f;
-    animation: spin 1s ease infinite;
-}
-
-@keyframes spin {
-    to {
-        transform: rotate(360deg);
+/* When the system asks for reduced motion, every change is instant and nothing
+   repeats. */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-delay: 0ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        transition-delay: 0ms !important;
+        scroll-behavior: auto !important;
     }
-}
-
-@keyframes border-pulse {
-    0%,
-    100% {
-        border-color: rgba(74, 222, 128, 0.3);
-    }
-    50% {
-        border-color: rgba(74, 222, 128, 0.8);
-    }
-}
-
-.dark .task-border-pulse {
-    animation: border-pulse-dark 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-}
-
-@keyframes border-pulse-dark {
-    0%,
-    100% {
-        border-color: rgba(34, 197, 94, 0.3);
-    }
-    50% {
-        border-color: rgba(34, 197, 94, 0.8);
-    }
-}
-
-.task-border-pulse {
-    animation: border-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-}
-
-/* Rotating border animation for in-progress tasks */
-@keyframes border-spin {
-    0% {
-        border-color: rgba(74, 222, 128, 0.8);
-        box-shadow: 0 0 0 1px rgba(74, 222, 128, 0.8);
-    }
-    25% {
-        border-color: rgba(74, 222, 128, 0.2);
-        box-shadow: 0 0 0 1px rgba(74, 222, 128, 0.2);
-    }
-    50% {
-        border-color: rgba(74, 222, 128, 0.8);
-        box-shadow: 0 0 0 1px rgba(74, 222, 128, 0.8);
-    }
-    75% {
-        border-color: rgba(74, 222, 128, 0.2);
-        box-shadow: 0 0 0 1px rgba(74, 222, 128, 0.2);
-    }
-    100% {
-        border-color: rgba(74, 222, 128, 0.8);
-        box-shadow: 0 0 0 1px rgba(74, 222, 128, 0.8);
-    }
-}
-
-.task-border-rotate {
-    border: 2px solid rgba(74, 222, 128, 0.8);
-    border-radius: 0.5rem;
-    animation: border-spin 1.5s ease-in-out infinite;
-}
-
-.dark .task-border-rotate {
-    border-color: rgba(34, 197, 94, 0.8);
-}
-
-@keyframes border-spin-dark {
-    0% {
-        border-color: rgba(34, 197, 94, 0.8);
-        box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.8);
-    }
-    25% {
-        border-color: rgba(34, 197, 94, 0.2);
-        box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.2);
-    }
-    50% {
-        border-color: rgba(34, 197, 94, 0.8);
-        box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.8);
-    }
-    75% {
-        border-color: rgba(34, 197, 94, 0.2);
-        box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.2);
-    }
-    100% {
-        border-color: rgba(34, 197, 94, 0.8);
-        box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.8);
-    }
-}
-
-.dark .task-border-rotate {
-    animation: border-spin-dark 1.5s ease-in-out infinite;
 }
 
 /* Form controls. These are Tailwind base styles, so any utility class on an
@@ -265,10 +176,10 @@ html.sidebar-resizing * {
     background-color: #ffffff;
     padding-inline: 0.375rem;
     transition:
-        margin 300ms ease-out,
-        border-radius 300ms ease-out,
-        padding 300ms ease-out,
-        box-shadow 300ms ease-out;
+        margin 250ms cubic-bezier(0.2, 0, 0, 1),
+        border-radius 250ms cubic-bezier(0.2, 0, 0, 1),
+        padding 250ms cubic-bezier(0.2, 0, 0, 1),
+        box-shadow 250ms cubic-bezier(0.2, 0, 0, 1);
 }
 .dark .task-sheet > * {
     background-color: rgb(var(--gray-900));
@@ -346,9 +257,4 @@ html.sidebar-resizing * {
     border-top-left-radius: 1rem;
     border-top-right-radius: 1rem;
     padding-top: 0.375rem;
-}
-@media (prefers-reduced-motion: reduce) {
-    .task-sheet > * {
-        transition: none;
-    }
 }

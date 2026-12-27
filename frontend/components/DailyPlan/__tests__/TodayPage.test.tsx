@@ -101,7 +101,8 @@ jest.mock('../../../utils/dateUtils', () => ({
 }));
 
 jest.mock('../../../utils/tasksService', () => ({
-    toggleTaskCompletion: jest.fn(),
+    deleteTask: jest.fn(),
+    fetchTaskByUid: jest.fn(),
 }));
 
 jest.mock('../../../utils/dailyPlanService', () => ({
@@ -141,25 +142,286 @@ describe('TodayPage', () => {
         });
     });
 
-    it('asks you to plan when today has no started plan', async () => {
+    const planWith = (items: any[]) => ({
+        date: '2026-09-24',
+        plan: {
+            uid: 'p',
+            date: '2026-09-24',
+            started_at: null,
+            items: items.map((item, position) => ({
+                position,
+                start_minute: null,
+                duration_minutes: 30,
+                ...item,
+            })),
+        },
+    });
+
+    it('shows the figures and the lists without asking for a plan', async () => {
         (fetchDailyPlan as jest.Mock).mockResolvedValue({
             date: '2026-09-24',
             plan: null,
         });
+        (fetchPlanCandidates as jest.Mock).mockResolvedValue({
+            ...candidates,
+            due_today: [{ uid: 'd1', name: 'Pay rent', status: 0 }],
+            ranked: ['d1', 'o1'],
+        });
 
         render(<TodayPage />);
 
-        expect(
-            await screen.findByText('No plan for today')
-        ).toBeInTheDocument();
-        expect(screen.getByTestId('plan-your-day')).toHaveAttribute(
-            'href',
-            '/today/plan'
+        expect(await screen.findByTestId('today-overdue')).toHaveTextContent(
+            'Renew insurance'
         );
+        expect(screen.getByTestId('today-figures')).toHaveTextContent('4');
+        // The lists follow the order set in Profile > Planning.
         expect(
-            screen.queryByText('Skip and show everything')
-        ).not.toBeInTheDocument();
-        await waitFor(() => expect(screen.getByText('4')).toBeInTheDocument());
+            screen
+                .getByTestId('today-due')
+                .compareDocumentPosition(screen.getByTestId('today-overdue'))
+        ).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+        expect(screen.queryByTestId('today-schedule')).not.toBeInTheDocument();
+        expect(screen.queryByText(/plan/i)).not.toBeInTheDocument();
+    });
+
+    it('says so when nothing is due', async () => {
+        (fetchDailyPlan as jest.Mock).mockResolvedValue({
+            date: '2026-09-24',
+            plan: null,
+        });
+        (fetchPlanCandidates as jest.Mock).mockResolvedValue({
+            ...candidates,
+            overdue: [],
+        });
+
+        render(<TodayPage />);
+
+        expect(await screen.findByTestId('today-empty')).toBeInTheDocument();
+    });
+
+    it('offers to load again when loading fails', async () => {
+        (fetchDailyPlan as jest.Mock)
+            .mockRejectedValueOnce(new Error('offline'))
+            .mockResolvedValue({ date: '2026-09-24', plan: null });
+
+        render(<TodayPage />);
+
+        fireEvent.click(await screen.findByText('Try Again'));
+        expect(await screen.findByTestId('today-overdue')).toBeInTheDocument();
+        expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+    });
+
+    it('shows saved work time in the schedule and the rest under For Today', async () => {
+        jest.useFakeTimers({ doNotFake: ['setTimeout', 'setInterval'] });
+        jest.setSystemTime(new Date('2026-09-24T12:00:00Z'));
+        (fetchDailyPlan as jest.Mock).mockResolvedValue(
+            planWith([
+                {
+                    task_uid: 'later',
+                    start_minute: 900,
+                    task: { uid: 'later', name: 'Not yet', status: 0 },
+                },
+                {
+                    task_uid: 'early',
+                    start_minute: 480,
+                    task: { uid: 'early', name: 'This morning', status: 0 },
+                },
+                {
+                    task_uid: 'any',
+                    task: { uid: 'any', name: 'Whenever', status: 0 },
+                },
+            ])
+        );
+
+        render(<TodayPage />);
+
+        const order = Array.from(
+            (await screen.findByTestId('agenda-list')).children
+        ).map((el) => el.getAttribute('data-testid'));
+        expect(order).toEqual([
+            'agenda-task-early',
+            'now-marker',
+            'agenda-task-later',
+        ]);
+        expect(screen.getByTestId('today-picked')).toHaveTextContent(
+            'Whenever'
+        );
+        jest.useRealTimers();
+    });
+
+    it('keeps saved work time visible when the Calendar feature is off', async () => {
+        mockCalendarEnabled = false;
+        (fetchDailyPlan as jest.Mock).mockResolvedValue(
+            planWith([
+                {
+                    task_uid: 't1',
+                    start_minute: 480,
+                    task: { uid: 't1', name: 'Write spec', status: 0 },
+                },
+            ])
+        );
+
+        render(<TodayPage />);
+
+        expect(await screen.findByTestId('today-picked')).toHaveTextContent(
+            'Write spec'
+        );
+        expect(screen.queryByTestId('today-schedule')).not.toBeInTheDocument();
+    });
+
+    it('adds a suggested task to today without a time', async () => {
+        const task = { uid: 's1', name: 'Sort photos', status: 0 };
+        (fetchDailyPlan as jest.Mock).mockResolvedValue({
+            date: '2026-09-24',
+            plan: null,
+        });
+        (fetchPlanCandidates as jest.Mock).mockResolvedValue({
+            ...candidates,
+            suggested: [task],
+        });
+        (saveDailyPlanItems as jest.Mock).mockResolvedValue(
+            planWith([{ task_uid: 's1', task }])
+        );
+
+        render(<TodayPage />);
+
+        fireEvent.click(await screen.findByTestId('today-suggested-toggle'));
+        fireEvent.click(screen.getByTestId('add-s1'));
+
+        expect(await screen.findByTestId('picked-task-s1')).toBeInTheDocument();
+        expect(saveDailyPlanItems).toHaveBeenCalledWith('2026-09-24', [
+            { task_uid: 's1', start_minute: null, duration_minutes: 30 },
+        ]);
+    });
+
+    it('removes a picked task and offers undo', async () => {
+        (fetchDailyPlan as jest.Mock).mockResolvedValue(
+            planWith([
+                {
+                    task_uid: 't1',
+                    task: { uid: 't1', name: 'Write spec', status: 0 },
+                },
+            ])
+        );
+        (saveDailyPlanItems as jest.Mock).mockResolvedValue(planWith([]));
+
+        render(<TodayPage />);
+
+        fireEvent.click(
+            await screen.findByLabelText('Remove Write spec from Today')
+        );
+        await waitFor(() =>
+            expect(saveDailyPlanItems).toHaveBeenCalledWith('2026-09-24', [])
+        );
+        expect(mockShowUndoToast).toHaveBeenCalledWith(
+            'Removed from Today',
+            expect.any(Function)
+        );
+    });
+
+    it('takes a repeating task out of Due Today once it moves on', async () => {
+        (fetchDailyPlan as jest.Mock).mockResolvedValue({
+            date: '2026-09-24',
+            plan: null,
+        });
+        (fetchPlanCandidates as jest.Mock).mockResolvedValue({
+            ...candidates,
+            due_today: [
+                {
+                    uid: 'r1',
+                    name: 'Water plants',
+                    status: 0,
+                    due_date: '2026-09-24',
+                    recurrence_type: 'daily',
+                },
+            ],
+        });
+
+        render(<TodayPage />);
+
+        fireEvent.click(await screen.findByTestId('complete-r1'));
+        await waitFor(() =>
+            expect(screen.queryByTestId('today-due')).not.toBeInTheDocument()
+        );
+    });
+
+    it('shows a picked repeating task as done once it moves on', async () => {
+        (fetchDailyPlan as jest.Mock).mockResolvedValue(
+            planWith([
+                {
+                    task_uid: 'r1',
+                    task: {
+                        uid: 'r1',
+                        name: 'Water plants',
+                        status: 0,
+                        recurrence_type: 'daily',
+                        due_date: '2026-09-24',
+                    },
+                },
+            ])
+        );
+
+        render(<TodayPage />);
+
+        fireEvent.click(await screen.findByTestId('complete-r1'));
+        expect(
+            await screen.findByTestId('occurrence-done-r1')
+        ).toHaveTextContent('Next on Oct 1');
+        expect(saveDailyPlanItems).not.toHaveBeenCalled();
+    });
+
+    it('takes a picked task off today when its due date moves later', async () => {
+        const plan = planWith([
+            {
+                task_uid: 't1',
+                task: {
+                    uid: 't1',
+                    name: 'Write spec',
+                    status: 0,
+                    due_date: '2026-09-24',
+                },
+            },
+            {
+                task_uid: 't2',
+                task: { uid: 't2', name: 'Pay invoice', status: 0 },
+            },
+        ]);
+        (fetchDailyPlan as jest.Mock).mockResolvedValue(plan);
+        (saveDailyPlanItems as jest.Mock).mockResolvedValue(
+            planWith([plan.plan.items[1]])
+        );
+
+        render(<TodayPage />);
+
+        fireEvent.click(await screen.findByTestId('move-t1'));
+        await waitFor(() =>
+            expect(saveDailyPlanItems).toHaveBeenCalledWith('2026-09-24', [
+                { task_uid: 't2', start_minute: null, duration_minutes: 30 },
+            ])
+        );
+    });
+
+    it('leaves work time alone when the due date moves later', async () => {
+        (fetchDailyPlan as jest.Mock).mockResolvedValue(
+            planWith([
+                {
+                    task_uid: 't1',
+                    start_minute: 600,
+                    task: {
+                        uid: 't1',
+                        name: 'Write spec',
+                        status: 0,
+                        due_date: '2026-09-24',
+                    },
+                },
+            ])
+        );
+
+        render(<TodayPage />);
+
+        fireEvent.click(await screen.findByTestId('move-t1'));
+        expect(screen.getByTestId('agenda-task-t1')).toBeInTheDocument();
+        expect(saveDailyPlanItems).not.toHaveBeenCalled();
     });
 
     it("lists today's habits and checks one in with a tap", async () => {
@@ -212,7 +474,7 @@ describe('TodayPage', () => {
         render(<TodayPage />);
 
         expect(
-            await screen.findByText('Connect a calendar')
+            await screen.findByText('Connect a Calendar')
         ).toBeInTheDocument();
     });
 
@@ -229,11 +491,11 @@ describe('TodayPage', () => {
 
         render(<TodayPage />);
 
-        await waitFor(() => expect(screen.getByText('4')).toBeInTheDocument());
+        expect(await screen.findByText('4')).toBeInTheDocument();
         expect(fetchCalendarStatus).not.toHaveBeenCalled();
         expect(fetchCalendarEvents).not.toHaveBeenCalled();
         expect(
-            screen.queryByText('Connect a calendar')
+            screen.queryByText('Connect a Calendar')
         ).not.toBeInTheDocument();
         expect(
             screen.queryByText('From your calendar')
@@ -253,348 +515,13 @@ describe('TodayPage', () => {
         render(<TodayPage />);
 
         await waitFor(() => expect(fetchCalendarStatus).toHaveBeenCalled());
-        await waitFor(() => expect(screen.getByText('4')).toBeInTheDocument());
+        expect(await screen.findByText('4')).toBeInTheDocument();
         expect(fetchCalendarEvents).not.toHaveBeenCalled();
         expect(
             screen.queryByText('From your calendar')
         ).not.toBeInTheDocument();
         expect(
-            screen.queryByText('Connect a calendar')
-        ).not.toBeInTheDocument();
-    });
-
-    it('offers to continue a draft plan', async () => {
-        (fetchDailyPlan as jest.Mock).mockResolvedValue({
-            date: '2026-09-24',
-            plan: {
-                uid: 'p',
-                date: '2026-09-24',
-                started_at: null,
-                items: [
-                    {
-                        task_uid: 't1',
-                        position: 0,
-                        start_minute: 600,
-                        duration_minutes: 30,
-                        task: { uid: 't1', name: 'Write spec', status: 0 },
-                    },
-                ],
-            },
-        });
-
-        render(<TodayPage />);
-
-        expect(
-            await screen.findByText('Continue planning')
-        ).toBeInTheDocument();
-    });
-
-    it('warns about a timed task whose slot has passed', async () => {
-        jest.useFakeTimers({ doNotFake: ['setTimeout', 'setInterval'] });
-        jest.setSystemTime(new Date('2026-09-24T12:00:00Z'));
-        (fetchDailyPlan as jest.Mock).mockResolvedValue({
-            date: '2026-09-24',
-            plan: {
-                uid: 'p',
-                date: '2026-09-24',
-                started_at: '2026-09-24T06:00:00Z',
-                items: [
-                    {
-                        task_uid: 'late',
-                        position: 0,
-                        start_minute: 480,
-                        duration_minutes: 30,
-                        task: { uid: 'late', name: 'Missed it', status: 0 },
-                    },
-                    {
-                        task_uid: 'done',
-                        position: 1,
-                        start_minute: 540,
-                        duration_minutes: 30,
-                        task: { uid: 'done', name: 'Did it', status: 2 },
-                    },
-                    {
-                        task_uid: 'later',
-                        position: 2,
-                        start_minute: 900,
-                        duration_minutes: 30,
-                        task: { uid: 'later', name: 'Not yet', status: 0 },
-                    },
-                ],
-            },
-        });
-
-        render(<TodayPage />);
-
-        expect(await screen.findByTestId('late-late')).toBeInTheDocument();
-        expect(screen.queryByTestId('late-done')).not.toBeInTheDocument();
-        expect(screen.queryByTestId('late-later')).not.toBeInTheDocument();
-        const order = Array.from(
-            screen.getByTestId('agenda-list').children
-        ).map((el) => el.getAttribute('data-testid'));
-        expect(order).toEqual([
-            'agenda-task-late',
-            'agenda-task-done',
-            'now-marker',
-            'agenda-task-later',
-        ]);
-        jest.useRealTimers();
-    });
-
-    it('shows only the plan once the day is started', async () => {
-        (fetchDailyPlan as jest.Mock).mockResolvedValue({
-            date: '2026-09-24',
-            plan: {
-                uid: 'p',
-                date: '2026-09-24',
-                started_at: '2026-09-24T06:00:00Z',
-                items: [
-                    {
-                        task_uid: 't1',
-                        position: 0,
-                        start_minute: null,
-                        duration_minutes: 60,
-                        task: { uid: 't1', name: 'Write spec', status: 0 },
-                    },
-                    {
-                        task_uid: 't2',
-                        position: 1,
-                        start_minute: null,
-                        duration_minutes: 30,
-                        task: { uid: 't2', name: 'Pay invoice', status: 2 },
-                    },
-                ],
-            },
-        });
-
-        render(<TodayPage />);
-
-        expect(await screen.findByTestId('now-card')).toHaveTextContent(
-            'Write spec'
-        );
-        expect(screen.getByText('1 of 2 done · 1h left')).toBeInTheDocument();
-        expect(screen.queryByTestId('today-unplanned')).not.toBeInTheDocument();
-        expect(
-            await screen.findByTestId('not-planned-toggle')
-        ).toHaveTextContent('Not planned (1)');
-    });
-
-    const startedPlan = (items: any[]) => ({
-        date: '2026-09-24',
-        plan: {
-            uid: 'p',
-            date: '2026-09-24',
-            started_at: '2026-09-24T06:00:00Z',
-            items: items.map((item, position) => ({
-                position,
-                start_minute: null,
-                duration_minutes: 30,
-                ...item,
-            })),
-        },
-    });
-
-    it('shows a recurring task completed today as done', async () => {
-        (fetchDailyPlan as jest.Mock).mockResolvedValue(
-            startedPlan([
-                {
-                    task_uid: 'r1',
-                    occurrence_done: true,
-                    task: {
-                        uid: 'r1',
-                        name: 'Water plants',
-                        status: 0,
-                        recurrence_type: 'daily',
-                        due_date: '2026-09-25',
-                    },
-                },
-                {
-                    task_uid: 't1',
-                    task: { uid: 't1', name: 'Write spec', status: 0 },
-                },
-            ])
-        );
-
-        render(<TodayPage />);
-
-        const row = await screen.findByTestId('occurrence-done-r1');
-        expect(row).toHaveTextContent('Water plants');
-        expect(row).toHaveTextContent('Next on Sep 25');
-        expect(screen.getByText('1 of 2 done · 30m left')).toBeInTheDocument();
-    });
-
-    it('marks the day done when a recurring task moves on', async () => {
-        (fetchDailyPlan as jest.Mock).mockResolvedValue(
-            startedPlan([
-                {
-                    task_uid: 'r1',
-                    task: {
-                        uid: 'r1',
-                        name: 'Water plants',
-                        status: 0,
-                        recurrence_type: 'daily',
-                        due_date: '2026-09-24',
-                    },
-                },
-            ])
-        );
-
-        render(<TodayPage />);
-
-        fireEvent.click(await screen.findByTestId('complete-r1'));
-
-        expect(
-            await screen.findByTestId('occurrence-done-r1')
-        ).toBeInTheDocument();
-        expect(screen.getByText('1 of 1 done')).toBeInTheDocument();
-        expect(saveDailyPlanItems).not.toHaveBeenCalled();
-    });
-
-    it('marks the day done when a planned habit is checked in', async () => {
-        (fetchDailyPlan as jest.Mock).mockResolvedValue(
-            startedPlan([
-                {
-                    task_uid: 'h1',
-                    task: {
-                        uid: 'h1',
-                        name: 'Stretch',
-                        status: 0,
-                        habit_mode: true,
-                        recurrence_type: 'daily',
-                        habit_frequency_period: 'weekly',
-                        habit_target_count: 3,
-                        habit_progress: {
-                            period_start: '2026-09-21',
-                            period_end: '2026-09-27',
-                            today: '2026-09-24',
-                            first_day: '2026-09-01',
-                            progress: 1,
-                            check_ins: 1,
-                            today_check_ins: 1,
-                            goal: 3,
-                            met: false,
-                            skipped: false,
-                            scheduled_today: true,
-                            multiple_per_day: false,
-                        },
-                    },
-                },
-            ])
-        );
-
-        render(<TodayPage />);
-
-        fireEvent.click(await screen.findByTestId('complete-h1'));
-
-        expect(
-            await screen.findByTestId('occurrence-done-h1')
-        ).toBeInTheDocument();
-        expect(screen.getByText('1 of 1 done')).toBeInTheDocument();
-    });
-
-    it('takes a task off the plan when its due date moves later', async () => {
-        const plan = startedPlan([
-            {
-                task_uid: 't1',
-                task: {
-                    uid: 't1',
-                    name: 'Write spec',
-                    status: 0,
-                    due_date: '2026-09-24',
-                },
-            },
-            {
-                task_uid: 't2',
-                task: { uid: 't2', name: 'Pay invoice', status: 0 },
-            },
-        ]);
-        (fetchDailyPlan as jest.Mock).mockResolvedValue(plan);
-        (saveDailyPlanItems as jest.Mock).mockResolvedValue(
-            startedPlan([plan.plan.items[1]])
-        );
-
-        render(<TodayPage />);
-
-        fireEvent.click(await screen.findByTestId('move-t1'));
-
-        await waitFor(() =>
-            expect(saveDailyPlanItems).toHaveBeenCalledWith('2026-09-24', [
-                { task_uid: 't2', start_minute: null, duration_minutes: 30 },
-            ])
-        );
-        expect(screen.queryByTestId('agenda-task-t1')).not.toBeInTheDocument();
-        expect(mockShowUndoToast).toHaveBeenCalledWith(
-            "'Write spec' is no longer due today, so it left today's plan.",
-            expect.any(Function)
-        );
-    });
-
-    it('keeps a task on the plan when its due date was already later', async () => {
-        (fetchDailyPlan as jest.Mock).mockResolvedValue(
-            startedPlan([
-                {
-                    task_uid: 't1',
-                    task: {
-                        uid: 't1',
-                        name: 'Write spec',
-                        status: 0,
-                        due_date: '2026-09-28',
-                    },
-                },
-            ])
-        );
-
-        render(<TodayPage />);
-
-        fireEvent.click(await screen.findByTestId('move-t1'));
-
-        expect(screen.getByTestId('agenda-task-t1')).toBeInTheDocument();
-        expect(saveDailyPlanItems).not.toHaveBeenCalled();
-    });
-
-    it('lets you drag the Anytime tasks but not the timed ones', async () => {
-        (fetchDailyPlan as jest.Mock).mockResolvedValue({
-            date: '2026-09-24',
-            plan: {
-                uid: 'p',
-                date: '2026-09-24',
-                started_at: '2026-09-24T06:00:00Z',
-                items: [
-                    {
-                        task_uid: 'timed',
-                        position: 0,
-                        start_minute: 600,
-                        duration_minutes: 30,
-                        task: { uid: 'timed', name: 'Standup', status: 0 },
-                    },
-                    {
-                        task_uid: 'a1',
-                        position: 1,
-                        start_minute: null,
-                        duration_minutes: 30,
-                        task: { uid: 'a1', name: 'Write spec', status: 0 },
-                    },
-                    {
-                        task_uid: 'a2',
-                        position: 2,
-                        start_minute: null,
-                        duration_minutes: 30,
-                        task: { uid: 'a2', name: 'Pay invoice', status: 0 },
-                    },
-                ],
-            },
-        });
-
-        render(<TodayPage />);
-
-        expect(
-            await screen.findByTestId('sortable-agenda-task-a1')
-        ).toHaveAttribute('aria-roledescription', 'sortable task');
-        expect(
-            screen.getByTestId('sortable-agenda-task-a2')
-        ).toBeInTheDocument();
-        expect(
-            screen.queryByTestId('sortable-agenda-task-timed')
+            screen.queryByText('Connect a Calendar')
         ).not.toBeInTheDocument();
     });
 });

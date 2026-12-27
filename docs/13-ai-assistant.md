@@ -214,7 +214,7 @@ Appears in the project detail panel. Generated on demand and cached per project.
 
 ### Day planning
 
-Help in the planner and on Today (see [Daily Plan](20-daily-plan.md#ai-help)): **Draft with AI**, length guesses for tasks without an estimate, and an end-of-day wrap-up. It follows the same per-user **AI assistant** switch as everything above; with it off, the UI hides these and the endpoints return `403`. Each draft, estimate batch or wrap-up costs one AI credit in hosted mode. The planning tips ("30m free at 09:30 fits …") are worked out locally and never call the model.
+The web app no longer offers AI day planning: the planner was removed from Today. The endpoints under `/api/daily-plan` (draft, length guesses, wrap-up) remain for API clients. They follow the same per-user **AI assistant** switch and cost one AI credit each in hosted mode. See [Today and Work Time](20-daily-plan.md#ai-endpoints).
 
 ---
 

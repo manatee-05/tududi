@@ -54,7 +54,7 @@ const SAMPLES = {
         url: 'https://example.com/inbox',
         trialEndsOn: new Date(Date.now() + 5 * DAY),
     },
-    comeBack: { url: 'https://example.com/today/plan' },
+    comeBack: { url: 'https://example.com/today' },
     notification: { title: 'Due', message: 'A task is due' },
     securityNotice: {
         event: 'mfaEnabled',

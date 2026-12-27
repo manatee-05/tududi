@@ -47,6 +47,7 @@ import HabitHeatmap from './HabitHeatmap';
 import HabitDayPanel from './HabitDayPanel';
 import HabitCheckIn from './HabitCheckIn';
 import HabitProgressBar from './HabitProgressBar';
+import ConfirmDialog from '../Shared/ConfirmDialog';
 import { ACCENT, SURFACE } from '../../constants/colorPalette';
 
 const HabitDetails: React.FC = () => {
@@ -61,6 +62,7 @@ const HabitDetails: React.FC = () => {
     const [name, setName] = useState('');
     const [editingName, setEditingName] = useState(false);
     const [saving, setSaving] = useState(false);
+    const [isConfirmDeleteOpen, setIsConfirmDeleteOpen] = useState(false);
     const [error, setError] = useState<string | null>(null);
     const [firstDayOfWeek, setFirstDayOfWeek] = useState(1);
     const [year, setYear] = useState(new Date().getFullYear());
@@ -173,16 +175,7 @@ const HabitDetails: React.FC = () => {
 
     const handleDelete = async () => {
         if (!habit?.uid) return;
-        if (
-            !confirm(
-                t(
-                    'habits.confirmDelete',
-                    'Delete this habit and its whole history? Archive it instead to keep the history.'
-                )
-            )
-        ) {
-            return;
-        }
+        setIsConfirmDeleteOpen(false);
         try {
             await deleteHabit(habit.uid);
             navigate('/habits');
@@ -347,7 +340,7 @@ const HabitDetails: React.FC = () => {
                                 : t('habits.archive', 'Archive')}
                         </button>
                         <button
-                            onClick={handleDelete}
+                            onClick={() => setIsConfirmDeleteOpen(true)}
                             className="p-2 rounded-lg text-gray-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-950/40"
                             title={t('common.delete', 'Delete')}
                             aria-label={t('common.delete', 'Delete')}
@@ -470,6 +463,21 @@ const HabitDetails: React.FC = () => {
                     </div>
                 </div>
             </div>
+            {isConfirmDeleteOpen && (
+                <ConfirmDialog
+                    title={t('habits.deleteTitle', 'Delete {{name}}?', {
+                        name: habit.name,
+                    })}
+                    message={t(
+                        'habits.deleteMessage',
+                        "Its whole history goes with it. This can't be undone. Archive it instead to keep the history."
+                    )}
+                    confirmButtonText={t('confirm.deleteHabit', 'Delete Habit')}
+                    keepButtonText={t('confirm.keepHabit', 'Keep Habit')}
+                    onConfirm={() => void handleDelete()}
+                    onCancel={() => setIsConfirmDeleteOpen(false)}
+                />
+            )}
         </div>
     );
 };

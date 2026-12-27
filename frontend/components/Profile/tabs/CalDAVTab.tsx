@@ -208,13 +208,21 @@ const CalDAVTab: React.FC<CalDAVTabProps> = ({ isActive }) => {
 
             {calendarToDelete && (
                 <ConfirmDialog
-                    title={t('profile.caldav.confirmDelete', 'Delete Calendar')}
-                    message={t(
-                        'profile.caldav.confirmDeleteMessage',
-                        'Are you sure you want to delete "{{name}}"? This will remove the calendar and all sync configurations.',
+                    title={t(
+                        'profile.caldav.confirmDelete',
+                        'Delete {{name}}?',
                         { name: calendarToDelete.name }
                     )}
-                    confirmButtonText={t('common.delete', 'Delete')}
+                    message={t(
+                        'profile.caldav.confirmDeleteMessage',
+                        "Its sync settings go with it. This can't be undone.",
+                        { name: calendarToDelete.name }
+                    )}
+                    confirmButtonText={t(
+                        'confirm.deleteCalendar',
+                        'Delete Calendar'
+                    )}
+                    keepButtonText={t('confirm.keepCalendar', 'Keep Calendar')}
                     onConfirm={handleDeleteCalendar}
                     onCancel={() => setCalendarToDelete(null)}
                 />

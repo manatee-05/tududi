@@ -531,7 +531,6 @@
     },
     "planning": {
       "title": "Planificación",
-      "description": "Cómo «¿Qué podrías hacer hoy?» ordena tus tareas cuando planificas tu día. Arrastra las filas al orden que quieras; las mismas tareas siempre salen en el mismo orden.",
       "orderTitle": "Orden (arrastra para cambiarlo)",
       "reset": "Restablecer predeterminado",
       "overdue": "Atrasadas",
@@ -551,11 +550,9 @@
       "moveDown": "Bajar {{name}}",
       "loadError": "No se pudo cargar el orden de planificación",
       "saveError": "No se pudo guardar el orden de planificación",
-      "open": "Planificar mi día",
       "hoursLoadError": "No se pudieron cargar las horas de tu día",
       "hoursSaveError": "No se pudieron guardar las horas de tu día",
       "hoursTitle": "Tu día",
-      "hoursDescription": "Las horas que muestra la línea de tiempo en Hoy y al planificar. Las tareas nuevas y los borradores de IA reciben una hora dentro de ese rango. Horas en tu zona horaria ({{timezone}}).",
       "hoursFrom": "De",
       "hoursTo": "a",
       "suggestionsLoadError": "No se pudieron cargar tus ajustes de sugerencias",
@@ -595,7 +592,6 @@
       "maxTitle": "Mostrar hasta",
       "maxDescription": "El máximo de tareas que se sugieren en Todo lo demás.",
       "maxOption": "{{count}} tareas",
-      "intro": "Cómo Planificar mi día organiza tu día y qué tareas te ofrece.",
       "suggestedTitle": "Qué se sugiere",
       "suggestedDescription": "Qué tareas abiertas pueden aparecer en Todo lo demás, y cuántas. Las vencidas, las que vencen hoy y las que están en curso siempre aparecen."
     },
@@ -1380,7 +1376,6 @@
     "upcoming": "próximo",
     "assigneeUpdateError": "Error al actualizar el asignado",
     "estimate": "Estimación",
-    "estimateHint": "¿Cuánto tiempo, más o menos? Se usa al planificar tu día.",
     "estimateClearHint": "Haz clic de nuevo para borrar",
     "estimateError": "No se pudo actualizar la estimación",
     "noGoal": "Asignar a una meta",
@@ -1746,10 +1741,8 @@
     "nothingYet": "Aún no hay nada que revisar.",
     "blankSlateHint": "El asistente revisa tus tareas y proyectos en busca de lo que necesita atención, como tareas vagas, trabajo estancado o proyectos atascados. Añade algunas tareas y vuelve más tarde.",
     "noIssues": "¡Todo se ve bien!",
-    "allClearHint": "Ahora mismo no hay tareas vagas, trabajo estancado ni proyectos atascados. Buen momento para planear lo siguiente.",
     "goToTasks": "Ir a tareas",
-    "goToProjects": "Ir a proyectos",
-    "planDay": "Planifica tu día"
+    "goToProjects": "Ir a proyectos"
   },
   "pages": {
     "notFound": {
@@ -1859,7 +1852,6 @@
   },
   "about": {
     "title": "Acerca de",
-    "version": "Versión",
     "description": "Gestión de tareas autohospedada con organización jerárquica y soporte multilingüe. Construido con amor para los entusiastas de la productividad.",
     "madeWithLove": "Hecho con amor",
     "community": "Comunidad",
@@ -2862,7 +2854,6 @@
     "anytime": "En cualquier momento",
     "markDone": "Hecho",
     "loadError": "No se pudo cargar el día.",
-    "saveError": "No se pudo guardar el plan.",
     "noFreeSlot": "No queda ningún hueco libre hoy, así que se añadió sin hora.",
     "slotTaken": "Esa hora se solapa con otra tarea.",
     "planTitle": "Plan del {{date}}",

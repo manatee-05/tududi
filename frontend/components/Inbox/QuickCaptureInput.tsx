@@ -154,7 +154,7 @@ interface QuickCaptureInputProps {
     unified?: boolean;
     defaultTarget?: CaptureTarget;
     // Keeps the box on defaultTarget, with scopeLabel shown beside it as a
-    // fixed second choice (e.g. "Task", "Today" from Plan my day).
+    // fixed second choice (e.g. "Task", "Today" from the Today page).
     lockTarget?: boolean;
     scopeLabel?: string;
     // Changing this puts the box back on defaultTarget (a new open)

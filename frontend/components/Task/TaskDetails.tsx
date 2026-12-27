@@ -1838,11 +1838,21 @@ const TaskDetails: React.FC = () => {
 
                 {isConfirmDialogOpen && taskToDelete && (
                     <ConfirmDialog
-                        title={t('task.deleteConfirmTitle', 'Delete Task')}
+                        title={t(
+                            'task.deleteConfirmTitle',
+                            'Delete {{name}}?',
+                            { name: taskToDelete?.name }
+                        )}
                         message={t(
                             'task.deleteConfirmMessage',
-                            'Are you sure you want to delete this task? This action cannot be undone.'
+                            "Its comments and files go with it, and its subtasks become separate tasks. This can't be undone.",
+                            { name: taskToDelete?.name }
                         )}
+                        confirmButtonText={t(
+                            'confirm.deleteTask',
+                            'Delete Task'
+                        )}
+                        keepButtonText={t('confirm.keepTask', 'Keep Task')}
                         onConfirm={handleDeleteConfirm}
                         onCancel={() => {
                             setIsConfirmDialogOpen(false);

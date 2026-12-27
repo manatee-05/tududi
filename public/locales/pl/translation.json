@@ -621,7 +621,6 @@
     },
     "planning": {
       "title": "Planowanie",
-      "description": "Jak „Co możesz dziś zrobić?” porządkuje twoje zadania, gdy planujesz dzień. Przeciągnij wiersze w wybranej kolejności; te same zadania zawsze pojawiają się w tej samej kolejności.",
       "orderTitle": "Kolejność (przeciągnij, aby zmienić)",
       "reset": "Przywróć domyślne",
       "overdue": "Zaległe",
@@ -641,7 +640,6 @@
       "moveDown": "Przesuń {{name}} w dół",
       "loadError": "Nie udało się wczytać kolejności planowania",
       "saveError": "Nie udało się zapisać kolejności planowania",
-      "open": "Zaplanuj mój dzień",
       "suggestionsLoadError": "Nie udało się wczytać ustawień propozycji",
       "suggestedLoading": "Otwarte zadania, którymi możesz się zająć.",
       "listOr": "{{first}} lub {{last}}",
@@ -679,10 +677,8 @@
       "maxTitle": "Pokazuj do",
       "maxDescription": "Maksymalna liczba zadań proponowanych w sekcji Cała reszta.",
       "maxOption": "{{count}} zadań",
-      "intro": "Jak Zaplanuj mój dzień układa Twój dzień i jakie zadania Ci proponuje.",
       "suggestedTitle": "Co jest proponowane",
       "suggestedDescription": "Które otwarte zadania mogą pojawić się w sekcji Cała reszta i ile. Zadania zaległe, na dziś i w toku są pokazywane zawsze.",
-      "hoursDescription": "Godziny, które oś czasu pokazuje w widoku Dziś i podczas planowania dnia. Nowe zadania i szkice AI dostają godzinę w tym zakresie. Godziny w Twojej strefie czasowej ({{timezone}}).",
       "hoursFrom": "Od",
       "hoursLoadError": "Nie udało się wczytać godzin Twojego dnia",
       "hoursSaveError": "Nie udało się zapisać godzin Twojego dnia",
@@ -874,10 +870,8 @@
     "nothingYet": "Na razie nie ma nic do przejrzenia.",
     "blankSlateHint": "Asystent przegląda twoje zadania i projekty w poszukiwaniu rzeczy wymagających uwagi, takich jak niejasne zadania, zaległa praca czy utknięte projekty. Dodaj kilka zadań i zajrzyj później.",
     "noIssues": "Wszystko wygląda dobrze!",
-    "allClearHint": "Obecnie brak niejasnych zadań, zaległej pracy czy utkniętych projektów. Dobry moment, by zaplanować kolejny krok.",
     "goToTasks": "Przejdź do zadań",
-    "goToProjects": "Przejdź do projektów",
-    "planDay": "Zaplanuj dzień"
+    "goToProjects": "Przejdź do projektów"
   },
   "modals": {
     "confirmDelete": "Czy na pewno chcesz usunąć?",
@@ -1396,7 +1390,6 @@
     "upcoming": "nadchodzący",
     "assigneeUpdateError": "Nie udało się zaktualizować przypisanego",
     "estimate": "Szacunek",
-    "estimateHint": "Ile mniej więcej zajmie? Używane przy planowaniu dnia.",
     "estimateClearHint": "Kliknij ponownie, aby wyczyścić",
     "estimateError": "Nie udało się zaktualizować szacunku",
     "noGoal": "Przypisz do celu",
@@ -1874,7 +1867,6 @@
   },
   "about": {
     "title": "O aplikacji",
-    "version": "Wersja",
     "description": "Samodzielnie hostowane zarządzanie zadaniami z hierarchiczną organizacją i wsparciem dla wielu języków. Stworzone z miłością dla entuzjastów produktywności.",
     "madeWithLove": "Stworzone z miłością",
     "community": "Społeczność",
@@ -2880,7 +2872,6 @@
     "anytime": "W dowolnym momencie",
     "markDone": "Gotowe",
     "loadError": "Nie udało się wczytać dnia.",
-    "saveError": "Nie udało się zapisać planu.",
     "noFreeSlot": "Dziś nie ma już wolnego miejsca, więc dodano je bez godziny.",
     "slotTaken": "Ta godzina nakłada się na inne zadanie.",
     "planTitle": "Plan na {{date}}",

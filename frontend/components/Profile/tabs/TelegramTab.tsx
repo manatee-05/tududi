@@ -311,7 +311,7 @@ const TelegramTab: React.FC<TelegramTabProps> = ({
                             <span className="text-sm font-medium">
                                 {t(
                                     'profile.telegramSetupFailed',
-                                    'Setup failed. Please check your token.'
+                                    'Setup failed. Check your token.'
                                 )}
                             </span>
                         </div>

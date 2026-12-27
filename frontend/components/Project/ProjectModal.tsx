@@ -200,11 +200,7 @@ const ProjectModal: React.FC<ProjectModalProps> = ({
                 tags: tags.map((name) => ({ name })),
             });
 
-            showSuccessToast(
-                project
-                    ? 'Project updated successfully!'
-                    : 'Project created successfully!'
-            );
+            showSuccessToast(project ? 'Project updated' : 'Project created');
             onClose();
         } catch (err) {
             console.error('Error saving project:', err);
@@ -416,12 +412,21 @@ const ProjectModal: React.FC<ProjectModalProps> = ({
 
             {showConfirmDialog && (
                 <ConfirmDialog
-                    title={t('modals.deleteProject.title', 'Delete Project')}
-                    message={t(
-                        'modals.deleteProject.message',
-                        'Deleting this project will remove the project only. All items inside will be retained but will no longer belong to any project. Continue?',
+                    title={t(
+                        'modals.deleteProject.title',
+                        'Delete {{projectName}}?',
                         { projectName: project?.name }
                     )}
+                    message={t(
+                        'modals.deleteProject.message',
+                        "Its tasks and notes stay, without a project. This can't be undone.",
+                        { projectName: project?.name }
+                    )}
+                    confirmButtonText={t(
+                        'confirm.deleteProject',
+                        'Delete Project'
+                    )}
+                    keepButtonText={t('confirm.keepProject', 'Keep Project')}
                     onConfirm={handleDeleteConfirm}
                     onCancel={() => setShowConfirmDialog(false)}
                 />

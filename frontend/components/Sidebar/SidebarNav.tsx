@@ -13,7 +13,6 @@ import {
     UsersIcon,
 } from '@heroicons/react/24/outline';
 import { useStore } from '../../store/useStore';
-import { useDailyPlanProgress } from '../../store/dailyPlanStore';
 import { loadInboxItemsToStore } from '../../utils/inboxService';
 import { SidebarLinkId, sortByOrder } from '../../utils/sidebarLayout';
 
@@ -48,7 +47,6 @@ const SidebarNav: React.FC<SidebarNavProps> = ({
     );
 
     const inboxItemsCount = store.inboxStore.pagination.total;
-    const planProgress = useDailyPlanProgress((state) => state.progress);
 
     useEffect(() => {
         loadInboxItemsToStore(false).catch(console.error);
@@ -96,7 +94,7 @@ const SidebarNav: React.FC<SidebarNavProps> = ({
         {
             id: 'assignedToMe',
             path: '/tasks?assigned_to=me&status=active',
-            title: t('sidebar.assignedToMe', 'Assigned to me'),
+            title: t('sidebar.assignedToMe', 'Assigned to Me'),
             icon: <UserIcon className="h-[15px] w-[15px]" />,
             query: 'assigned_to=me',
         },
@@ -208,18 +206,6 @@ const SidebarNav: React.FC<SidebarNavProps> = ({
                         <span className="flex-1 text-left text-[13.5px] max-sm:text-[16px]">
                             {link.title}
                         </span>
-                        {link.path === '/today' && planProgress && (
-                            <span
-                                className="text-[12px] text-gray-400 dark:text-gray-500"
-                                aria-label={t(
-                                    'dailyPlan.sidebarProgress',
-                                    '{{done}} of {{total}} planned tasks done',
-                                    planProgress
-                                )}
-                            >
-                                {planProgress.done}/{planProgress.total}
-                            </span>
-                        )}
                         {link.path === '/inbox' && inboxItemsCount > 0 && (
                             <span className="text-[12px] text-gray-400 dark:text-gray-500">
                                 {inboxItemsCount > 99 ? '99+' : inboxItemsCount}

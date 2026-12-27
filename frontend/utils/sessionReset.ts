@@ -1,6 +1,5 @@
 import { mutate } from 'swr';
 import { useStore } from '../store/useStore';
-import { useDailyPlanProgress } from '../store/dailyPlanStore';
 import { clearCsrfToken } from './csrfService';
 
 // Logging out and in again happens without a page reload, so anything the
@@ -9,7 +8,6 @@ import { clearCsrfToken } from './csrfService';
 // old session too; reusing it after the next login fails every write.
 export function resetSessionState(): void {
     useStore.setState(useStore.getInitialState(), true);
-    useDailyPlanProgress.setState(useDailyPlanProgress.getInitialState(), true);
     mutate(() => true, undefined, { revalidate: false });
     clearCsrfToken();
 }

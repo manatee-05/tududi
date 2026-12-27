@@ -24,6 +24,7 @@ import { fetchProfile as fetchProfileFromService } from '../utils/profileService
 import { refreshBillingStatus } from '../utils/billingService';
 import { canOpenAccess } from '../entities/Role';
 import { signOut } from '../utils/signOut';
+import SignOutDialog from './Shared/SignOutDialog';
 import { toggleCapture, useCaptureUi } from '../utils/captureUi';
 
 interface NavbarProps {
@@ -52,6 +53,7 @@ const Navbar: React.FC<NavbarProps> = ({
 }) => {
     const { t } = useTranslation();
     const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+    const [askSignOut, setAskSignOut] = useState(false);
     const [isMobileSearchOpen, setIsMobileSearchOpen] = useState(false);
     const [pomodoroEnabled, setPomodoroEnabled] = useState(false); // Off until turned on in Settings
     const [featureFlags, setFeatureFlags] = useState<FeatureFlags>({
@@ -165,6 +167,7 @@ const Navbar: React.FC<NavbarProps> = ({
     };
 
     const handleLogout = async () => {
+        setAskSignOut(false);
         if (await signOut()) {
             setCurrentUser(null);
             navigate('/login');
@@ -329,12 +332,12 @@ const Navbar: React.FC<NavbarProps> = ({
                                 <button
                                     onClick={() => {
                                         setIsDropdownOpen(false);
-                                        handleLogout();
+                                        setAskSignOut(true);
                                     }}
                                     className="w-full flex items-center px-4 py-2 max-md:min-h-12 max-md:text-[17px] text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
                                 >
                                     <ArrowRightStartOnRectangleIcon className="h-4 w-4 max-md:h-5 max-md:w-5 mr-2 shrink-0" />
-                                    {t('navigation.logout', 'Logout')}
+                                    {t('navigation.logout', 'Sign Out')}
                                 </button>
                             </div>
                         )}
@@ -352,6 +355,12 @@ const Navbar: React.FC<NavbarProps> = ({
             >
                 <UniversalSearch />
             </div>
+            {askSignOut && (
+                <SignOutDialog
+                    onConfirm={() => void handleLogout()}
+                    onCancel={() => setAskSignOut(false)}
+                />
+            )}
         </nav>
     );
 };

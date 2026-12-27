@@ -135,10 +135,21 @@ const useProjectCardActions = (refresh: () => Promise<void>) => {
             )}
             {isDeleteOpen && projectToDelete && (
                 <ConfirmDialog
-                    title={t('modals.deleteProject.title')}
-                    message={t('modals.deleteProject.message', {
-                        projectName: projectToDelete.name,
-                    })}
+                    title={t(
+                        'modals.deleteProject.title',
+                        'Delete {{projectName}}?',
+                        { projectName: projectToDelete.name }
+                    )}
+                    message={t(
+                        'modals.deleteProject.message',
+                        "Its tasks and notes stay, without a project. This can't be undone.",
+                        { projectName: projectToDelete.name }
+                    )}
+                    confirmButtonText={t(
+                        'confirm.deleteProject',
+                        'Delete Project'
+                    )}
+                    keepButtonText={t('confirm.keepProject', 'Keep Project')}
                     onConfirm={handleConfirmDelete}
                     onCancel={() => {
                         setIsDeleteOpen(false);

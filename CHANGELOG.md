@@ -5,6 +5,15 @@ Notable changes to tududi. Versions match the git tags and the
 
 ## Unreleased
 
+### Removed
+
+- The day planner on Today: the timeline, the Now card, the AI draft, planning
+  tips and the wrap-up. Today is a dashboard and the calendar is where work
+  gets a time. Saved work time and its API are unchanged, and `/today/plan`
+  opens Today.
+- The version number in the sidebar and on the About page. Admins find it under
+  Admin, System.
+
 ### Added
 
 - The Eisenhower matrix has an Edit Categories button: rename the four
@@ -13,6 +22,8 @@ Notable changes to tududi. Versions match the git tags and the
   [docs/36-eisenhower-matrix.md](docs/36-eisenhower-matrix.md).
 - Add tasks inside an Eisenhower category. The task gets the tag, priority or
   due date that keeps it there.
+- [CONFORMANCE.md](CONFORMANCE.md) records which Manatee Labs Standards rules
+  the web app meets.
 - The admin pages are an area of their own, with their own navigation and a
   way back to the app. It opens on what needs attention. See
   [docs/35-admin-area.md](docs/35-admin-area.md).
@@ -30,6 +41,10 @@ Notable changes to tududi. Versions match the git tags and the
 ### Changed
 
 - On a phone the Eisenhower categories stack in one column.
+- Toasts sit at the top centre, stay longer for errors, wait while the pointer
+  is on them and stack up to three.
+- Confirmations name the item, say what is lost and what is kept, and open as a
+  bottom sheet on phones. Signing out asks first.
 - Single sign-on settings moved from Profile to Admin, Sign-In, and can check
   a provider's address before saving. Saving is refused when it would leave
   nobody a way to sign in.

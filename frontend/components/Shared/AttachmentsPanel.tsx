@@ -313,14 +313,13 @@ const AttachmentsPanel: React.FC<AttachmentsPanelProps> = ({
             {/* Confirm Delete Dialog */}
             {isConfirmDialogOpen && attachmentToDelete && (
                 <ConfirmDialog
-                    title={t(
-                        'task.attachments.deleteConfirmTitle',
-                        'Delete Attachment'
-                    )}
+                    title={t('task.attachmentDeleteTitle', 'Delete This File?')}
                     message={t(
-                        'task.attachments.deleteConfirmMessage',
-                        'Are you sure you want to delete this attachment? This action cannot be undone.'
+                        'task.attachmentDeleteMessage',
+                        "The file is gone for good. This can't be undone."
                     )}
+                    confirmButtonText={t('confirm.deleteFile', 'Delete File')}
+                    keepButtonText={t('confirm.keepFile', 'Keep File')}
                     onConfirm={handleDeleteConfirm}
                     onCancel={() => {
                         setIsConfirmDialogOpen(false);

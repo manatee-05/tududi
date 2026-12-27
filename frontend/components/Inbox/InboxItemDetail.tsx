@@ -699,11 +699,13 @@ const InboxItemDetail: React.FC<InboxItemDetailProps> = ({
 
             {showConfirmDialog && (
                 <ConfirmDialog
-                    title={t('inbox.deleteConfirmTitle', 'Delete Item')}
+                    title={t('inbox.deleteConfirmTitle', 'Delete This Item?')}
                     message={t(
                         'inbox.deleteConfirmMessage',
-                        'Are you sure you want to delete this inbox item? This action cannot be undone.'
+                        "It leaves your inbox for good. This can't be undone."
                     )}
+                    confirmButtonText={t('confirm.deleteItem', 'Delete Item')}
+                    keepButtonText={t('confirm.keepItem', 'Keep Item')}
                     onConfirm={confirmDelete}
                     onCancel={() => setShowConfirmDialog(false)}
                 />

@@ -11,7 +11,7 @@ const fallbackResources = {
         translation: {
             common: {
                 loading: 'Loading...',
-                appLoading: 'Loading application... Please wait.',
+                appLoading: 'Loading Tasks…',
                 error: 'Error',
             },
             auth: {
@@ -19,7 +19,7 @@ const fallbackResources = {
                 register: 'Register',
             },
             errors: {
-                somethingWentWrong: 'Something went wrong, please try again',
+                somethingWentWrong: 'That did not work. Try again.',
             },
         },
     },

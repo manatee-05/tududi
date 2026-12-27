@@ -580,12 +580,29 @@ const NoteModal: React.FC<NoteModalProps> = ({
                                                     {activeTab === 'edit' ? (
                                                         <div className="block w-full min-h-[200px] sm:border sm:border-gray-300 sm:dark:border-gray-600 sm:rounded-md shadow-sm py-2 sm:py-3 px-3 text-sm bg-white dark:bg-gray-900">
                                                             <MarkdownEditor
-                                                                noteUid={formData.uid}
-                                                                value={formData.content || ''}
-                                                                onChange={(val) =>
-                                                                    setFormData((prev) => ({ ...prev, content: val }))
+                                                                noteUid={
+                                                                    formData.uid
                                                                 }
-                                                                placeholder={t('notes.contentPlaceholderMarkdown')}
+                                                                value={
+                                                                    formData.content ||
+                                                                    ''
+                                                                }
+                                                                onChange={(
+                                                                    val
+                                                                ) =>
+                                                                    setFormData(
+                                                                        (
+                                                                            prev
+                                                                        ) => ({
+                                                                            ...prev,
+                                                                            content:
+                                                                                val,
+                                                                        })
+                                                                    )
+                                                                }
+                                                                placeholder={t(
+                                                                    'notes.contentPlaceholderMarkdown'
+                                                                )}
                                                                 minHeight="200px"
                                                                 data-testid="note-content-textarea"
                                                             />
@@ -800,13 +817,26 @@ const NoteModal: React.FC<NoteModalProps> = ({
             {/* Confirmation Dialog for Delete */}
             {showConfirmDialog && (
                 <ConfirmDialog
-                    title={t('modals.deleteNote.title', 'Delete Note')}
-                    message={
-                        t('modals.deleteNote.message', {
-                            noteTitle: formData.title,
-                        }) ||
-                        `Are you sure you want to delete the note "${formData.title}"?`
-                    }
+                    title={t(
+                        'modals.deleteNote.title',
+                        'Delete {{noteTitle}}?',
+                        {
+                            noteTitle:
+                                formData.title ||
+                                t('notes.untitled', 'Untitled'),
+                        }
+                    )}
+                    message={t(
+                        'modals.deleteNote.message',
+                        "The note is gone for good. This can't be undone.",
+                        {
+                            noteTitle:
+                                formData.title ||
+                                t('notes.untitled', 'Untitled'),
+                        }
+                    )}
+                    confirmButtonText={t('confirm.deleteNote', 'Delete Note')}
+                    keepButtonText={t('confirm.keepNote', 'Keep Note')}
                     onConfirm={async () => {
                         await handleDeleteNote();
                         setShowConfirmDialog(false);

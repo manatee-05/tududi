@@ -416,8 +416,19 @@ const PersonDetails: React.FC = () => {
 
             {isConfirmDialogOpen && (
                 <ConfirmDialog
-                    title="Delete Person"
-                    message={`Are you sure you want to delete "${person.name}"? This cannot be undone.`}
+                    title={t('people.deleteTitle', 'Delete {{name}}?', {
+                        name: person.name,
+                    })}
+                    message={t(
+                        'people.deleteMessage',
+                        "Their details are gone for good. This can't be undone.",
+                        { name: person.name }
+                    )}
+                    confirmButtonText={t(
+                        'confirm.deletePerson',
+                        'Delete Person'
+                    )}
+                    keepButtonText={t('confirm.keepPerson', 'Keep Person')}
                     onConfirm={handleDelete}
                     onCancel={() => setIsConfirmDialogOpen(false)}
                 />

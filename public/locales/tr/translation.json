@@ -621,7 +621,6 @@
     },
     "planning": {
       "title": "Planlama",
-      "description": "\"Bugün ne yapabilirsin?\" gününü planlarken görevlerini nasıl sıralar. Satırları istediğin sıraya sürükle; aynı görevler her zaman aynı sırada çıkar.",
       "orderTitle": "Sıra (değiştirmek için sürükle)",
       "reset": "Varsayılana sıfırla",
       "overdue": "Gecikmiş",
@@ -641,7 +640,6 @@
       "moveDown": "{{name}} öğesini aşağı taşı",
       "loadError": "Planlama sırası yüklenemedi",
       "saveError": "Planlama sırası kaydedilemedi",
-      "open": "Günümü planla",
       "suggestionsLoadError": "Öneri ayarların yüklenemedi",
       "suggestedLoading": "Ele alabileceğin açık görevler.",
       "listOr": "{{first}} veya {{last}}",
@@ -679,10 +677,8 @@
       "maxTitle": "En fazla göster",
       "maxDescription": "Diğer her şey altında önerilecek en fazla görev sayısı.",
       "maxOption": "{{count}} görev",
-      "intro": "Günümü planla özelliğinin gününü nasıl düzenlediği ve sana hangi görevleri sunduğu.",
       "suggestedTitle": "Neler önerilir",
       "suggestedDescription": "Diğer her şey altında hangi açık görevlerin ve kaç tanesinin görünebileceği. Geciken, bugün teslim edilecek ve devam eden görevler her zaman görünür.",
-      "hoursDescription": "Zaman çizelgesinin Bugün sayfasında ve gününü planlarken gösterdiği saatler. Yeni görevler ve yapay zeka taslakları bu saatler içinde bir zaman alır. Saatler senin saat dilimindedir ({{timezone}}).",
       "hoursFrom": "Başlangıç",
       "hoursLoadError": "Gün saatlerin yüklenemedi",
       "hoursSaveError": "Gün saatlerin kaydedilemedi",
@@ -874,10 +870,8 @@
     "nothingYet": "Henüz incelenecek bir şey yok.",
     "blankSlateHint": "Asistan, görevlerinizi ve projelerinizi dikkat gerektiren şeyler için inceler; örneğin belirsiz görevler, bekleyen işler veya takılmış projeler. Birkaç görev ekleyin ve sonra tekrar bakın.",
     "noIssues": "Her şey yolunda görünüyor!",
-    "allClearHint": "Şu anda belirsiz görev, bekleyen iş veya takılmış proje yok. Sıradakini planlamak için iyi bir an.",
     "goToTasks": "Görevlere git",
-    "goToProjects": "Projelere git",
-    "planDay": "Gününüzü planlayın"
+    "goToProjects": "Projelere git"
   },
   "modals": {
     "confirmDelete": "Silmek istediğinize emin misiniz?",
@@ -1394,7 +1388,6 @@
     "upcoming": "yaklaşan",
     "assigneeUpdateError": "Atanan kişiyi güncelleme başarısız oldu",
     "estimate": "Tahmin",
-    "estimateHint": "Yaklaşık ne kadar sürer? Gününü planlarken kullanılır.",
     "estimateClearHint": "Temizlemek için tekrar tıkla",
     "estimateError": "Tahmin güncellenemedi",
     "noGoal": "Bir hedefe ata",
@@ -1870,7 +1863,6 @@
   },
   "about": {
     "title": "Hakkında",
-    "version": "Sürüm",
     "description": "Hiyerarşik organizasyon ve çok dilli destek ile kendi sunucunuzda barındırılan görev yönetimi. Üretkenlik tutkunları için sevgiyle inşa edildi.",
     "madeWithLove": "Sevgiyle yapıldı",
     "community": "Topluluk",
@@ -2872,7 +2864,6 @@
     "anytime": "Herhangi bir zaman",
     "markDone": "Tamamlandı",
     "loadError": "Bugün yüklenemedi.",
-    "saveError": "Plan kaydedilemedi.",
     "noFreeSlot": "Bugün boş zaman kalmadı, bu yüzden saatsiz eklendi.",
     "slotTaken": "Bu saat başka bir görevle çakışıyor.",
     "planTitle": "{{date}} planı",

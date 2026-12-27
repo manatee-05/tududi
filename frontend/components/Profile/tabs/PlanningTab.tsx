@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router-dom';
 import { DndContext, closestCenter, DragEndEvent } from '@dnd-kit/core';
 import {
     SortableContext,
@@ -554,14 +553,8 @@ const PlanningTab: React.FC<PlanningTabProps> = ({ isActive }) => {
             <p className="mb-6 text-sm text-gray-600 dark:text-gray-300">
                 {t(
                     'profile.planning.intro',
-                    'How Plan my day lays out your day and which tasks it offers you.'
-                )}{' '}
-                <Link
-                    to="/today/plan"
-                    className="text-blue-600 hover:underline dark:text-blue-400"
-                >
-                    {t('profile.planning.open', 'Plan my day')}
-                </Link>
+                    'Your day hours and which tasks Today suggests.'
+                )}
             </p>
 
             <PlanningCard
@@ -569,7 +562,7 @@ const PlanningTab: React.FC<PlanningTabProps> = ({ isActive }) => {
                 title={t('profile.planning.hoursTitle', 'Your day')}
                 description={t(
                     'profile.planning.hoursDescription',
-                    'The hours the timeline shows on Today and when you plan your day. New tasks and AI drafts get a time inside them. Times are in your timezone ({{timezone}}).',
+                    'The Calendar opens its day and week views at the start of these hours. Times are in your timezone ({{timezone}}).',
                     { timezone: getUserTimezone() }
                 )}
                 action={
@@ -654,7 +647,7 @@ const PlanningTab: React.FC<PlanningTabProps> = ({ isActive }) => {
                 )}
                 description={t(
                     'profile.planning.description',
-                    'How "What could you do today?" orders your tasks when you plan your day. Drag the rows into the order you want; the same tasks always come out in the same order.'
+                    'The order of the lists on Today and of the tasks inside them. Drag the rows into the order you want.'
                 )}
                 action={
                     !isDefault &&

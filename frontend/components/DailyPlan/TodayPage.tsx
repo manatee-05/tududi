@@ -7,10 +7,9 @@ import React, {
 } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ArrowPathIcon } from '@heroicons/react/24/outline';
+import { PlusIcon, XMarkIcon } from '@heroicons/react/24/outline';
 import { Task } from '../../entities/Task';
 import {
-    AiWrapUp,
     DailyPlanItem,
     DailyPlanResponse,
     PlanCandidates,
@@ -25,58 +24,77 @@ import {
     fetchCalendarEvents,
     fetchCalendarStatus,
 } from '../../utils/calendarFeedsService';
-import { deleteTask, toggleTaskCompletion } from '../../utils/tasksService';
+import { onCaptureSaved, openCapture } from '../../utils/captureUi';
+import { deleteTask, fetchTaskByUid } from '../../utils/tasksService';
 import { getUserTimezone } from '../../utils/dateUtils';
 import { isTaskDone } from '../../constants/taskStatus';
+import { SURFACE } from '../../constants/colorPalette';
 import { isHabitDoneForNow } from '../../utils/habitUtils';
 import { useToast } from '../Shared/ToastContext';
-import { useDailyPlanProgress } from '../../store/dailyPlanStore';
+import Button from '../Shared/Button';
+import { ListSkeleton } from '../Shared/Skeleton';
 import { useStore } from '../../store/useStore';
-import TodayUnplanned from './TodayUnplanned';
-import TodayPlanned from './TodayPlanned';
+import PlannedTask from './PlannedTask';
 import TodayHabits from './TodayHabits';
-import { mergeVisibleOrder } from '../Shared/sortableList';
-import { buildTips, rescheduleMissed } from './tips';
+import TodaySchedule from './TodaySchedule';
+import TodaySection from './TodaySection';
+import TodayTaskList from './TodayTaskList';
 import {
     DEFAULT_DURATION,
-    busyMinutes,
-    dayRange,
-    formatDuration,
-    itemEnd,
+    intlLocale,
     isItemDone,
     minuteOfDay,
-    intlLocale,
 } from './planUtils';
-import { useAiAllowed } from '../../hooks/useTrialStatus';
 
 const isRecurring = (task: Task): boolean =>
     !task.habit_mode &&
     !!task.recurrence_type &&
     task.recurrence_type !== 'none';
 
-// True when a due date on or before the day (or none) became a later one.
-const movedPastDay = (
-    before: string | null | undefined,
-    after: string | null | undefined,
-    day: string
-): boolean => {
-    const later = (date: string | null | undefined) =>
-        !!date && date.slice(0, 10) > day;
-    return !later(before) && later(after);
-};
+const isLater = (date: string | null | undefined, day: string): boolean =>
+    !!date && date.slice(0, 10) > day;
 
+const newItem = (task: Task, position: number): DailyPlanItem => ({
+    task_uid: task.uid as string,
+    position,
+    start_minute: null,
+    duration_minutes: task.estimated_minutes ?? DEFAULT_DURATION,
+    task,
+});
+
+// A quiet figure: color only marks something that needs a look.
+const Figure: React.FC<{
+    value: number | undefined;
+    label: string;
+    alert?: boolean;
+}> = ({ value, label, alert = false }) => (
+    <span className="flex flex-col gap-0.5">
+        <span
+            className={`text-2xl font-semibold tabular-nums tracking-tight ${
+                alert && value
+                    ? 'text-red-600 dark:text-red-400'
+                    : 'text-gray-900 dark:text-gray-100'
+            }`}
+        >
+            {value ?? '\u00a0'}
+        </span>
+        <span className="text-sm text-gray-500 dark:text-gray-400">
+            {label}
+        </span>
+    </span>
+);
+
+// What is on today: the calendar, the tasks that need a look, and the ones
+// picked for today. Work time is set on the Calendar page, not here.
 const TodayPage: React.FC = () => {
-    const aiAllowed = useAiAllowed();
     const { t, i18n } = useTranslation();
     const focus = useFocus();
     const focusId = focusKey(focus);
     const { showErrorToast, showUndoToast } = useToast();
-    const setProgress = useDailyPlanProgress((s) => s.setProgress);
     const projects = useStore((state) => state.projectsStore.projects);
     const calendarEnabled = useStore(
         (state) => state.userSettingsStore.calendarEnabled
     );
-
     const habitsEnabled = useStore(
         (state) => state.userSettingsStore.habitsEnabled
     );
@@ -85,11 +103,9 @@ const TodayPage: React.FC = () => {
         null
     );
     const [events, setEvents] = useState<CalendarEvent[]>([]);
-    const [hasFeeds, setHasFeeds] = useState(false);
-    const [showsFeeds, setShowsFeeds] = useState(false);
+    const [canConnect, setCanConnect] = useState(false);
     const [candidates, setCandidates] = useState<PlanCandidates | null>(null);
     const [error, setError] = useState<string | null>(null);
-    const [busyUid, setBusyUid] = useState<string | null>(null);
     const [now, setNow] = useState(() =>
         minuteOfDay(new Date(), getUserTimezone())
     );
@@ -102,53 +118,50 @@ const TodayPage: React.FC = () => {
         return () => clearInterval(timer);
     }, []);
 
-    useEffect(() => {
-        let cancelled = false;
-        (async () => {
-            try {
-                const scope = focusScopeParams(focus);
-                const plan = await fetchDailyPlan(undefined, scope);
-                if (cancelled) return;
-                setPlanResponse(plan);
-
-                const candidateList = await fetchPlanCandidates(
-                    undefined,
-                    scope
-                ).catch(() => null);
-                if (cancelled) return;
-                setCandidates(candidateList);
-            } catch (err) {
-                if (!cancelled) {
-                    setError(
-                        err instanceof Error
-                            ? err.message
-                            : t('dailyPlan.loadError', 'Could not load today.')
-                    );
-                }
-            }
-        })();
-        return () => {
-            cancelled = true;
-        };
+    const latestLoad = useRef(0);
+    const load = useCallback(async () => {
+        const request = ++latestLoad.current;
+        const scope = focusScopeParams(focus);
+        setError(null);
+        try {
+            const [plan, lists] = await Promise.all([
+                fetchDailyPlan(undefined, scope),
+                fetchPlanCandidates(undefined, scope),
+            ]);
+            if (request !== latestLoad.current) return;
+            setPlanResponse(plan);
+            setCandidates(lists);
+        } catch {
+            if (request !== latestLoad.current) return;
+            setError(
+                t(
+                    'dailyPlan.loadError',
+                    'Today did not load. Check your connection and try again.'
+                )
+            );
+        }
     }, [t, focusId]);
+
+    useEffect(() => {
+        void load();
+        return () => {
+            latestLoad.current++;
+        };
+    }, [load]);
 
     // Calendar feeds belong to the Calendar feature; with it off Today shows
     // no events and no prompt to connect a calendar.
     const planDate = planResponse?.date;
     useEffect(() => {
-        if (!planDate || !calendarEnabled) {
-            setHasFeeds(false);
-            setShowsFeeds(false);
-            setEvents([]);
-            return;
-        }
+        setCanConnect(false);
+        setEvents([]);
+        if (!planDate || !calendarEnabled) return;
         let cancelled = false;
         (async () => {
             const { connected, shown } = await fetchCalendarStatus();
             if (cancelled) return;
             // Calendars switched off in Profile -> Calendars stay out of Today.
-            setHasFeeds(connected);
-            setShowsFeeds(shown);
+            setCanConnect(!connected);
             if (!shown) return;
             const day = await fetchCalendarEvents(planDate).catch(() => null);
             if (!cancelled && day) setEvents(day.events);
@@ -158,24 +171,14 @@ const TodayPage: React.FC = () => {
         };
     }, [planDate, calendarEnabled]);
 
-    const plan = planResponse?.plan ?? null;
-    const items = useMemo(() => plan?.items ?? [], [plan]);
-    const started = !!plan?.started_at;
+    const items = useMemo(
+        () => planResponse?.plan?.items ?? [],
+        [planResponse]
+    );
     // A row can report an edit from an older render (a delayed refetch), so
     // edits are checked against the latest items.
     const itemsRef = useRef(items);
     itemsRef.current = items;
-
-    useEffect(() => {
-        setProgress(
-            started
-                ? {
-                      done: items.filter(isItemDone).length,
-                      total: items.length,
-                  }
-                : null
-        );
-    }, [started, items, setProgress]);
 
     const replaceItems = useCallback(
         async (next: DailyPlanItem[]) => {
@@ -183,29 +186,35 @@ const TodayPage: React.FC = () => {
             const previous = planResponse;
             setPlanResponse({
                 ...planResponse,
-                plan: planResponse.plan
-                    ? { ...planResponse.plan, items: next }
-                    : planResponse.plan,
+                plan: {
+                    uid: '',
+                    date: planResponse.date,
+                    started_at: null,
+                    ...planResponse.plan,
+                    items: next,
+                },
             });
             try {
-                const saved = await saveDailyPlanItems(
-                    planResponse.date,
-                    toPlanItemInputs(next)
+                setPlanResponse(
+                    await saveDailyPlanItems(
+                        planResponse.date,
+                        toPlanItemInputs(next)
+                    )
                 );
-                setPlanResponse(saved);
-            } catch (err) {
+            } catch {
                 setPlanResponse(previous);
                 showErrorToast(
-                    err instanceof Error
-                        ? err.message
-                        : t('dailyPlan.saveError', 'Could not save the plan.')
+                    t(
+                        'dailyPlan.saveError',
+                        'Your change to Today was not saved. Try again.'
+                    )
                 );
             }
         },
         [planResponse, showErrorToast, t]
     );
 
-    const mergePlannedTask = useCallback(
+    const mergePickedTask = useCallback(
         (updated: Task, extra?: Partial<DailyPlanItem>) =>
             setPlanResponse((current) =>
                 current?.plan
@@ -213,14 +222,14 @@ const TodayPage: React.FC = () => {
                           ...current,
                           plan: {
                               ...current.plan,
-                              items: current.plan.items.map((i) =>
-                                  i.task_uid === updated.uid
+                              items: current.plan.items.map((item) =>
+                                  item.task_uid === updated.uid
                                       ? {
-                                            ...i,
+                                            ...item,
                                             ...extra,
-                                            task: { ...i.task, ...updated },
+                                            task: { ...item.task, ...updated },
                                         }
-                                      : i
+                                      : item
                               ),
                           },
                       }
@@ -229,350 +238,406 @@ const TodayPage: React.FC = () => {
         []
     );
 
+    // Keeps the lists in step with an edited task. One that is no longer late
+    // or due (a new date, or a repeating task that moved on) leaves its list.
+    const syncListedTask = useCallback(
+        async (updated: Task) => {
+            const apply = (tasks: Task[]) =>
+                tasks.map((task) =>
+                    task.uid === updated.uid ? { ...task, ...updated } : task
+                );
+            const applyDue = (tasks: Task[]) =>
+                apply(tasks).filter(
+                    (task) =>
+                        task.uid !== updated.uid ||
+                        isTaskDone(task.status) ||
+                        !planDate ||
+                        (!!task.due_date && !isLater(task.due_date, planDate))
+                );
+            setCandidates(
+                (current) =>
+                    current && {
+                        ...current,
+                        overdue: applyDue(current.overdue),
+                        due_today: applyDue(current.due_today),
+                        in_progress: apply(current.in_progress),
+                        suggested: apply(current.suggested),
+                    }
+            );
+        },
+        [planDate]
+    );
+
     // Completing a recurring task reopens the same task for its next due
-    // date, and a habit stays open after a check-in, so the plan records the
-    // day's occurrence as done itself.
+    // date, and a habit stays open after a check-in, so today's list records
+    // the day's occurrence as done itself.
     const syncCompletedTask = useCallback(
         (updated: Task) => {
-            const planDate = planResponse?.date;
-            mergePlannedTask(updated, {
+            mergePickedTask(updated, {
                 occurrence_done: updated.habit_mode
                     ? isHabitDoneForNow(updated)
                     : !!planDate &&
                       isRecurring(updated) &&
                       !isTaskDone(updated.status) &&
-                      !!updated.due_date &&
-                      updated.due_date.slice(0, 10) > planDate,
+                      isLater(updated.due_date, planDate),
             });
         },
-        [mergePlannedTask, planResponse?.date]
+        [mergePickedTask, planDate]
     );
 
-    const handleToggleDone = useCallback(
-        async (item: DailyPlanItem) => {
-            setBusyUid(item.task_uid);
-            try {
-                const updated = await toggleTaskCompletion(
-                    item.task_uid,
-                    item.task
-                );
-                syncCompletedTask(updated);
-            } catch (err) {
-                showErrorToast(
-                    err instanceof Error
-                        ? err.message
-                        : t('dailyPlan.saveError', 'Could not save the plan.')
-                );
-            } finally {
-                setBusyUid(null);
-            }
-        },
-        [showErrorToast, syncCompletedTask, t]
-    );
-
-    // The expandable rows save their own edits; these keep the plan's copy
-    // of each task in step.
-    const syncPlannedTask = useCallback(
+    // The rows save their own edits; this keeps the page's copy of a picked
+    // task in step.
+    const syncPickedTask = useCallback(
         async (updated: Task) => {
-            const planDate = planResponse?.date;
             const current = itemsRef.current;
             const item = current.find((i) => i.task_uid === updated.uid);
-            // A due date moved from today (or earlier) to a later day takes
-            // the task off today's plan, with an undo to keep it.
+            // A task picked for today and then given a later due date leaves
+            // today, with an undo to keep it. Work time on the calendar stays:
+            // it does not depend on the due date.
             if (
                 planDate &&
                 item &&
+                item.start_minute === null &&
                 !isItemDone(item) &&
                 !isTaskDone(updated.status) &&
-                movedPastDay(item.task.due_date, updated.due_date, planDate)
+                !isLater(item.task.due_date, planDate) &&
+                isLater(updated.due_date, planDate)
             ) {
-                replaceItems(current.filter((i) => i !== item));
+                void replaceItems(current.filter((i) => i !== item));
                 showUndoToast(
-                    t(
-                        'dailyPlan.movedOffPlan',
-                        "'{{name}}' is no longer due today, so it left today's plan.",
-                        { name: updated.name }
-                    ),
-                    () => replaceItems(current)
+                    t('dailyPlan.removedFromToday', 'Removed from Today'),
+                    () => void replaceItems(current)
                 );
                 return;
             }
-            mergePlannedTask(updated);
+            mergePickedTask(updated);
         },
-        [mergePlannedTask, planResponse?.date, replaceItems, showUndoToast, t]
-    );
-
-    const replaceCandidate = useCallback(
-        (uid: string | undefined, updated: Task | null) =>
-            setCandidates((current) => {
-                if (!current || !uid) return current;
-                const apply = (tasks: Task[]) =>
-                    updated
-                        ? tasks.map((task) =>
-                              task.uid === uid ? { ...task, ...updated } : task
-                          )
-                        : tasks.filter((task) => task.uid !== uid);
-                return {
-                    ...current,
-                    overdue: apply(current.overdue),
-                    due_today: apply(current.due_today),
-                    in_progress: apply(current.in_progress),
-                    suggested: apply(current.suggested),
-                };
-            }),
-        []
+        [mergePickedTask, planDate, replaceItems, showUndoToast, t]
     );
 
     const handleDeleteTask = useCallback(
         async (taskUid: string) => {
             await deleteTask(taskUid);
-            // The server drops the plan item along with the task.
-            setPlanResponse((current) =>
-                current?.plan
-                    ? {
-                          ...current,
-                          plan: {
-                              ...current.plan,
-                              items: current.plan.items.filter(
-                                  (i) => i.task_uid !== taskUid
-                              ),
-                          },
-                      }
-                    : current
-            );
-            replaceCandidate(taskUid, null);
+            // The server drops the item from today along with the task.
+            await load();
         },
-        [replaceCandidate]
+        [load]
     );
 
-    const handlePushLater = useCallback(
-        (item: DailyPlanItem) => {
-            const rest = items.filter((i) => i.task_uid !== item.task_uid);
-            replaceItems([...rest, { ...item, start_minute: null }]);
-        },
-        [items, replaceItems]
-    );
-
-    const handleAdd = useCallback(
-        (task: Task, startMinute: number | null = null) => {
-            if (!task.uid) return;
-            replaceItems([
-                ...items,
-                {
-                    task_uid: task.uid,
-                    position: items.length,
-                    start_minute: startMinute,
-                    duration_minutes:
-                        task.estimated_minutes ?? DEFAULT_DURATION,
-                    task,
-                },
-            ]);
-        },
-        [items, replaceItems]
-    );
-
-    const doneCount = items.filter(isItemDone).length;
-    const minutesLeft = items
-        .filter((item) => !isItemDone(item))
-        .reduce((sum, item) => sum + item.duration_minutes, 0);
-    const progress = items.length
-        ? Math.round((doneCount / items.length) * 100)
-        : 0;
-    const range = dayRange(items, events, planResponse?.day_hours);
-    const aiEnabled =
-        useStore((state) => state.userSettingsStore.aiAssistantEnabled) &&
-        aiAllowed;
-    const tips =
-        aiEnabled && started
-            ? buildTips({
-                  items,
-                  events,
-                  candidates: candidates
-                      ? [
-                            ...(candidates.tagged_today ?? []),
-                            ...candidates.overdue,
-                            ...candidates.due_today,
-                            ...candidates.in_progress,
-                            ...candidates.suggested,
-                        ]
-                      : [],
-                  range,
-                  now,
-                  durationFor: (task) =>
-                      task.estimated_minutes || DEFAULT_DURATION,
-                  include: ['missed', 'gapFit'],
-              })
-            : [];
-    // The wrap-up is offered once the last timed block is over, or when
-    // everything is done.
-    const lastEnd = items
-        .filter((item) => item.start_minute !== null)
-        .reduce((max, item) => Math.max(max, itemEnd(item)), 0);
-    const dayIsOver =
-        items.length > 0 &&
-        (items.every(isItemDone) || (lastEnd > 0 && now >= lastEnd));
-    const setWrapUp = (wrapUp: AiWrapUp) =>
-        setPlanResponse((current) =>
-            current?.plan
-                ? { ...current, plan: { ...current.plan, ai_wrap_up: wrapUp } }
-                : current
+    const handleRemove = (item: DailyPlanItem) => {
+        void replaceItems(items.filter((i) => i.task_uid !== item.task_uid));
+        showUndoToast(
+            t('dailyPlan.removedFromToday', 'Removed from Today'),
+            () => void replaceItems(items)
         );
-    const freeMinutes = Math.max(
-        0,
-        range.end - range.start - busyMinutes(events, range)
+    };
+
+    // Tasks added from here go on today's list. Anything else captured can
+    // still be due today, so the lists load again.
+    const captureHandler = useRef<
+        (uids: string[], undone: boolean, forToday: boolean) => Promise<void>
+    >(async () => undefined);
+    captureHandler.current = async (uids, undone, forToday) => {
+        if (forToday && undone) {
+            await replaceItems(
+                items.filter((item) => !uids.includes(item.task_uid))
+            );
+        } else if (forToday) {
+            const tasks = await Promise.all(uids.map(fetchTaskByUid));
+            await replaceItems([
+                ...itemsRef.current,
+                ...tasks.map((task, index) =>
+                    newItem(task, itemsRef.current.length + index)
+                ),
+            ]);
+        } else {
+            await load();
+        }
+    };
+    useEffect(
+        () =>
+            onCaptureSaved(({ scope, items: captured, undone }) => {
+                const uids = captured
+                    .filter((item) => item.target === 'task' && item.uid)
+                    .map((item) => item.uid as string);
+                if (uids.length === 0) return;
+                captureHandler
+                    .current(uids, undone, scope === 'today')
+                    .catch(() =>
+                        showErrorToast(
+                            t(
+                                'dailyPlan.saveError',
+                                'Your change to Today was not saved. Try again.'
+                            )
+                        )
+                    );
+            }),
+        [showErrorToast, t]
     );
-    const dateLabel = planResponse
+
+    const scheduled = calendarEnabled
+        ? items.filter((item) => item.start_minute !== null)
+        : [];
+    const picked = calendarEnabled
+        ? items.filter((item) => item.start_minute === null)
+        : items;
+    const onToday = new Set(items.map((item) => item.task_uid));
+    const notOnToday = (tasks: Task[] = []) =>
+        tasks.filter((task) => task.uid && !onToday.has(task.uid));
+    const openCount = (tasks: Task[] | undefined) =>
+        tasks?.filter((task) => !isTaskDone(task.status)).length;
+
+    // Lists and tasks follow the order set in Profile > Planning.
+    const rank = useMemo(
+        () => new Map(candidates?.ranked?.map((uid, index) => [uid, index])),
+        [candidates?.ranked]
+    );
+    const rankOf = (task: Task) => rank.get(task.uid as string) ?? Infinity;
+    const inOrder = (tasks: Task[] | undefined) =>
+        notOnToday(tasks).sort((a, b) => rankOf(a) - rankOf(b) || 0);
+    const lists = [
+        {
+            testId: 'today-overdue',
+            title: t('dailyPlan.overdue', 'Overdue'),
+            tasks: inOrder(candidates?.overdue),
+            alert: true,
+        },
+        {
+            testId: 'today-due',
+            title: t('dailyPlan.dueTodayTitle', 'Due Today'),
+            tasks: inOrder(candidates?.due_today),
+        },
+        {
+            testId: 'today-in-progress',
+            title: t('dailyPlan.inProgressTitle', 'In Progress'),
+            tasks: inOrder(candidates?.in_progress),
+        },
+    ]
+        .filter((list) => list.tasks.length > 0)
+        .sort((a, b) => rankOf(a.tasks[0]) - rankOf(b.tasks[0]) || 0);
+    const suggested = inOrder(candidates?.suggested);
+    const nothingOn = items.length === 0 && lists.length === 0;
+
+    const dateLabel = planDate
         ? new Intl.DateTimeFormat(intlLocale(i18n.language), {
               weekday: 'long',
               month: 'long',
               day: 'numeric',
-          }).format(new Date(`${planResponse.date}T12:00:00`))
+          }).format(new Date(`${planDate}T12:00:00`))
         : '';
+    const rowProps = {
+        projects,
+        onTaskUpdate: syncPickedTask,
+        onTaskComplete: syncCompletedTask,
+        onTaskDelete: handleDeleteTask,
+    };
+    const listProps = {
+        projects,
+        onTaskUpdate: syncListedTask,
+        onTaskDelete: handleDeleteTask,
+    };
+    const addTask = () => openCapture('task', 'today');
 
     return (
-        <div className="w-full px-4 sm:px-6 lg:px-8 pt-4 pb-10">
-            <div className="mx-auto flex w-full max-w-7xl flex-col gap-5">
-                <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-                    <div className="flex flex-1 items-baseline gap-2">
-                        <h2 className="text-2xl font-normal">
-                            {t('tasks.today', 'Today')},
-                        </h2>
-                        <span className="text-lg font-normal text-gray-500 dark:text-gray-400">
+        <div className="w-full px-4 pb-10 pt-4 sm:px-6 lg:px-8">
+            <div className="mx-auto flex w-full max-w-5xl flex-col gap-8">
+                <div className="flex items-center justify-between gap-3">
+                    <div className="flex min-w-0 flex-wrap items-baseline gap-x-3">
+                        <h1 className="text-2xl font-medium">
+                            {t('tasks.today', 'Today')}
+                        </h1>
+                        <span className="text-base text-gray-500 dark:text-gray-400">
                             {dateLabel}
                         </span>
-                        <span
-                            className="self-center rounded-full border border-blue-300/50 bg-blue-50 px-2 py-0.5 dark:border-blue-500/30 text-[12px] font-semibold text-blue-700 dark:bg-blue-900/30 dark:text-blue-300"
-                            title={t(
-                                'dailyPlan.betaHint',
-                                'The planned Today page is new. The classic page is still at the bottom of this page.'
-                            )}
-                            data-testid="today-beta-badge"
-                        >
-                            {t('dailyPlan.beta', 'Beta')}
-                        </span>
                     </div>
-                    {started && (
-                        <div className="flex items-center gap-3">
-                            <span className="text-sm text-gray-600 dark:text-gray-400">
-                                {t(
-                                    'dailyPlan.progress',
-                                    '{{done}} of {{total}} done',
-                                    {
-                                        done: doneCount,
-                                        total: items.length,
-                                    }
-                                )}
-                                {minutesLeft > 0 &&
-                                    ` · ${t(
-                                        'dailyPlan.timeLeft',
-                                        '{{time}} left',
-                                        {
-                                            time: formatDuration(minutesLeft),
-                                        }
-                                    )}`}
-                            </span>
-                            <Link
-                                to="/today/plan"
-                                className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg px-3.5 text-sm font-medium bg-gray-100 text-gray-900 hover:bg-gray-50 dark:bg-gray-900 dark:text-gray-100 dark:hover:bg-gray-800"
-                            >
-                                <ArrowPathIcon className="h-4 w-4" />
-                                {t('dailyPlan.replan', 'Replan')}
-                            </Link>
-                        </div>
-                    )}
-                </div>
-
-                <div className="flex flex-col gap-2">
-                    {started && (
-                        <div
-                            className="h-1 rounded-full bg-gray-200 dark:bg-gray-700"
-                            role="progressbar"
-                            aria-valuenow={progress}
-                            aria-valuemin={0}
-                            aria-valuemax={100}
-                        >
-                            <div
-                                className="h-1 rounded-full bg-blue-600 transition-all"
-                                style={{ width: `${progress}%` }}
-                            />
-                        </div>
-                    )}
+                    <Button
+                        onClick={addTask}
+                        className="shrink-0 max-sm:hidden"
+                        data-testid="today-add-task"
+                    >
+                        <PlusIcon className="h-4 w-4" />
+                        {t('dailyPlan.addTask', 'Add Task')}
+                    </Button>
                 </div>
 
                 {error && (
-                    <p className="text-red-600 dark:text-red-400">{error}</p>
+                    <div
+                        role="alert"
+                        className="flex items-center justify-between gap-3 rounded-lg bg-red-50 px-4 py-2.5 text-sm text-red-700 dark:bg-red-900/20 dark:text-red-300"
+                    >
+                        <span>{error}</span>
+                        <Button variant="ghost" onClick={() => void load()}>
+                            {t('common.tryAgain', 'Try Again')}
+                        </Button>
+                    </div>
                 )}
 
-                {!planResponse && !error && (
-                    <p className="text-gray-500 dark:text-gray-400">
-                        {t('common.loading', 'Loading...')}
-                    </p>
-                )}
+                {!planResponse && !error && <ListSkeleton rows={6} />}
 
-                {planResponse && habitsEnabled && (
-                    <TodayHabits
-                        plannedUids={
-                            started ? items.map((item) => item.task_uid) : []
-                        }
-                    />
-                )}
+                {planResponse && (
+                    <>
+                        <div
+                            className={`grid grid-cols-2 gap-x-6 gap-y-5 rounded-xl px-6 py-5 sm:grid-cols-4 ${SURFACE.card}`}
+                            data-testid="today-figures"
+                        >
+                            <Figure
+                                value={openCount(candidates?.overdue)}
+                                label={t('dailyPlan.overdue', 'Overdue')}
+                                alert
+                            />
+                            <Figure
+                                value={openCount(candidates?.due_today)}
+                                label={t('dailyPlan.dueToday', 'Due today')}
+                            />
+                            <Figure
+                                value={openCount(candidates?.in_progress)}
+                                label={t('dailyPlan.inProgress', 'In progress')}
+                            />
+                            <Link
+                                to="/inbox"
+                                className="-m-2 rounded-lg p-2 transition-colors hover:bg-gray-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:hover:bg-gray-700/50"
+                            >
+                                <Figure
+                                    value={candidates?.inbox_count}
+                                    label={t('dailyPlan.inInbox', 'In inbox')}
+                                />
+                            </Link>
+                        </div>
 
-                {planResponse && !started && (
-                    <TodayUnplanned
-                        candidates={candidates}
-                        events={events}
-                        freeMinutes={freeMinutes}
-                        hasFeeds={hasFeeds}
-                        showsFeeds={showsFeeds}
-                        calendarEnabled={calendarEnabled}
-                        hasDraft={items.length > 0}
-                    />
-                )}
+                        {habitsEnabled && (
+                            <TodayHabits
+                                pickedUids={items.map((item) => item.task_uid)}
+                            />
+                        )}
 
-                {planResponse && started && (
-                    <TodayPlanned
-                        items={items}
-                        events={events}
-                        candidates={candidates}
-                        now={now}
-                        busyUid={busyUid}
-                        onToggleDone={handleToggleDone}
-                        onPushLater={handlePushLater}
-                        onAdd={handleAdd}
-                        projects={projects}
-                        onPlannedTaskUpdate={syncPlannedTask}
-                        onPlannedTaskComplete={syncCompletedTask}
-                        onPlannedTaskDelete={handleDeleteTask}
-                        onReorderUntimed={(orderedUids) => {
-                            const byUid = new Map(
-                                items.map((item) => [item.task_uid, item])
-                            );
-                            replaceItems(
-                                mergeVisibleOrder(
-                                    items.map((item) => item.task_uid),
-                                    orderedUids
-                                ).map((uid) => byUid.get(uid) as DailyPlanItem)
-                            );
-                        }}
-                        onCandidateUpdate={async (task) =>
-                            replaceCandidate(task.uid, task)
-                        }
-                        onCandidateDelete={handleDeleteTask}
-                        tips={tips}
-                        onMoveMissed={() =>
-                            replaceItems(
-                                rescheduleMissed(items, events, range, now)
-                            )
-                        }
-                        onPlaceTip={(tip) => handleAdd(tip.task, tip.start)}
-                        wrapUp={{
-                            show:
-                                aiEnabled && (dayIsOver || !!plan?.ai_wrap_up),
-                            date: planResponse.date,
-                            value: plan?.ai_wrap_up ?? null,
-                            onGenerated: setWrapUp,
-                        }}
-                    />
+                        <TodaySchedule
+                            items={scheduled}
+                            events={events}
+                            now={now}
+                            {...rowProps}
+                        />
+
+                        {picked.length > 0 && (
+                            <TodaySection
+                                title={t('dailyPlan.forToday', 'For Today')}
+                                count={
+                                    picked.filter((item) => !isItemDone(item))
+                                        .length
+                                }
+                                testId="today-picked"
+                            >
+                                <ul className="flex flex-col gap-2">
+                                    {picked.map((item) => (
+                                        <li
+                                            key={item.task_uid}
+                                            className={`flex items-center gap-2${
+                                                item.in_focus === false
+                                                    ? ' opacity-50'
+                                                    : ''
+                                            }`}
+                                            data-testid={`picked-task-${item.task_uid}`}
+                                        >
+                                            <div className="min-w-0 flex-1">
+                                                <PlannedTask
+                                                    item={item}
+                                                    {...rowProps}
+                                                />
+                                            </div>
+                                            {!isItemDone(item) && (
+                                                <Button
+                                                    variant="ghost"
+                                                    className="min-h-[44px] min-w-[44px] shrink-0"
+                                                    onClick={() =>
+                                                        handleRemove(item)
+                                                    }
+                                                    aria-label={t(
+                                                        'dailyPlan.removeNamed',
+                                                        'Remove {{name}} from Today',
+                                                        { name: item.task.name }
+                                                    )}
+                                                >
+                                                    <XMarkIcon className="h-5 w-5 sm:hidden" />
+                                                    <span className="hidden sm:inline">
+                                                        {t(
+                                                            'dailyPlan.remove',
+                                                            'Remove'
+                                                        )}
+                                                    </span>
+                                                </Button>
+                                            )}
+                                        </li>
+                                    ))}
+                                </ul>
+                            </TodaySection>
+                        )}
+
+                        {!candidates ? (
+                            <ListSkeleton />
+                        ) : (
+                            <>
+                                {lists.map((list) => (
+                                    <TodayTaskList
+                                        key={list.testId}
+                                        {...list}
+                                        {...listProps}
+                                    />
+                                ))}
+                                {nothingOn && (
+                                    <div
+                                        className="flex flex-col items-start gap-4 py-4"
+                                        data-testid="today-empty"
+                                    >
+                                        <p className="max-w-prose text-base text-gray-600 dark:text-gray-300">
+                                            {t(
+                                                'dailyPlan.empty',
+                                                'Nothing is due today. Tasks that are overdue, due today or in progress show here.'
+                                            )}
+                                        </p>
+                                        <Button
+                                            variant="secondary"
+                                            onClick={addTask}
+                                        >
+                                            {t('dailyPlan.addTask', 'Add Task')}
+                                        </Button>
+                                    </div>
+                                )}
+                                <TodayTaskList
+                                    title={t(
+                                        'dailyPlan.suggested',
+                                        'Suggested'
+                                    )}
+                                    tasks={suggested}
+                                    firstRows={0}
+                                    onAdd={(task) =>
+                                        void replaceItems([
+                                            ...items,
+                                            newItem(task, items.length),
+                                        ])
+                                    }
+                                    testId="today-suggested"
+                                    {...listProps}
+                                />
+                            </>
+                        )}
+
+                        {canConnect && (
+                            <p className="text-sm text-gray-600 dark:text-gray-400">
+                                {t(
+                                    'dailyPlan.connectCalendarHint',
+                                    'Show your calendar here.'
+                                )}{' '}
+                                <Link
+                                    to="/profile?section=calendars"
+                                    className="text-blue-600 underline-offset-2 hover:underline"
+                                >
+                                    {t(
+                                        'dailyPlan.connectCalendar',
+                                        'Connect a Calendar'
+                                    )}
+                                </Link>
+                            </p>
+                        )}
+                    </>
                 )}
             </div>
         </div>

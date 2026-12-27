@@ -69,11 +69,13 @@ const MemberRemoveDialog: React.FC<MemberRemoveDialogProps> = ({
             })}
             description={t('members.removeConfirm', {
                 defaultValue:
-                    'Their account and everything in it is deleted. This cannot be undone.',
+                    "Their account and everything in it is deleted. This can't be undone.",
                 name: memberName,
             })}
             onClose={onCancel}
             initialFocusRef={cancelRef}
+            role="alertdialog"
+            sheet
             testId="member-remove-dialog"
             footer={
                 <>
@@ -83,7 +85,7 @@ const MemberRemoveDialog: React.FC<MemberRemoveDialogProps> = ({
                         onClick={onCancel}
                         data-testid="confirm-dialog-cancel"
                     >
-                        {t('common.cancel', 'Cancel')}
+                        {t('confirm.keepMember', 'Keep Member')}
                     </Button>
                     <Button
                         variant="danger"
@@ -91,7 +93,7 @@ const MemberRemoveDialog: React.FC<MemberRemoveDialogProps> = ({
                         disabled={loading}
                         data-testid="confirm-dialog-confirm"
                     >
-                        {t('members.remove', 'Remove member')}
+                        {t('members.remove', 'Remove Member')}
                     </Button>
                 </>
             }

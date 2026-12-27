@@ -699,17 +699,19 @@ const TaskRow: React.FC<TaskRowProps> = ({
                 <ConfirmDialog
                     title={t(
                         'relations.completeBlockedTitle',
-                        'Task is blocked'
+                        'Complete a Blocked Task?'
                     )}
                     message={t(
                         'relations.completeBlockedMessage',
-                        'This task is blocked by {{count}} open task(s). Complete it anyway?',
+                        'It is still blocked by {{count}} open tasks.',
                         { count: displayTask.blocked_by_count || 1 }
                     )}
                     confirmButtonText={t(
                         'relations.completeAnyway',
-                        'Complete anyway'
+                        'Complete Task'
                     )}
+                    keepButtonText={t('confirm.keepOpen', 'Keep It Open')}
+                    destructive={false}
                     onConfirm={() => {
                         setIsBlockedConfirmOpen(false);
                         void performToggleCompletion();
@@ -720,11 +722,16 @@ const TaskRow: React.FC<TaskRowProps> = ({
 
             {isConfirmDialogOpen && (
                 <ConfirmDialog
-                    title={t('tasks.deleteConfirmTitle', 'Delete Task')}
+                    title={t('task.deleteConfirmTitle', 'Delete {{name}}?', {
+                        name: task.name,
+                    })}
                     message={t(
-                        'tasks.deleteConfirmMessage',
-                        `Are you sure you want to delete "${task.name}"? This action cannot be undone.`
+                        'task.deleteConfirmMessage',
+                        "Its comments and files go with it, and its subtasks become separate tasks. This can't be undone.",
+                        { name: task.name }
                     )}
+                    confirmButtonText={t('confirm.deleteTask', 'Delete Task')}
+                    keepButtonText={t('confirm.keepTask', 'Keep Task')}
                     onConfirm={() => {
                         setIsConfirmDialogOpen(false);
                         void handleDelete();

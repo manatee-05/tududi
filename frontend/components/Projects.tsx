@@ -1168,10 +1168,21 @@ const Projects: React.FC = () => {
 
             {isConfirmDialogOpen && (
                 <ConfirmDialog
-                    title={t('modals.deleteProject.title')}
-                    message={t('modals.deleteProject.message', {
-                        projectName: projectToDelete?.name,
-                    })}
+                    title={t(
+                        'modals.deleteProject.title',
+                        'Delete {{projectName}}?',
+                        { projectName: projectToDelete?.name }
+                    )}
+                    message={t(
+                        'modals.deleteProject.message',
+                        "Its tasks and notes stay, without a project. This can't be undone.",
+                        { projectName: projectToDelete?.name }
+                    )}
+                    confirmButtonText={t(
+                        'confirm.deleteProject',
+                        'Delete Project'
+                    )}
+                    keepButtonText={t('confirm.keepProject', 'Keep Project')}
                     onConfirm={handleDeleteProject}
                     onCancel={() => setIsConfirmDialogOpen(false)}
                 />
@@ -1179,18 +1190,27 @@ const Projects: React.FC = () => {
 
             {isTemplateConfirmOpen && (
                 <ConfirmDialog
-                    title={t('modals.saveAsTemplate.title', 'Save as Template')}
-                    message={t(
-                        'modals.saveAsTemplate.message',
-                        'Save "{{name}}" as a template? This will create a reusable template based on this project.',
+                    title={t(
+                        'modals.saveAsTemplate.title',
+                        'Save {{name}} as a Template?',
                         { name: projectToSaveAsTemplate?.name }
                     )}
+                    message={t(
+                        'modals.saveAsTemplate.message',
+                        'The template copies this project. The project itself does not change.',
+                        { name: projectToSaveAsTemplate?.name }
+                    )}
+                    confirmButtonText={t(
+                        'confirm.saveTemplate',
+                        'Save Template'
+                    )}
+                    keepButtonText={t('confirm.notNow', 'Not Now')}
+                    destructive={false}
                     onConfirm={handleConfirmSaveAsTemplate}
                     onCancel={() => {
                         setIsTemplateConfirmOpen(false);
                         setProjectToSaveAsTemplate(null);
                     }}
-                    confirmButtonText={t('common.save', 'Save')}
                 />
             )}
 

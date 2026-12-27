@@ -466,15 +466,18 @@ const AreaDetails: React.FC = () => {
 
             {isLeaveConfirmOpen && (
                 <ConfirmDialog
-                    title={t('shares.leave.areaTitle', 'Leave area')}
+                    title={t('shares.leave.areaTitle', 'Leave {{name}}?', {
+                        name: area.name,
+                    })}
                     message={t(
                         'shares.leave.areaMessage',
                         'You will no longer see "{{name}}" or the projects shared with it, and your open tasks there will be unassigned. The person who shared it will be told.',
                         { name: area.name }
                     )}
+                    confirmButtonText={t('confirm.leaveArea', 'Leave Area')}
+                    keepButtonText={t('confirm.stay', 'Stay')}
                     onConfirm={handleLeaveArea}
                     onCancel={() => setIsLeaveConfirmOpen(false)}
-                    confirmButtonText={t('shares.leave.action', 'Leave')}
                 />
             )}
         </div>

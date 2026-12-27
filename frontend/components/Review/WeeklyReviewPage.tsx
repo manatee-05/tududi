@@ -183,7 +183,7 @@ const WeeklyReviewPage: React.FC = () => {
     return (
         <div className="mx-auto w-full max-w-3xl px-4 pb-16 pt-4">
             <h1 className="text-2xl font-normal text-gray-900 dark:text-gray-100">
-                {t('weeklyReview.title', 'Weekly review')}
+                {t('weeklyReview.title', 'Weekly Review')}
             </h1>
             <p className="mt-1 min-h-[1.25rem] text-sm text-gray-600 dark:text-gray-300">
                 {review &&
