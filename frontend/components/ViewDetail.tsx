@@ -704,7 +704,7 @@ const ViewDetail: React.FC = () => {
         return (
             <div className="flex items-center justify-center h-screen bg-gray-100 dark:bg-gray-900">
                 <div className="text-xl font-semibold text-gray-700 dark:text-gray-200">
-                    Loading view...
+                    {t('views.loadingOne', 'Loading view')}
                 </div>
             </div>
         );
@@ -737,17 +737,17 @@ const ViewDetail: React.FC = () => {
                                     </span>
                                     <span>
                                         {tasks.length}{' '}
-                                        {t('tasks.title', 'tasks')}
+                                        {t('tasks.title', 'Tasks')}
                                     </span>
                                     <span>·</span>
                                     <span>
                                         {notes.length}{' '}
-                                        {t('notes.title', 'notes')}
+                                        {t('notes.title', 'Notes')}
                                     </span>
                                     <span>·</span>
                                     <span>
                                         {projects.length}{' '}
-                                        {t('projects.title', 'projects')}
+                                        {t('projects.title', 'Projects')}
                                     </span>
                                 </div>
                                 {isEditingName ? (
@@ -890,7 +890,7 @@ const ViewDetail: React.FC = () => {
                                     className="inline-flex items-center gap-1.5 rounded-lg bg-white px-3 py-1.5 text-sm font-medium text-gray-700 shadow-sm transition-colors hover:bg-gray-50 dark:bg-gray-900 dark:text-gray-200 dark:hover:bg-gray-800"
                                 >
                                     <TrashIcon className="h-4 w-4" />
-                                    {t('common.delete', 'Delete')}
+                                    {t('confirm.deleteView', 'Delete View')}
                                 </button>
                             </div>
                         </div>
@@ -950,7 +950,7 @@ const ViewDetail: React.FC = () => {
                             type="text"
                             placeholder={t(
                                 'tasks.searchPlaceholder',
-                                'Search tasks...'
+                                'Search tasks'
                             )}
                             value={taskSearchQuery}
                             onChange={(e) => handleSearchChange(e.target.value)}
@@ -1008,9 +1008,9 @@ const ViewDetail: React.FC = () => {
                                 options={sortOptions}
                                 value={orderBy}
                                 onChange={handleSortChange}
-                                ariaLabel={t('views.sortTasks', 'Sort tasks')}
-                                title={t('views.sortTasks', 'Sort tasks')}
-                                dropdownLabel={t('tasks.sortBy', 'Sort by')}
+                                ariaLabel={t('views.sortTasks', 'Sort Tasks')}
+                                title={t('views.sortTasks', 'Sort Tasks')}
+                                dropdownLabel={t('tasks.sortBy', 'Sort By')}
                                 footerContent={
                                     <div className="space-y-3">
                                         <div>
@@ -1244,7 +1244,7 @@ const ViewDetail: React.FC = () => {
                                                     </svg>
                                                     {t(
                                                         'common.loading',
-                                                        'Loading...'
+                                                        'Loading…'
                                                     )}
                                                 </>
                                             ) : (
@@ -1364,8 +1364,16 @@ const ViewDetail: React.FC = () => {
                                                         () => {} // Edit functionality not implemented yet
                                                     }
                                                     className={`text-gray-500 hover:text-blue-700 dark:hover:text-blue-300 focus:outline-none transition-opacity ${hoveredNoteId === note.uid ? 'opacity-100' : 'opacity-0'}`}
-                                                    aria-label={`Edit ${note.title}`}
-                                                    title={`Edit ${note.title}`}
+                                                    aria-label={t(
+                                                        'actions.editNamed',
+                                                        'Edit {{name}}',
+                                                        { name: note.title }
+                                                    )}
+                                                    title={t(
+                                                        'actions.editNamed',
+                                                        'Edit {{name}}',
+                                                        { name: note.title }
+                                                    )}
                                                 >
                                                     <PencilSquareIcon className="h-5 w-5" />
                                                 </button>
@@ -1374,8 +1382,16 @@ const ViewDetail: React.FC = () => {
                                                         () => {} // Delete functionality not implemented yet
                                                     }
                                                     className={`text-gray-500 hover:text-red-700 dark:hover:text-red-300 focus:outline-none transition-opacity ${hoveredNoteId === note.uid ? 'opacity-100' : 'opacity-0'}`}
-                                                    aria-label={`Delete ${note.title}`}
-                                                    title={`Delete ${note.title}`}
+                                                    aria-label={t(
+                                                        'actions.deleteNamed',
+                                                        'Delete {{name}}',
+                                                        { name: note.title }
+                                                    )}
+                                                    title={t(
+                                                        'actions.deleteNamed',
+                                                        'Delete {{name}}',
+                                                        { name: note.title }
+                                                    )}
                                                 >
                                                     <TrashIcon className="h-5 w-5" />
                                                 </button>
@@ -1443,7 +1459,10 @@ const ViewDetail: React.FC = () => {
                                           'tasks.noTasksAvailable',
                                           'No tasks available.'
                                       )
-                                    : 'No items found matching the view criteria'}
+                                    : t(
+                                          'views.noMatches',
+                                          'Nothing matches this view'
+                                      )}
                             </p>
                         </div>
                     )}

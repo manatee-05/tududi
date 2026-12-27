@@ -319,7 +319,7 @@ const TaskDetailsHeader: React.FC<TaskDetailsHeaderProps> = ({
                                         className="text-2xl font-normal text-gray-900 dark:text-gray-100 cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800 rounded px-2 py-1 -mx-2 transition-colors truncate min-w-0"
                                         title={t(
                                             'task.clickToEditTitle',
-                                            'Click to edit title'
+                                            'Click to Edit Title'
                                         )}
                                     >
                                         {task.name}
@@ -690,7 +690,10 @@ const TaskDetailsHeader: React.FC<TaskDetailsHeaderProps> = ({
                                                 <ArrowUpIcon className="h-3 w-3" />
                                             </span>
                                             <span className="hidden sm:flex items-center px-1.5 text-[0.72em] font-bold text-blue-800 dark:text-blue-200 bg-blue-200/70 dark:bg-blue-700/60 select-none whitespace-nowrap flex-shrink-0">
-                                                PARENT TASK:
+                                                {t(
+                                                    'task.parentTask',
+                                                    'Parent Task'
+                                                )}
                                             </span>
                                             <span className="flex items-center gap-1 px-1.5 bg-blue-50/80 dark:bg-blue-900/30 overflow-hidden min-w-0">
                                                 {chain.map((ancestor, i) => (
@@ -767,11 +770,11 @@ const TaskDetailsHeader: React.FC<TaskDetailsHeaderProps> = ({
                                             }`}
                                             title={t(
                                                 'task.showOverdueWarning',
-                                                'Show overdue warning'
+                                                'Show Overdue Warning'
                                             )}
                                             aria-label={t(
                                                 'task.showOverdueWarning',
-                                                'Show overdue warning'
+                                                'Show Overdue Warning'
                                             )}
                                         >
                                             <ExclamationTriangleIcon className="h-4 w-4" />
@@ -808,7 +811,7 @@ const TaskDetailsHeader: React.FC<TaskDetailsHeaderProps> = ({
                                                             <p className="mt-1 text-[12px] text-amber-700 dark:text-amber-200">
                                                                 {t(
                                                                     'task.overdueYesterday',
-                                                                    'Consider prioritizing this task or breaking it into smaller steps.'
+                                                                    'Do it today, or split it into smaller steps.'
                                                                 )}
                                                             </p>
                                                         </div>
@@ -835,7 +838,7 @@ const TaskDetailsHeader: React.FC<TaskDetailsHeaderProps> = ({
                                         aria-expanded={actionsMenuOpen}
                                         aria-label={t(
                                             'common.moreActions',
-                                            'More actions'
+                                            'More Actions'
                                         )}
                                     >
                                         <span className="text-lg leading-none">
@@ -867,7 +870,7 @@ const TaskDetailsHeader: React.FC<TaskDetailsHeaderProps> = ({
                                                 >
                                                     {t(
                                                         'task.editDetails',
-                                                        'Edit details'
+                                                        'Edit Details'
                                                     )}
                                                 </button>
                                             )}
@@ -908,7 +911,7 @@ const TaskDetailsHeader: React.FC<TaskDetailsHeaderProps> = ({
                                                 >
                                                     {t(
                                                         'task.skipOccurrence',
-                                                        'Skip this occurrence'
+                                                        'Skip This Occurrence'
                                                     )}
                                                 </button>
                                             )}
@@ -921,7 +924,10 @@ const TaskDetailsHeader: React.FC<TaskDetailsHeaderProps> = ({
                                                     onDelete();
                                                 }}
                                             >
-                                                {t('common.delete', 'Delete')}
+                                                {t(
+                                                    'confirm.deleteTask',
+                                                    'Delete Task'
+                                                )}
                                             </button>
                                         </div>
                                     )}

@@ -138,17 +138,17 @@ describe('Weekly review page', () => {
         expect(screen.getByText('Call the bank')).toBeInTheDocument();
         expect(screen.getByText('11 more')).toBeInTheDocument();
         for (const [next, shown] of [
-            ['Stalled projects', 'Garden'],
+            ['Stalled Projects', 'Garden'],
             ['Waiting', 'Changed yesterday'],
             ['Areas', '3 done, 2 open'],
-            ['Week ahead', 'Dentist'],
+            ['Week Ahead', 'Dentist'],
             ['Goals', 'Run a race'],
         ]) {
             fireEvent.click(screen.getByText(`Next: ${next}`));
             expect(screen.getByText(shown)).toBeInTheDocument();
             expect(screen.getByRole('heading', { name: next })).toHaveFocus();
         }
-        fireEvent.click(screen.getByText('Finish review'));
+        fireEvent.click(screen.getByText('Finish Review'));
         expect(await screen.findByText('Today page')).toBeInTheDocument();
         expect(finishWeeklyReview).toHaveBeenCalledTimes(1);
     });
@@ -156,18 +156,18 @@ describe('Weekly review page', () => {
     it('opens on the step in the address', async () => {
         await open('week');
         expect(screen.getByText('Tax')).toBeInTheDocument();
-        expect(screen.getByText('Nothing yet')).toBeInTheDocument();
+        expect(screen.getByText('Free')).toBeInTheDocument();
     });
 
     it('gives a project without open tasks its next one', async () => {
         await open('stalled');
         expect(screen.getByText('No change for 20 days')).toBeInTheDocument();
-        const field = screen.getByLabelText('Next task for Garden');
+        const field = screen.getByLabelText('Next Task for Garden');
         expect(
-            screen.queryByLabelText('Next task for Attic')
+            screen.queryByLabelText('Next Task for Attic')
         ).not.toBeInTheDocument();
         fireEvent.change(field, { target: { value: ' Buy seeds ' } });
-        fireEvent.click(screen.getByText('Add'));
+        fireEvent.click(screen.getByText('Add Task'));
 
         await waitFor(() => expect(fetchWeeklyReview).toHaveBeenCalledTimes(2));
         expect(createTask).toHaveBeenCalledWith({
@@ -181,9 +181,9 @@ describe('Weekly review page', () => {
     it('keeps what was typed when the task could not be saved', async () => {
         (createTask as jest.Mock).mockRejectedValue(new Error('no'));
         await open('stalled');
-        const field = screen.getByLabelText('Next task for Garden');
+        const field = screen.getByLabelText('Next Task for Garden');
         fireEvent.change(field, { target: { value: 'Buy seeds' } });
-        fireEvent.click(screen.getByText('Add'));
+        fireEvent.click(screen.getByText('Add Task'));
 
         await waitFor(() => expect(mockError).toHaveBeenCalled());
         expect(field).toHaveValue('Buy seeds');
@@ -206,7 +206,7 @@ describe('Weekly review page', () => {
                 <WeeklyReviewPage />
             </MemoryRouter>
         );
-        fireEvent.click(await screen.findByText('Retry'));
+        fireEvent.click(await screen.findByText('Try Again'));
         expect(await screen.findByText('Call the bank')).toBeInTheDocument();
     });
 });

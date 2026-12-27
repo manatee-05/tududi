@@ -11,7 +11,7 @@ export const ListSkeleton: React.FC<{ rows?: number }> = ({ rows = 5 }) => {
     return (
         <div
             role="status"
-            aria-label={t('common.loading', 'Loading...')}
+            aria-label={t('common.loading', 'Loading…')}
             className="flex flex-col gap-2 animate-fade-in"
             data-testid="list-skeleton"
         >

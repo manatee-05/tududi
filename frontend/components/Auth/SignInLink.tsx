@@ -67,10 +67,10 @@ const SignInLink: React.FC = () => {
     };
 
     return (
-        <AuthPageShell title={t('signInLink.pageTitle', 'Sign in')}>
+        <AuthPageShell title={t('signInLink.pageTitle', 'Sign In')}>
             {stage === 'checking' && (
                 <p className="text-gray-600 dark:text-gray-300">
-                    {t('common.loading', 'Loading...')}
+                    {t('common.loading', 'Loading…')}
                 </p>
             )}
 
@@ -116,8 +116,8 @@ const SignInLink: React.FC = () => {
                         className={AUTH_PRIMARY}
                     >
                         {submitting
-                            ? t('signInLink.signingIn', 'Signing in...')
-                            : t('signInLink.signIn', 'Sign in')}
+                            ? t('signInLink.signingIn', 'Signing in…')
+                            : t('signInLink.signIn', 'Sign In')}
                     </button>
                     <p className="text-xs text-gray-500 dark:text-gray-400">
                         {t(

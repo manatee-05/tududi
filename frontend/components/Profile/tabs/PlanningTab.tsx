@@ -168,7 +168,7 @@ const BucketRow: React.FC<BucketRowProps> = ({
                     disabled={index === 0}
                     aria-label={t(
                         'profile.planning.moveUp',
-                        'Move {{name}} up',
+                        'Move {{name}} Up',
                         {
                             name: title,
                         }
@@ -183,7 +183,7 @@ const BucketRow: React.FC<BucketRowProps> = ({
                     disabled={index === count - 1}
                     aria-label={t(
                         'profile.planning.moveDown',
-                        'Move {{name}} down',
+                        'Move {{name}} Down',
                         { name: title }
                     )}
                     className={arrow}
@@ -225,7 +225,7 @@ const PlanningTab: React.FC<PlanningTabProps> = ({ isActive }) => {
                 showErrorToast(
                     t(
                         'profile.planning.suggestionsLoadError',
-                        'Could not load your suggestion settings'
+                        "Couldn't load your suggestion settings. Try again."
                     )
                 )
             );
@@ -248,7 +248,7 @@ const PlanningTab: React.FC<PlanningTabProps> = ({ isActive }) => {
                 showErrorToast(
                     t(
                         'profile.planning.hoursLoadError',
-                        'Could not load your day hours'
+                        "Couldn't load your day hours. Try again."
                     )
                 )
             );
@@ -266,7 +266,7 @@ const PlanningTab: React.FC<PlanningTabProps> = ({ isActive }) => {
                 showErrorToast(
                     t(
                         'profile.planning.loadError',
-                        'Could not load the planning order'
+                        "Couldn't load the planning order. Try again."
                     )
                 )
             )
@@ -370,21 +370,21 @@ const PlanningTab: React.FC<PlanningTabProps> = ({ isActive }) => {
             ),
         },
         due_today: {
-            title: t('profile.planning.dueToday', 'Due today'),
+            title: t('profile.planning.dueToday', 'Due Today'),
             detail: t(
                 'profile.planning.dueTodayDetail',
                 'Tasks due before the day ends.'
             ),
         },
         in_progress: {
-            title: t('profile.planning.inProgress', 'In progress'),
+            title: t('profile.planning.inProgress', 'In Progress'),
             detail: t(
                 'profile.planning.inProgressDetail',
                 'Work you started and have not finished.'
             ),
         },
         suggested: {
-            title: t('profile.planning.everythingElse', 'Everything else'),
+            title: t('profile.planning.everythingElse', 'Everything Else'),
             detail: describeSuggested(),
         },
     };
@@ -411,7 +411,7 @@ const PlanningTab: React.FC<PlanningTabProps> = ({ isActive }) => {
             showErrorToast(
                 t(
                     'profile.planning.saveError',
-                    'Could not save the planning order'
+                    "Couldn't save the planning order. Try again."
                 )
             );
         });
@@ -426,7 +426,7 @@ const PlanningTab: React.FC<PlanningTabProps> = ({ isActive }) => {
             showErrorToast(
                 t(
                     'profile.planning.hoursSaveError',
-                    'Could not save your day hours'
+                    "Couldn't save your day hours. Try again."
                 )
             );
         });
@@ -441,7 +441,7 @@ const PlanningTab: React.FC<PlanningTabProps> = ({ isActive }) => {
             showErrorToast(
                 t(
                     'profile.planning.suggestionsSaveError',
-                    'Could not save your suggestion settings'
+                    "Couldn't save your suggestion settings. Try again."
                 )
             );
         });
@@ -540,7 +540,7 @@ const PlanningTab: React.FC<PlanningTabProps> = ({ isActive }) => {
         'text-xs font-normal text-gray-500 underline-offset-2 hover:text-gray-800 hover:underline dark:text-gray-400 dark:hover:text-gray-200';
     const loadingText = (
         <p className="text-sm text-gray-500 dark:text-gray-400">
-            {t('common.loading', 'Loading...')}
+            {t('common.loading', 'Loading…')}
         </p>
     );
 
@@ -559,7 +559,7 @@ const PlanningTab: React.FC<PlanningTabProps> = ({ isActive }) => {
 
             <PlanningCard
                 icon={ClockIcon}
-                title={t('profile.planning.hoursTitle', 'Your day')}
+                title={t('profile.planning.hoursTitle', 'Your Day')}
                 description={t(
                     'profile.planning.hoursDescription',
                     'The Calendar opens its day and week views at the start of these hours. Times are in your timezone ({{timezone}}).',
@@ -579,7 +579,7 @@ const PlanningTab: React.FC<PlanningTabProps> = ({ isActive }) => {
                             }
                             className={resetLink}
                         >
-                            {t('profile.planning.reset', 'Reset to default')}
+                            {t('profile.planning.reset', 'Reset to Default')}
                         </button>
                     )
                 }
@@ -643,7 +643,7 @@ const PlanningTab: React.FC<PlanningTabProps> = ({ isActive }) => {
                 icon={ArrowsUpDownIcon}
                 title={t(
                     'profile.planning.orderTitle',
-                    'Order (drag to change)'
+                    'Order (Drag to Change)'
                 )}
                 description={t(
                     'profile.planning.description',
@@ -657,7 +657,7 @@ const PlanningTab: React.FC<PlanningTabProps> = ({ isActive }) => {
                             onClick={() => save(defaultOrder)}
                             className={resetLink}
                         >
-                            {t('profile.planning.reset', 'Reset to default')}
+                            {t('profile.planning.reset', 'Reset to Default')}
                         </button>
                     )
                 }
@@ -695,7 +695,7 @@ const PlanningTab: React.FC<PlanningTabProps> = ({ isActive }) => {
                         <h5 className={fieldLabel}>
                             {t(
                                 'profile.planning.withinTitle',
-                                'Inside each group'
+                                'Inside Each Group'
                             )}
                         </h5>
                         <ol className="flex list-decimal flex-col gap-1 pl-5 text-sm text-gray-700 dark:text-gray-300">
@@ -748,7 +748,7 @@ const PlanningTab: React.FC<PlanningTabProps> = ({ isActive }) => {
                 icon={FunnelIcon}
                 title={t(
                     'profile.planning.suggestedTitle',
-                    'What gets suggested'
+                    'What Gets Suggested'
                 )}
                 description={t(
                     'profile.planning.suggestedDescription',
@@ -764,7 +764,7 @@ const PlanningTab: React.FC<PlanningTabProps> = ({ isActive }) => {
                             <h5 className={fieldLabel}>
                                 {t(
                                     'profile.planning.projectsTitle',
-                                    'Which projects count'
+                                    'Which Projects Count'
                                 )}
                             </h5>
                             <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
@@ -844,7 +844,7 @@ const PlanningTab: React.FC<PlanningTabProps> = ({ isActive }) => {
                                                 }
                                                 aria-label={t(
                                                     'profile.planning.excludedRemove',
-                                                    'Suggest {{name}} again',
+                                                    'Suggest {{name}} Again',
                                                     { name: project.name }
                                                 )}
                                                 className="flex h-5 w-5 items-center justify-center rounded-full text-gray-500 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-800"

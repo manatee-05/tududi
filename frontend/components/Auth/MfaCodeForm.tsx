@@ -96,7 +96,7 @@ const MfaCodeForm: React.FC<MfaCodeFormProps> = ({ onSuccess, onExpired }) => {
                 className={AUTH_PRIMARY}
                 data-testid="mfa-submit"
             >
-                {t('mfa.verify', 'Verify')}
+                {t('mfa.verify', 'Verify Code')}
             </button>
             <div className="mt-4">
                 <button
@@ -110,8 +110,8 @@ const MfaCodeForm: React.FC<MfaCodeFormProps> = ({ onSuccess, onExpired }) => {
                     data-testid="mfa-toggle-recovery"
                 >
                     {useRecovery
-                        ? t('mfa.useApp', 'Use your authenticator app')
-                        : t('mfa.useRecovery', 'Use a recovery code')}
+                        ? t('mfa.useApp', 'Use Your Authenticator App')
+                        : t('mfa.useRecovery', 'Use a Recovery Code')}
                 </button>
             </div>
         </form>

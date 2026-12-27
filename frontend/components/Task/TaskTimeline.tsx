@@ -51,7 +51,12 @@ const TaskTimeline: React.FC<TaskTimelineProps> = ({ taskUid, refreshKey }) => {
                 setEvents(sortedTimeline);
             } catch (err) {
                 console.error('Error fetching task timeline:', err);
-                setError(t('timeline.failedToLoad', 'Failed to load timeline'));
+                setError(
+                    t(
+                        'timeline.failedToLoad',
+                        "Couldn't load timeline. Try again."
+                    )
+                );
             } finally {
                 setLoading(false);
             }
@@ -140,11 +145,11 @@ const TaskTimeline: React.FC<TaskTimelineProps> = ({ taskUid, refreshKey }) => {
                             monthly: t('recurrence.monthly', 'Monthly'),
                             monthly_weekday: t(
                                 'recurrence.monthlyWeekday',
-                                'Monthly (weekday)'
+                                'Monthly on Weekday'
                             ),
                             monthly_last_day: t(
                                 'recurrence.monthlyLastDay',
-                                'Monthly (last day)'
+                                'Monthly on Last Day'
                             ),
                         };
                         return typeMap[type] || type;
@@ -220,7 +225,9 @@ const TaskTimeline: React.FC<TaskTimelineProps> = ({ taskUid, refreshKey }) => {
         return (
             <div className="flex flex-col items-center justify-center h-32 text-gray-500 dark:text-gray-400">
                 <ClockIcon className="h-6 w-6 mb-2 animate-spin" />
-                <span className="text-sm">Loading timeline...</span>
+                <span className="text-sm">
+                    {t('timeline.loadingTimeline', 'Loading timeline…')}
+                </span>
             </div>
         );
     }
@@ -239,7 +246,10 @@ const TaskTimeline: React.FC<TaskTimelineProps> = ({ taskUid, refreshKey }) => {
             <div className="flex flex-col items-center justify-center h-32 text-gray-500 dark:text-gray-400">
                 <ChatBubbleBottomCenterTextIcon className="h-6 w-6 mb-2" />
                 <span className="text-sm text-center">
-                    Timeline will appear after saving
+                    {t(
+                        'timeline.afterSaving',
+                        'Save the task to start its timeline'
+                    )}
                 </span>
             </div>
         );

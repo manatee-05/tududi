@@ -128,7 +128,7 @@ describe('PublicNotePage', () => {
         const cta = await screen.findByTestId('public-note-cta');
         expect(cta).toHaveTextContent('Do you want to share your notes?');
         expect(
-            screen.getByRole('link', { name: 'Sign up now' })
+            screen.getByRole('link', { name: 'Sign Up Now' })
         ).toHaveAttribute('href', '/register');
         expect(screen.getByTestId('public-note-navbar')).toHaveTextContent(
             'Sign Up'
@@ -166,7 +166,7 @@ describe('PublicNotePage', () => {
 
         expect(
             await screen.findByTestId('public-note-unavailable')
-        ).toHaveTextContent('This note is not available');
+        ).toHaveTextContent('This Note Is Not Available');
         expect(screen.queryByTestId('public-note')).not.toBeInTheDocument();
         expect(screen.queryByTestId('markdown')).not.toBeInTheDocument();
         expect(screen.getByTestId('public-note-navbar')).toBeInTheDocument();

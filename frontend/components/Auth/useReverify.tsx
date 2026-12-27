@@ -87,7 +87,7 @@ export function useReverify() {
 
     const reverifyModal = pending ? (
         <Dialog
-            title={t('mfa.reverifyTitle', 'Confirm it is you')}
+            title={t('mfa.reverifyTitle', 'Confirm It Is You')}
             description={
                 pending.method === 'code'
                     ? t(
@@ -114,7 +114,7 @@ export function useReverify() {
                         disabled={submitting || !value}
                         data-testid="reverify-submit"
                     >
-                        {t('mfa.confirm', 'Confirm')}
+                        {t('mfa.confirm', 'Confirm Code')}
                     </Button>
                 </>
             }

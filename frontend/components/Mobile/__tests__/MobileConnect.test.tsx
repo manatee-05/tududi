@@ -85,7 +85,7 @@ describe('MobileConnect', () => {
         expect(screen.getByRole('alert')).toHaveTextContent(
             'This link is not valid'
         );
-        expect(screen.queryByText('Connect')).not.toBeInTheDocument();
+        expect(screen.queryByText('Connect App')).not.toBeInTheDocument();
     });
 
     it('hands a code bound to the challenge back to the app', async () => {
@@ -95,7 +95,7 @@ describe('MobileConnect', () => {
         });
         renderPage(validUrl);
 
-        fireEvent.click(screen.getByText('Connect'));
+        fireEvent.click(screen.getByText('Connect App'));
 
         await waitFor(() =>
             expect(oauth.followRedirect).toHaveBeenCalledWith(

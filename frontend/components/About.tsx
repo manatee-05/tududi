@@ -148,7 +148,10 @@ const About: React.FC<AboutProps> = ({ isDarkMode = false }) => {
                                 </svg>
                             </a>
                             <span className="block text-sm text-gray-500 dark:text-gray-400">
-                                {t('about.license', 'MIT License')}
+                                {t(
+                                    'about.license',
+                                    'Licensed for personal use'
+                                )}
                             </span>
                         </div>
                     </div>

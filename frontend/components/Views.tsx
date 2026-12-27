@@ -138,8 +138,11 @@ const Views: React.FC = () => {
                             aria-expanded={isSearchExpanded}
                             title={
                                 isSearchExpanded
-                                    ? t('common.hideSearch', 'Hide search')
-                                    : t('common.search', 'Search views')
+                                    ? t(
+                                          'common.hideSearch',
+                                          'Collapse Search Panel'
+                                      )
+                                    : t('common.search', 'Search')
                             }
                         >
                             <MagnifyingGlassIcon className="h-5 w-5 text-gray-600 dark:text-gray-200" />
@@ -185,7 +188,7 @@ const Views: React.FC = () => {
                                 {
                                     label: t(
                                         'views.blankSlateNew',
-                                        'Search to create a view'
+                                        'Search to Create a View'
                                     ),
                                     icon: MagnifyingGlassIcon,
                                     onClick: openUniversalSearch,
@@ -194,7 +197,7 @@ const Views: React.FC = () => {
                         />
                     ) : (
                         <BlankSlate
-                            title={t('views.noViewsMatch', 'No views found')}
+                            title={t('views.noViewsMatch', 'No Views Found')}
                             hint={t(
                                 'views.blankSlateFilteredHint',
                                 'Try a different search.'
@@ -203,7 +206,7 @@ const Views: React.FC = () => {
                                 {
                                     label: t(
                                         'views.blankSlateClearSearch',
-                                        'Clear search'
+                                        'Clear Search'
                                     ),
                                     icon: XMarkIcon,
                                     onClick: () => setSearchQuery(''),

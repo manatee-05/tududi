@@ -171,7 +171,7 @@ const PublicShareModal: React.FC<PublicShareModalProps> = ({
             setError(
                 t(
                     'notes.publicShare.copyFailed',
-                    'Could not copy automatically. Select the link and copy it.'
+                    "Couldn't copy automatically. Select the link and copy it."
                 )
             );
         }
@@ -241,7 +241,7 @@ const PublicShareModal: React.FC<PublicShareModalProps> = ({
                                         value: 'anyone',
                                         label: t(
                                             'notes.publicShare.anyone',
-                                            'Anyone with the link'
+                                            'Anyone with the Link'
                                         ),
                                         disabled: publicLocked,
                                     },
@@ -295,7 +295,7 @@ const PublicShareModal: React.FC<PublicShareModalProps> = ({
                             </span>
                             {t(
                                 'notes.publicShare.inheritStyle',
-                                'Inherit styling (background and color) to the public note'
+                                "Keep the Note's Colors on the Public Page"
                             )}
                         </button>
                         {draft && (
@@ -309,7 +309,7 @@ const PublicShareModal: React.FC<PublicShareModalProps> = ({
                                 >
                                     {t(
                                         'notes.publicShare.createLink',
-                                        'Create public link'
+                                        'Create Public Link'
                                     )}
                                 </button>
                             </div>
@@ -348,7 +348,7 @@ const PublicShareModal: React.FC<PublicShareModalProps> = ({
                                     ? t('notes.publicShare.copied', 'Copied')
                                     : t(
                                           'notes.publicShare.copyLink',
-                                          'Copy link'
+                                          'Copy Link'
                                       )}
                             </button>
                         </div>
@@ -379,7 +379,7 @@ const PublicShareModal: React.FC<PublicShareModalProps> = ({
                                 >
                                     {t(
                                         'notes.publicShare.rotateConfirm',
-                                        'Get new link'
+                                        'Get New Link'
                                     )}
                                 </button>
                             </div>
@@ -394,7 +394,7 @@ const PublicShareModal: React.FC<PublicShareModalProps> = ({
                                 <ArrowPathIcon className="h-4 w-4" />
                                 {t(
                                     'notes.publicShare.rotate',
-                                    'Get a new link and turn off this one'
+                                    'Get a New Link'
                                 )}
                             </button>
                         )}
@@ -403,7 +403,7 @@ const PublicShareModal: React.FC<PublicShareModalProps> = ({
 
                 {loading && (
                     <div className="px-6 pb-2 text-sm text-gray-500">
-                        {t('common.loading', 'Loading...')}
+                        {t('common.loading', 'Loading…')}
                     </div>
                 )}
                 {error && (

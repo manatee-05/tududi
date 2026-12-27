@@ -105,7 +105,10 @@ const WeeklyReviewPage: React.FC = () => {
             return true;
         } catch {
             showErrorToast(
-                t('weeklyReview.addTaskError', 'Could not add the task.')
+                t(
+                    'weeklyReview.addTaskError',
+                    "Couldn't add the task. Try again."
+                )
             );
             return false;
         }
@@ -119,7 +122,10 @@ const WeeklyReviewPage: React.FC = () => {
             navigate('/today');
         } catch {
             showErrorToast(
-                t('weeklyReview.finishError', 'Could not save the review.')
+                t(
+                    'weeklyReview.finishError',
+                    "Couldn't save the review. Try again."
+                )
             );
             setSaving(false);
         }
@@ -134,7 +140,7 @@ const WeeklyReviewPage: React.FC = () => {
             ),
         },
         stalled: {
-            title: t('weeklyReview.stalled.title', 'Stalled projects'),
+            title: t('weeklyReview.stalled.title', 'Stalled Projects'),
             help: t(
                 'weeklyReview.stalled.help',
                 'Projects with no open task, or no change for two weeks. Add a next task, or close the project.'
@@ -155,7 +161,7 @@ const WeeklyReviewPage: React.FC = () => {
             ),
         },
         week: {
-            title: t('weeklyReview.week.title', 'Week ahead'),
+            title: t('weeklyReview.week.title', 'Week Ahead'),
             help: t(
                 'weeklyReview.week.help',
                 'Due dates and calendar events, starting today.'
@@ -214,7 +220,7 @@ const WeeklyReviewPage: React.FC = () => {
 
             <nav
                 ref={navRef}
-                aria-label={t('weeklyReview.steps', 'Review steps')}
+                aria-label={t('weeklyReview.steps', 'Review Steps')}
                 className="mt-5 flex gap-1 overflow-x-auto pb-1"
             >
                 {STEPS.map((id, position) => (
@@ -255,7 +261,7 @@ const WeeklyReviewPage: React.FC = () => {
                 </p>
                 {!review && !failed && (
                     <p className="text-sm text-gray-600 dark:text-gray-300">
-                        {t('common.loading', 'Loading...')}
+                        {t('common.loading', 'Loading…')}
                     </p>
                 )}
                 {!review && failed && (
@@ -265,10 +271,10 @@ const WeeklyReviewPage: React.FC = () => {
                     >
                         {t(
                             'weeklyReview.loadError',
-                            'Could not load the review.'
+                            "Couldn't load the review. Try again."
                         )}
                         <Button variant="secondary" onClick={() => void load()}>
-                            {t('common.retry', 'Retry')}
+                            {t('common.retry', 'Try Again')}
                         </Button>
                     </p>
                 )}
@@ -306,7 +312,7 @@ const WeeklyReviewPage: React.FC = () => {
                         onClick={() => void finish()}
                         disabled={saving || !review}
                     >
-                        {t('weeklyReview.finish', 'Finish review')}
+                        {t('weeklyReview.finish', 'Finish Review')}
                     </Button>
                 )}
             </div>

@@ -59,8 +59,7 @@ const CalendarCard: React.FC<CalendarCardProps> = ({
         }
     };
 
-    const hasConflicts =
-        calendar.stats && calendar.stats.conflicts > 0;
+    const hasConflicts = calendar.stats && calendar.stats.conflicts > 0;
 
     return (
         <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-6 hover:shadow-md transition-shadow">
@@ -157,7 +156,7 @@ const CalendarCard: React.FC<CalendarCardProps> = ({
                                 ? 'text-gray-400 cursor-not-allowed'
                                 : 'text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-900/20'
                         }`}
-                        title={t('profile.caldav.syncNow', 'Sync now')}
+                        title={t('profile.caldav.syncNow', 'Sync Now')}
                     >
                         <ArrowPathIcon
                             className={`w-5 h-5 ${isSyncing ? 'animate-spin' : ''}`}

@@ -108,7 +108,9 @@ const FocusPopover: React.FC<FocusPopoverProps> = ({ focus, onClose }) => {
             await applyFocus(next);
             onClose();
         } catch {
-            setError(t('focus.saveError', 'Could not save the focus.'));
+            setError(
+                t('focus.saveError', "Couldn't save the focus. Try again.")
+            );
         } finally {
             setSaving(false);
         }
@@ -119,12 +121,12 @@ const FocusPopover: React.FC<FocusPopoverProps> = ({ focus, onClose }) => {
     return (
         <div
             role="dialog"
-            aria-label={t('focus.title', 'Focus on')}
+            aria-label={t('focus.title', 'Focus On')}
             className="fixed inset-x-3 top-[62px] z-50 rounded-xl bg-white p-4 shadow-xl dark:bg-gray-900 sm:absolute sm:inset-x-auto sm:left-0 sm:top-full sm:mt-2 sm:w-80"
             data-testid="focus-popover"
         >
             <div className="mb-3 text-sm font-semibold text-gray-900 dark:text-gray-100">
-                {t('focus.title', 'Focus on')}
+                {t('focus.title', 'Focus On')}
             </div>
             <div className="space-y-3">
                 <div>
@@ -134,7 +136,7 @@ const FocusPopover: React.FC<FocusPopoverProps> = ({ focus, onClose }) => {
                             options={[
                                 {
                                     value: '',
-                                    label: t('focus.anyArea', 'Any area'),
+                                    label: t('focus.anyArea', 'Any Area'),
                                 },
                                 ...areas.map((area) => ({
                                     value: area.uid,
@@ -157,7 +159,7 @@ const FocusPopover: React.FC<FocusPopoverProps> = ({ focus, onClose }) => {
                             options={[
                                 {
                                     value: '',
-                                    label: t('focus.anyProject', 'Any project'),
+                                    label: t('focus.anyProject', 'Any Project'),
                                 },
                                 ...projectOptions.map((project) => ({
                                     value: project.uid,
@@ -199,7 +201,7 @@ const FocusPopover: React.FC<FocusPopoverProps> = ({ focus, onClose }) => {
                     className="rounded-lg px-3 py-2 text-sm text-gray-600 hover:bg-gray-100 disabled:opacity-40 dark:text-gray-300 dark:hover:bg-gray-800"
                     data-testid="focus-clear"
                 >
-                    {t('focus.clear', 'Clear')}
+                    {t('focus.clear', 'Clear Focus')}
                 </button>
                 <button
                     type="button"
@@ -214,7 +216,7 @@ const FocusPopover: React.FC<FocusPopoverProps> = ({ focus, onClose }) => {
                     className="rounded-lg bg-blue-600 px-3 py-2 text-sm font-medium text-white hover:bg-blue-700 disabled:opacity-40 dark:bg-blue-500 dark:hover:bg-blue-600"
                     data-testid="focus-apply"
                 >
-                    {t('focus.apply', 'Apply')}
+                    {t('focus.apply', 'Set Focus')}
                 </button>
             </div>
         </div>

@@ -42,7 +42,7 @@ const get = async (path: string, params: Record<string, string>) => {
         getApiPath(`daily-plan/${path}${search ? `?${search}` : ''}`),
         { credentials: 'include', headers: getDefaultHeaders() }
     );
-    await handleAuthResponse(response, 'Failed to load work time.');
+    await handleAuthResponse(response, "Couldn't load work time. Try again.");
     return response.json();
 };
 
@@ -81,7 +81,10 @@ export const saveWorkTime = async (
             from_date: fromDate,
         }),
     });
-    await handleAuthResponse(response, 'Failed to save the work time.');
+    await handleAuthResponse(
+        response,
+        "Couldn't save the work time. Try again."
+    );
     return response.json();
 };
 
@@ -94,7 +97,10 @@ export const removeWorkTime = async (
         credentials: 'include',
         headers: await getPostHeadersWithCsrf(),
     });
-    await handleAuthResponse(response, 'Failed to remove the work time.');
+    await handleAuthResponse(
+        response,
+        "Couldn't remove the work time. Try again."
+    );
 };
 
 const MINUTES_PER_DAY = 24 * 60;

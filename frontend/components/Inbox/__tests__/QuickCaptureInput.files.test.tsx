@@ -284,7 +284,7 @@ describe('QuickCaptureInput files', () => {
 
         expect(createInboxItemWithStore).toHaveBeenCalledWith('Receipt');
         expect(showErrorToast).toHaveBeenCalledWith(
-            expect.stringMatching(/could not be attached: Pasted image/)
+            expect.stringMatching(/couldn't be attached: Pasted image/)
         );
         expect(screen.getByTestId('capture-status')).toHaveTextContent(
             'Saved "Receipt" to Inbox.'

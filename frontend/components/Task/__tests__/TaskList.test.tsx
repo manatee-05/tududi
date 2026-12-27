@@ -22,9 +22,19 @@ const makeTask = (overrides: Partial<Task>): Task =>
 describe('TaskList', () => {
     it('excludes cancelled tasks, matching done/archived, when showCompletedTasks is false', () => {
         const tasks = [
-            makeTask({ id: 1, uid: 'a', name: 'Cancelled task', status: 'cancelled' }),
+            makeTask({
+                id: 1,
+                uid: 'a',
+                name: 'Cancelled task',
+                status: 'cancelled',
+            }),
             makeTask({ id: 2, uid: 'b', name: 'Done task', status: 'done' }),
-            makeTask({ id: 3, uid: 'c', name: 'Archived task', status: 'archived' }),
+            makeTask({
+                id: 3,
+                uid: 'c',
+                name: 'Archived task',
+                status: 'archived',
+            }),
         ];
 
         render(
@@ -40,13 +50,23 @@ describe('TaskList', () => {
         expect(screen.queryByText('Cancelled task')).not.toBeInTheDocument();
         expect(screen.queryByText('Done task')).not.toBeInTheDocument();
         expect(screen.queryByText('Archived task')).not.toBeInTheDocument();
-        expect(screen.getByText('No tasks available.')).toBeInTheDocument();
+        expect(screen.getByText('No tasks')).toBeInTheDocument();
     });
 
     it('keeps active tasks visible and does not show the empty state', () => {
         const tasks = [
-            makeTask({ id: 1, uid: 'a', name: 'Active task', status: 'not_started' }),
-            makeTask({ id: 2, uid: 'b', name: 'Cancelled task', status: 'cancelled' }),
+            makeTask({
+                id: 1,
+                uid: 'a',
+                name: 'Active task',
+                status: 'not_started',
+            }),
+            makeTask({
+                id: 2,
+                uid: 'b',
+                name: 'Cancelled task',
+                status: 'cancelled',
+            }),
         ];
 
         render(
@@ -61,8 +81,6 @@ describe('TaskList', () => {
 
         expect(screen.getByText('Active task')).toBeInTheDocument();
         expect(screen.queryByText('Cancelled task')).not.toBeInTheDocument();
-        expect(
-            screen.queryByText('No tasks available.')
-        ).not.toBeInTheDocument();
+        expect(screen.queryByText('No tasks')).not.toBeInTheDocument();
     });
 });

@@ -106,7 +106,7 @@ describe('Someday page', () => {
         respond([]);
         renderPage();
         expect(
-            await screen.findByText('Nothing parked in Someday')
+            await screen.findByText('Nothing Parked in Someday')
         ).toBeInTheDocument();
     });
 

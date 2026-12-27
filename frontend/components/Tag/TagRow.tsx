@@ -90,7 +90,7 @@ const TagRow: React.FC<TagRowProps> = ({ tag, onEdit, onDelete }) => {
                 {isSystem && (
                     <LockClosedIcon
                         className="h-3.5 w-3.5 flex-shrink-0 text-gray-400 dark:text-gray-500"
-                        title={t('tags.systemTag', 'System tag')}
+                        title={t('tags.systemTag', 'System Tag')}
                     />
                 )}
             </Link>
@@ -113,10 +113,7 @@ const TagRow: React.FC<TagRowProps> = ({ tag, onEdit, onDelete }) => {
                         setMenuOpen((open) => !open);
                     }}
                     className="focus:outline-none opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 touch:opacity-100 transition-opacity duration-200 p-1 rounded text-gray-400 hover:text-gray-600 dark:text-gray-500 dark:hover:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-600"
-                    aria-label={t(
-                        'tags.toggleDropdownMenu',
-                        'Toggle dropdown menu'
-                    )}
+                    aria-label={t('tags.toggleDropdownMenu', 'Open Menu')}
                     data-testid={`tag-dropdown-${tag.uid || tag.id}`}
                 >
                     <EllipsisVerticalIcon className="h-4 w-4" />
@@ -135,8 +132,8 @@ const TagRow: React.FC<TagRowProps> = ({ tag, onEdit, onDelete }) => {
                             data-testid={`tag-edit-${tag.uid || tag.id}`}
                         >
                             {isSystem
-                                ? t('tags.customize', 'Customize')
-                                : t('tags.edit', 'Edit')}
+                                ? t('tags.customize', 'Customize Tag')
+                                : t('tags.edit', 'Edit Tag')}
                         </button>
                         {!isSystem && (
                             <button
@@ -150,7 +147,7 @@ const TagRow: React.FC<TagRowProps> = ({ tag, onEdit, onDelete }) => {
                                 className={`${menuItemClass} text-red-500 dark:text-red-300`}
                                 data-testid={`tag-delete-${tag.uid || tag.id}`}
                             >
-                                {t('tags.delete', 'Delete')}
+                                {t('tags.delete', 'Delete Tag')}
                             </button>
                         )}
                     </div>

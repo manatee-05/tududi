@@ -380,7 +380,7 @@ const AdminTrends: React.FC<{ trends: Trends }> = ({ trends }) => {
             data-testid="admin-trends"
         >
             <h2 className="text-sm font-medium text-gray-900 dark:text-gray-100 mb-3">
-                {t('admin.trends.title', 'Last 7 days')}
+                {t('admin.trends.title', 'Last 7 Days')}
             </h2>
             <div className="overflow-x-auto -mx-3">
                 <table className="w-full text-sm">
@@ -470,8 +470,8 @@ const AdminTrends: React.FC<{ trends: Trends }> = ({ trends }) => {
             {visits && (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-5">
                     <Ranking
-                        title={t('admin.visits.topPages', 'Top pages')}
-                        empty={t('admin.visits.noPages', 'No page views yet')}
+                        title={t('admin.visits.topPages', 'Top Pages')}
+                        empty={t('admin.visits.noPages', 'No page views')}
                         rows={visits.top_pages.map((p) => ({
                             key: `${p.surface}:${p.path}`,
                             label:
@@ -483,11 +483,8 @@ const AdminTrends: React.FC<{ trends: Trends }> = ({ trends }) => {
                         testId="admin-visits-pages"
                     />
                     <Ranking
-                        title={t('admin.visits.topReferrers', 'Top referrers')}
-                        empty={t(
-                            'admin.visits.noReferrers',
-                            'No referrers yet'
-                        )}
+                        title={t('admin.visits.topReferrers', 'Top Referrers')}
+                        empty={t('admin.visits.noReferrers', 'No referrers')}
                         rows={visits.top_referrers.map((r) => ({
                             key: r.host,
                             label: r.host,

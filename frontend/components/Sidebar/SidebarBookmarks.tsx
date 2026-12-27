@@ -1,4 +1,5 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { Location } from 'react-router-dom';
 import {
     FolderIcon,
@@ -61,6 +62,7 @@ const SidebarBookmarks: React.FC<SidebarBookmarksProps> = ({
     handleNavClick,
     location,
 }) => {
+    const { t } = useTranslation();
     const projects = useStore((state) => state.projectsStore.projects);
     const setProjects = useStore((state) => state.projectsStore.setProjects);
     const notes = useStore((state) => state.notesStore.notes);
@@ -153,8 +155,14 @@ const SidebarBookmarks: React.FC<SidebarBookmarksProps> = ({
                             type="button"
                             onClick={(e) => unpinProject(project, e)}
                             className="flex h-6 w-6 max-phone:h-11 items-center justify-center rounded-md opacity-0 transition-opacity duration-fast group-hover:opacity-100 group-focus-within:opacity-100 touch:opacity-100 text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
-                            aria-label={`Unpin ${project.name}`}
-                            title={`Unpin ${project.name}`}
+                            aria-label={t(
+                                'actions.unpinNamed',
+                                'Unpin {{name}}',
+                                { name: project.name }
+                            )}
+                            title={t('actions.unpinNamed', 'Unpin {{name}}', {
+                                name: project.name,
+                            })}
                         >
                             <XMarkIcon className="h-4 w-4" />
                         </button>
@@ -183,8 +191,14 @@ const SidebarBookmarks: React.FC<SidebarBookmarksProps> = ({
                             type="button"
                             onClick={(e) => unpinNote(note, e)}
                             className="flex h-6 w-6 max-phone:h-11 items-center justify-center rounded-md opacity-0 transition-opacity duration-fast group-hover:opacity-100 group-focus-within:opacity-100 touch:opacity-100 text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
-                            aria-label={`Unpin ${note.title}`}
-                            title={`Unpin ${note.title}`}
+                            aria-label={t(
+                                'actions.unpinNamed',
+                                'Unpin {{name}}',
+                                { name: note.title }
+                            )}
+                            title={t('actions.unpinNamed', 'Unpin {{name}}', {
+                                name: note.title,
+                            })}
                         >
                             <XMarkIcon className="h-4 w-4" />
                         </button>
@@ -213,8 +227,14 @@ const SidebarBookmarks: React.FC<SidebarBookmarksProps> = ({
                             type="button"
                             onClick={(e) => unpinTag(tag, e)}
                             className="flex h-6 w-6 max-phone:h-11 items-center justify-center rounded-md opacity-0 transition-opacity duration-fast group-hover:opacity-100 group-focus-within:opacity-100 touch:opacity-100 text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
-                            aria-label={`Unpin ${tag.name}`}
-                            title={`Unpin ${tag.name}`}
+                            aria-label={t(
+                                'actions.unpinNamed',
+                                'Unpin {{name}}',
+                                { name: tag.name }
+                            )}
+                            title={t('actions.unpinNamed', 'Unpin {{name}}', {
+                                name: tag.name,
+                            })}
                         >
                             <XMarkIcon className="h-4 w-4" />
                         </button>

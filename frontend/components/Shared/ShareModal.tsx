@@ -79,7 +79,10 @@ const ShareModal: React.FC<ShareModalProps> = ({
             setRows(data.shares);
             setGroupShares(data.group_shares);
         } catch (err: any) {
-            setError(err.message || 'Failed to load shares');
+            setError(
+                err.message ||
+                    t('errors.loadShares', "Couldn't load shares. Try again.")
+            );
             setRows([]);
             setGroupShares([]);
         } finally {
@@ -182,7 +185,7 @@ const ShareModal: React.FC<ShareModalProps> = ({
             setError(
                 t(
                     'shares.cannotShareWithSelf',
-                    'You already have full access to this'
+                    'You already have full access to this project'
                 )
             );
             return false;
@@ -226,7 +229,7 @@ const ShareModal: React.FC<ShareModalProps> = ({
         setError(null);
         setNotice(null);
         if (!resourceUid) {
-            setError(t('errors.generic', 'Something went wrong'));
+            setError(t('errors.generic', 'Something failed. Try again.'));
             return;
         }
 
@@ -241,7 +244,10 @@ const ShareModal: React.FC<ShareModalProps> = ({
                 notifySharesChanged(resourceUid);
             }
         } catch (err: any) {
-            setError(err.message || 'Failed to share');
+            setError(
+                err.message ||
+                    t('errors.share', "Couldn't share it. Try again.")
+            );
         } finally {
             setSubmitting(false);
         }
@@ -254,7 +260,10 @@ const ShareModal: React.FC<ShareModalProps> = ({
             await refreshShares(resourceUid);
             notifySharesChanged(resourceUid);
         } catch (err: any) {
-            setError(err.message || 'Failed to revoke share');
+            setError(
+                err.message ||
+                    t('errors.revokeShare', "Couldn't revoke share. Try again.")
+            );
         }
     };
 
@@ -265,7 +274,10 @@ const ShareModal: React.FC<ShareModalProps> = ({
             await refreshShares(resourceUid);
             notifySharesChanged(resourceUid);
         } catch (err: any) {
-            setError(err.message || 'Failed to revoke share');
+            setError(
+                err.message ||
+                    t('errors.revokeShare', "Couldn't revoke share. Try again.")
+            );
         }
     };
 
@@ -293,8 +305,8 @@ const ShareModal: React.FC<ShareModalProps> = ({
         al === 'owner'
             ? t('shares.owner', 'Owner')
             : al === 'rw'
-              ? t('shares.readWrite', 'Read & write')
-              : t('shares.readOnly', 'Read only');
+              ? t('shares.readWrite', 'Read & Write')
+              : t('shares.readOnly', 'Read Only');
 
     const toggleClass = (active: boolean) =>
         `flex-1 px-3 py-1.5 text-sm font-medium rounded-md transition-colors ${
@@ -428,7 +440,7 @@ const ShareModal: React.FC<ShareModalProps> = ({
                                                 value: BY_EMAIL,
                                                 label: t(
                                                     'shares.someoneElseByEmail',
-                                                    'Someone else, by email'
+                                                    'Someone Else, by Email'
                                                 ),
                                             },
                                         ]}
@@ -490,14 +502,14 @@ const ShareModal: React.FC<ShareModalProps> = ({
                                         value: 'ro',
                                         label: t(
                                             'shares.readOnly',
-                                            'Read only'
+                                            'Read Only'
                                         ),
                                     },
                                     {
                                         value: 'rw',
                                         label: t(
                                             'shares.readWrite',
-                                            'Read & write'
+                                            'Read & Write'
                                         ),
                                     },
                                 ]}
@@ -519,7 +531,7 @@ const ShareModal: React.FC<ShareModalProps> = ({
                                   )
                                 : t(
                                       'shares.inviteHint',
-                                      'They will get an invitation and see it after accepting.'
+                                      'They will get an invitation and see the project after accepting.'
                                   )}
                         </p>
                         <button
@@ -528,8 +540,8 @@ const ShareModal: React.FC<ShareModalProps> = ({
                             className="flex-shrink-0 px-4 py-2 text-sm font-medium rounded-lg bg-blue-600 text-white hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                         >
                             {submitting
-                                ? t('common.saving', 'Saving...')
-                                : t('shares.share', 'Share')}
+                                ? t('common.saving', 'Saving…')
+                                : t('shares.share', 'Send Invitation')}
                         </button>
                     </div>
 
@@ -560,7 +572,7 @@ const ShareModal: React.FC<ShareModalProps> = ({
                         </div>
                         {loadingList && !rows ? (
                             <div className="py-2 text-sm text-gray-500">
-                                {t('common.loading', 'Loading...')}
+                                {t('common.loading', 'Loading…')}
                             </div>
                         ) : sortedRows.length === 0 ? (
                             <div className="py-2 text-sm text-gray-500">
@@ -626,7 +638,7 @@ const ShareModal: React.FC<ShareModalProps> = ({
                                                 >
                                                     {t(
                                                         'shares.revoke',
-                                                        'Revoke'
+                                                        'Remove Access'
                                                     )}
                                                 </button>
                                             )}
@@ -683,7 +695,10 @@ const ShareModal: React.FC<ShareModalProps> = ({
                                             data-testid={`share-group-revoke-${g.group_uid}`}
                                             className={revokeButton}
                                         >
-                                            {t('shares.revoke', 'Revoke')}
+                                            {t(
+                                                'shares.revoke',
+                                                'Remove Access'
+                                            )}
                                         </button>
                                     </li>
                                 ))}

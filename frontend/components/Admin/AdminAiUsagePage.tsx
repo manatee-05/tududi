@@ -37,7 +37,13 @@ const AdminAiUsagePage: React.FC = () => {
                 setTotalCredits(data.summary.total_credits_used_this_month);
                 setTotal(data.total);
             } catch (err: any) {
-                showErrorToast(err.message || 'Failed to load AI usage');
+                showErrorToast(
+                    err.message ||
+                        t(
+                            'errors.loadAIUsage',
+                            "Couldn't load AI usage. Try again."
+                        )
+                );
             } finally {
                 setLoading(false);
             }
@@ -158,7 +164,7 @@ const AdminAiUsagePage: React.FC = () => {
                                     className="px-4 py-3 text-gray-500"
                                     colSpan={5}
                                 >
-                                    {t('common.loading', 'Loading...')}
+                                    {t('common.loading', 'Loading…')}
                                 </td>
                             </tr>
                         ) : users.length === 0 ? (
@@ -167,7 +173,7 @@ const AdminAiUsagePage: React.FC = () => {
                                     className="px-4 py-3 text-gray-500"
                                     colSpan={5}
                                 >
-                                    {t('admin.aiUsage.empty', 'No users yet')}
+                                    {t('admin.aiUsage.empty', 'No users')}
                                 </td>
                             </tr>
                         ) : (

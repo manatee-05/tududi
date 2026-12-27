@@ -45,7 +45,13 @@ const AdminSubscriptionsTable: React.FC = () => {
         try {
             setData(await fetchAdminSubscriptions());
         } catch (err: any) {
-            setError(err.message || 'Failed to load subscriptions');
+            setError(
+                err.message ||
+                    t(
+                        'errors.loadSubscriptions',
+                        "Couldn't load subscriptions. Try again."
+                    )
+            );
         } finally {
             setLoading(false);
         }
@@ -98,7 +104,7 @@ const AdminSubscriptionsTable: React.FC = () => {
                     <h2 className="text-lg font-semibold text-gray-900 dark:text-white">
                         {t(
                             'admin.billing.subscriptions.title',
-                            'Paying customers'
+                            'Paying Customers'
                         )}
                     </h2>
                     {data && (
@@ -147,7 +153,7 @@ const AdminSubscriptionsTable: React.FC = () => {
                             data-testid="admin-subscriptions-show-ended"
                         >
                             {t('admin.billing.subscriptions.showEnded', {
-                                defaultValue: 'Show cancelled ({{count}})',
+                                defaultValue: 'Show Cancelled ({{count}})',
                                 count: endedCount,
                             })}
                         </button>
@@ -216,7 +222,7 @@ const AdminSubscriptionsTable: React.FC = () => {
                                     className="px-4 py-3 text-gray-500"
                                     colSpan={7}
                                 >
-                                    {t('common.loading', 'Loading...')}
+                                    {t('common.loading', 'Loading…')}
                                 </td>
                             </tr>
                         ) : error ? (
@@ -236,7 +242,7 @@ const AdminSubscriptionsTable: React.FC = () => {
                                 >
                                     {t(
                                         'admin.billing.subscriptions.empty',
-                                        'No paying customers yet'
+                                        'No paying customers'
                                     )}
                                 </td>
                             </tr>

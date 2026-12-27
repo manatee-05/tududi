@@ -78,7 +78,7 @@ describe('TaskRelationsCard', () => {
         );
 
         await screen.findByText('Buy paint');
-        fireEvent.click(screen.getAllByLabelText('Remove relation')[0]);
+        fireEvent.click(screen.getAllByLabelText('Remove Relation')[0]);
 
         await waitFor(() =>
             expect(mockDelete).toHaveBeenCalledWith('task-a', 'rel-1', 'task-b')

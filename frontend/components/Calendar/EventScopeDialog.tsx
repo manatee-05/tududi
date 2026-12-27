@@ -72,8 +72,8 @@ const EventScopeDialog: React.FC<EventScopeDialogProps> = ({
                         onClick={() => void confirm()}
                     >
                         {isDelete
-                            ? t('common.delete', 'Delete')
-                            : t('common.save', 'Save')}
+                            ? t('actions.deleteEvent', 'Delete Event')
+                            : t('common.save', 'Save Changes')}
                     </Button>
                 </>
             }

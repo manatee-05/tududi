@@ -103,7 +103,7 @@ const NoteCard: React.FC<NoteCardProps> = ({
                                     summaryMode={true}
                                 />
                             ) : (
-                                <p>No content preview available...</p>
+                                <p>{t('notes.emptyNote', 'Empty note')}</p>
                             )}
                         </div>
                     </div>
@@ -220,7 +220,15 @@ const NoteCard: React.FC<NoteCardProps> = ({
                                     }}
                                     className="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-600 w-full text-left rounded-t-md"
                                 >
-                                    {note.pin_to_sidebar ? t('notes.unpinFromSidebar', 'Unpin from sidebar') : t('notes.pinToSidebar', 'Pin to sidebar')}
+                                    {note.pin_to_sidebar
+                                        ? t(
+                                              'notes.unpinFromSidebar',
+                                              'Unpin from Sidebar'
+                                          )
+                                        : t(
+                                              'notes.pinToSidebar',
+                                              'Pin to Sidebar'
+                                          )}
                                 </button>
                             )}
                             {onEdit && (
@@ -234,7 +242,7 @@ const NoteCard: React.FC<NoteCardProps> = ({
                                     className="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-600 w-full text-left"
                                     data-testid={`note-edit-${noteIdentifier}`}
                                 >
-                                    {t('notes.edit', 'Edit')}
+                                    {t('notes.edit', 'Edit Note')}
                                 </button>
                             )}
                             {onDelete && (
@@ -248,7 +256,7 @@ const NoteCard: React.FC<NoteCardProps> = ({
                                     className="block px-4 py-2 text-sm text-red-500 dark:text-red-300 hover:bg-gray-100 dark:hover:bg-gray-600 w-full text-left rounded-b-md"
                                     data-testid={`note-delete-${note.uid}`}
                                 >
-                                    {t('notes.delete', 'Delete')}
+                                    {t('notes.delete', 'Delete Note')}
                                 </button>
                             )}
                         </div>

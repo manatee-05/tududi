@@ -66,7 +66,7 @@ const CalendarFeedsManager: React.FC<CalendarFeedsManagerProps> = ({
                     ? err.message
                     : t(
                           'profile.calendars.addError',
-                          'Could not add that calendar'
+                          "Couldn't add that calendar. Try again."
                       )
             );
         } finally {
@@ -87,7 +87,7 @@ const CalendarFeedsManager: React.FC<CalendarFeedsManagerProps> = ({
             showErrorToast(
                 t(
                     'profile.calendars.deleteError',
-                    'Could not remove that calendar'
+                    "Couldn't remove that calendar. Try again."
                 )
             );
         }
@@ -109,7 +109,7 @@ const CalendarFeedsManager: React.FC<CalendarFeedsManagerProps> = ({
             showErrorToast(
                 t(
                     'profile.calendars.toggleError',
-                    'Could not update that calendar'
+                    "Couldn't update that calendar. Try again."
                 )
             );
         }
@@ -120,7 +120,7 @@ const CalendarFeedsManager: React.FC<CalendarFeedsManagerProps> = ({
             <div className="mb-8 space-y-3">
                 {loading && (
                     <p className="text-sm text-gray-500 dark:text-gray-400">
-                        {t('common.loading', 'Loading...')}
+                        {t('common.loading', 'Loading…')}
                     </p>
                 )}
                 {!loading && feeds.length === 0 && (
@@ -222,7 +222,7 @@ const CalendarFeedsManager: React.FC<CalendarFeedsManagerProps> = ({
                 <h4 className="text-base font-medium text-gray-900 dark:text-white">
                     {t(
                         'profile.calendars.addTitle',
-                        'Add a calendar by link (read only)'
+                        'Add a Calendar by Link (Read Only)'
                     )}
                 </h4>
                 <div>
@@ -298,7 +298,7 @@ const CalendarFeedsManager: React.FC<CalendarFeedsManagerProps> = ({
                               'profile.calendars.checking',
                               'Checking the calendar…'
                           )
-                        : t('profile.calendars.add', 'Connect')}
+                        : t('profile.calendars.add', 'Connect Calendar')}
                 </button>
             </section>
 

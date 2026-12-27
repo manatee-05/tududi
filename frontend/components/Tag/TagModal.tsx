@@ -77,7 +77,7 @@ const TagModal: React.FC<TagModalProps> = ({
         } catch (err: any) {
             const message =
                 err?.message ||
-                t('errors.failedToSaveTag', 'Failed to save tag.');
+                t('errors.failedToSaveTag', "Couldn't save tag. Try again.");
             setError(message);
             showErrorToast(message);
         } finally {
@@ -93,7 +93,10 @@ const TagModal: React.FC<TagModalProps> = ({
                 onClose();
             } catch {
                 showErrorToast(
-                    t('errors.failedToDeleteTag', 'Failed to delete tag.')
+                    t(
+                        'errors.failedToDeleteTag',
+                        "Couldn't delete tag. Try again."
+                    )
                 );
             }
         }
@@ -162,8 +165,8 @@ const TagModal: React.FC<TagModalProps> = ({
                     data-testid="tag-pin-toggle"
                 >
                     {formData.pinned
-                        ? t('tags.pinned', 'Pinned for quick access')
-                        : t('tags.pinTag', 'Pin for quick access')}
+                        ? t('tags.pinned', 'Pinned')
+                        : t('tags.pinTag', 'Pin for Quick Access')}
                 </button>
             </SidePanelSection>
 

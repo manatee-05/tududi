@@ -198,7 +198,7 @@ describe('Admin groups panel', () => {
             renderPage();
             const row = await screen.findByTestId('group-row-g1');
 
-            fireEvent.click(within(row).getByText('Edit'));
+            fireEvent.click(within(row).getByText('Edit Group'));
             const modal = await screen.findByTestId('group-modal');
             expect(within(modal).getByLabelText('Name')).toHaveValue('Family');
 
@@ -228,7 +228,7 @@ describe('Admin groups panel', () => {
             renderPage();
             const row = await screen.findByTestId('group-row-g1');
 
-            fireEvent.click(within(row).getByText('Delete'));
+            fireEvent.click(within(row).getByText('Delete Group'));
             expect(deleteAdminGroup).not.toHaveBeenCalled();
             fireEvent.click(await screen.findByTestId('admin-confirm-action'));
 
@@ -244,7 +244,7 @@ describe('Admin groups panel', () => {
             renderPage();
             const row = await screen.findByTestId('group-row-g1');
 
-            fireEvent.click(within(row).getByText('Delete'));
+            fireEvent.click(within(row).getByText('Delete Group'));
             fireEvent.click(await screen.findByText('Keep Group'));
 
             expect(deleteAdminGroup).not.toHaveBeenCalled();
@@ -258,7 +258,7 @@ describe('Admin groups panel', () => {
             renderPage();
             const row = await screen.findByTestId('group-row-g1');
 
-            fireEvent.click(within(row).getByText('Delete'));
+            fireEvent.click(within(row).getByText('Delete Group'));
             fireEvent.click(await screen.findByTestId('admin-confirm-action'));
 
             await waitFor(() =>
@@ -379,7 +379,7 @@ describe('Admin groups panel', () => {
             const modal = await openMembers();
             const member = await within(modal).findByTestId('group-member-10');
 
-            fireEvent.click(within(member).getByText('Remove'));
+            fireEvent.click(within(member).getByText('Remove Member'));
 
             await waitFor(() =>
                 expect(removeGroupMember).toHaveBeenCalledWith('g1', 10)

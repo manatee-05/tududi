@@ -75,7 +75,7 @@ const MissingNotePrompt: React.FC<MissingNotePromptProps> = ({
                         onClose();
                     }}
                 >
-                    {t('notes.linkedNoteNotNow', 'Not now')}
+                    {t('notes.linkedNoteNotNow', 'Not Now')}
                 </button>
                 <button
                     type="button"
@@ -85,7 +85,7 @@ const MissingNotePrompt: React.FC<MissingNotePromptProps> = ({
                         onCreate();
                     }}
                 >
-                    {t('notes.linkedNoteCreate', 'Create note')}
+                    {t('notes.linkedNoteCreate', 'Create Note')}
                 </button>
             </div>
         </div>,

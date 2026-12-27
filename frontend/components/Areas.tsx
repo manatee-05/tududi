@@ -281,15 +281,15 @@ const Areas: React.FC = () => {
     );
 
     const sortOptions: SortOption[] = [
-        { value: 'name:asc', label: t('areas.sort.nameAsc', 'Name A to Z') },
+        { value: 'name:asc', label: t('areas.sort.nameAsc', 'Name a to Z') },
         { value: 'name:desc', label: t('areas.sort.nameDesc', 'Name Z to A') },
         {
             value: 'projects:desc',
-            label: t('areas.sort.projects', 'Most projects'),
+            label: t('areas.sort.projects', 'Most Projects'),
         },
-        { value: 'goals:desc', label: t('areas.sort.goals', 'Most goals') },
-        { value: 'tasks:desc', label: t('areas.sort.tasks', 'Most tasks') },
-        { value: 'custom:asc', label: t('areas.sort.custom', 'Custom order') },
+        { value: 'goals:desc', label: t('areas.sort.goals', 'Most Goals') },
+        { value: 'tasks:desc', label: t('areas.sort.tasks', 'Most Tasks') },
+        { value: 'custom:asc', label: t('areas.sort.custom', 'Custom Order') },
     ];
 
     const isCustomOrder = orderBy.startsWith('custom:');
@@ -332,7 +332,7 @@ const Areas: React.FC = () => {
             useStore.getState().areasStore.setAreas(prevAreas);
             setOrderBy(prevOrderBy);
             showErrorToast(
-                t('areas.reorderError', 'Failed to save area order')
+                t('areas.reorderError', "Couldn't save area order. Try again.")
             );
         }
     };
@@ -365,7 +365,7 @@ const Areas: React.FC = () => {
                                       {
                                           label: t(
                                               'areas.blankSlateNew',
-                                              'Create your first area'
+                                              'Create Your First Area'
                                           ),
                                           icon: PlusIcon,
                                           onClick: handleNewArea,
@@ -375,7 +375,7 @@ const Areas: React.FC = () => {
                             {
                                 label: t(
                                     'areas.blankSlateProjects',
-                                    'Go to projects'
+                                    'Go to Projects'
                                 ),
                                 icon: FolderIcon,
                                 to: '/projects',
@@ -406,11 +406,11 @@ const Areas: React.FC = () => {
                                 options={sortOptions}
                                 value={orderBy}
                                 onChange={setOrderBy}
-                                ariaLabel={t('areas.sort.label', 'Sort areas')}
-                                title={t('areas.sort.label', 'Sort areas')}
+                                ariaLabel={t('areas.sort.label', 'Sort Areas')}
+                                title={t('areas.sort.label', 'Sort Areas')}
                                 dropdownLabel={t(
                                     'areas.sort.label',
-                                    'Sort areas'
+                                    'Sort Areas'
                                 )}
                                 align="right"
                             />
@@ -537,7 +537,7 @@ const Areas: React.FC = () => {
                                                             >
                                                                 {t(
                                                                     'areas.edit',
-                                                                    'Edit'
+                                                                    'Edit Area'
                                                                 )}
                                                             </button>
                                                             <button
@@ -558,7 +558,7 @@ const Areas: React.FC = () => {
                                                             >
                                                                 {t(
                                                                     'areas.delete',
-                                                                    'Delete'
+                                                                    'Delete Area'
                                                                 )}
                                                             </button>
                                                         </div>

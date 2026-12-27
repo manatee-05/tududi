@@ -148,7 +148,7 @@ const ReportsOverview: React.FC = () => {
                         />
                         <StatTile
                             value={completedToday}
-                            label={t('tasks.completedToday', 'Completed Today')}
+                            label={t('tasks.completedToday', 'Completed')}
                         >
                             {trend.direction === 'up' && (
                                 <TrendTip

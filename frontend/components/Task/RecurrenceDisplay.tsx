@@ -94,32 +94,26 @@ const RecurrenceDisplay: React.FC<RecurrenceDisplayProps> = ({
         switch (recurrenceType) {
             case 'daily':
                 return recurrenceInterval > 1
-                    ? t(
-                          'recurrence.everyNDays',
-                          `Every ${recurrenceInterval} days`,
-                          { count: recurrenceInterval }
-                      )
+                    ? t('recurrence.everyNDays', 'Every {{count}} days', {
+                          count: recurrenceInterval,
+                      })
                     : t('recurrence.daily', 'Daily');
             case 'weekly':
                 return recurrenceInterval > 1
-                    ? t(
-                          'recurrence.everyNWeeks',
-                          `Every ${recurrenceInterval} weeks`,
-                          { count: recurrenceInterval }
-                      )
+                    ? t('recurrence.everyNWeeks', 'Every {{count}} weeks', {
+                          count: recurrenceInterval,
+                      })
                     : t('recurrence.weekly', 'Weekly');
             case 'monthly':
                 return recurrenceInterval > 1
-                    ? t(
-                          'recurrence.everyNMonths',
-                          `Every ${recurrenceInterval} months`,
-                          { count: recurrenceInterval }
-                      )
+                    ? t('recurrence.everyNMonths', 'Every {{count}} months', {
+                          count: recurrenceInterval,
+                      })
                     : t('recurrence.monthly', 'Monthly');
             case 'monthly_weekday':
-                return t('recurrence.monthlyWeekday', 'Monthly on weekday');
+                return t('recurrence.monthlyWeekday', 'Monthly on Weekday');
             case 'monthly_last_day':
-                return t('recurrence.monthlyLastDay', 'Monthly on last day');
+                return t('recurrence.monthlyLastDay', 'Monthly on Last Day');
             default:
                 return t('recurrence.recurring', 'Recurring');
         }

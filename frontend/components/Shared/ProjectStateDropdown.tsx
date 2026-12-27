@@ -51,7 +51,7 @@ const ProjectStateDropdown: React.FC<ProjectStateDropdownProps> = ({
             label: t('projectStatus.in_progress', 'In Progress'),
             description: t(
                 'projectStatus.in_progress_desc',
-                'active work happening'
+                'Active work happening'
             ),
             icon: <PlayIcon className="w-5 h-5 text-green-500" />,
         },
@@ -60,14 +60,14 @@ const ProjectStateDropdown: React.FC<ProjectStateDropdownProps> = ({
             label: t('projectStatus.waiting', 'Waiting'),
             description: t(
                 'projectStatus.waiting_desc',
-                'waiting on external input'
+                'Waiting on external input'
             ),
             icon: <ClockIcon className="w-5 h-5 text-yellow-500" />,
         },
         {
             value: 'done' as ProjectStatus,
             label: t('projectStatus.done', 'Completed'),
-            description: t('projectStatus.done_desc', 'finished and done'),
+            description: t('projectStatus.done_desc', 'Finished and done'),
             icon: <CheckCircleIcon className="w-5 h-5 text-green-600" />,
         },
         {
@@ -75,7 +75,7 @@ const ProjectStateDropdown: React.FC<ProjectStateDropdownProps> = ({
             label: t('projectStatus.cancelled', 'Cancelled'),
             description: t(
                 'projectStatus.cancelled_desc',
-                'will not be completed'
+                'Will not be completed'
             ),
             icon: <XCircleIcon className="w-5 h-5 text-red-500" />,
         },

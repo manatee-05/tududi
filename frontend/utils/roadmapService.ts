@@ -61,6 +61,6 @@ export const fetchRoadmap = async (
         credentials: 'include',
         headers: { Accept: 'application/json' },
     });
-    await handleAuthResponse(response, 'Failed to load the roadmap.');
+    await handleAuthResponse(response, "Couldn't load the roadmap. Try again.");
     return response.json();
 };

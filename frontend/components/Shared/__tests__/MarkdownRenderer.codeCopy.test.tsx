@@ -46,7 +46,7 @@ describe('MarkdownRenderer code block copy', () => {
             </MemoryRouter>
         );
 
-        fireEvent.click(screen.getByRole('button', { name: 'Copy code' }));
+        fireEvent.click(screen.getByRole('button', { name: 'Copy Code' }));
 
         await waitFor(() =>
             expect(writeText).toHaveBeenCalledWith('echo hello')

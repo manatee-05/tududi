@@ -1,4 +1,9 @@
-import { Template, MarketplaceTemplate, CloneTemplateOptions, SaveAsTemplateOptions } from '../entities/Template';
+import {
+    Template,
+    MarketplaceTemplate,
+    CloneTemplateOptions,
+    SaveAsTemplateOptions,
+} from '../entities/Template';
 import { Project } from '../entities/Project';
 import { handleAuthResponse } from './authUtils';
 import { getApiPath } from '../config/paths';
@@ -9,7 +14,7 @@ export const fetchTemplates = async (): Promise<Template[]> => {
         credentials: 'include',
         headers: { Accept: 'application/json' },
     });
-    await handleAuthResponse(response, 'Failed to fetch templates.');
+    await handleAuthResponse(response, "Couldn't load templates. Try again.");
     const data = await response.json();
     return data.templates || [];
 };
@@ -19,31 +24,44 @@ export const fetchTemplate = async (uid: string): Promise<Template> => {
         credentials: 'include',
         headers: { Accept: 'application/json' },
     });
-    await handleAuthResponse(response, 'Failed to fetch template.');
+    await handleAuthResponse(response, "Couldn't load template. Try again.");
     return await response.json();
 };
 
-export const createTemplate = async (data: Partial<Template>): Promise<Template> => {
+export const createTemplate = async (
+    data: Partial<Template>
+): Promise<Template> => {
     const token = await getCsrfToken();
     const response = await fetch(getApiPath('template'), {
         method: 'POST',
         credentials: 'include',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'x-csrf-token': token },
+        headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+            'x-csrf-token': token,
+        },
         body: JSON.stringify(data),
     });
-    await handleAuthResponse(response, 'Failed to create template.');
+    await handleAuthResponse(response, "Couldn't create template. Try again.");
     return await response.json();
 };
 
-export const updateTemplate = async (uid: string, data: Partial<Template>): Promise<Template> => {
+export const updateTemplate = async (
+    uid: string,
+    data: Partial<Template>
+): Promise<Template> => {
     const token = await getCsrfToken();
     const response = await fetch(getApiPath(`template/${uid}`), {
         method: 'PATCH',
         credentials: 'include',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'x-csrf-token': token },
+        headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+            'x-csrf-token': token,
+        },
         body: JSON.stringify(data),
     });
-    await handleAuthResponse(response, 'Failed to update template.');
+    await handleAuthResponse(response, "Couldn't update template. Try again.");
     return await response.json();
 };
 
@@ -54,7 +72,7 @@ export const deleteTemplate = async (uid: string): Promise<void> => {
         credentials: 'include',
         headers: { Accept: 'application/json', 'x-csrf-token': token },
     });
-    await handleAuthResponse(response, 'Failed to delete template.');
+    await handleAuthResponse(response, "Couldn't delete template. Try again.");
 };
 
 export const saveProjectAsTemplate = async (
@@ -62,13 +80,23 @@ export const saveProjectAsTemplate = async (
     options: SaveAsTemplateOptions = {}
 ): Promise<Template> => {
     const token = await getCsrfToken();
-    const response = await fetch(getApiPath(`project/${projectUid}/save-as-template`), {
-        method: 'POST',
-        credentials: 'include',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'x-csrf-token': token },
-        body: JSON.stringify(options),
-    });
-    await handleAuthResponse(response, 'Failed to save project as template.');
+    const response = await fetch(
+        getApiPath(`project/${projectUid}/save-as-template`),
+        {
+            method: 'POST',
+            credentials: 'include',
+            headers: {
+                'Content-Type': 'application/json',
+                Accept: 'application/json',
+                'x-csrf-token': token,
+            },
+            body: JSON.stringify(options),
+        }
+    );
+    await handleAuthResponse(
+        response,
+        "Couldn't save project as template. Try again."
+    );
     return await response.json();
 };
 
@@ -80,10 +108,14 @@ export const cloneTemplate = async (
     const response = await fetch(getApiPath(`template/${templateUid}/clone`), {
         method: 'POST',
         credentials: 'include',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'x-csrf-token': token },
+        headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+            'x-csrf-token': token,
+        },
         body: JSON.stringify(options),
     });
-    await handleAuthResponse(response, 'Failed to clone template.');
+    await handleAuthResponse(response, "Couldn't clone template. Try again.");
     return await response.json();
 };
 
@@ -96,28 +128,48 @@ export const fetchMarketplaceTemplates = async (
         credentials: 'include',
         headers: { Accept: 'application/json' },
     });
-    await handleAuthResponse(response, 'Failed to fetch marketplace templates.');
+    await handleAuthResponse(
+        response,
+        "Couldn't load marketplace templates. Try again."
+    );
     const data = await response.json();
     return data.templates || [];
 };
 
-export const fetchMarketplaceTemplate = async (uid: string): Promise<MarketplaceTemplate> => {
+export const fetchMarketplaceTemplate = async (
+    uid: string
+): Promise<MarketplaceTemplate> => {
     const response = await fetch(getApiPath(`marketplace/templates/${uid}`), {
         credentials: 'include',
         headers: { Accept: 'application/json' },
     });
-    await handleAuthResponse(response, 'Failed to fetch marketplace template.');
+    await handleAuthResponse(
+        response,
+        "Couldn't load marketplace template. Try again."
+    );
     return await response.json();
 };
 
-export const installMarketplaceTemplate = async (uid: string): Promise<Template> => {
+export const installMarketplaceTemplate = async (
+    uid: string
+): Promise<Template> => {
     const token = await getCsrfToken();
-    const response = await fetch(getApiPath(`marketplace/templates/${uid}/install`), {
-        method: 'POST',
-        credentials: 'include',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'x-csrf-token': token },
-        body: JSON.stringify({}),
-    });
-    await handleAuthResponse(response, 'Failed to install marketplace template.');
+    const response = await fetch(
+        getApiPath(`marketplace/templates/${uid}/install`),
+        {
+            method: 'POST',
+            credentials: 'include',
+            headers: {
+                'Content-Type': 'application/json',
+                Accept: 'application/json',
+                'x-csrf-token': token,
+            },
+            body: JSON.stringify({}),
+        }
+    );
+    await handleAuthResponse(
+        response,
+        "Couldn't install marketplace template. Try again."
+    );
     return await response.json();
 };

@@ -72,7 +72,7 @@ export const useUserFilterGroups = (hosted: boolean): FilterGroup[] => {
                     value: 'nothingCreated',
                     label: t(
                         'admin.userFilter.nothingCreated',
-                        'Nothing created yet'
+                        'Nothing created'
                     ),
                     matches: (u) => u.usage.total === 0,
                 },
@@ -237,7 +237,7 @@ const AdminUserFilter: React.FC<AdminUserFilterProps> = ({
                             className="mt-1 w-full rounded-md bg-gray-50 px-3 py-1.5 text-left text-sm text-gray-600 hover:bg-gray-100 dark:bg-gray-900/40 dark:text-gray-300 dark:hover:bg-gray-700"
                             data-testid="admin-user-filter-clear"
                         >
-                            {t('admin.userFilter.clear', 'Clear filters')}
+                            {t('admin.userFilter.clear', 'Clear Filters')}
                         </button>
                     )}
                 </div>

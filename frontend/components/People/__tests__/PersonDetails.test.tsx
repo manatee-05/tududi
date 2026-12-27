@@ -63,9 +63,9 @@ describe('Person details', () => {
             can_edit: true,
         });
 
-        expect(await screen.findByTitle('Edit person')).toBeVisible();
-        expect(screen.getByTitle('Archive')).toBeVisible();
-        expect(screen.getByTitle('Delete person')).toBeVisible();
+        expect(await screen.findByTitle('Edit Person')).toBeVisible();
+        expect(screen.getByTitle('Archive Person')).toBeVisible();
+        expect(screen.getByTitle('Delete Person')).toBeVisible();
     });
 
     it('shows another member without any way to change them', async () => {
@@ -77,9 +77,9 @@ describe('Person details', () => {
         });
 
         expect(await screen.findByText('Kid')).toBeVisible();
-        expect(screen.queryByTitle('Edit person')).toBeNull();
-        expect(screen.queryByTitle('Archive')).toBeNull();
-        expect(screen.queryByTitle('Delete person')).toBeNull();
+        expect(screen.queryByTitle('Edit Person')).toBeNull();
+        expect(screen.queryByTitle('Archive Person')).toBeNull();
+        expect(screen.queryByTitle('Delete Person')).toBeNull();
     });
 
     it('lets you edit the person of your own account but not archive or delete it', async () => {
@@ -91,16 +91,16 @@ describe('Person details', () => {
             is_self: true,
         });
 
-        expect(await screen.findByTitle('Edit person')).toBeVisible();
-        expect(screen.queryByTitle('Archive')).toBeNull();
-        expect(screen.queryByTitle('Delete person')).toBeNull();
+        expect(await screen.findByTitle('Edit Person')).toBeVisible();
+        expect(screen.queryByTitle('Archive Person')).toBeNull();
+        expect(screen.queryByTitle('Delete Person')).toBeNull();
     });
 
     it('keeps working for an entry from before people were marked', async () => {
         renderDetails({ uid: 'abc', name: 'Old contact' });
 
-        expect(await screen.findByTitle('Edit person')).toBeVisible();
-        expect(screen.getByTitle('Delete person')).toBeVisible();
+        expect(await screen.findByTitle('Edit Person')).toBeVisible();
+        expect(screen.getByTitle('Delete Person')).toBeVisible();
     });
 
     it('offers a sign-in link for a member you may make one for, even though you cannot edit them', async () => {
@@ -114,7 +114,7 @@ describe('Person details', () => {
         });
 
         expect(await screen.findByTestId('person-sign-in-link')).toBeVisible();
-        expect(screen.queryByTitle('Edit person')).toBeNull();
+        expect(screen.queryByTitle('Edit Person')).toBeNull();
     });
 
     it('opens the sign-in link dialog for that member', async () => {
@@ -151,7 +151,7 @@ describe('Person details', () => {
             can_sign_in_link: false,
         });
 
-        expect(await screen.findByTitle('Edit person')).toBeVisible();
+        expect(await screen.findByTitle('Edit Person')).toBeVisible();
         expect(screen.queryByTestId('person-sign-in-link')).toBeNull();
     });
 });

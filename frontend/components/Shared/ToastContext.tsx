@@ -8,6 +8,7 @@ import React, {
     useState,
 } from 'react';
 import { useTranslation } from 'react-i18next';
+import { errorText } from '../../utils/errorText';
 import {
     CheckCircleIcon,
     ExclamationCircleIcon,
@@ -91,7 +92,11 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({
     const value = useMemo<ToastContextProps>(
         () => ({
             showSuccessToast: (message) => add('success', message),
-            showErrorToast: (message) => add('error', message),
+            showErrorToast: (message) =>
+                add(
+                    'error',
+                    typeof message === 'string' ? errorText(message) : message
+                ),
             showUndoToast: (message, onUndo) => add('success', message, onUndo),
         }),
         [add]

@@ -93,7 +93,7 @@ const OAuthConsent: React.FC<OAuthConsentProps> = ({
                     </p>
                 ) : !request ? (
                     <p className="text-center text-gray-500 dark:text-gray-400">
-                        {t('common.loading', 'Loading...')}
+                        {t('common.loading', 'Loading…')}
                     </p>
                 ) : (
                     <>
@@ -103,7 +103,7 @@ const OAuthConsent: React.FC<OAuthConsentProps> = ({
                         <h1 className="text-center text-xl font-semibold text-gray-900 dark:text-white mb-2">
                             {t(
                                 'oauthConsent.title',
-                                '{{app}} wants to use your Tasks account',
+                                '{{app}} Wants to Use Your Tasks Account',
                                 { app: appName }
                             )}
                         </h1>
@@ -145,7 +145,7 @@ const OAuthConsent: React.FC<OAuthConsentProps> = ({
                                 disabled={busy}
                                 className="flex-1 px-4 py-2 rounded-lg bg-blue-500 text-white hover:bg-blue-600 disabled:opacity-60"
                             >
-                                {t('oauthConsent.allow', 'Allow')}
+                                {t('oauthConsent.allow', 'Allow Access')}
                             </button>
                         </div>
                     </>

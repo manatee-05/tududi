@@ -101,7 +101,7 @@ const ViewRow: React.FC<ViewRowProps> = ({
                 </span>
                 <span className="flex items-center gap-1">
                     <TagIcon className="h-3.5 w-3.5" />
-                    {view.tags.length} {t('tags.title', 'tags')}
+                    {view.tags.length} {t('tags.title', 'Tags')}
                 </span>
             </div>
 
@@ -143,7 +143,7 @@ const ViewRow: React.FC<ViewRowProps> = ({
                             }}
                             className={`${menuItemClass} text-red-500 dark:text-red-300`}
                         >
-                            {t('areas.delete', 'Delete')}
+                            {t('confirm.deleteView', 'Delete View')}
                         </button>
                     </div>
                 )}

@@ -51,7 +51,10 @@ export const useWorkTime = (
         } catch {
             if (request !== latest.current) return;
             showErrorToast(
-                t('calendar.workTimeLoadError', 'Could not load your work time')
+                t(
+                    'calendar.workTimeLoadError',
+                    "Couldn't load your work time. Try again."
+                )
             );
         }
     }, [from, to, scopeKey]);
@@ -110,7 +113,10 @@ export const useWorkTime = (
             return true;
         } catch {
             showErrorToast(
-                t('calendar.workTimeSaveError', 'Could not save the work time')
+                t(
+                    'calendar.workTimeSaveError',
+                    "Couldn't save the work time. Try again."
+                )
             );
             return false;
         } finally {
@@ -123,7 +129,10 @@ export const useWorkTime = (
             await removeWorkTime(date, taskUid);
         } catch {
             showErrorToast(
-                t('calendar.workTimeSaveError', 'Could not save the work time')
+                t(
+                    'calendar.workTimeSaveError',
+                    "Couldn't save the work time. Try again."
+                )
             );
         }
         await reload();

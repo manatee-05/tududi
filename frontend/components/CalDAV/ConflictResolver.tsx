@@ -13,7 +13,7 @@ import {
     resolveConflict,
     type ConflictDetail,
 } from '../../utils/caldavService';
-import { format } from 'date-fns';
+import { formatDate } from '../../utils/dateUtils';
 
 interface ConflictResolverProps {
     isOpen: boolean;
@@ -71,7 +71,7 @@ const ConflictResolver: React.FC<ConflictResolverProps> = ({
             showErrorToast(
                 t(
                     'profile.conflictResolver.loadError',
-                    'Failed to load conflicts'
+                    "Couldn't load conflicts. Try again."
                 )
             );
         } finally {
@@ -152,7 +152,7 @@ const ConflictResolver: React.FC<ConflictResolverProps> = ({
                 showErrorToast(
                     t(
                         'profile.conflictResolver.mixedResolutionError',
-                        'Choose "Use all local" or "Use all remote" for each conflict. Mixed field selections are not yet supported.'
+                        'Choose "Use All Local" or "Use All Remote" for each conflict.'
                     )
                 );
                 return;
@@ -182,7 +182,7 @@ const ConflictResolver: React.FC<ConflictResolverProps> = ({
             showErrorToast(
                 t(
                     'profile.conflictResolver.resolveError',
-                    'Failed to resolve conflicts'
+                    "Couldn't resolve conflicts. Try again."
                 )
             );
         } finally {
@@ -197,7 +197,7 @@ const ConflictResolver: React.FC<ConflictResolverProps> = ({
 
         if (field === 'due_date_at' || field === 'completed_at') {
             try {
-                return format(new Date(value), 'PPP');
+                return formatDate(new Date(value), 'medium');
             } catch {
                 return String(value);
             }
@@ -236,7 +236,7 @@ const ConflictResolver: React.FC<ConflictResolverProps> = ({
                 <div className="bg-white dark:bg-gray-900 rounded-lg p-8">
                     <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto"></div>
                     <p className="mt-4 text-gray-600 dark:text-gray-400">
-                        {t('common.loading', 'Loading...')}
+                        {t('common.loading', 'Loading…')}
                     </p>
                 </div>
             </div>,
@@ -251,7 +251,7 @@ const ConflictResolver: React.FC<ConflictResolverProps> = ({
                     <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
                         {t(
                             'profile.conflictResolver.noConflicts',
-                            'No conflicts'
+                            'No Conflicts'
                         )}
                     </h3>
                     <p className="text-gray-600 dark:text-gray-400 mb-6">
@@ -320,11 +320,11 @@ const ConflictResolver: React.FC<ConflictResolverProps> = ({
                                 'profile.conflictResolver.detectedAt',
                                 'Detected: {{time}}',
                                 {
-                                    time: format(
+                                    time: formatDate(
                                         new Date(
                                             currentConflict.conflict_detected_at
                                         ),
-                                        'PPpp'
+                                        'mediumTime'
                                     ),
                                 }
                             )}
@@ -376,7 +376,7 @@ const ConflictResolver: React.FC<ConflictResolverProps> = ({
                                                 <span className="text-xs font-medium text-gray-500 dark:text-gray-400">
                                                     {t(
                                                         'profile.conflictResolver.local',
-                                                        'Local (Tududi)'
+                                                        'Local (Tasks)'
                                                     )}
                                                 </span>
                                                 {resolution?.choice ===
@@ -440,7 +440,7 @@ const ConflictResolver: React.FC<ConflictResolverProps> = ({
                         >
                             {t(
                                 'profile.conflictResolver.useAllLocal',
-                                'Use all local'
+                                'Use All Local'
                             )}
                         </button>
                         <button
@@ -450,7 +450,7 @@ const ConflictResolver: React.FC<ConflictResolverProps> = ({
                         >
                             {t(
                                 'profile.conflictResolver.useAllRemote',
-                                'Use all remote'
+                                'Use All Remote'
                             )}
                         </button>
                     </div>
@@ -519,7 +519,7 @@ const ConflictResolver: React.FC<ConflictResolverProps> = ({
                             }`}
                         >
                             {isResolving
-                                ? t('common.resolving', 'Resolving...')
+                                ? t('common.resolving', 'Resolving…')
                                 : t(
                                       'profile.conflictResolver.applyResolutions',
                                       'Apply Resolutions'

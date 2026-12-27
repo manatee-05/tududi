@@ -27,6 +27,6 @@ export const fetchAdminAiUsage = async (
         credentials: 'include',
         headers: { Accept: 'application/json' },
     });
-    await handleAuthResponse(response, 'Failed to load AI usage.');
+    await handleAuthResponse(response, "Couldn't load AI usage. Try again.");
     return response.json();
 };

@@ -64,35 +64,35 @@ export const getConsentRequest = (requestId: string) =>
     send<OAuthConsentRequest>(
         requestPath(requestId),
         'GET',
-        'Could not load this request'
+        "Couldn't load this request. Try again."
     );
 
 export const approveConsentRequest = (requestId: string) =>
     send<{ redirect_url: string }>(
         `${requestPath(requestId)}/approve`,
         'POST',
-        'Could not allow access'
+        "Couldn't allow access. Try again."
     );
 
 export const denyConsentRequest = (requestId: string) =>
     send<{ redirect_url: string }>(
         `${requestPath(requestId)}/deny`,
         'POST',
-        'Could not decline access'
+        "Couldn't decline access. Try again."
     );
 
 export const listOAuthConnections = () =>
     send<OAuthConnections>(
         'oauth/connections',
         'GET',
-        'Could not load connected apps'
+        "Couldn't load connected apps. Try again."
     );
 
 export const revokeOAuthConnection = (uid: string) =>
     send<void>(
         `oauth/connections/${encodeURIComponent(uid)}`,
         'DELETE',
-        'Could not disconnect the app'
+        "Couldn't disconnect the app. Try again."
     );
 
 // Hands the browser back to the app that asked, with its code or error.

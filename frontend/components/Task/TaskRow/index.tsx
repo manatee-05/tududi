@@ -333,7 +333,10 @@ const TaskRow: React.FC<TaskRowProps> = ({
             } catch (error) {
                 console.error('Failed to add subtask:', error);
                 showErrorToast(
-                    t('task.subtasksUpdateError', 'Failed to add subtask')
+                    t(
+                        'task.subtasksUpdateError',
+                        "Couldn't update subtasks. Try again."
+                    )
                 );
             }
         },
@@ -391,7 +394,10 @@ const TaskRow: React.FC<TaskRowProps> = ({
         } catch (error) {
             console.error('Task status update failed:', error);
             showErrorToast(
-                t('task.statusUpdateError', 'Failed to update status')
+                t(
+                    'task.statusUpdateError',
+                    "Couldn't update status. Try again."
+                )
             );
         }
     };
@@ -432,13 +438,9 @@ const TaskRow: React.FC<TaskRowProps> = ({
 
             if (isCompletingTask) {
                 showUndoToast(
-                    <>
-                        Task{' '}
-                        <span className="font-semibold">
-                            &apos;{task.name}&apos;
-                        </span>{' '}
-                        completed.
-                    </>,
+                    t('task.completedNamed', 'Completed "{{name}}"', {
+                        name: task.name,
+                    }),
                     async () => {
                         try {
                             // eslint-disable-next-line @typescript-eslint/no-unused-vars
@@ -458,7 +460,12 @@ const TaskRow: React.FC<TaskRowProps> = ({
                                 });
                             }
                         } catch {
-                            showErrorToast('Failed to undo task completion.');
+                            showErrorToast(
+                                t(
+                                    'errors.undoCompletion',
+                                    "Couldn't reopen the task. Try again."
+                                )
+                            );
                         }
                     }
                 );
@@ -640,7 +647,7 @@ const TaskRow: React.FC<TaskRowProps> = ({
                     <div className="mt-1 ml-4 space-y-1 relative z-0">
                         {loadingSubtasks ? (
                             <div className="text-sm text-gray-500 dark:text-gray-400 px-3 py-2">
-                                {t('loading.subtasks', 'Loading subtasks...')}
+                                {t('loading.subtasks', 'Loading subtasks…')}
                             </div>
                         ) : (
                             subtasks.map((subtask) => (
@@ -703,7 +710,7 @@ const TaskRow: React.FC<TaskRowProps> = ({
                     )}
                     message={t(
                         'relations.completeBlockedMessage',
-                        'It is still blocked by {{count}} open tasks.',
+                        'It is still blocked by {{count}} open task.',
                         { count: displayTask.blocked_by_count || 1 }
                     )}
                     confirmButtonText={t(

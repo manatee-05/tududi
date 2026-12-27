@@ -60,7 +60,7 @@ const BlogLayout: React.FC<BlogLayoutProps> = ({
                             className="p-2 rounded-full text-gray-500 hover:text-gray-700 dark:text-gray-300 dark:hover:text-white focus:outline-none"
                             aria-label={t(
                                 'publicNote.toggleTheme',
-                                'Toggle dark mode'
+                                'Toggle Dark Mode'
                             )}
                         >
                             {isDarkMode ? (
@@ -120,7 +120,7 @@ const BlogLayout: React.FC<BlogLayoutProps> = ({
                                 href={links.cloud}
                                 className="hover:text-gray-900 dark:hover:text-white"
                             >
-                                {t('blog.footerCloud', 'tududi Cloud')}
+                                {t('blog.footerCloud', 'Tasks')}
                             </a>
                             <a
                                 href={`${links.landing}/terms`}

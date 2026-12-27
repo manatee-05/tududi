@@ -90,7 +90,7 @@ const TaskRecurrenceCard: React.FC<TaskRecurrenceCardProps> = ({
                 <div className="flex items-center justify-center py-4">
                     <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-blue-500"></div>
                     <span className="ml-2 text-sm text-gray-500 dark:text-gray-400">
-                        {t('common.loading', 'Loading...')}
+                        {t('common.loading', 'Loading…')}
                     </span>
                 </div>
             );
@@ -181,7 +181,7 @@ const TaskRecurrenceCard: React.FC<TaskRecurrenceCardProps> = ({
                                 onClick={onSave}
                                 className="px-4 py-2 text-sm bg-green-600 dark:bg-green-500 text-white rounded hover:bg-green-700 dark:hover:bg-green-600 transition-colors"
                             >
-                                {t('common.save', 'Save')}
+                                {t('common.save', 'Save Changes')}
                             </button>
                             <button
                                 onClick={onCancel}

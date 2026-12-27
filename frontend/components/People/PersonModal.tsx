@@ -83,7 +83,7 @@ const PersonModal: React.FC<PersonModalProps> = ({
 
     const handleSubmit = async () => {
         if (!form.name.trim()) {
-            setError('Name is required');
+            setError(t('people.nameRequired', 'Enter a name.'));
             return;
         }
         const birthday = joinBirthday({
@@ -119,7 +119,9 @@ const PersonModal: React.FC<PersonModalProps> = ({
             onClose();
         } catch (err: unknown) {
             setError(
-                err instanceof Error ? err.message : 'Failed to save person'
+                err instanceof Error
+                    ? err.message
+                    : t('errors.savePerson', "Couldn't save person. Try again.")
             );
         } finally {
             setSaving(false);
@@ -130,7 +132,11 @@ const PersonModal: React.FC<PersonModalProps> = ({
         <EntitySidePanel
             isOpen
             onClose={onClose}
-            title={person ? 'Edit Person' : 'New Person'}
+            title={
+                person
+                    ? t('actions.editPerson', 'Edit Person')
+                    : t('people.newPerson', 'New Person')
+            }
             submitLabel={person ? 'Save Changes' : 'Create Person'}
             isSubmitting={saving}
             isDirty={hasUnsavedChanges()}
@@ -138,7 +144,10 @@ const PersonModal: React.FC<PersonModalProps> = ({
             onSubmit={handleSubmit}
             testId="person-panel"
         >
-            <SidePanelField label="Name" htmlFor="personName">
+            <SidePanelField
+                label={t('people.name', 'Name')}
+                htmlFor="personName"
+            >
                 <input
                     id="personName"
                     type="text"
@@ -146,11 +155,17 @@ const PersonModal: React.FC<PersonModalProps> = ({
                     onChange={(e) => setField('name', e.target.value)}
                     required
                     className={sidePanelInputClass}
-                    placeholder="Dad, Partner, Alice..."
+                    placeholder={t(
+                        'people.namePlaceholder',
+                        'Dad, Partner, Alice'
+                    )}
                 />
             </SidePanelField>
 
-            <SidePanelField label="Relationship" htmlFor="personRelationship">
+            <SidePanelField
+                label={t('people.relationship', 'Relationship')}
+                htmlFor="personRelationship"
+            >
                 <select
                     id="personRelationship"
                     value={form.relationshipType}
@@ -170,7 +185,10 @@ const PersonModal: React.FC<PersonModalProps> = ({
                 </select>
             </SidePanelField>
 
-            <SidePanelField label="Email" htmlFor="personEmail">
+            <SidePanelField
+                label={t('people.email', 'Email')}
+                htmlFor="personEmail"
+            >
                 <input
                     id="personEmail"
                     type="email"
@@ -181,7 +199,10 @@ const PersonModal: React.FC<PersonModalProps> = ({
                 />
             </SidePanelField>
 
-            <SidePanelField label="Phone" htmlFor="personPhone">
+            <SidePanelField
+                label={t('people.phone', 'Phone')}
+                htmlFor="personPhone"
+            >
                 <input
                     id="personPhone"
                     type="tel"
@@ -249,18 +270,24 @@ const PersonModal: React.FC<PersonModalProps> = ({
                 )}
             </SidePanelField>
 
-            <SidePanelField label="Notes" htmlFor="personNotes">
+            <SidePanelField
+                label={t('people.notes', 'Notes')}
+                htmlFor="personNotes"
+            >
                 <textarea
                     id="personNotes"
                     value={form.notes}
                     onChange={(e) => setField('notes', e.target.value)}
                     rows={3}
                     className={`${sidePanelInputClass} resize-none`}
-                    placeholder="Any notes about this person..."
+                    placeholder={t(
+                        'people.notesPlaceholder',
+                        'Anything worth remembering'
+                    )}
                 />
             </SidePanelField>
 
-            <SidePanelSection title="Color">
+            <SidePanelSection title={t('people.color', 'Color')}>
                 <ColorPicker
                     value={form.color}
                     onChange={(color) => setField('color', color)}

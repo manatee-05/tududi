@@ -67,7 +67,12 @@ const McpTab: React.FC<McpTabProps> = ({ isActive }) => {
             );
         } catch (error) {
             console.error('Error copying to clipboard:', error);
-            showErrorToast('Failed to copy to clipboard');
+            showErrorToast(
+                t(
+                    'errors.copyToClipboard',
+                    "Couldn't copy to clipboard. Try again."
+                )
+            );
         }
     };
 
@@ -108,7 +113,12 @@ const McpTab: React.FC<McpTabProps> = ({ isActive }) => {
             setConfig(JSON.stringify(data, null, 2));
         } catch (error) {
             console.error('Error loading MCP config:', error);
-            showErrorToast('Failed to load MCP configuration');
+            showErrorToast(
+                t(
+                    'errors.loadMCPConfiguration',
+                    "Couldn't load MCP configuration. Try again."
+                )
+            );
         } finally {
             setLoading(false);
         }
@@ -132,10 +142,15 @@ const McpTab: React.FC<McpTabProps> = ({ isActive }) => {
     const copyConfig = async () => {
         try {
             await navigator.clipboard.writeText(config);
-            showSuccessToast('Configuration copied to clipboard');
+            showSuccessToast(t('profile.mcp.copied', 'Configuration copied'));
         } catch (error) {
             console.error('Error copying to clipboard:', error);
-            showErrorToast('Failed to copy to clipboard');
+            showErrorToast(
+                t(
+                    'errors.copyToClipboard',
+                    "Couldn't copy to clipboard. Try again."
+                )
+            );
         }
     };
 
@@ -151,7 +166,7 @@ const McpTab: React.FC<McpTabProps> = ({ isActive }) => {
             <p className="text-sm text-gray-600 dark:text-gray-300 mb-6">
                 {t(
                     'profile.mcp.description',
-                    'Connect tududi with any MCP-compatible application using the Model Context Protocol. This enables AI assistants to interact with your tasks, projects, and notes - works with both local and remote tududi servers.'
+                    'Connect an AI assistant to your tasks, projects and notes with the Model Context Protocol (MCP).'
                 )}
             </p>
 
@@ -161,13 +176,13 @@ const McpTab: React.FC<McpTabProps> = ({ isActive }) => {
                         <h4 className="font-semibold text-gray-900 dark:text-white mb-2">
                             {t(
                                 'profile.mcp.oauth.title',
-                                'Connect by signing in'
+                                'Connect by Signing In'
                             )}
                         </h4>
                         <p className="text-sm text-gray-600 dark:text-gray-300 mb-3">
                             {t(
                                 'profile.mcp.oauth.description',
-                                'Apps that support OAuth, such as Claude (web, desktop and mobile) and ChatGPT, only need this address. Add it as a custom connector, sign in to tududi and allow access. No API key needed.'
+                                'Apps that support OAuth, such as Claude (web, desktop and mobile) and ChatGPT, only need this address. Add it as a custom connector, sign in to Tasks and allow access. No API key needed.'
                             )}
                         </p>
                         <div className="flex items-center gap-2">
@@ -180,14 +195,17 @@ const McpTab: React.FC<McpTabProps> = ({ isActive }) => {
                                 className="inline-flex items-center px-3 py-2 text-sm font-medium text-white bg-blue-600 rounded-md hover:bg-blue-700"
                             >
                                 <DocumentDuplicateIcon className="w-4 h-4 mr-1" />
-                                {t('profile.mcp.step2.copy', 'Copy')}
+                                {t(
+                                    'profile.mcp.step2.copy',
+                                    'Copy Configuration'
+                                )}
                             </button>
                         </div>
 
                         <h5 className="text-sm font-semibold text-gray-900 dark:text-white mt-5 mb-2">
                             {t(
                                 'profile.mcp.oauth.connectedTitle',
-                                'Connected apps'
+                                'Connected Apps'
                             )}
                         </h5>
                         {oauth.connections.length === 0 ? (
@@ -250,7 +268,7 @@ const McpTab: React.FC<McpTabProps> = ({ isActive }) => {
                                         >
                                             {t(
                                                 'profile.mcp.oauth.disconnect',
-                                                'Disconnect'
+                                                'Disconnect App'
                                             )}
                                         </button>
                                     </li>
@@ -275,7 +293,7 @@ const McpTab: React.FC<McpTabProps> = ({ isActive }) => {
                     <p className="text-sm text-gray-600 dark:text-gray-300 mb-3">
                         {t(
                             'profile.mcp.step1.description',
-                            'You need an API token to authenticate the MCP server. Go to the API Keys tab to generate one.'
+                            'The MCP server needs an API key. Create one in the API Keys tab.'
                         )}
                     </p>
                     <a
@@ -297,7 +315,7 @@ const McpTab: React.FC<McpTabProps> = ({ isActive }) => {
                     <p className="text-sm text-gray-600 dark:text-gray-300 mb-3">
                         {t(
                             'profile.mcp.step2.description',
-                            'Add this configuration to your MCP client. Replace YOUR_API_TOKEN_HERE with the token you generated in step 1. This uses mcp-remote to connect to your tududi server via HTTP. Example shown for Claude Desktop:'
+                            'Add this configuration to your MCP client. Replace YOUR_API_TOKEN_HERE with the token you generated in step 1. This uses mcp-remote to connect to your Tasks server via HTTP. Example shown for Claude Desktop:'
                         )}
                     </p>
 
@@ -312,12 +330,15 @@ const McpTab: React.FC<McpTabProps> = ({ isActive }) => {
                                 className="inline-flex items-center px-3 py-1 text-xs font-medium text-white bg-blue-600 rounded hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50"
                             >
                                 <DocumentDuplicateIcon className="w-4 h-4 mr-1" />
-                                {t('profile.mcp.step2.copy', 'Copy')}
+                                {t(
+                                    'profile.mcp.step2.copy',
+                                    'Copy Configuration'
+                                )}
                             </button>
                         </div>
                         <pre className="p-4 text-sm text-gray-100 font-mono overflow-x-auto">
                             {loading
-                                ? t('profile.mcp.step2.loading', 'Loading...')
+                                ? t('profile.mcp.step2.loading', 'Loading…')
                                 : config}
                         </pre>
                     </div>
@@ -342,7 +363,7 @@ const McpTab: React.FC<McpTabProps> = ({ isActive }) => {
                         <p className="text-xs text-gray-600 dark:text-gray-300 mt-2">
                             {t(
                                 'profile.mcp.step2.otherClients',
-                                "Other MCP clients may use different configuration methods, check your client's documentation."
+                                "Other MCP clients are set up differently. Check your client's documentation."
                             )}
                         </p>
                     </div>
@@ -371,13 +392,13 @@ const McpTab: React.FC<McpTabProps> = ({ isActive }) => {
                             <li>
                                 {t(
                                     'profile.mcp.remote.local',
-                                    'Access local tududi (localhost)'
+                                    'Access local Tasks (localhost)'
                                 )}
                             </li>
                             <li>
                                 {t(
                                     'profile.mcp.remote.cloud',
-                                    'Access remote tududi (cloud servers)'
+                                    'Access remote Tasks (cloud servers)'
                                 )}
                             </li>
                             <li>
@@ -407,7 +428,7 @@ const McpTab: React.FC<McpTabProps> = ({ isActive }) => {
                     <p className="text-sm text-gray-600 dark:text-gray-300 mb-4">
                         {t(
                             'profile.mcp.step3.description',
-                            'Once configured, your MCP client will have access to these 16 operations:'
+                            'Your MCP client can use these tools:'
                         )}
                     </p>
 
@@ -443,7 +464,7 @@ const McpTab: React.FC<McpTabProps> = ({ isActive }) => {
                     <p className="text-sm text-gray-600 dark:text-gray-300 mb-3">
                         {t(
                             'profile.mcp.step4.description',
-                            'After adding the configuration, restart your MCP client. You can then use natural language to interact with tududi:'
+                            'Restart your MCP client after adding the configuration. Then ask it, for example:'
                         )}
                     </p>
                     <div className="p-4 bg-gray-50 dark:bg-gray-800 rounded-lg">
@@ -520,7 +541,7 @@ const McpTab: React.FC<McpTabProps> = ({ isActive }) => {
                             <li>
                                 {t(
                                     'profile.mcp.troubleshooting.server',
-                                    'The tududi server is running and accessible'
+                                    'The Tasks server is running and accessible'
                                 )}
                             </li>
                             <li>

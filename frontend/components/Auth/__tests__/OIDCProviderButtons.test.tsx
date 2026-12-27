@@ -55,7 +55,7 @@ describe('OIDCProviderButtons', () => {
     it('says sign up on the register page', () => {
         render(<OIDCProviderButtons providers={[google]} mode="signUp" />);
         expect(screen.getByTestId('oidc-google')).toHaveTextContent(
-            'Sign up with Google'
+            'Sign Up with Google'
         );
     });
 });

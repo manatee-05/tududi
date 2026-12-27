@@ -342,7 +342,9 @@ const InboxItems: React.FC = () => {
                 setAreas(areasData);
             } catch (error) {
                 console.error('Failed to load areas:', error);
-                showErrorToast(t('area.loadError', 'Failed to load areas'));
+                showErrorToast(
+                    t('area.loadError', "Couldn't load areas. Try again.")
+                );
                 setAreas([]);
             }
 
@@ -449,7 +451,9 @@ const InboxItems: React.FC = () => {
                 throw error;
             }
             console.error('Failed to create note:', error);
-            showErrorToast(t('note.createError', 'Failed to create note'));
+            showErrorToast(
+                t('note.createError', "Couldn't create note. Try again.")
+            );
         }
     };
 
@@ -473,7 +477,7 @@ const InboxItems: React.FC = () => {
         } catch (error) {
             console.error('Failed to load more inbox items:', error);
             showErrorToast(
-                t('inbox.loadMoreError', 'Failed to load more items')
+                t('inbox.loadMoreError', "Couldn't load more items. Try again.")
             );
         }
     };
@@ -504,12 +508,12 @@ const InboxItems: React.FC = () => {
                         aria-expanded={isInfoExpanded}
                         aria-label={
                             isInfoExpanded
-                                ? t('inbox.collapseInfo', 'Collapse info panel')
-                                : t('inbox.showInfo', 'Show inbox information')
+                                ? t('inbox.collapseInfo', 'Collapse Info Panel')
+                                : t('inbox.showInfo', 'Show Inbox Information')
                         }
                         title={
                             isInfoExpanded
-                                ? t('inbox.hideInfo', 'Hide info')
+                                ? t('inbox.hideInfo', 'Hide Info')
                                 : t('inbox.aboutInbox', 'About Inbox')
                         }
                     >
@@ -588,7 +592,7 @@ const InboxItems: React.FC = () => {
                                 <span className="text-[12px] font-semibold text-gray-400 dark:text-gray-500">
                                     {t(
                                         'inbox.recentlyCaptured',
-                                        'Recently captured'
+                                        'Recently Captured'
                                     )}
                                 </span>
                                 <span className="text-[12px] text-gray-400 dark:text-gray-500">
@@ -694,7 +698,7 @@ const InboxItems: React.FC = () => {
                                                         <InboxIcon className="h-3.5 w-3.5" />
                                                         {t(
                                                             'inbox.loadMore',
-                                                            'Load more'
+                                                            'Load More Inbox Items'
                                                         )}
                                                     </>
                                                 )}

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { FileAttachment } from '../../entities/Attachment';
 import { getAttachmentType } from '../../utils/attachmentsService';
 
@@ -13,6 +14,7 @@ const AttachmentPreview: React.FC<AttachmentPreviewProps> = ({
     maxHeight = '400px',
     className = '',
 }) => {
+    const { t } = useTranslation();
     const [textContent, setTextContent] = useState<string>('');
     const [loading, setLoading] = useState<boolean>(false);
     const [error, setError] = useState<string | null>(null);
@@ -31,7 +33,12 @@ const AttachmentPreview: React.FC<AttachmentPreviewProps> = ({
                 })
                 .catch((err) => {
                     console.error('Failed to load text file:', err);
-                    setError('Failed to load file content');
+                    setError(
+                        t(
+                            'errors.loadFileContent',
+                            "Couldn't load file content. Try again."
+                        )
+                    );
                     setLoading(false);
                 });
         }
@@ -41,7 +48,7 @@ const AttachmentPreview: React.FC<AttachmentPreviewProps> = ({
         console.warn('No file URL available for attachment:', attachment);
         return (
             <div className="text-sm text-gray-500 dark:text-gray-400 p-4">
-                Preview not available
+                {t('attachments.noPreview', 'No preview for this file type.')}
             </div>
         );
     }
@@ -78,7 +85,7 @@ const AttachmentPreview: React.FC<AttachmentPreviewProps> = ({
         if (loading) {
             return (
                 <div className="text-sm text-gray-500 dark:text-gray-400">
-                    Loading...
+                    {t('common.loading', 'Loading…')}
                 </div>
             );
         }

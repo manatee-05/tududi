@@ -47,7 +47,10 @@ const SignInLinkModal: React.FC<SignInLinkModalProps> = ({
             async () => {
                 setLink(await createSignInLink(memberId));
             },
-            t('signInLink.failedToCreate', 'Failed to create the link')
+            t(
+                'signInLink.failedToCreate',
+                "Couldn't create the link. Try again."
+            )
         );
 
     const handleRevoke = () =>
@@ -63,7 +66,10 @@ const SignInLinkModal: React.FC<SignInLinkModalProps> = ({
                     )
                 );
             },
-            t('signInLink.failedToRevoke', 'Failed to take access back')
+            t(
+                'signInLink.failedToRevoke',
+                "Couldn't take access back. Try again."
+            )
         );
 
     // On the address this browser reached the app at, which is where the
@@ -80,13 +86,13 @@ const SignInLinkModal: React.FC<SignInLinkModalProps> = ({
             },
             t(
                 'signInLink.failedToCopy',
-                'Could not copy the link, select it and copy it by hand'
+                "Couldn't copy the link, select it and copy it by hand. Try again."
             )
         );
 
     return (
         <Dialog
-            title={t('signInLink.title', 'Sign-in link for {{name}}', {
+            title={t('signInLink.title', 'Sign-in Link for {{name}}', {
                 name: memberName,
             })}
             description={t(
@@ -106,7 +112,7 @@ const SignInLinkModal: React.FC<SignInLinkModalProps> = ({
                         data-testid="sign-in-link-revoke"
                         className="mr-auto text-red-600 dark:text-red-400"
                     >
-                        {t('signInLink.revoke', 'Take access back')}
+                        {t('signInLink.revoke', 'Take Access Back')}
                     </Button>
                     <Button variant="secondary" onClick={onClose}>
                         {t('common.close', 'Close')}
@@ -117,8 +123,8 @@ const SignInLinkModal: React.FC<SignInLinkModalProps> = ({
                         data-testid="sign-in-link-create"
                     >
                         {link
-                            ? t('signInLink.createNew', 'Create a new link')
-                            : t('signInLink.create', 'Create link')}
+                            ? t('signInLink.createNew', 'Create a New Link')
+                            : t('signInLink.create', 'Create Link')}
                     </Button>
                 </>
             }
@@ -156,7 +162,7 @@ const SignInLinkModal: React.FC<SignInLinkModalProps> = ({
                                 data-testid="sign-in-link-copy"
                                 className={buttonClass()}
                             >
-                                {t('signInLink.copy', 'Copy link')}
+                                {t('signInLink.copy', 'Copy Link')}
                             </button>
                         </div>
                     )}

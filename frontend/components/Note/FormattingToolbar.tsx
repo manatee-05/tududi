@@ -1,4 +1,5 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import ReactDOM from 'react-dom';
 import { LinkIcon } from '@heroicons/react/24/outline';
 
@@ -56,6 +57,7 @@ const FormattingToolbar: React.FC<FormattingToolbarProps> = ({
     onLink,
     onHeading,
 }) => {
+    const { t } = useTranslation();
     if (!visible) return null;
 
     return ReactDOM.createPortal(
@@ -71,44 +73,53 @@ const FormattingToolbar: React.FC<FormattingToolbarProps> = ({
         >
             <ToolbarBtn
                 onClick={onBold}
-                title="Bold"
+                title={t('editor.bold', 'Bold')}
                 style={{ fontWeight: 700 }}
             >
                 B
             </ToolbarBtn>
             <ToolbarBtn
                 onClick={onItalic}
-                title="Italic"
+                title={t('editor.italic', 'Italic')}
                 style={{ fontStyle: 'italic' }}
             >
                 I
             </ToolbarBtn>
             <ToolbarBtn
                 onClick={onStrikethrough}
-                title="Strikethrough"
+                title={t('editor.strikethrough', 'Strikethrough')}
                 style={{ textDecoration: 'line-through' }}
             >
                 S
             </ToolbarBtn>
             <ToolbarBtn
                 onClick={onCode}
-                title="Inline code"
+                title={t('editor.inlineCode', 'Inline Code')}
                 style={{ fontFamily: 'monospace' }}
             >
                 `
             </ToolbarBtn>
             <Divider />
-            <ToolbarBtn onClick={() => onHeading(1)} title="Heading 1">
+            <ToolbarBtn
+                onClick={() => onHeading(1)}
+                title={t('editor.heading1', 'Heading 1')}
+            >
                 H1
             </ToolbarBtn>
-            <ToolbarBtn onClick={() => onHeading(2)} title="Heading 2">
+            <ToolbarBtn
+                onClick={() => onHeading(2)}
+                title={t('editor.heading2', 'Heading 2')}
+            >
                 H2
             </ToolbarBtn>
-            <ToolbarBtn onClick={() => onHeading(3)} title="Heading 3">
+            <ToolbarBtn
+                onClick={() => onHeading(3)}
+                title={t('editor.heading3', 'Heading 3')}
+            >
                 H3
             </ToolbarBtn>
             <Divider />
-            <ToolbarBtn onClick={onLink} title="Link">
+            <ToolbarBtn onClick={onLink} title={t('editor.link', 'Link')}>
                 <LinkIcon className="h-4 w-4" />
             </ToolbarBtn>
         </div>,

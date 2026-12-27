@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { format } from 'date-fns';
 import { WorkBlock } from '../../utils/workTimeService';
-import { parseDateString } from '../../utils/dateUtils';
+import { parseDateString, formatDate } from '../../utils/dateUtils';
 import { FORM } from '../../constants/formClasses';
 import DurationChips from '../DailyPlan/DurationChips';
 import Button from '../Shared/Button';
@@ -12,18 +11,14 @@ import { minuteToTime, timeToMinute } from './calendarLayout';
 
 interface WorkTimeDialogProps {
     block: WorkBlock;
-    locale: Locale;
     onSave: (minute: number, duration: number) => Promise<boolean>;
     onRemove: () => Promise<void>;
     onOpenTask: () => void;
     onClose: () => void;
 }
 
-type Locale = NonNullable<Parameters<typeof format>[2]>['locale'];
-
 const WorkTimeDialog: React.FC<WorkTimeDialogProps> = ({
     block,
-    locale,
     onSave,
     onRemove,
     onOpenTask,
@@ -47,7 +42,7 @@ const WorkTimeDialog: React.FC<WorkTimeDialogProps> = ({
             title={block.task.name}
             description={[
                 t('calendar.workTimeOn', 'Work time on {{date}}', {
-                    date: format(day, 'PPPP', { locale }),
+                    date: formatDate(day, 'long'),
                 }),
                 block.task.project?.name,
             ]
@@ -70,13 +65,13 @@ const WorkTimeDialog: React.FC<WorkTimeDialogProps> = ({
                         disabled={busy}
                         onClick={() => void run(onRemove)}
                     >
-                        {t('calendar.removeWorkTime', 'Remove')}
+                        {t('calendar.removeWorkTime', 'Remove Work Time')}
                     </Button>
                     <Button variant="secondary" onClick={onOpenTask}>
-                        {t('calendar.editTask', 'Open task')}
+                        {t('calendar.editTask', 'Open Task')}
                     </Button>
                     <Button type="submit" disabled={busy || !time}>
-                        {t('common.save', 'Save')}
+                        {t('common.save', 'Save Changes')}
                     </Button>
                 </>
             }
@@ -95,7 +90,7 @@ const WorkTimeDialog: React.FC<WorkTimeDialogProps> = ({
                 </div>
                 <div>
                     <span className={`${FORM.label} mb-1.5`}>
-                        {t('dailyPlan.duration', 'How long')}
+                        {t('dailyPlan.duration', 'How Long')}
                     </span>
                     <DurationChips
                         value={duration}

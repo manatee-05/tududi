@@ -124,7 +124,9 @@ const ProjectBanner: React.FC<ProjectBannerProps> = ({
                 )}
                 {creatorName && (
                     <div className="absolute top-2 right-2 bg-black bg-opacity-60 text-white text-xs px-2 py-1 rounded">
-                        Photo by {creatorName}
+                        {t('project.photoBy', 'Photo by {{name}}', {
+                            name: creatorName,
+                        })}
                     </div>
                 )}
 
@@ -240,7 +242,7 @@ const ProjectBanner: React.FC<ProjectBannerProps> = ({
                                 onEditBannerClick();
                             }}
                             className="p-2 bg-black bg-opacity-50 text-purple-400 hover:text-purple-300 hover:bg-opacity-70 rounded-full transition-all duration-200"
-                            title={t('project.projectImage', 'Project image')}
+                            title={t('project.projectImage', 'Project Image')}
                         >
                             <CameraIcon className="h-5 w-5" />
                         </button>
@@ -255,7 +257,7 @@ const ProjectBanner: React.FC<ProjectBannerProps> = ({
                                 setDropdownOpen((v) => !v);
                             }}
                             className="p-2 bg-black bg-opacity-50 text-white hover:bg-opacity-70 rounded-full transition-all duration-200"
-                            title={t('project.moreOptions', 'More options')}
+                            title={t('project.moreOptions', 'More Options')}
                         >
                             <EllipsisVerticalIcon className="h-5 w-5" />
                         </button>
@@ -270,7 +272,7 @@ const ProjectBanner: React.FC<ProjectBannerProps> = ({
                                     }}
                                     className="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-600 w-full text-left rounded-t-md"
                                 >
-                                    {t('projectItem.edit', 'Edit')}
+                                    {t('projectItem.edit', 'Edit Project')}
                                 </button>
                                 <button
                                     onClick={(e) => {
@@ -281,7 +283,7 @@ const ProjectBanner: React.FC<ProjectBannerProps> = ({
                                     }}
                                     className="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-600 w-full text-left"
                                 >
-                                    {t('projectItem.share', 'Share')}
+                                    {t('projectItem.share', 'Share Project')}
                                 </button>
                                 {onSaveAsTemplate && (
                                     <button
@@ -312,11 +314,11 @@ const ProjectBanner: React.FC<ProjectBannerProps> = ({
                                         {project.pin_to_sidebar
                                             ? t(
                                                   'projectItem.unpinFromSidebar',
-                                                  'Unpin from sidebar'
+                                                  'Unpin from Sidebar'
                                               )
                                             : t(
                                                   'projectItem.pinToSidebar',
-                                                  'Pin to sidebar'
+                                                  'Pin to Sidebar'
                                               )}
                                     </button>
                                 )}
@@ -329,7 +331,10 @@ const ProjectBanner: React.FC<ProjectBannerProps> = ({
                                     }}
                                     className="block px-4 py-2 text-sm text-red-500 dark:text-red-400 hover:bg-gray-100 dark:hover:bg-gray-600 w-full text-left rounded-b-md"
                                 >
-                                    {t('common.delete', 'Delete')}
+                                    {t(
+                                        'confirm.deleteProject',
+                                        'Delete Project'
+                                    )}
                                 </button>
                             </div>
                         )}

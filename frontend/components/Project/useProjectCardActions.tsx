@@ -44,7 +44,10 @@ const useProjectCardActions = (refresh: () => Promise<void>) => {
             await refresh();
         } catch {
             showErrorToast(
-                t('errors.failedToSaveProject', 'Failed to save project.')
+                t(
+                    'errors.failedToSaveProject',
+                    "Couldn't save project. Try again."
+                )
             );
         } finally {
             closeModal();
@@ -57,7 +60,10 @@ const useProjectCardActions = (refresh: () => Promise<void>) => {
             await refresh();
         } catch {
             showErrorToast(
-                t('errors.failedToDeleteProject', 'Failed to delete project.')
+                t(
+                    'errors.failedToDeleteProject',
+                    "Couldn't delete project. Try again."
+                )
             );
         } finally {
             closeModal();
@@ -86,7 +92,10 @@ const useProjectCardActions = (refresh: () => Promise<void>) => {
             await refresh();
         } catch {
             showErrorToast(
-                t('errors.failedToSaveProject', 'Failed to save project.')
+                t(
+                    'errors.failedToSaveProject',
+                    "Couldn't save project. Try again."
+                )
             );
         }
     };

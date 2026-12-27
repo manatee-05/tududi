@@ -123,7 +123,7 @@ export const useTaskRowSave = (
                 showErrorToast(
                     t(
                         'task.startAfterDueError',
-                        'Start cannot be after the due date'
+                        'The start is after the due date. Choose an earlier start.'
                     )
                 );
                 return;

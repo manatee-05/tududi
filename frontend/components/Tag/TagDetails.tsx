@@ -478,7 +478,10 @@ const TagDetails: React.FC = () => {
             } catch (error) {
                 console.error('Error deleting note:', error);
                 showErrorToast(
-                    t('errors.failedToDeleteNote', 'Failed to delete note.')
+                    t(
+                        'errors.failedToDeleteNote',
+                        "Couldn't delete note. Try again."
+                    )
                 );
             }
         }
@@ -545,7 +548,7 @@ const TagDetails: React.FC = () => {
                         type="text"
                         placeholder={t(
                             'tasks.searchPlaceholder',
-                            'Search tasks...'
+                            'Search tasks'
                         )}
                         value={taskSearchQuery}
                         onChange={(e) => setTaskSearchQuery(e.target.value)}
@@ -603,9 +606,9 @@ const TagDetails: React.FC = () => {
                             options={sortOptions}
                             value={orderBy}
                             onChange={handleSortChange}
-                            ariaLabel={t('tasks.sortTasks', 'Sort tasks')}
-                            title={t('tasks.sortTasks', 'Sort tasks')}
-                            dropdownLabel={t('tasks.sortBy', 'Sort by')}
+                            ariaLabel={t('tasks.sortTasks', 'Sort Tasks')}
+                            title={t('tasks.sortTasks', 'Sort Tasks')}
+                            dropdownLabel={t('tasks.sortBy', 'Sort By')}
                             align="right"
                             footerContent={
                                 <div className="space-y-3">
@@ -932,8 +935,16 @@ const TagDetails: React.FC = () => {
                                         <button
                                             onClick={() => handleEditNote(note)}
                                             className={`text-gray-500 hover:text-blue-700 dark:hover:text-blue-300 focus:outline-none transition-opacity ${hoveredNoteId === note.uid ? 'opacity-100' : 'opacity-0'}`}
-                                            aria-label={`Edit ${note.title}`}
-                                            title={`Edit ${note.title}`}
+                                            aria-label={t(
+                                                'actions.editNamed',
+                                                'Edit {{name}}',
+                                                { name: note.title }
+                                            )}
+                                            title={t(
+                                                'actions.editNamed',
+                                                'Edit {{name}}',
+                                                { name: note.title }
+                                            )}
                                         >
                                             <PencilSquareIcon className="h-5 w-5" />
                                         </button>
@@ -942,8 +953,16 @@ const TagDetails: React.FC = () => {
                                                 handleDeleteNoteClick(note)
                                             }
                                             className={`text-gray-500 hover:text-red-700 dark:hover:text-red-300 focus:outline-none transition-opacity ${hoveredNoteId === note.uid ? 'opacity-100' : 'opacity-0'}`}
-                                            aria-label={`Delete ${note.title}`}
-                                            title={`Delete ${note.title}`}
+                                            aria-label={t(
+                                                'actions.deleteNamed',
+                                                'Delete {{name}}',
+                                                { name: note.title }
+                                            )}
+                                            title={t(
+                                                'actions.deleteNamed',
+                                                'Delete {{name}}',
+                                                { name: note.title }
+                                            )}
                                         >
                                             <TrashIcon className="h-5 w-5" />
                                         </button>
@@ -1057,7 +1076,7 @@ const TagDetails: React.FC = () => {
                         {
                             noteTitle:
                                 noteToDelete.title ||
-                                t('notes.untitled', 'Untitled'),
+                                t('notes.untitled', 'Untitled Note'),
                         }
                     )}
                     message={t(
@@ -1066,7 +1085,7 @@ const TagDetails: React.FC = () => {
                         {
                             noteTitle:
                                 noteToDelete.title ||
-                                t('notes.untitled', 'Untitled'),
+                                t('notes.untitled', 'Untitled Note'),
                         }
                     )}
                     confirmButtonText={t('confirm.deleteNote', 'Delete Note')}

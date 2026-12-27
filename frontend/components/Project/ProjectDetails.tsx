@@ -250,7 +250,10 @@ const ProjectDetails: React.FC = () => {
             );
         } catch {
             showErrorToast(
-                t('projectTimeline.saveError', 'Could not move the task')
+                t(
+                    'projectTimeline.saveError',
+                    "Couldn't move the task. Try again."
+                )
             );
         }
     };
@@ -351,7 +354,10 @@ const ProjectDetails: React.FC = () => {
             );
         } catch (err) {
             showErrorToast(
-                t('errors.projectSaveFailed', 'Failed to save project')
+                t(
+                    'errors.projectSaveFailed',
+                    "Couldn't save project. Try again."
+                )
             );
             throw err;
         }
@@ -388,7 +394,7 @@ const ProjectDetails: React.FC = () => {
             showErrorToast(
                 t(
                     'projects.saveAsTemplateError',
-                    'Failed to save project as template.'
+                    "Couldn't save project as template. Try again."
                 )
             );
         } finally {
@@ -464,7 +470,7 @@ const ProjectDetails: React.FC = () => {
             await leaveShare('project', project.uid);
         } catch {
             showErrorToast(
-                t('shares.leave.failed', 'Could not leave. Try again.')
+                t('shares.leave.failed', "Couldn't leave. Try again.")
             );
             return;
         }
@@ -622,7 +628,7 @@ const ProjectDetails: React.FC = () => {
             setTaskOrder(prevOrder);
             handleSortChange(prevOrderBy);
             showErrorToast(
-                t('tasks.reorderError', 'Failed to save task order')
+                t('tasks.reorderError', "Couldn't save task order. Try again.")
             );
         }
     };
@@ -650,7 +656,12 @@ const ProjectDetails: React.FC = () => {
         showSuccessToast
     );
 
-    if (loading) return <LoadingSpinner message="Loading project details..." />;
+    if (loading)
+        return (
+            <LoadingSpinner
+                message={t('project.loadingDetails', 'Loading project')}
+            />
+        );
     if (error) return <ProjectUnavailable reason={error} />;
     if (!project) return <ProjectUnavailable reason="notFound" />;
 
@@ -851,8 +862,11 @@ const ProjectDetails: React.FC = () => {
                                         aria-expanded={isSearchExpanded}
                                         aria-label={
                                             isSearchExpanded
-                                                ? 'Collapse search panel'
-                                                : 'Show search input'
+                                                ? t(
+                                                      'actions.hideSearch',
+                                                      'Hide Search'
+                                                  )
+                                                : t('actions.search', 'Search')
                                         }
                                     >
                                         <MagnifyingGlassIcon className="h-4 w-4 sm:h-5 sm:w-5 text-gray-600 dark:text-gray-200" />
@@ -863,15 +877,15 @@ const ProjectDetails: React.FC = () => {
                                         onChange={handleSortChange}
                                         ariaLabel={t(
                                             'projects.sortTasks',
-                                            'Sort tasks'
+                                            'Sort Tasks'
                                         )}
                                         title={t(
                                             'projects.sortTasks',
-                                            'Sort tasks'
+                                            'Sort Tasks'
                                         )}
                                         dropdownLabel={t(
                                             'tasks.sortBy',
-                                            'Sort by'
+                                            'Sort By'
                                         )}
                                         footerContent={renderStatusFilter()}
                                     />
@@ -904,7 +918,7 @@ const ProjectDetails: React.FC = () => {
                                         type="text"
                                         placeholder={t(
                                             'tasks.searchPlaceholder',
-                                            'Search tasks...'
+                                            'Search tasks'
                                         )}
                                         value={taskSearchQuery}
                                         onChange={(e) =>
@@ -1060,7 +1074,7 @@ const ProjectDetails: React.FC = () => {
                                 {
                                     noteTitle:
                                         noteToDelete.title ||
-                                        t('notes.untitled', 'Untitled'),
+                                        t('notes.untitled', 'Untitled Note'),
                                 }
                             )}
                             message={t(
@@ -1069,7 +1083,7 @@ const ProjectDetails: React.FC = () => {
                                 {
                                     noteTitle:
                                         noteToDelete.title ||
-                                        t('notes.untitled', 'Untitled'),
+                                        t('notes.untitled', 'Untitled Note'),
                                 }
                             )}
                             confirmButtonText={t(

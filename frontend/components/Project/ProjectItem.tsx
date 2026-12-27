@@ -375,7 +375,7 @@ const ProjectItem: React.FC<ProjectItemProps> = ({
                             className={menuItemClass}
                             data-testid={`project-share-list-${project.id}`}
                         >
-                            {t('projectItem.share', 'Share')}
+                            {t('projectItem.share', 'Share Project')}
                         </button>
                     )}
                     {isOwner && onSaveAsTemplate && (
@@ -452,7 +452,7 @@ const ProjectItem: React.FC<ProjectItemProps> = ({
                     setStatusDropdownOpen((prev) => !prev);
                     setActiveDropdown(null);
                 }}
-                aria-label={t('projectItem.changeStatus', 'Change status')}
+                aria-label={t('projectItem.changeStatus', 'Change Status')}
             >
                 {trigger}
             </button>

@@ -644,7 +644,7 @@ const Notes: React.FC = () => {
                                                 {
                                                     label: t(
                                                         'notes.blankSlateNew',
-                                                        'Write your first note'
+                                                        'Write Your First Note'
                                                     ),
                                                     icon: PlusIcon,
                                                     onClick: openNewNote,
@@ -652,7 +652,7 @@ const Notes: React.FC = () => {
                                                 {
                                                     label: t(
                                                         'notes.blankSlateProjects',
-                                                        'Go to projects'
+                                                        'Go to Projects'
                                                     ),
                                                     icon: FolderIcon,
                                                     to: '/projects',
@@ -757,7 +757,7 @@ const Notes: React.FC = () => {
                             {
                                 noteTitle:
                                     noteToDelete.title ||
-                                    t('notes.untitled', 'Untitled'),
+                                    t('notes.untitled', 'Untitled Note'),
                             }
                         )}
                         message={t(
@@ -766,7 +766,7 @@ const Notes: React.FC = () => {
                             {
                                 noteTitle:
                                     noteToDelete.title ||
-                                    t('notes.untitled', 'Untitled'),
+                                    t('notes.untitled', 'Untitled Note'),
                             }
                         )}
                         confirmButtonText={t(

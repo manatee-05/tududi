@@ -247,8 +247,8 @@ const HabitDayPanel: React.FC<HabitDayPanelProps> = ({
                                 <PlusIcon className="h-4 w-4" />
                             )}
                             {quit
-                                ? t('habits.confirmSlip', 'Log slip')
-                                : t('habits.checkIn', 'Check in')}
+                                ? t('habits.confirmSlip', 'Log Slip')
+                                : t('habits.checkIn', 'Check In')}
                         </button>
                     </>
                 )}
@@ -264,7 +264,7 @@ const HabitDayPanel: React.FC<HabitDayPanelProps> = ({
                         )}
                     >
                         <ForwardIcon className="h-4 w-4" />
-                        {t('habits.skipDay', 'Skip day')}
+                        {t('habits.skipDay', 'Skip Day')}
                     </button>
                 )}
             </form>

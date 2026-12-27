@@ -91,7 +91,7 @@ const GeneralTab: React.FC<GeneralTabProps> = ({
                     {avatarUrl ? (
                         <img
                             src={avatarUrl}
-                            alt={t('profile.avatar', 'Avatar')}
+                            alt={t('profile.avatar', 'Profile Photo')}
                             className="w-32 h-32 rounded-full object-cover border-4 border-blue-500"
                         />
                     ) : (

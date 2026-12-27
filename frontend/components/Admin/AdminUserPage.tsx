@@ -440,7 +440,7 @@ const AdminUserPage: React.FC = () => {
                                 onClick={() => setAsking({ kind: 'mfa' })}
                                 data-testid={`mfa-reset-${user.id}`}
                             >
-                                {t('adminArea.user.reset', 'Reset')}
+                                {t('adminArea.user.reset', 'Reset Two-Factor')}
                             </button>
                         )}
                     </div>
@@ -534,7 +534,7 @@ const AdminUserPage: React.FC = () => {
                                 }
                                 data-testid={`revoke-key-${key.id}`}
                             >
-                                {t('adminArea.key.button', 'Revoke')}
+                                {t('adminArea.key.button', 'Revoke Key')}
                             </button>
                         </AdminRow>
                     ))}
@@ -560,7 +560,10 @@ const AdminUserPage: React.FC = () => {
                                         })
                                     }
                                 >
-                                    {t('adminArea.app.button', 'Disconnect')}
+                                    {t(
+                                        'adminArea.app.button',
+                                        'Disconnect App'
+                                    )}
                                 </button>
                             </AdminRow>
                         );
@@ -606,7 +609,10 @@ const AdminUserPage: React.FC = () => {
                                 onClick={() => setAsking({ kind: 'suspend' })}
                                 data-testid="user-suspend"
                             >
-                                {t('adminArea.suspend.button', 'Suspend')}
+                                {t(
+                                    'adminArea.suspend.button',
+                                    'Suspend Account'
+                                )}
                             </button>
                         </AdminRow>
                     )}
@@ -627,7 +633,7 @@ const AdminUserPage: React.FC = () => {
                                 onClick={() => setAsking({ kind: 'delete' })}
                                 data-testid="user-delete"
                             >
-                                {t('common.delete', 'Delete')}
+                                {t('actions.deleteAccount', 'Delete Account')}
                             </button>
                         </AdminRow>
                     )}

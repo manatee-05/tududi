@@ -461,14 +461,14 @@ const HabitSettings: React.FC<HabitSettingsProps> = ({
                         onClick={() => onChange({ habit_reminder_time: null })}
                         className="text-xs text-gray-500 hover:text-gray-800 dark:hover:text-gray-200"
                     >
-                        {t('habits.settings.noReminder', 'Turn off')}
+                        {t('habits.settings.noReminder', 'Turn Off')}
                     </button>
                 )}
             </Row>
 
             {saving && (
                 <p className="text-xs text-gray-400" aria-live="polite">
-                    {t('common.saving', 'Saving...')}
+                    {t('common.saving', 'Saving…')}
                 </p>
             )}
         </div>

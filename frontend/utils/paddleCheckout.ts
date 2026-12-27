@@ -24,7 +24,7 @@ const loadScript = (): Promise<any> => {
             script.onload = () => resolve(w.Paddle);
             script.onerror = () => {
                 loading = null;
-                reject(new Error('Could not load the checkout'));
+                reject(new Error("Couldn't load the checkout. Try again."));
             };
             document.head.appendChild(script);
         });

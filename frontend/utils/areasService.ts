@@ -15,7 +15,7 @@ export const reorderAreas = async (areaUids: string[]): Promise<void> => {
         },
         body: JSON.stringify({ area_uids: areaUids }),
     });
-    await handleAuthResponse(response, 'Failed to save area order.');
+    await handleAuthResponse(response, "Couldn't save area order. Try again.");
 };
 
 export const fetchAreas = async (): Promise<Area[]> => {
@@ -25,7 +25,7 @@ export const fetchAreas = async (): Promise<Area[]> => {
             Accept: 'application/json',
         },
     });
-    await handleAuthResponse(response, 'Failed to fetch areas.');
+    await handleAuthResponse(response, "Couldn't load areas. Try again.");
     return await response.json();
 };
 
@@ -37,7 +37,7 @@ export const createArea = async (areaData: Partial<Area>): Promise<Area> => {
         body: JSON.stringify(areaData),
     });
 
-    await handleAuthResponse(response, 'Failed to create area.');
+    await handleAuthResponse(response, "Couldn't create area. Try again.");
     return await response.json();
 };
 
@@ -52,7 +52,7 @@ export const updateArea = async (
         body: JSON.stringify(areaData),
     });
 
-    await handleAuthResponse(response, 'Failed to update area.');
+    await handleAuthResponse(response, "Couldn't update area. Try again.");
     return await response.json();
 };
 
@@ -66,5 +66,5 @@ export const deleteArea = async (areaUid: string): Promise<void> => {
         },
     });
 
-    await handleAuthResponse(response, 'Failed to delete area.');
+    await handleAuthResponse(response, "Couldn't delete area. Try again.");
 };

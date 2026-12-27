@@ -40,7 +40,7 @@ const MarketplaceTemplates: React.FC<MarketplaceTemplatesProps> = ({
             showErrorToast(
                 t(
                     'templates.marketplace.fetchError',
-                    'Failed to load marketplace templates.'
+                    "Couldn't load marketplace templates. Try again."
                 )
             );
         } finally {
@@ -66,7 +66,7 @@ const MarketplaceTemplates: React.FC<MarketplaceTemplatesProps> = ({
                 err?.message ||
                     t(
                         'templates.marketplace.installError',
-                        'Failed to install template.'
+                        "Couldn't install template. Try again."
                     )
             );
         } finally {
@@ -124,7 +124,7 @@ const MarketplaceTemplates: React.FC<MarketplaceTemplatesProps> = ({
                     <p className="text-sm text-gray-500 dark:text-gray-400 mt-0.5">
                         {t(
                             'templates.marketplace.subtitle',
-                            'Browse and install ready-made templates from the community'
+                            'Templates made by other people, ready to install'
                         )}
                     </p>
                 </div>
@@ -137,7 +137,7 @@ const MarketplaceTemplates: React.FC<MarketplaceTemplatesProps> = ({
                         onChange={(e) => setSearch(e.target.value)}
                         placeholder={t(
                             'templates.marketplace.search',
-                            'Search marketplace...'
+                            'Search marketplace'
                         )}
                         className="w-full pl-9 pr-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
                     />

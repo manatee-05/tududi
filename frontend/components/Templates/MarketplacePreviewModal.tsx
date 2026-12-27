@@ -69,9 +69,12 @@ const MarketplacePreviewModal: React.FC<MarketplacePreviewModalProps> = ({
                         {installing
                             ? t(
                                   'templates.marketplace.installing',
-                                  'Installing...'
+                                  'Installing…'
                               )
-                            : t('templates.marketplace.install', 'Install')}
+                            : t(
+                                  'templates.marketplace.install',
+                                  'Install Template'
+                              )}
                     </Button>
                 </>
             }

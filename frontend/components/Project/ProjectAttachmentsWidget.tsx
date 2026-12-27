@@ -65,14 +65,14 @@ const ProjectAttachmentsWidget: React.FC<ProjectAttachmentsWidgetProps> = ({
                     current = [...current, added];
                     setFiles(current);
                     showSuccessToast(
-                        t('task.attachments.uploadSuccess', 'File uploaded')
+                        t('attachments.uploadSuccess', 'File uploaded')
                     );
                 } catch (error: any) {
                     showErrorToast(
                         error?.message ||
                             t(
-                                'task.attachments.uploadError',
-                                'Failed to upload file'
+                                'attachments.uploadError',
+                                "Couldn't upload file. Try again."
                             )
                     );
                 }
@@ -146,8 +146,8 @@ const ProjectAttachmentsWidget: React.FC<ProjectAttachmentsWidgetProps> = ({
                     onClick={() => inputRef.current?.click()}
                     disabled={uploading}
                     className="rounded-md p-1 text-gray-400 hover:bg-gray-100 hover:text-gray-700 disabled:opacity-50 dark:hover:bg-gray-800 dark:hover:text-gray-200"
-                    aria-label={t('project.addFile', 'Add file')}
-                    title={t('project.addFile', 'Add file')}
+                    aria-label={t('project.addFile', 'Add File')}
+                    title={t('project.addFile', 'Add File')}
                 >
                     <PlusIcon className="h-4 w-4" />
                 </button>
@@ -163,7 +163,7 @@ const ProjectAttachmentsWidget: React.FC<ProjectAttachmentsWidgetProps> = ({
             {files.length === 0 ? (
                 <p className="text-sm text-gray-500 dark:text-gray-400">
                     {uploading
-                        ? t('project.uploading', 'Uploading...')
+                        ? t('project.uploading', 'Uploading…')
                         : t(
                               'project.noFilesYet',
                               'No files. Drop files here or use +.'
@@ -216,8 +216,8 @@ const ProjectAttachmentsWidget: React.FC<ProjectAttachmentsWidgetProps> = ({
                     className="text-xs font-medium text-gray-500 hover:text-gray-800 dark:text-gray-400 dark:hover:text-gray-200"
                 >
                     {showAll
-                        ? t('project.fewerFiles', 'Show fewer')
-                        : t('project.allFiles', 'All files')}
+                        ? t('project.fewerFiles', 'Show Fewer')
+                        : t('project.allFiles', 'All Files')}
                 </button>
             )}
             {viewing !== null && (

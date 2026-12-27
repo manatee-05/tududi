@@ -1,3 +1,4 @@
+import { errorText } from './errorText';
 import { getApiPath } from '../config/paths';
 import { getCsrfToken } from './csrfService';
 
@@ -97,7 +98,11 @@ const saveSubscription = async (subscription: PushSubscription) => {
     });
     if (!response.ok) {
         const data = await response.json().catch(() => ({}));
-        throw new Error(data.error || 'Could not save push subscription');
+        throw new Error(
+            errorText(
+                data.error || "Couldn't save push subscription. Try again."
+            )
+        );
     }
 };
 

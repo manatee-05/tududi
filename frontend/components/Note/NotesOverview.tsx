@@ -533,7 +533,7 @@ const NotesOverview: React.FC<NotesOverviewProps> = ({ onNewNote }) => {
                                 )}
                                 searchPlaceholder={t(
                                     'tags.searchPlaceholder',
-                                    'Search tags...'
+                                    'Search tags'
                                 )}
                                 Icon={TagIcon}
                                 tone="page"
@@ -553,7 +553,7 @@ const NotesOverview: React.FC<NotesOverviewProps> = ({ onNewNote }) => {
                                         value: NO_PROJECT_FILTER,
                                         label: t(
                                             'notes.overview.noProject',
-                                            'No project'
+                                            'No Project'
                                         ),
                                     },
                                     ...projectOptions.map((project) => ({
@@ -572,7 +572,7 @@ const NotesOverview: React.FC<NotesOverviewProps> = ({ onNewNote }) => {
                                 )}
                                 searchPlaceholder={t(
                                     'projects.searchPlaceholder',
-                                    'Search projects...'
+                                    'Search projects'
                                 )}
                                 Icon={FolderIcon}
                                 tone="page"
@@ -602,7 +602,7 @@ const NotesOverview: React.FC<NotesOverviewProps> = ({ onNewNote }) => {
                                 }}
                                 placeholder={t(
                                     'notes.overview.search',
-                                    'Search titles and content...'
+                                    'Search titles and content'
                                 )}
                                 className="w-full border-none bg-transparent text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-0 dark:text-gray-100 dark:placeholder-gray-500"
                             />
@@ -684,7 +684,7 @@ const NotesOverview: React.FC<NotesOverviewProps> = ({ onNewNote }) => {
                                 }
                                 className="rounded-lg bg-white px-3 py-1.5 text-sm text-gray-700 shadow-sm hover:bg-gray-50 dark:bg-gray-900 dark:text-gray-200 dark:hover:bg-gray-800"
                             >
-                                {t('notes.overview.showMore', 'Show more')}
+                                {t('notes.overview.showMore', 'Show More')}
                             </button>
                         </div>
                     )}

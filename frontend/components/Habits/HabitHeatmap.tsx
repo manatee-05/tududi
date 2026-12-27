@@ -157,7 +157,7 @@ const HabitHeatmap: React.FC<HabitHeatmapProps> = ({
                         onClick={() => onYearChange(year - 1)}
                         disabled={year <= minYear}
                         className="p-1 rounded-md text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-800 disabled:opacity-30"
-                        aria-label={t('habits.previousYear', 'Previous year')}
+                        aria-label={t('habits.previousYear', 'Previous Year')}
                     >
                         <ChevronLeftIcon className="h-4 w-4" />
                     </button>
@@ -169,7 +169,7 @@ const HabitHeatmap: React.FC<HabitHeatmapProps> = ({
                         onClick={() => onYearChange(year + 1)}
                         disabled={year >= today.getFullYear()}
                         className="p-1 rounded-md text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-800 disabled:opacity-30"
-                        aria-label={t('habits.nextYear', 'Next year')}
+                        aria-label={t('habits.nextYear', 'Next Year')}
                     >
                         <ChevronRightIcon className="h-4 w-4" />
                     </button>

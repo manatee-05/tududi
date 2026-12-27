@@ -301,7 +301,7 @@ const ReportsPage: React.FC = () => {
         return (
             <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-8">
                 <p className="text-sm text-gray-500">
-                    {t('common.error', 'Failed to load reports.')}
+                    {t('common.error', 'Something failed. Try again.')}
                 </p>
             </div>
         );
@@ -397,7 +397,7 @@ const ReportsPage: React.FC = () => {
                                 <p className="text-xs text-gray-500 dark:text-gray-400">
                                     {t(
                                         'reports.stalledProjects',
-                                        'Stalled projects'
+                                        'Stalled Projects'
                                     )}
                                 </p>
                                 <p className="text-xs mt-1 text-gray-400 dark:text-gray-500">
@@ -421,7 +421,7 @@ const ReportsPage: React.FC = () => {
                                     {weekly_review.waiting_for.length}
                                 </p>
                                 <p className="text-xs text-gray-500 dark:text-gray-400">
-                                    {t('reports.waitingFor', 'Waiting for')}
+                                    {t('reports.waitingFor', 'Waiting For')}
                                 </p>
                                 <p className="text-xs mt-1 text-gray-400 dark:text-gray-500">
                                     {oldestWait
@@ -542,10 +542,14 @@ const ReportsPage: React.FC = () => {
                                     <CheckCircleIcon className="h-5 w-5 text-gray-400 flex-shrink-0" />
                                     <p className="text-sm text-gray-700 dark:text-gray-200">
                                         {total_projects > 0
-                                            ? `All ${total_projects} active projects have a next action.`
+                                            ? t(
+                                                  'reports.allHaveNextAction',
+                                                  'Every active project has a next action ({{count}})',
+                                                  { count: total_projects }
+                                              )
                                             : t(
                                                   'reports.allProjectsHaveActions',
-                                                  'All active projects have at least one next action.'
+                                                  'Every active project has a next action.'
                                               )}
                                     </p>
                                 </div>
@@ -612,7 +616,7 @@ const ReportsPage: React.FC = () => {
                         <h3 className="text-sm font-semibold text-gray-900 dark:text-white mb-3">
                             {t(
                                 'reports.completionTrends8',
-                                'Completion Trends, last 8 weeks'
+                                'Completion Trends, Last 8 Weeks'
                             )}
                         </h3>
                         <div className="bg-white dark:bg-gray-900 rounded-lg shadow p-4">
@@ -674,7 +678,7 @@ const ReportsPage: React.FC = () => {
                         <h3 className="text-sm font-semibold text-gray-900 dark:text-white mb-3">
                             {t(
                                 'reports.areaBalance30',
-                                'Area Balance, last 30 days'
+                                'Area Balance, Last 30 Days'
                             )}
                         </h3>
                         <div className="bg-white dark:bg-gray-900 rounded-lg shadow p-4">
@@ -682,7 +686,7 @@ const ReportsPage: React.FC = () => {
                                 <p className="text-sm text-gray-500 dark:text-gray-400">
                                     {t(
                                         'reports.noAreaData',
-                                        'No area data available. Assign tasks to areas to see balance.'
+                                        'No tasks in areas. Add areas to your projects to see the balance.'
                                     )}
                                 </p>
                             ) : (

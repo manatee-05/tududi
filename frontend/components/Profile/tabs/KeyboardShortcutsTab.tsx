@@ -246,7 +246,7 @@ const KeyboardShortcutsTab: React.FC<KeyboardShortcutsTabProps> = ({
                                         <div className="px-3 py-1.5 bg-blue-100 dark:bg-blue-900/30 border-2 border-blue-400 dark:border-blue-600 rounded text-blue-700 dark:text-blue-300 text-sm font-mono animate-pulse">
                                             {t(
                                                 'profile.shortcuts.pressKeys',
-                                                'Press keys...'
+                                                'Press keys'
                                             )}
                                         </div>
                                     ) : tempShortcut ? (
@@ -280,7 +280,7 @@ const KeyboardShortcutsTab: React.FC<KeyboardShortcutsTabProps> = ({
                                     >
                                         {t(
                                             'profile.shortcuts.record',
-                                            'Record'
+                                            'Record Keys'
                                         )}
                                     </button>
                                     <button
@@ -289,7 +289,7 @@ const KeyboardShortcutsTab: React.FC<KeyboardShortcutsTabProps> = ({
                                         disabled={!tempShortcut}
                                         className="px-3 py-1.5 text-xs bg-green-600 text-white rounded hover:bg-green-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                                     >
-                                        {t('common.save', 'Save')}
+                                        {t('common.save', 'Save Changes')}
                                     </button>
                                     <button
                                         type="button"
@@ -311,7 +311,10 @@ const KeyboardShortcutsTab: React.FC<KeyboardShortcutsTabProps> = ({
                                         onClick={() => handleEditClick(action)}
                                         className="px-3 py-1.5 text-xs bg-gray-200 dark:bg-gray-600 text-gray-700 dark:text-gray-200 rounded hover:bg-gray-300 dark:hover:bg-gray-500 transition-colors"
                                     >
-                                        {t('common.edit', 'Edit')}
+                                        {t(
+                                            'actions.editShortcut',
+                                            'Edit Shortcut'
+                                        )}
                                     </button>
                                 </div>
                             )}
@@ -344,7 +347,7 @@ const KeyboardShortcutsTab: React.FC<KeyboardShortcutsTabProps> = ({
                 <p className="text-xs text-blue-700 dark:text-blue-300">
                     {t(
                         'profile.shortcuts.info',
-                        'Keyboard shortcuts help you navigate quickly. Changes are saved when you click "Save Changes" at the bottom of the page. Shortcuts are disabled when typing in text fields.'
+                        'Choose "Save Changes" at the bottom of the page to keep your changes. Shortcuts are off while you type in a text field.'
                     )}
                 </p>
             </div>

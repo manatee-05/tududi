@@ -58,7 +58,7 @@ const PersonRow: React.FC<PersonRowProps> = ({ person }) => {
                 )}
                 {person.archived && (
                     <span className="text-[12px] text-gray-400 dark:text-gray-500">
-                        {t('people.archivedBadge', 'archived')}
+                        {t('people.archivedBadge', 'Archived')}
                     </span>
                 )}
             </Link>

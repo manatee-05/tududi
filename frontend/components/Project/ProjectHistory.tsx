@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { differenceInCalendarDays, format, Locale } from 'date-fns';
+import { differenceInCalendarDays } from 'date-fns';
 import {
     ArrowUturnLeftIcon,
     ChevronLeftIcon,
@@ -12,7 +12,7 @@ import { fetchProjects, updateProject } from '../../utils/projectsService';
 import { useStore } from '../../store/useStore';
 import { useToast } from '../Shared/ToastContext';
 import { getAssetPath } from '../../config/paths';
-import { getCurrentLocale } from '../../utils/dateUtils';
+import { formatDate } from '../../utils/dateUtils';
 import BlankSlate from '../Shared/BlankSlate';
 import LoadingSpinner from '../Shared/LoadingSpinner';
 
@@ -45,7 +45,6 @@ interface YearGroup {
 
 // Finished projects newest first, as years holding months.
 export const groupByFinish = (projects: Project[]): YearGroup[] => {
-    const locale = getCurrentLocale();
     const sorted = projects
         .map((project) => ({ project, at: finishedAt(project) }))
         .filter((entry): entry is { project: Project; at: Date } => !!entry.at)
@@ -64,7 +63,7 @@ export const groupByFinish = (projects: Project[]): YearGroup[] => {
         if (!month || month.key !== key) {
             month = {
                 key,
-                label: format(at, 'LLLL', { locale }),
+                label: formatDate(at, 'monthFull'),
                 projects: [],
             };
             yearGroup.months.push(month);
@@ -99,7 +98,10 @@ const ProjectHistory: React.FC = () => {
             .catch(() => {
                 if (!cancelled)
                     showErrorToast(
-                        t('projects.loadError', 'Failed to load projects')
+                        t(
+                            'projects.loadError',
+                            "Couldn't load projects. Try again."
+                        )
                     );
             })
             .finally(() => {
@@ -130,7 +132,6 @@ const ProjectHistory: React.FC = () => {
         [projects, showCancelled]
     );
     const years = useMemo(() => groupByFinish(finished), [finished]);
-    const locale = getCurrentLocale();
 
     const reopen = async (project: Project) => {
         if (!project.uid) return;
@@ -152,14 +153,14 @@ const ProjectHistory: React.FC = () => {
             showErrorToast(
                 t(
                     'errors.projectStatusUpdateFailed',
-                    'Failed to update project status'
+                    "Couldn't update project status. Try again."
                 )
             );
         }
     };
 
     if (loading && finished.length === 0) {
-        return <LoadingSpinner message={t('common.loading', 'Loading...')} />;
+        return <LoadingSpinner message={t('common.loading', 'Loading…')} />;
     }
 
     return (
@@ -175,7 +176,7 @@ const ProjectHistory: React.FC = () => {
                 <div className="mb-8 flex flex-wrap items-end justify-between gap-3">
                     <div>
                         <h2 className="text-2xl font-normal">
-                            {t('projects.historyTitle', 'Completed projects')}
+                            {t('projects.historyTitle', 'Completed Projects')}
                         </h2>
                         <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
                             {t('projects.historyCount', '{{count}} finished', {
@@ -199,7 +200,7 @@ const ProjectHistory: React.FC = () => {
                     <BlankSlate
                         title={t(
                             'projects.historyEmptyTitle',
-                            'Nothing finished'
+                            'Nothing Finished'
                         )}
                         hint={t(
                             'projects.historyEmptyHint',
@@ -232,7 +233,6 @@ const ProjectHistory: React.FC = () => {
                                                         <HistoryRow
                                                             key={project.uid}
                                                             project={project}
-                                                            locale={locale}
                                                             onReopen={reopen}
                                                         />
                                                     )
@@ -252,15 +252,10 @@ const ProjectHistory: React.FC = () => {
 
 interface HistoryRowProps {
     project: Project;
-    locale: Locale;
     onReopen: (project: Project) => void;
 }
 
-const HistoryRow: React.FC<HistoryRowProps> = ({
-    project,
-    locale,
-    onReopen,
-}) => {
+const HistoryRow: React.FC<HistoryRowProps> = ({ project, onReopen }) => {
     const { t } = useTranslation();
     const at = finishedAt(project);
     const started = project.created_at ? new Date(project.created_at) : null;
@@ -338,15 +333,15 @@ const HistoryRow: React.FC<HistoryRowProps> = ({
                     dateTime={at.toISOString()}
                     className="flex-shrink-0 text-xs tabular-nums text-gray-500 dark:text-gray-400"
                 >
-                    {format(at, 'MMM d', { locale })}
+                    {formatDate(at, 'dayMonth')}
                 </time>
             )}
             <button
                 type="button"
                 onClick={() => onReopen(project)}
                 className="flex-shrink-0 rounded-md p-1.5 text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-700 sm:opacity-0 sm:group-hover:opacity-100 sm:focus:opacity-100 dark:hover:bg-gray-800 dark:hover:text-gray-200"
-                aria-label={t('projects.reopen', 'Reopen')}
-                title={t('projects.reopen', 'Reopen')}
+                aria-label={t('projects.reopen', 'Reopen Project')}
+                title={t('projects.reopen', 'Reopen Project')}
                 data-testid={`history-reopen-${project.uid}`}
             >
                 <ArrowUturnLeftIcon className="h-4 w-4" />

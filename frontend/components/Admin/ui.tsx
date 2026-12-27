@@ -140,7 +140,7 @@ export const AdminSkeleton: React.FC<{ rows?: number }> = ({ rows = 4 }) => {
     return (
         <div
             role="status"
-            aria-label={t('common.loading', 'Loading')}
+            aria-label={t('common.loading', 'Loading…')}
             className={`${CARD} divide-y divide-gray-200 dark:divide-gray-800`}
         >
             {Array.from({ length: rows }, (_, i) => (

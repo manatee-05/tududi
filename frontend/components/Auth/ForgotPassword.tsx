@@ -55,14 +55,11 @@ const ForgotPassword: React.FC = () => {
                 const data = await response.json().catch(() => ({}));
                 setError(
                     data.error ||
-                        t(
-                            'auth.error_occurred',
-                            'An error occurred. Try again.'
-                        )
+                        t('auth.error_occurred', "That didn't work. Try again.")
                 );
             }
         } catch (err) {
-            setError(t('auth.error_occurred', 'An error occurred. Try again.'));
+            setError(t('auth.error_occurred', "That didn't work. Try again."));
             console.error('Error requesting password reset:', err);
         } finally {
             setSubmitting(false);
@@ -78,11 +75,11 @@ const ForgotPassword: React.FC = () => {
                     <p className="text-sm text-gray-600 dark:text-gray-300 mb-6">
                         {t(
                             'auth.forgot_password_sent',
-                            'If an account exists for that email, we have sent a link to choose a new password. Check your inbox.'
+                            'If an account exists for that email, a link to choose a new password is on its way. Check your inbox.'
                         )}
                     </p>
                     <Link to="/login" className={AUTH_LINK}>
-                        {t('auth.back_to_login', 'Back to sign in')}
+                        {t('auth.back_to_login', 'Back to Sign In')}
                     </Link>
                 </div>
             ) : (
@@ -90,7 +87,7 @@ const ForgotPassword: React.FC = () => {
                     <p className="text-sm text-gray-600 dark:text-gray-300 mb-6">
                         {t(
                             'auth.forgot_password_intro',
-                            'Enter the email address of your account and we will send you a link to choose a new password.'
+                            'Enter the email address of your account to get a link for choosing a new password.'
                         )}
                     </p>
                     {error && (
@@ -121,11 +118,11 @@ const ForgotPassword: React.FC = () => {
                         className={AUTH_PRIMARY}
                         data-testid="forgot-submit"
                     >
-                        {t('auth.send_reset_link', 'Send reset link')}
+                        {t('auth.send_reset_link', 'Send Reset Link')}
                     </button>
                     <div className="mt-6 text-sm text-gray-600 dark:text-gray-300">
                         <Link to="/login" className={AUTH_LINK}>
-                            {t('auth.back_to_login', 'Back to sign in')}
+                            {t('auth.back_to_login', 'Back to Sign In')}
                         </Link>
                     </div>
                 </form>

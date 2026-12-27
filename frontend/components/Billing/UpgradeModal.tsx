@@ -134,8 +134,8 @@ const UpgradeModal: React.FC = () => {
         <Dialog
             title={
                 contactForSeats
-                    ? t('billing.seatsFullTitle', 'Every seat is taken')
-                    : t('billing.upgradeTitle', 'Plan limit reached')
+                    ? t('billing.seatsFullTitle', 'Every Seat Is Taken')
+                    : t('billing.upgradeTitle', 'Plan Limit Reached')
             }
             description={message}
             onClose={close}
@@ -163,7 +163,7 @@ const UpgradeModal: React.FC = () => {
                             }}
                             data-testid="upgrade-modal-cta"
                         >
-                            {t('billing.seePlans', 'See plans')}
+                            {t('billing.seePlans', 'See Plans')}
                         </Button>
                     )}
                 </>
@@ -173,7 +173,7 @@ const UpgradeModal: React.FC = () => {
                 <p data-testid="upgrade-modal-contact">
                     {t('billing.seatsContactHint', {
                         defaultValue:
-                            'Email {{email}} and we will add seats to your plan.',
+                            'Email {{email}} to add seats to your plan.',
                         email: CONTACT_EMAIL,
                     })}
                 </p>

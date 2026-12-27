@@ -167,7 +167,7 @@ describe('Notes new-note flow', () => {
             await user.click(screen.getByLabelText('notes.noteOptions'));
         });
         await act(async () => {
-            await user.click(screen.getByRole('button', { name: 'Save' }));
+            await user.click(screen.getByRole('button', { name: 'Save Note' }));
         });
 
         await waitFor(() => {

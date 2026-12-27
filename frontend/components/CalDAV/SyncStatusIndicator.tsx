@@ -39,10 +39,10 @@ const SyncStatusIndicator: React.FC<SyncStatusIndicatorProps> = ({
         return (
             <span
                 className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300"
-                title={t('profile.caldav.syncing', 'Syncing...')}
+                title={t('profile.caldav.syncing', 'Syncing…')}
             >
                 <ArrowPathIcon className="w-4 h-4 mr-1 animate-spin" />
-                {t('profile.caldav.syncing', 'Syncing...')}
+                {t('profile.caldav.syncing', 'Syncing…')}
             </span>
         );
     }
@@ -75,10 +75,13 @@ const SyncStatusIndicator: React.FC<SyncStatusIndicatorProps> = ({
         return (
             <span
                 className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-300"
-                title={t('profile.caldav.syncError', 'Sync failed')}
+                title={t(
+                    'profile.caldav.syncError',
+                    'Sync failed. Check the calendar settings and try again.'
+                )}
             >
                 <XCircleIcon className="w-4 h-4 mr-1" />
-                {t('profile.caldav.error', 'Error')}
+                {t('profile.caldav.error', 'Not working. Check its settings.')}
             </span>
         );
     }

@@ -49,7 +49,7 @@ const ConnectedAccounts: React.FC<ConnectedAccountsProps> = ({
                     ? err.message
                     : t(
                           'profile.connected.loadError',
-                          'Failed to load connected accounts'
+                          "Couldn't load connected accounts. Try again."
                       )
             );
         } finally {
@@ -67,7 +67,7 @@ const ConnectedAccounts: React.FC<ConnectedAccountsProps> = ({
                     ? err.message
                     : t(
                           'profile.connected.linkError',
-                          'Failed to initiate account linking'
+                          "Couldn't start account linking. Try again."
                       )
             );
         }
@@ -108,7 +108,7 @@ const ConnectedAccounts: React.FC<ConnectedAccountsProps> = ({
                     ? err.message
                     : t(
                           'profile.connected.unlinkError',
-                          'Failed to unlink account'
+                          "Couldn't unlink account. Try again."
                       )
             );
         } finally {
@@ -144,7 +144,7 @@ const ConnectedAccounts: React.FC<ConnectedAccountsProps> = ({
             <p className="text-sm text-gray-600 dark:text-gray-300 mb-4">
                 {t(
                     'profile.connectedAccounts.description',
-                    'Link external accounts to sign in with SSO providers.'
+                    'Link an account to sign in with it.'
                 )}
             </p>
 
@@ -159,7 +159,7 @@ const ConnectedAccounts: React.FC<ConnectedAccountsProps> = ({
 
             {loading ? (
                 <div className="text-center py-4 text-gray-500 dark:text-gray-400">
-                    {t('common.loading', 'Loading...')}
+                    {t('common.loading', 'Loading…')}
                 </div>
             ) : (
                 <div className="space-y-3">
@@ -183,7 +183,6 @@ const ConnectedAccounts: React.FC<ConnectedAccountsProps> = ({
                                             )}
                                             {identity.first_login_at && (
                                                 <span className="ml-2">
-                                                    •{' '}
                                                     {t(
                                                         'profile.connectedAccounts.linkedOn',
                                                         'Linked on {{date}}',
@@ -228,7 +227,7 @@ const ConnectedAccounts: React.FC<ConnectedAccountsProps> = ({
                                                     identity?.id
                                                         ? t(
                                                               'common.unlinking',
-                                                              'Unlinking...'
+                                                              'Unlinking…'
                                                           )
                                                         : t(
                                                               'profile.connectedAccounts.confirmUnlink',
@@ -250,7 +249,7 @@ const ConnectedAccounts: React.FC<ConnectedAccountsProps> = ({
                                                 <TrashIcon className="w-4 h-4" />
                                                 {t(
                                                     'profile.connectedAccounts.unlink',
-                                                    'Unlink'
+                                                    'Unlink Account'
                                                 )}
                                             </button>
                                         )
@@ -283,7 +282,7 @@ const ConnectedAccounts: React.FC<ConnectedAccountsProps> = ({
                         <ExclamationTriangleIcon className="w-4 h-4 inline mr-2" />
                         {t(
                             'profile.connectedAccounts.noPasswordWarning',
-                            'You have no password set. Consider setting one to have an alternative login method.'
+                            'You have no password. Set one first, so you can still sign in.'
                         )}
                     </p>
                 </div>

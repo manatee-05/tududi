@@ -249,13 +249,13 @@ const SearchMenu: React.FC<SearchMenuProps> = ({
             // Show success toast with link to the view
             showSuccessToast(
                 <div className="flex items-center gap-2">
-                    <span>View saved</span>
+                    <span>{t('views.saved', 'View saved')}</span>
                     <Link
                         to={`/views/${savedView.uid}`}
-                        className="underline font-semibold hover:text-green-100"
+                        className="underline font-semibold hover:opacity-80"
                         onClick={onClose}
                     >
-                        View now
+                        {t('views.openView', 'Open View')}
                     </Link>
                 </div>
             );
@@ -264,7 +264,9 @@ const SearchMenu: React.FC<SearchMenuProps> = ({
             window.dispatchEvent(new CustomEvent('viewUpdated'));
         } catch (err) {
             setSaveError(t('search.failedToSave'));
-            showErrorToast('The view was not saved. Try again.');
+            showErrorToast(
+                t('views.saveFailed', "Couldn't save the view. Try again.")
+            );
             console.error('Error saving view:', err);
         } finally {
             setIsSaving(false);

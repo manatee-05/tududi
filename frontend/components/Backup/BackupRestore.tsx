@@ -103,7 +103,9 @@ const BackupRestore: React.FC<BackupRestoreProps> = ({
             await loadBackups();
         } catch (error) {
             console.error('Export error:', error);
-            showErrorToast(t('backup.exportError', 'Failed to create backup'));
+            showErrorToast(
+                t('backup.exportError', "Couldn't create backup. Try again.")
+            );
         } finally {
             setIsExporting(false);
         }
@@ -116,7 +118,10 @@ const BackupRestore: React.FC<BackupRestoreProps> = ({
         } catch (error) {
             console.error('Download error:', error);
             showErrorToast(
-                t('backup.downloadError', 'Failed to download backup')
+                t(
+                    'backup.downloadError',
+                    "Couldn't download backup. Try again."
+                )
             );
         }
     };
@@ -149,7 +154,10 @@ const BackupRestore: React.FC<BackupRestoreProps> = ({
                 } catch (error) {
                     console.error('Restore error:', error);
                     showErrorToast(
-                        t('backup.restoreError', 'Failed to restore backup')
+                        t(
+                            'backup.restoreError',
+                            "Couldn't restore backup. Try again."
+                        )
                     );
                 }
             },
@@ -178,7 +186,10 @@ const BackupRestore: React.FC<BackupRestoreProps> = ({
                 } catch (error) {
                     console.error('Delete error:', error);
                     showErrorToast(
-                        t('backup.deleteError', 'Failed to delete backup')
+                        t(
+                            'backup.deleteError',
+                            "Couldn't delete backup. Try again."
+                        )
                     );
                 }
             },
@@ -203,14 +214,17 @@ const BackupRestore: React.FC<BackupRestoreProps> = ({
                 showErrorToast(
                     t(
                         'backup.validationError',
-                        'The selected file is not a valid backup'
+                        'This file is not a backup. Choose another file.'
                     )
                 );
             }
         } catch (error) {
             console.error('Validation error:', error);
             showErrorToast(
-                t('backup.validationError', 'Failed to validate backup file')
+                t(
+                    'backup.validationError',
+                    'This file is not a backup. Choose another file.'
+                )
             );
         } finally {
             setIsValidating(false);
@@ -241,7 +255,9 @@ const BackupRestore: React.FC<BackupRestoreProps> = ({
             }
         } catch (error) {
             console.error('Import error:', error);
-            showErrorToast(t('backup.importError', 'Failed to import backup'));
+            showErrorToast(
+                t('backup.importError', "Couldn't import backup. Try again.")
+            );
         } finally {
             setIsImporting(false);
         }
@@ -282,7 +298,7 @@ const BackupRestore: React.FC<BackupRestoreProps> = ({
                     <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">
                         {t(
                             'backup.description',
-                            'Create backups or restore from previous backups. Your last 5 backups are automatically saved.'
+                            'Create a backup, or restore an earlier one. The last 5 are kept.'
                         )}
                     </p>
                     {isAdmin && (
@@ -352,7 +368,7 @@ const BackupRestore: React.FC<BackupRestoreProps> = ({
                                     <p className="text-sm text-gray-600 dark:text-gray-400">
                                         {t(
                                             'backup.createDescription',
-                                            'Create a new backup of all your data. Backups are saved on the server and you can restore them later.'
+                                            'A backup holds all your data and is kept on the server.'
                                         )}
                                     </p>
                                 </div>
@@ -386,7 +402,7 @@ const BackupRestore: React.FC<BackupRestoreProps> = ({
                                             </svg>
                                             {t(
                                                 'backup.creating',
-                                                'Creating backup...'
+                                                'Creating backup…'
                                             )}
                                         </>
                                     ) : (
@@ -417,19 +433,22 @@ const BackupRestore: React.FC<BackupRestoreProps> = ({
                                             <ArrowPathIcon
                                                 className={`h-4 w-4 mr-1 ${isLoadingBackups ? 'animate-spin' : ''}`}
                                             />
-                                            {t('common.refresh', 'Refresh')}
+                                            {t(
+                                                'common.refresh',
+                                                'Refresh List'
+                                            )}
                                         </button>
                                     </div>
 
                                     {isLoadingBackups ? (
                                         <div className="text-center py-8 text-gray-500 dark:text-gray-400">
-                                            {t('common.loading', 'Loading...')}
+                                            {t('common.loading', 'Loading…')}
                                         </div>
                                     ) : savedBackups.length === 0 ? (
                                         <div className="text-center py-8 text-gray-500 dark:text-gray-400">
                                             {t(
                                                 'backup.noBackups',
-                                                'No backups found. Create your first backup above.'
+                                                'No backups. Create one above.'
                                             )}
                                         </div>
                                     ) : (
@@ -499,7 +518,10 @@ const BackupRestore: React.FC<BackupRestoreProps> = ({
                                                                                     .item_counts
                                                                                     .tasks
                                                                             }{' '}
-                                                                            tasks
+                                                                            {t(
+                                                                                'backup.count.tasks',
+                                                                                'tasks'
+                                                                            )}
                                                                         </span>
                                                                         <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200">
                                                                             {
@@ -507,7 +529,10 @@ const BackupRestore: React.FC<BackupRestoreProps> = ({
                                                                                     .item_counts
                                                                                     .projects
                                                                             }{' '}
-                                                                            projects
+                                                                            {t(
+                                                                                'backup.count.projects',
+                                                                                'projects'
+                                                                            )}
                                                                         </span>
                                                                         <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-200">
                                                                             {
@@ -515,7 +540,10 @@ const BackupRestore: React.FC<BackupRestoreProps> = ({
                                                                                     .item_counts
                                                                                     .notes
                                                                             }{' '}
-                                                                            notes
+                                                                            {t(
+                                                                                'backup.count.notes',
+                                                                                'notes'
+                                                                            )}
                                                                         </span>
                                                                         {backup
                                                                             .item_counts
@@ -601,7 +629,7 @@ const BackupRestore: React.FC<BackupRestoreProps> = ({
                                     <p className="text-sm text-gray-600 dark:text-gray-400">
                                         {t(
                                             'backup.importDescription',
-                                            'Upload a backup file to restore your data. Your existing data will be preserved, and new items from the backup will be added.'
+                                            'Upload a backup file. New items in it are added, and what you have now stays.'
                                         )}
                                     </p>
                                 </div>
@@ -613,7 +641,7 @@ const BackupRestore: React.FC<BackupRestoreProps> = ({
                                     <p className="text-sm text-yellow-800 dark:text-yellow-300">
                                         {t(
                                             'backup.importNoteDescription',
-                                            'Import will merge data with your existing items. Duplicate items (same UID) will be skipped.'
+                                            'Items you already have (same UID) are skipped.'
                                         )}
                                     </p>
                                 </div>
@@ -707,7 +735,10 @@ const BackupRestore: React.FC<BackupRestoreProps> = ({
                                                                     .summary
                                                                     .tasks
                                                             }{' '}
-                                                            tasks
+                                                            {t(
+                                                                'backup.count.tasks',
+                                                                'tasks'
+                                                            )}
                                                         </div>
                                                         <div className="flex items-center">
                                                             <CheckIcon className="h-4 w-4 mr-2 text-green-600" />
@@ -716,7 +747,10 @@ const BackupRestore: React.FC<BackupRestoreProps> = ({
                                                                     .summary
                                                                     .projects
                                                             }{' '}
-                                                            projects
+                                                            {t(
+                                                                'backup.count.projects',
+                                                                'projects'
+                                                            )}
                                                         </div>
                                                         <div className="flex items-center">
                                                             <CheckIcon className="h-4 w-4 mr-2 text-green-600" />
@@ -725,7 +759,10 @@ const BackupRestore: React.FC<BackupRestoreProps> = ({
                                                                     .summary
                                                                     .notes
                                                             }{' '}
-                                                            notes
+                                                            {t(
+                                                                'backup.count.notes',
+                                                                'notes'
+                                                            )}
                                                         </div>
                                                         <div className="flex items-center">
                                                             <CheckIcon className="h-4 w-4 mr-2 text-green-600" />
@@ -734,7 +771,10 @@ const BackupRestore: React.FC<BackupRestoreProps> = ({
                                                                     .summary
                                                                     .tags
                                                             }{' '}
-                                                            tags
+                                                            {t(
+                                                                'backup.count.tags',
+                                                                'tags'
+                                                            )}
                                                         </div>
                                                         <div className="flex items-center">
                                                             <CheckIcon className="h-4 w-4 mr-2 text-green-600" />
@@ -743,7 +783,10 @@ const BackupRestore: React.FC<BackupRestoreProps> = ({
                                                                     .summary
                                                                     .areas
                                                             }{' '}
-                                                            areas
+                                                            {t(
+                                                                'backup.count.areas',
+                                                                'areas'
+                                                            )}
                                                         </div>
                                                         <div className="flex items-center">
                                                             <CheckIcon className="h-4 w-4 mr-2 text-green-600" />
@@ -752,7 +795,10 @@ const BackupRestore: React.FC<BackupRestoreProps> = ({
                                                                     .summary
                                                                     .views
                                                             }{' '}
-                                                            views
+                                                            {t(
+                                                                'backup.count.views',
+                                                                'views'
+                                                            )}
                                                         </div>
                                                     </div>
                                                 </div>
@@ -811,7 +857,6 @@ const BackupRestore: React.FC<BackupRestoreProps> = ({
                                                                                 index
                                                                             }
                                                                         >
-                                                                            •{' '}
                                                                             {
                                                                                 error
                                                                             }
@@ -856,7 +901,7 @@ const BackupRestore: React.FC<BackupRestoreProps> = ({
                                                 </svg>
                                                 {t(
                                                     'backup.importing',
-                                                    'Importing...'
+                                                    'Importing…'
                                                 )}
                                             </>
                                         ) : (

@@ -43,7 +43,10 @@ const TodayHabits: React.FC<TodayHabitsProps> = ({ pickedUids }) => {
             await logCompletion(habit.uid!, undefined, options);
         } catch {
             showErrorToast(
-                t('habits.checkInError', 'Could not save the check-in.')
+                t(
+                    'habits.checkInError',
+                    "Couldn't save the check-in. Try again."
+                )
             );
         }
     };

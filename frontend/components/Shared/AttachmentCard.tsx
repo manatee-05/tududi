@@ -98,7 +98,7 @@ const AttachmentCard: React.FC<AttachmentCardProps> = ({
                                 onDelete(attachment);
                             }}
                             className="p-2 bg-white dark:bg-gray-800 rounded-full shadow-lg hover:bg-red-100 dark:hover:bg-red-900 transition-colors"
-                            title={t('common.delete')}
+                            title={t('confirm.deleteFile', 'Delete File')}
                         >
                             <TrashIcon className="h-5 w-5 text-red-600 dark:text-red-400" />
                         </button>

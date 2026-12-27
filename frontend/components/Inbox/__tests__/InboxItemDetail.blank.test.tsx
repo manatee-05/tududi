@@ -51,7 +51,7 @@ describe('InboxItemDetail - blank content', () => {
         const onDelete = jest.fn();
         renderItem({ uid: 'abc123', content: '', title: null }, onDelete);
 
-        fireEvent.click(screen.getByLabelText('Delete'));
+        fireEvent.click(screen.getByLabelText('Delete Item'));
         fireEvent.click(screen.getByTestId('confirm-dialog-confirm'));
 
         expect(onDelete).toHaveBeenCalledWith('abc123');

@@ -128,7 +128,7 @@ const GoalRow: React.FC<GoalRowProps> = ({
                             }}
                             className={`${menuItemClass} text-gray-700 dark:text-gray-300`}
                         >
-                            {t('common.edit', 'Edit')}
+                            {t('actions.editGoal', 'Edit Goal')}
                         </button>
                         {onRemoveFromArea && (
                             <button
@@ -141,7 +141,7 @@ const GoalRow: React.FC<GoalRowProps> = ({
                                 }}
                                 className={`${menuItemClass} text-gray-700 dark:text-gray-300`}
                             >
-                                {t('goals.removeFromArea', 'Remove from area')}
+                                {t('goals.removeFromArea', 'Remove from Area')}
                             </button>
                         )}
                         {onDelete && (
@@ -155,7 +155,7 @@ const GoalRow: React.FC<GoalRowProps> = ({
                                 }}
                                 className={`${menuItemClass} text-red-500 dark:text-red-300`}
                             >
-                                {t('common.delete', 'Delete')}
+                                {t('confirm.deleteGoal', 'Delete Goal')}
                             </button>
                         )}
                     </div>

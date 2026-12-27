@@ -146,7 +146,7 @@ describe('TaskComments', () => {
 
         render(<TaskComments task={task} />);
 
-        expect(await screen.findByText('Comment')).toBeInTheDocument();
+        expect(await screen.findByText('Post Comment')).toBeInTheDocument();
         expect(screen.queryByText('No comments yet')).toBeNull();
     });
 
@@ -160,10 +160,10 @@ describe('TaskComments', () => {
         (createComment as jest.Mock).mockResolvedValue(posted);
 
         const { container } = render(<TaskComments task={task} />);
-        await screen.findByText('Comment');
+        await screen.findByText('Post Comment');
 
         typeIntoComposer(container, 'Hello there');
-        fireEvent.click(screen.getByText('Comment'));
+        fireEvent.click(screen.getByText('Post Comment'));
 
         await waitFor(() =>
             expect(createComment).toHaveBeenCalledWith('task-1', {
@@ -178,7 +178,7 @@ describe('TaskComments', () => {
         (fetchComments as jest.Mock).mockResolvedValue([]);
 
         const { container } = render(<TaskComments task={task} />);
-        await screen.findByText('Comment');
+        await screen.findByText('Post Comment');
 
         const editor = typeIntoComposer(container, 'Hey @Bo');
 
@@ -197,7 +197,7 @@ describe('TaskComments', () => {
             mentioned_person_uids: ['person-1'],
             mentioned_people: [{ uid: 'person-1', name: 'Bob' }],
         });
-        fireEvent.click(screen.getByText('Comment'));
+        fireEvent.click(screen.getByText('Post Comment'));
 
         await waitFor(() =>
             expect(createComment).toHaveBeenCalledWith('task-1', {
@@ -242,7 +242,7 @@ describe('TaskComments', () => {
         );
         await screen.findByText('My own comment');
 
-        fireEvent.click(screen.getByLabelText('Delete comment'));
+        fireEvent.click(screen.getByLabelText('Delete Comment'));
         fireEvent.click(screen.getByTestId('confirm-dialog-confirm'));
 
         await waitFor(() =>
@@ -250,7 +250,7 @@ describe('TaskComments', () => {
         );
         expect(await screen.findByText('Comment deleted')).toBeInTheDocument();
         expect(screen.queryByText('My own comment')).not.toBeInTheDocument();
-        expect(screen.queryByLabelText('Delete comment')).toBeNull();
+        expect(screen.queryByLabelText('Delete Comment')).toBeNull();
         expect(onCommentCountChange).toHaveBeenLastCalledWith(0);
     });
 
@@ -281,7 +281,7 @@ describe('TaskComments', () => {
         render(<TaskComments task={task} />);
         await screen.findByText('Parent comment');
 
-        fireEvent.click(screen.getByLabelText('Delete comment'));
+        fireEvent.click(screen.getByLabelText('Delete Comment'));
         fireEvent.click(screen.getByTestId('confirm-dialog-confirm'));
 
         await waitFor(() =>
@@ -467,7 +467,7 @@ describe('TaskComments', () => {
             });
 
             const { container } = render(<TaskComments task={task} />);
-            await screen.findByText('Comment');
+            await screen.findByText('Post Comment');
 
             const editor = typeIntoComposer(container, 'Look');
             pasteImage(editor);
@@ -484,7 +484,7 @@ describe('TaskComments', () => {
                 expect.any(File)
             );
 
-            fireEvent.click(screen.getByText('Comment'));
+            fireEvent.click(screen.getByText('Post Comment'));
 
             await waitFor(() =>
                 expect(createComment).toHaveBeenCalledWith('task-1', {
@@ -504,7 +504,7 @@ describe('TaskComments', () => {
             );
 
             const { container } = render(<TaskComments task={task} />);
-            await screen.findByText('Comment');
+            await screen.findByText('Post Comment');
 
             pasteImage(
                 container.querySelector(
@@ -515,12 +515,12 @@ describe('TaskComments', () => {
             expect(
                 await screen.findByText('Uploading image...')
             ).toBeInTheDocument();
-            expect(screen.getByText('Comment')).toBeDisabled();
+            expect(screen.getByText('Post Comment')).toBeDisabled();
 
             finishUpload(uploadedImage);
 
             await waitFor(() =>
-                expect(screen.getByText('Comment')).not.toBeDisabled()
+                expect(screen.getByText('Post Comment')).not.toBeDisabled()
             );
             expect(
                 screen.queryByText('Uploading image...')
@@ -537,7 +537,7 @@ describe('TaskComments', () => {
                 .mockImplementation(() => {});
 
             const { container } = render(<TaskComments task={task} />);
-            await screen.findByText('Comment');
+            await screen.findByText('Post Comment');
 
             const editor = container.querySelector(
                 '[contenteditable="true"]'
@@ -546,12 +546,12 @@ describe('TaskComments', () => {
 
             await waitFor(() =>
                 expect(mockShowErrorToast).toHaveBeenCalledWith(
-                    'Could not upload image'
+                    "Couldn't upload image. Try again."
                 )
             );
             expect(editor.querySelector('[data-uploading]')).toBeNull();
             expect(editor.querySelector('img')).toBeNull();
-            expect(screen.getByText('Comment')).toBeDisabled();
+            expect(screen.getByText('Post Comment')).toBeDisabled();
             consoleError.mockRestore();
         });
 
@@ -559,7 +559,7 @@ describe('TaskComments', () => {
             (fetchComments as jest.Mock).mockResolvedValue([]);
 
             const { container } = render(<TaskComments task={task} />);
-            await screen.findByText('Comment');
+            await screen.findByText('Post Comment');
 
             const editor = typeIntoComposer(container, 'Hi ');
             fireEvent.paste(editor, {

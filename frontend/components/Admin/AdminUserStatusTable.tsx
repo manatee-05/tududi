@@ -94,7 +94,10 @@ const AdminUserStatusTable: React.FC = () => {
             setUsers(data.users);
             setHosted(!!data.hosted);
         } catch (err: any) {
-            setError(err.message || 'Could not load users');
+            setError(
+                err.message ||
+                    t('errors.loadUsers', "Couldn't load users. Try again.")
+            );
         }
     };
 
@@ -305,7 +308,7 @@ const AdminUserStatusTable: React.FC = () => {
                                     className="px-4 py-3 text-gray-500"
                                     colSpan={COLUMNS}
                                 >
-                                    {t('common.loading', 'Loading...')}
+                                    {t('common.loading', 'Loading…')}
                                 </td>
                             </tr>
                         ) : sorted.length === 0 ? (
@@ -449,7 +452,7 @@ const AdminUserStatusTable: React.FC = () => {
                                                     <span className="text-gray-400">
                                                         {t(
                                                             'admin.userStatus.nothingCreated',
-                                                            'Nothing yet'
+                                                            'Nothing'
                                                         )}
                                                     </span>
                                                 )}

@@ -327,7 +327,7 @@ const TaskModal: React.FC<TaskModalProps> = ({
             setError(
                 t(
                     'task.startAfterDueError',
-                    'Start cannot be after the due date'
+                    'The start is after the due date. Choose an earlier start.'
                 )
             );
             return;
@@ -340,7 +340,7 @@ const TaskModal: React.FC<TaskModalProps> = ({
                 setError(
                     t(
                         'task.deferAfterDueError',
-                        'Defer until date cannot be after the due date'
+                        'The defer until date is after the due date. Choose an earlier date.'
                     )
                 );
                 return;
@@ -366,7 +366,7 @@ const TaskModal: React.FC<TaskModalProps> = ({
         } catch (err) {
             setError(err instanceof Error ? err.message : String(err));
             showErrorToast(
-                t('errors.failedToSaveTask', 'Failed to save task.')
+                t('errors.failedToSaveTask', "Couldn't save task. Try again.")
             );
         } finally {
             setSaving(false);
@@ -395,7 +395,10 @@ const TaskModal: React.FC<TaskModalProps> = ({
             void refreshParent();
         } catch {
             showErrorToast(
-                t('task.statusUpdateError', 'Failed to update status')
+                t(
+                    'task.statusUpdateError',
+                    "Couldn't update status. Try again."
+                )
             );
         }
     };
@@ -406,7 +409,9 @@ const TaskModal: React.FC<TaskModalProps> = ({
             setSubtasks((prev) => prev.filter((s) => s.uid !== subtaskUid));
             void refreshParent();
         } catch {
-            showErrorToast(t('task.deleteError', 'Failed to delete task'));
+            showErrorToast(
+                t('task.deleteError', "Couldn't delete task. Try again.")
+            );
         }
     };
 
@@ -429,7 +434,7 @@ const TaskModal: React.FC<TaskModalProps> = ({
             void refreshParent();
         } catch {
             showErrorToast(
-                t('errors.failedToSaveTask', 'Failed to save task.')
+                t('errors.failedToSaveTask', "Couldn't save task. Try again.")
             );
         }
     };
@@ -450,7 +455,9 @@ const TaskModal: React.FC<TaskModalProps> = ({
             onClose();
         } catch {
             setConfirmDelete(false);
-            showErrorToast(t('task.deleteError', 'Failed to delete task'));
+            showErrorToast(
+                t('task.deleteError', "Couldn't delete task. Try again.")
+            );
         }
     };
 
@@ -460,7 +467,7 @@ const TaskModal: React.FC<TaskModalProps> = ({
         <EntitySidePanel
             isOpen={isOpen}
             onClose={onClose}
-            title={form.name || t('task.untitled', 'Untitled task')}
+            title={form.name || t('task.untitled', 'Untitled Task')}
             submitLabel={t('modals.updateTask', 'Update Task')}
             submitTestId="task-save-button"
             isSubmitting={saving}
@@ -545,7 +552,7 @@ const TaskModal: React.FC<TaskModalProps> = ({
                             className={`${sidePanelInputClass} resize-y pr-20`}
                             placeholder={t(
                                 'task.contentPlaceholder',
-                                'Add content here... (Markdown supported)'
+                                'Add notes. Markdown works here'
                             )}
                         />
                     ) : (
@@ -645,7 +652,7 @@ const TaskModal: React.FC<TaskModalProps> = ({
                 />
             </SidePanelSection>
 
-            <SidePanelSection title={t('tasks.assignedTo', 'Assigned to')}>
+            <SidePanelSection title={t('tasks.assignedTo', 'Assigned To')}>
                 <PersonDropdown
                     personUid={form.assignedTo}
                     people={assignablePeople}

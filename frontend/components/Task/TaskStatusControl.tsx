@@ -227,7 +227,7 @@ const TaskStatusControl: React.FC<TaskStatusControlProps> = ({
         const options: StatusDropdownOption[] = [
             {
                 value: 'not_started',
-                label: t('task.status.notStarted', 'Not started'),
+                label: t('task.status.notStarted', 'Not Started'),
                 Icon: PauseCircleIcon,
                 activeClasses:
                     'bg-gray-200 dark:bg-gray-700 text-gray-900 dark:text-gray-100 font-semibold border-l-2 border-gray-500 dark:border-gray-400',
@@ -249,7 +249,7 @@ const TaskStatusControl: React.FC<TaskStatusControlProps> = ({
             },
             {
                 value: 'in_progress',
-                label: t('task.status.inProgress', 'In progress'),
+                label: t('task.status.inProgress', 'In Progress'),
                 Icon: PlayIcon,
                 activeClasses:
                     'bg-blue-100 dark:bg-blue-900/50 text-blue-900 dark:text-blue-100 font-semibold border-l-2 border-blue-500 dark:border-blue-400',
@@ -282,7 +282,7 @@ const TaskStatusControl: React.FC<TaskStatusControlProps> = ({
             },
             {
                 value: 'done',
-                label: t('task.status.setAsDone', 'Set as done'),
+                label: t('task.status.setAsDone', 'Set as Done'),
                 Icon: CheckIcon,
                 activeClasses:
                     'bg-green-100 dark:bg-green-900/50 text-green-900 dark:text-green-100 font-semibold border-l-2 border-green-500 dark:border-green-400',
@@ -351,7 +351,7 @@ const TaskStatusControl: React.FC<TaskStatusControlProps> = ({
         }
     > = {
         not_started: {
-            label: t('task.status.notStarted', 'Not started'),
+            label: t('task.status.notStarted', 'Not Started'),
             Icon: PauseCircleIcon,
         },
         planned: {
@@ -359,7 +359,7 @@ const TaskStatusControl: React.FC<TaskStatusControlProps> = ({
             Icon: CalendarIcon,
         },
         in_progress: {
-            label: t('task.status.inProgress', 'In progress'),
+            label: t('task.status.inProgress', 'In Progress'),
             Icon: PlayIcon,
         },
         waiting: {
@@ -439,7 +439,7 @@ const TaskStatusControl: React.FC<TaskStatusControlProps> = ({
                             await handleStatusSelection(e, 'in_progress');
                         }}
                         className={quickButtonClasses}
-                        title={t('tasks.setInProgress', 'Set in progress')}
+                        title={t('tasks.setInProgress', 'Set in Progress')}
                     >
                         <PlayIcon className={iconSizeClass} />
                     </button>
@@ -453,7 +453,7 @@ const TaskStatusControl: React.FC<TaskStatusControlProps> = ({
                             handleCompletionClick(e);
                         }}
                         className={quickCompleteClasses}
-                        title={t('tasks.markAsDone', 'Mark as done')}
+                        title={t('tasks.markAsDone', 'Mark as Done')}
                         disabled={isCompletingTask}
                     >
                         <CheckIcon
@@ -523,7 +523,7 @@ const TaskStatusControl: React.FC<TaskStatusControlProps> = ({
                                 className={`${completionButtonChevronClasses} ${statusButtonColorClasses} px-2 border-l ${statusBorderColorClass}`}
                                 title={t(
                                     'tasks.setInProgress',
-                                    'Set in progress'
+                                    'Set in Progress'
                                 )}
                             >
                                 <PlayIcon className="h-3.5 w-3.5" />
@@ -538,7 +538,7 @@ const TaskStatusControl: React.FC<TaskStatusControlProps> = ({
                                     handleCompletionClick(e);
                                 }}
                                 className={`${isCompletingTask ? 'bg-green-100 dark:bg-green-900/50 text-green-600 dark:text-green-400' : `${completionButtonChevronClasses} ${statusButtonColorClasses}`} px-2 border-l ${statusBorderColorClass} transition-all duration-300`}
-                                title={t('tasks.markAsDone', 'Mark as done')}
+                                title={t('tasks.markAsDone', 'Mark as Done')}
                                 disabled={isCompletingTask}
                             >
                                 <CheckIcon

@@ -1,3 +1,4 @@
+import { errorText } from './errorText';
 import { getApiPath } from '../config/paths';
 import { fetchWithCsrf } from './csrfService';
 
@@ -65,7 +66,7 @@ const readPublic = async <T>(path: string): Promise<T | null> => {
         headers: { Accept: 'application/json' },
     });
     if (response.status === 404) return null;
-    if (!response.ok) throw new Error('Could not load the blog.');
+    if (!response.ok) throw new Error("Couldn't load the blog. Try again.");
     return response.json();
 };
 
@@ -77,10 +78,10 @@ export const fetchBlogPost = (slug: string): Promise<BlogPost | null> =>
 
 const readStatus = async (response: Response): Promise<BlogStatus> => {
     if (response.ok) return response.json();
-    let message = 'Could not save the blog settings.';
+    let message = "Couldn't save the blog settings. Try again.";
     try {
         const body = await response.json();
-        message = body.error || body.message || message;
+        message = errorText(body.error || body.message || message);
     } catch {
         // keep the fallback message
     }

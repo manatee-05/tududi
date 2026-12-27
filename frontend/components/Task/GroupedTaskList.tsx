@@ -437,7 +437,10 @@ const GroupedTaskList: React.FC<GroupedTaskListProps> = ({
                                                 {dayTasks.length === 0 && (
                                                     <div className="text-center py-8 text-gray-400 dark:text-gray-600">
                                                         <p className="text-sm">
-                                                            No tasks scheduled
+                                                            {t(
+                                                                'task.noneScheduled',
+                                                                'No tasks'
+                                                            )}
                                                         </p>
                                                     </div>
                                                 )}
@@ -640,13 +643,17 @@ const GroupedTaskList: React.FC<GroupedTaskListProps> = ({
                             <div className="mb-2 flex items-center space-x-2 px-4 py-2 bg-blue-50 dark:bg-blue-900/20 rounded-lg border border-blue-200 dark:border-blue-800">
                                 <ArrowPathIcon className="h-4 w-4 text-blue-600 dark:text-blue-400" />
                                 <span className="text-sm font-medium text-blue-700 dark:text-blue-300">
-                                    {group.template.name} -{' '}
+                                    {group.template.name},{' '}
                                     {formatRecurrence(
                                         group.template.recurrence_type!
                                     )}
                                 </span>
                                 <span className="text-xs text-blue-600 dark:text-blue-400">
-                                    {group.instances.length} upcoming
+                                    {t(
+                                        'task.upcomingCount',
+                                        '{{count}} upcoming',
+                                        { count: group.instances.length }
+                                    )}
                                 </span>
                             </div>
                         )}
@@ -660,8 +667,7 @@ const GroupedTaskList: React.FC<GroupedTaskListProps> = ({
                                     <ArrowPathIcon className="h-3 w-3 mr-1" />
                                     {formatRecurrence(
                                         group.template.recurrence_type!
-                                    )}{' '}
-                                    instances
+                                    )}
                                 </div>
                                 <div className={TASK_SHEET_CLASS}>
                                     {group.instances

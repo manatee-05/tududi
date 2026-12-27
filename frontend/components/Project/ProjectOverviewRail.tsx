@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { TFunction } from 'i18next';
-import { format } from 'date-fns';
+import { formatDate } from '../../utils/dateUtils';
 import { PencilIcon, PlusIcon } from '@heroicons/react/24/outline';
 import { Project } from '../../entities/Project';
 import { Area } from '../../entities/Area';
@@ -273,7 +273,7 @@ const ProjectOverviewRail: React.FC<ProjectOverviewRailProps> = ({
                         type="button"
                         onClick={onShareClick}
                         className="rounded-md p-1 text-gray-400 hover:bg-gray-100 hover:text-gray-700 dark:hover:bg-gray-800 dark:hover:text-gray-200"
-                        aria-label={t('projectItem.share', 'Share')}
+                        aria-label={t('projectItem.share', 'Share Project')}
                     >
                         <PlusIcon className="h-4 w-4" />
                     </button>
@@ -341,7 +341,7 @@ const ProjectOverviewRail: React.FC<ProjectOverviewRailProps> = ({
                 )}
             </Panel>
 
-            <Panel title={t('project.info', 'Project info')}>
+            <Panel title={t('project.info', 'Project Info')}>
                 <dl className={divided}>
                     <EditableRow
                         label={t('common.area', 'Area')}
@@ -433,7 +433,7 @@ const ProjectOverviewRail: React.FC<ProjectOverviewRailProps> = ({
                     <EditableRow
                         label={t('task.startDate', 'Start')}
                         editLabel={t('forms.task.startDatePlaceholder', 'None')}
-                        empty={t('task.noStartDate', 'No start date')}
+                        empty={t('task.noStartDate', 'No Start Date')}
                         hasValue={!!project.start_date}
                         editing={editing === 'start'}
                         onStartEdit={() => setEditing('start')}
@@ -460,10 +460,7 @@ const ProjectOverviewRail: React.FC<ProjectOverviewRailProps> = ({
                         }
                     >
                         {project.start_date &&
-                            `${format(
-                                new Date(`${project.start_date}T00:00:00`),
-                                'MMM d, yyyy'
-                            )}${project.start_time ? ` ${formatClock(project.start_time)}` : ''}`}
+                            `${formatDate(new Date(`${project.start_date}T00:00:00`), 'medium')}${project.start_time ? ` ${formatClock(project.start_time)}` : ''}`}
                     </EditableRow>
                     <EditableRow
                         label={t('common.due', 'Due')}
@@ -485,10 +482,7 @@ const ProjectOverviewRail: React.FC<ProjectOverviewRailProps> = ({
                         }
                     >
                         {project.due_date_at &&
-                            format(
-                                new Date(project.due_date_at),
-                                'MMM d, yyyy'
-                            )}
+                            formatDate(new Date(project.due_date_at), 'medium')}
                     </EditableRow>
                     <EditableRow
                         label={t('common.tags', 'Tags')}
@@ -517,7 +511,7 @@ const ProjectOverviewRail: React.FC<ProjectOverviewRailProps> = ({
                                         onClick={saveTags}
                                         className="rounded-md bg-blue-600 px-2.5 py-1 text-xs font-medium text-white hover:bg-blue-700"
                                     >
-                                        {t('common.save', 'Save')}
+                                        {t('common.save', 'Save Changes')}
                                     </button>
                                 </div>
                             </div>
@@ -573,7 +567,7 @@ const ProjectOverviewRail: React.FC<ProjectOverviewRailProps> = ({
                         type="button"
                         onClick={onCreateNote}
                         className="rounded-md p-1 text-gray-400 hover:bg-gray-100 hover:text-gray-700 dark:hover:bg-gray-800 dark:hover:text-gray-200"
-                        aria-label={t('project.addNote', 'Add note')}
+                        aria-label={t('project.addNote', 'Add Note')}
                     >
                         <PlusIcon className="h-4 w-4" />
                     </button>
@@ -594,13 +588,16 @@ const ProjectOverviewRail: React.FC<ProjectOverviewRailProps> = ({
                                 >
                                     <span className="block truncate text-sm font-medium text-gray-900 hover:underline dark:text-gray-100">
                                         {note.title ||
-                                            t('notes.untitled', 'Untitled')}
+                                            t(
+                                                'notes.untitled',
+                                                'Untitled Note'
+                                            )}
                                     </span>
                                     {note.updated_at && (
                                         <span className="text-xs text-gray-400 dark:text-gray-500">
-                                            {format(
+                                            {formatDate(
                                                 new Date(note.updated_at),
-                                                'MMM d'
+                                                'dayMonth'
                                             )}
                                         </span>
                                     )}

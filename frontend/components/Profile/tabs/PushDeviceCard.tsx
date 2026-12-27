@@ -71,7 +71,7 @@ const PushDeviceCard: React.FC<PushDeviceCardProps> = ({ onStateChange }) => {
     if (state === 'needs-install') {
         body = t(
             'notifications.push.needsInstall',
-            'To get notifications on iPhone or iPad, add tududi to your Home Screen first: tap Share, then Add to Home Screen, and open it from there.'
+            'To get notifications on iPhone or iPad, add Tasks to your Home Screen first: tap Share, then Add to Home Screen, and open it from there.'
         );
     } else if (state === 'unsupported') {
         body = t(
@@ -81,7 +81,7 @@ const PushDeviceCard: React.FC<PushDeviceCardProps> = ({ onStateChange }) => {
     } else if (state === 'denied') {
         body = t(
             'notifications.push.denied',
-            'Notifications are blocked for tududi. Allow them in your browser or system settings, then come back here.'
+            'Notifications are blocked for Tasks. Allow them in your browser or system settings, then come back here.'
         );
     } else if (state === 'subscribed') {
         body = t(
@@ -91,7 +91,7 @@ const PushDeviceCard: React.FC<PushDeviceCardProps> = ({ onStateChange }) => {
     } else {
         body = t(
             'notifications.push.prompt',
-            'Get notifications on this device even when tududi is closed.'
+            'Get notifications on this device even when Tasks is closed.'
         );
     }
 
@@ -123,7 +123,7 @@ const PushDeviceCard: React.FC<PushDeviceCardProps> = ({ onStateChange }) => {
                             disabled={busy}
                             className={`${buttonClass} text-white bg-blue-600 hover:bg-blue-700`}
                         >
-                            {t('notifications.push.enable', 'Turn on')}
+                            {t('notifications.push.enable', 'Turn On')}
                         </button>
                     )}
                     {state === 'subscribed' && (
@@ -133,7 +133,7 @@ const PushDeviceCard: React.FC<PushDeviceCardProps> = ({ onStateChange }) => {
                             disabled={busy}
                             className={`${buttonClass} text-gray-700 dark:text-gray-200 bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600`}
                         >
-                            {t('notifications.push.disable', 'Turn off')}
+                            {t('notifications.push.disable', 'Turn Off')}
                         </button>
                     )}
                 </div>

@@ -137,7 +137,7 @@ const GoalModal: React.FC<GoalModalProps> = ({
         } catch (err) {
             setError((err as Error).message);
             showErrorToast(
-                t('errors.failedToSaveGoal', 'Failed to save goal.')
+                t('errors.failedToSaveGoal', "Couldn't save goal. Try again.")
             );
         } finally {
             setIsSubmitting(false);

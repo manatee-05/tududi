@@ -427,7 +427,7 @@ const ProfileSettings: React.FC<ProfileSettingsProps> = ({
                     throw new Error(
                         t(
                             'profile.apiKeys.invalidExpiration',
-                            'Expiration date is invalid.'
+                            'Choose a valid expiration date.'
                         )
                     );
                 }
@@ -494,7 +494,7 @@ const ProfileSettings: React.FC<ProfileSettingsProps> = ({
             showErrorToast(
                 t(
                     'profile.apiKeys.copyFailed',
-                    'Unable to copy API key to clipboard.'
+                    "Couldn't copy API key to clipboard. Try again."
                 )
             );
         }
@@ -550,7 +550,10 @@ const ProfileSettings: React.FC<ProfileSettingsProps> = ({
 
                 if (!response.ok) {
                     throw new Error(
-                        t('profile.fetchError', 'Failed to fetch profile data.')
+                        t(
+                            'profile.fetchError',
+                            "Couldn't load profile data. Try again."
+                        )
                     );
                 }
 
@@ -652,7 +655,7 @@ const ProfileSettings: React.FC<ProfileSettingsProps> = ({
                     throw new Error(
                         t(
                             'profile.pollingStatusError',
-                            'Failed to fetch polling status.'
+                            "Couldn't load polling status. Try again."
                         )
                     );
                 }
@@ -916,7 +919,9 @@ const ProfileSettings: React.FC<ProfileSettingsProps> = ({
 
             const data = await response.json();
             setIsPolling(false);
-            showSuccessToast(t('profile.pollingStopped', 'Polling stopped'));
+            showSuccessToast(
+                t('profile.pollingStopped', 'Telegram polling stopped')
+            );
 
             dispatchTelegramStatusChange('problem');
 
@@ -951,7 +956,7 @@ const ProfileSettings: React.FC<ProfileSettingsProps> = ({
                     data.error ||
                         t(
                             'profile.sendSummaryFailed',
-                            'Failed to send the summary.'
+                            "Couldn't send the summary. Try again."
                         )
                 );
             }
@@ -1003,10 +1008,14 @@ const ProfileSettings: React.FC<ProfileSettingsProps> = ({
                 setProfile({ ...profile, avatar_image: null });
             }
 
-            showSuccessToast('Photo removed');
+            showSuccessToast(t('profile.photoRemoved', 'Photo removed'));
         } catch (error) {
             showErrorToast(
-                (error as Error).message || 'Failed to remove avatar'
+                (error as Error).message ||
+                    t(
+                        'errors.removeAvatar',
+                        "Couldn't remove avatar. Try again."
+                    )
             );
         }
     };
@@ -1431,7 +1440,7 @@ const ProfileSettings: React.FC<ProfileSettingsProps> = ({
         },
         {
             id: 'android-app',
-            name: t('profile.tabs.androidApp', 'Android app'),
+            name: t('profile.tabs.androidApp', 'Android App'),
             icon: <DevicePhoneMobileIcon className="w-5 h-5" />,
         },
         {
@@ -1488,12 +1497,12 @@ const ProfileSettings: React.FC<ProfileSettingsProps> = ({
         },
         {
             id: 'features',
-            name: t('profile.tabs.features', 'Features & Add-ons'),
+            name: t('profile.tabs.features', 'Features & Add-Ons'),
             icon: <Squares2X2Icon className="w-5 h-5" />,
         },
         {
             id: 'import-export',
-            name: t('spreadsheet.tab.title', 'Import & export'),
+            name: t('spreadsheet.tab.title', 'Import & Export'),
             icon: <TableCellsIcon className="w-5 h-5" />,
         },
         {

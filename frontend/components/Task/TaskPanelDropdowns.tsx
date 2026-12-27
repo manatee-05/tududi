@@ -91,7 +91,7 @@ export const TaskStatusDropdown: React.FC<TaskStatusDropdownProps> = ({
     const options: StatusOption[] = [
         {
             value: TASK_STATUS.NOT_STARTED,
-            label: t('task.status.notStarted', 'Not started'),
+            label: t('task.status.notStarted', 'Not Started'),
             Icon: PauseCircleIcon,
             iconClass: 'text-gray-500 dark:text-gray-400',
             activeClass:
@@ -107,7 +107,7 @@ export const TaskStatusDropdown: React.FC<TaskStatusDropdownProps> = ({
         },
         {
             value: TASK_STATUS.IN_PROGRESS,
-            label: t('task.status.inProgress', 'In progress'),
+            label: t('task.status.inProgress', 'In Progress'),
             Icon: PlayIcon,
             iconClass: 'text-blue-500 dark:text-blue-400',
             activeClass:
@@ -487,7 +487,7 @@ export const TaskProjectDropdown: React.FC<TaskProjectDropdownProps> = ({
             ariaLabel={t('forms.project', 'Project')}
             searchPlaceholder={t(
                 'projects.searchPlaceholder',
-                'Search projects...'
+                'Search projects'
             )}
             Icon={FolderIcon}
             testId="task-project-select"

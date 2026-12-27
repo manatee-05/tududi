@@ -233,7 +233,7 @@ const AreaDetails: React.FC = () => {
             await leaveShare('area', area.uid);
         } catch {
             showErrorToast(
-                t('shares.leave.failed', 'Could not leave. Try again.')
+                t('shares.leave.failed', "Couldn't leave. Try again.")
             );
             return;
         }
@@ -250,7 +250,7 @@ const AreaDetails: React.FC = () => {
     if (isLoading) {
         return (
             <div className="flex items-center justify-center h-64 text-gray-500 dark:text-gray-400">
-                {t('areas.loading', 'Loading…')}
+                {t('areas.loading', 'Loading area details…')}
             </div>
         );
     }
@@ -258,7 +258,7 @@ const AreaDetails: React.FC = () => {
     if (isError || !area) {
         return (
             <div className="flex items-center justify-center h-64 text-red-500">
-                {t('areas.notFound', 'Area not found')}
+                {t('areas.notFound', 'Area not found.')}
             </div>
         );
     }

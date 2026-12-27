@@ -1,3 +1,4 @@
+import { errorText } from './errorText';
 import { getApiPath } from '../config/paths';
 import { getCsrfToken } from './csrfService';
 
@@ -35,7 +36,7 @@ export async function readJsonOrThrow<T>(response: Response): Promise<T> {
         if (response.status === 403 && body?.reauth_required) {
             throw new ReauthRequiredError(body.method, body.error);
         }
-        const error = new Error(body?.error || 'Request failed');
+        const error = new Error(errorText(body?.error || 'Request failed'));
         (error as any).status = response.status;
         throw error;
     }

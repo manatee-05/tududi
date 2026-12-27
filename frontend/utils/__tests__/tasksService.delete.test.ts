@@ -52,7 +52,7 @@ describe('deleteTask', () => {
             ) as jest.Mock;
 
         await expect(deleteTask('abcdefghijklmno')).rejects.toThrow(
-            'Failed to delete task.'
+            "Couldn't delete task."
         );
     });
 });

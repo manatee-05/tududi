@@ -399,7 +399,7 @@ const ImportWizard: React.FC<ImportWizardProps> = ({
                         >
                             {t(
                                 'spreadsheet.import.title',
-                                'Import from a spreadsheet'
+                                'Import from a Spreadsheet'
                             )}
                         </h2>
                         {step !== 'done' && (
@@ -445,7 +445,7 @@ const ImportWizard: React.FC<ImportWizardProps> = ({
                             <p className="text-sm text-gray-600 dark:text-gray-300">
                                 {t(
                                     'spreadsheet.import.intro',
-                                    "Bring tasks in from Excel or a CSV file. You'll match up the columns and see every row before anything is saved."
+                                    'Bring tasks in from Excel or a CSV file. You match the columns and see every row before anything is saved.'
                                 )}
                             </p>
                             <button
@@ -638,7 +638,7 @@ const ImportWizard: React.FC<ImportWizardProps> = ({
                                 <h3 className="mb-2 text-sm font-semibold text-gray-900 dark:text-white">
                                     {t(
                                         'spreadsheet.import.matchColumns',
-                                        'Match the columns'
+                                        'Match the Columns'
                                     )}
                                 </h3>
                                 <div className="overflow-hidden rounded-lg bg-gray-50 dark:bg-gray-900/40">
@@ -901,7 +901,7 @@ const ImportWizard: React.FC<ImportWizardProps> = ({
                                         <span>
                                             {t(
                                                 'spreadsheet.import.updateExisting',
-                                                'Update tasks that are already in tududi (matched by UID). Empty cells leave a field as it is.'
+                                                'Update tasks that already exist (matched by UID). Empty cells leave a field as it is.'
                                             )}
                                         </span>
                                     </label>
@@ -1086,7 +1086,7 @@ const ImportWizard: React.FC<ImportWizardProps> = ({
                                     <h3 className="mb-2 text-sm font-semibold text-amber-900 dark:text-amber-200">
                                         {t(
                                             'spreadsheet.import.unknownTitle',
-                                            'Words we did not recognise'
+                                            'Words to Match'
                                         )}
                                     </h3>
                                     <div className="grid gap-2 sm:grid-cols-2">
@@ -1457,7 +1457,7 @@ const ImportWizard: React.FC<ImportWizardProps> = ({
                             >
                                 {t(
                                     'spreadsheet.import.otherFile',
-                                    'Choose another file'
+                                    'Choose Another File'
                                 )}
                             </button>
                         )}
@@ -1478,7 +1478,7 @@ const ImportWizard: React.FC<ImportWizardProps> = ({
                                 disabled={busy}
                                 onClick={runUndo}
                             >
-                                {t('spreadsheet.import.undo', 'Undo import')}
+                                {t('spreadsheet.import.undo', 'Undo Import')}
                             </button>
                         )}
                     </div>
@@ -1497,7 +1497,7 @@ const ImportWizard: React.FC<ImportWizardProps> = ({
                                       )
                                     : t(
                                           'spreadsheet.import.checkRows',
-                                          'Check the rows'
+                                          'Check the Rows'
                                       )}
                             </button>
                         )}
@@ -1521,7 +1521,7 @@ const ImportWizard: React.FC<ImportWizardProps> = ({
                                       )
                                     : t(
                                           'spreadsheet.import.importButton',
-                                          'Import {{count}} rows',
+                                          'Import {{count}} Rows',
                                           {
                                               count:
                                                   preview.counts.create +
@@ -1542,7 +1542,7 @@ const ImportWizard: React.FC<ImportWizardProps> = ({
                                         >
                                             {t(
                                                 'spreadsheet.import.openProject',
-                                                'Open the project'
+                                                'Open the Project'
                                             )}
                                         </Link>
                                     )}

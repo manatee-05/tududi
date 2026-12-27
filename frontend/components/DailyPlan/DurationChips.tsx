@@ -31,7 +31,7 @@ const DurationChips: React.FC<DurationChipsProps> = ({
         <div
             className="flex items-center gap-1.5"
             role="radiogroup"
-            aria-label={t('dailyPlan.duration', 'How long')}
+            aria-label={t('dailyPlan.duration', 'How Long')}
         >
             {shown.map((minutes) => {
                 const selected = value === minutes;

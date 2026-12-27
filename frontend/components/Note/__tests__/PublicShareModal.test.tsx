@@ -103,7 +103,7 @@ describe('PublicShareModal', () => {
 
         const link = await screen.findByTestId('public-share-link');
         expect(link).toHaveValue('https://tududi.test/public/notes/tok-abc');
-        expect(accessMenu()).toHaveTextContent('Anyone with the link');
+        expect(accessMenu()).toHaveTextContent('Anyone with the Link');
     });
 
     it('turns sharing on and reveals the link', async () => {
@@ -113,7 +113,7 @@ describe('PublicShareModal', () => {
         await waitForLoaded();
         await screen.findByText('Restricted');
 
-        chooseAccess('Anyone with the link');
+        chooseAccess('Anyone with the Link');
         expect(enableNotePublicShare).not.toHaveBeenCalled();
         fireEvent.click(screen.getByTestId('public-share-create'));
 
@@ -133,7 +133,7 @@ describe('PublicShareModal', () => {
         await waitForLoaded();
         await screen.findByText('Restricted');
 
-        chooseAccess('Anyone with the link');
+        chooseAccess('Anyone with the Link');
         const inherit = screen.getByTestId('public-share-inherit');
         expect(inherit).toHaveAttribute('aria-checked', 'true');
         fireEvent.click(inherit);
@@ -251,13 +251,13 @@ describe('PublicShareModal', () => {
         await waitForLoaded();
         await screen.findByText('Restricted');
 
-        chooseAccess('Anyone with the link');
+        chooseAccess('Anyone with the Link');
         fireEvent.click(screen.getByTestId('public-share-create'));
 
         expect(await screen.findByRole('alert')).toHaveTextContent(
             'Network down'
         );
-        expect(accessMenu()).toHaveTextContent('Anyone with the link');
+        expect(accessMenu()).toHaveTextContent('Anyone with the Link');
         expect(screen.getByTestId('public-share-create')).toBeInTheDocument();
         expect(screen.queryByTestId('public-share-link')).toBeNull();
         expect(onChange).not.toHaveBeenCalled();

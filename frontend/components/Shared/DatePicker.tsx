@@ -1,9 +1,10 @@
 import React, { useState, useRef, useEffect, useMemo } from 'react';
 import { createPortal } from 'react-dom';
 import {
+    CalendarDaysIcon,
     ChevronLeftIcon,
     ChevronRightIcon,
-    CalendarDaysIcon,
+    XMarkIcon,
 } from '@heroicons/react/24/outline';
 import {
     getFirstDayOfWeek,
@@ -34,6 +35,7 @@ const DatePicker: React.FC<DatePickerProps> = ({
     className = '',
     renderTrigger,
 }) => {
+    const { t } = useTranslation();
     const { i18n } = useTranslation();
     const displayLocale = useMemo(
         () => resolveUserLocale(i18n?.language),
@@ -317,9 +319,10 @@ const DatePicker: React.FC<DatePickerProps> = ({
                         <button
                             type="button"
                             onClick={handleClear}
+                            aria-label={t('datePicker.clear', 'Clear Date')}
                             className="absolute right-8 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 text-xs w-4 h-4 flex items-center justify-center"
                         >
-                            ×
+                            <XMarkIcon className="h-3.5 w-3.5" />
                         </button>
                     )}
                 </div>
@@ -407,7 +410,7 @@ const DatePicker: React.FC<DatePickerProps> = ({
                                 onClick={() => handleDateSelect(new Date())}
                                 className="text-xs text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300"
                             >
-                                Today
+                                {t('datePicker.today', 'Today')}
                             </button>
                             {value && (
                                 <button
@@ -415,7 +418,7 @@ const DatePicker: React.FC<DatePickerProps> = ({
                                     onClick={handleClear}
                                     className="text-xs text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300"
                                 >
-                                    Clear
+                                    {t('datePicker.clear', 'Clear Date')}
                                 </button>
                             )}
                         </div>

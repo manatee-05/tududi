@@ -153,7 +153,7 @@ const PriorityDropdown: React.FC<PriorityDropdownProps> = ({
                         <span>
                             {selectedPriority
                                 ? selectedPriority.label
-                                : t('forms.priority', 'Select Priority')}
+                                : t('forms.priority', 'Priority')}
                         </span>
                     </span>
                     <ChevronDownIcon className="w-5 h-5 text-gray-500 dark:text-gray-300" />

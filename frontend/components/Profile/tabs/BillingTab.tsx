@@ -55,7 +55,10 @@ const BillingTab: React.FC<BillingTabProps> = ({ isActive }) => {
             setCatalog(c);
             if (!c.intervals.year) setInterval('month');
         } catch (err: any) {
-            showErrorToast(err.message || 'Failed to load billing');
+            showErrorToast(
+                err.message ||
+                    t('errors.loadBilling', "Couldn't load billing. Try again.")
+            );
         } finally {
             setLoading(false);
         }
@@ -104,7 +107,13 @@ const BillingTab: React.FC<BillingTabProps> = ({ isActive }) => {
         try {
             await goToCheckout(chosen, planKey, () => setBusy(null));
         } catch (err: any) {
-            showErrorToast(err.message || 'Checkout failed');
+            showErrorToast(
+                err.message ||
+                    t(
+                        'billing.checkoutFailed',
+                        "Couldn't start the checkout. Try again."
+                    )
+            );
             setBusy(null);
         }
     };
@@ -117,7 +126,13 @@ const BillingTab: React.FC<BillingTabProps> = ({ isActive }) => {
                 t('billing.planChanged', 'Your plan was changed.')
             );
         } catch (err: any) {
-            showErrorToast(err.message || 'Could not change the plan');
+            showErrorToast(
+                err.message ||
+                    t(
+                        'errors.changePlan',
+                        "Couldn't change the plan. Try again."
+                    )
+            );
         } finally {
             setBusy(null);
         }
@@ -129,7 +144,13 @@ const BillingTab: React.FC<BillingTabProps> = ({ isActive }) => {
             const url = await openPortal();
             window.location.assign(url);
         } catch (err: any) {
-            showErrorToast(err.message || 'Could not open the portal');
+            showErrorToast(
+                err.message ||
+                    t(
+                        'errors.openPortal',
+                        "Couldn't open the portal. Try again."
+                    )
+            );
             setBusy(null);
         }
     };
@@ -158,7 +179,7 @@ const BillingTab: React.FC<BillingTabProps> = ({ isActive }) => {
 
             {loading && !status ? (
                 <div className="text-sm text-gray-500">
-                    {t('common.loading', 'Loading...')}
+                    {t('common.loading', 'Loading…')}
                 </div>
             ) : status ? (
                 <div className="space-y-6">
@@ -289,7 +310,7 @@ const BillingTab: React.FC<BillingTabProps> = ({ isActive }) => {
                                         className="mr-2 px-2 py-2 rounded text-sm bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 disabled:opacity-60"
                                         aria-label={t(
                                             'billing.changePlan',
-                                            'Change plan'
+                                            'Change Plan'
                                         )}
                                         data-testid="billing-change-plan"
                                     >
@@ -326,7 +347,7 @@ const BillingTab: React.FC<BillingTabProps> = ({ isActive }) => {
                                     >
                                         {t(
                                             'billing.manageSubscription',
-                                            'Manage subscription'
+                                            'Manage Subscription'
                                         )}
                                     </button>
                                 )}
@@ -448,7 +469,7 @@ const BillingTab: React.FC<BillingTabProps> = ({ isActive }) => {
                                                 className="px-2 py-1.5 rounded text-sm bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100"
                                                 aria-label={t(
                                                     'billing.teamSize',
-                                                    'Team size'
+                                                    'Team Size'
                                                 )}
                                                 data-testid="billing-team-size"
                                             >
@@ -573,10 +594,10 @@ const BillingTab: React.FC<BillingTabProps> = ({ isActive }) => {
                                     data-testid="billing-upgrade"
                                 >
                                     {busy === interval
-                                        ? t('common.loading', 'Loading...')
+                                        ? t('common.loading', 'Loading…')
                                         : t(
                                               'billing.upgradeNow',
-                                              'Upgrade now'
+                                              'Upgrade Now'
                                           )}
                                 </button>
                                 <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">

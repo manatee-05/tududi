@@ -168,7 +168,10 @@ const AreaModal: React.FC<AreaModalProps> = ({
             } catch (err) {
                 setError((err as Error).message);
                 showErrorToast(
-                    t('errors.failedToDeleteArea', 'Failed to delete area.')
+                    t(
+                        'errors.failedToDeleteArea',
+                        "Couldn't delete area. Try again."
+                    )
                 );
             }
         }

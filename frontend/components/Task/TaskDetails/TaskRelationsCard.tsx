@@ -138,7 +138,10 @@ const TaskRelationsCard: React.FC<TaskRelationsCardProps> = ({
         } catch (error) {
             showErrorToast(
                 (error as Error).message ||
-                    t('relations.addFailed', 'Failed to add relation.')
+                    t(
+                        'relations.addFailed',
+                        "Couldn't add relation. Try again."
+                    )
             );
         }
     };
@@ -151,7 +154,10 @@ const TaskRelationsCard: React.FC<TaskRelationsCardProps> = ({
         } catch (error) {
             showErrorToast(
                 (error as Error).message ||
-                    t('relations.removeFailed', 'Failed to remove relation.')
+                    t(
+                        'relations.removeFailed',
+                        "Couldn't remove relation. Try again."
+                    )
             );
         }
     };
@@ -209,7 +215,7 @@ const TaskRelationsCard: React.FC<TaskRelationsCardProps> = ({
                                         className="ml-3 p-1 text-gray-400 hover:text-red-500 focus:outline-none"
                                         aria-label={t(
                                             'relations.remove',
-                                            'Remove relation'
+                                            'Remove Relation'
                                         )}
                                     >
                                         <XMarkIcon className="h-4 w-4" />
@@ -284,7 +290,7 @@ const TaskRelationsCard: React.FC<TaskRelationsCardProps> = ({
                             }}
                             placeholder={t(
                                 'relations.searchPlaceholder',
-                                'Search for a task...'
+                                'Search for a task'
                             )}
                             className="min-w-0 flex-1 bg-transparent text-sm text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-600 focus:outline-none focus:ring-0"
                             data-testid="task-relation-search"
@@ -321,7 +327,7 @@ const TaskRelationsCard: React.FC<TaskRelationsCardProps> = ({
                     data-testid="task-relation-add"
                 >
                     <PlusCircleIcon className="h-5 w-5 mr-2" />
-                    {t('relations.add', 'Add relation')}
+                    {t('relations.add', 'Add Relation')}
                 </button>
             )}
         </div>

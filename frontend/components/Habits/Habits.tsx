@@ -154,7 +154,7 @@ const Habits: React.FC = () => {
         return (
             <div className="flex justify-center items-center h-64">
                 <div className="text-lg dark:text-white">
-                    {t('common.loading', 'Loading...')}
+                    {t('common.loading', 'Loading…')}
                 </div>
             </div>
         );
@@ -162,7 +162,7 @@ const Habits: React.FC = () => {
 
     const overview = [
         {
-            label: t('habits.doneNow', 'Done for now'),
+            label: t('habits.doneNow', 'Done for Now'),
             value: `${stats.doneNow}/${stats.building.length}`,
             icon: <CheckCircleIcon className="h-4 w-4" />,
             sub: t('habits.doneNowHint', 'habits with their goal met'),
@@ -182,7 +182,7 @@ const Habits: React.FC = () => {
             sub: t('habits.strengthHint', 'rises with repetition'),
         },
         {
-            label: t('habits.bestStreak', 'Best Streak'),
+            label: t('habits.bestStreak', 'Best streak'),
             value: stats.best?.habit_best_streak || 0,
             icon: <TrophyIcon className="h-4 w-4" />,
             sub: stats.best?.habit_best_streak ? stats.best.name : null,
@@ -262,7 +262,7 @@ const Habits: React.FC = () => {
                                         className="flex items-center gap-1 px-2.5 py-1 text-xs rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"
                                     >
                                         <ArrowUturnLeftIcon className="h-3.5 w-3.5" />
-                                        {t('habits.restore', 'Restore')}
+                                        {t('habits.restore', 'Restore Habit')}
                                     </button>
                                 </li>
                             ))}
@@ -282,7 +282,7 @@ const Habits: React.FC = () => {
                         {
                             label: t(
                                 'habits.blankSlateNew',
-                                'Create your first habit'
+                                'Create Your First Habit'
                             ),
                             icon: PlusIcon,
                             onClick: () => setIsCreateOpen(true),

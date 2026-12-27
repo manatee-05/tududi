@@ -198,7 +198,7 @@ const HabitDetails: React.FC = () => {
     if (!habit) {
         return (
             <div className="flex items-center justify-center min-h-[50vh] text-gray-600 dark:text-gray-400">
-                {t('common.loading', 'Loading...')}
+                {t('common.loading', 'Loading…')}
             </div>
         );
     }
@@ -292,7 +292,7 @@ const HabitDetails: React.FC = () => {
                                 'habits.namePlaceholder',
                                 'e.g. Read 20 pages, No sugar'
                             )}
-                            aria-label={t('habits.name', 'Habit name')}
+                            aria-label={t('habits.name', 'Habit Name')}
                         />
                     ) : (
                         <button
@@ -336,14 +336,17 @@ const HabitDetails: React.FC = () => {
                                 <ArchiveBoxIcon className="h-4 w-4" />
                             )}
                             {habit.habit_archived
-                                ? t('habits.restore', 'Restore')
-                                : t('habits.archive', 'Archive')}
+                                ? t('habits.restore', 'Restore Habit')
+                                : t('habits.archive', 'Archive Habit')}
                         </button>
                         <button
                             onClick={() => setIsConfirmDeleteOpen(true)}
                             className="p-2 rounded-lg text-gray-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-950/40"
-                            title={t('common.delete', 'Delete')}
-                            aria-label={t('common.delete', 'Delete')}
+                            title={t('confirm.deleteHabit', 'Delete Habit')}
+                            aria-label={t(
+                                'confirm.deleteHabit',
+                                'Delete Habit'
+                            )}
                         >
                             <TrashIcon className="h-5 w-5" />
                         </button>

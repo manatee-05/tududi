@@ -462,7 +462,7 @@ const EisenhowerMatrix: React.FC = () => {
                     <AddTaskRow
                         label={t('tasks.eisenhower.addTaskTo', {
                             name,
-                            defaultValue: 'Add a task to {{name}}',
+                            defaultValue: 'Add a Task to {{name}}',
                             interpolation: { escapeValue: false },
                         })}
                         onAdd={(taskName) => addTask(taskName, key)}
@@ -550,7 +550,7 @@ const EisenhowerMatrix: React.FC = () => {
 
             {loading && (
                 <p className="text-sm text-gray-500 dark:text-gray-400">
-                    {t('common.loading', 'Loading...')}
+                    {t('common.loading', 'Loading…')}
                 </p>
             )}
             {error && <p className="text-sm text-red-500">{error}</p>}

@@ -66,7 +66,13 @@ const AdminDashboardPage: React.FC = () => {
                 await handleAuthResponse(res, 'Failed to load the overview.');
                 setData(await res.json());
             } catch (err: any) {
-                setError(err.message || 'Could not load the dashboard');
+                setError(
+                    err.message ||
+                        t(
+                            'errors.loadDashboard',
+                            "Couldn't load the dashboard. Try again."
+                        )
+                );
             }
         };
         load();
@@ -85,7 +91,7 @@ const AdminDashboardPage: React.FC = () => {
     if (!data) {
         return (
             <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 text-gray-500 dark:text-gray-400">
-                {t('common.loading', 'Loading...')}
+                {t('common.loading', 'Loading…')}
             </div>
         );
     }
@@ -115,7 +121,7 @@ const AdminDashboardPage: React.FC = () => {
             <p className="text-sm text-gray-500 dark:text-gray-400 mb-6">
                 {t(
                     'admin.dashboard.subtitleTotals',
-                    '{{users}} users · {{tasks}} tasks · {{waitlist}} on the waitlist · tududi {{version}} · {{env}}',
+                    '{{users}} users · {{tasks}} tasks · {{waitlist}} on the waitlist · version {{version}} · {{env}}',
                     {
                         users: data.users.total,
                         tasks: data.content.tasks,

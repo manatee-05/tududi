@@ -102,7 +102,7 @@ const EditCalendarModal: React.FC<EditCalendarModalProps> = ({
                 err.message ||
                 t(
                     'profile.editCalendar.updateError',
-                    'Failed to update calendar'
+                    "Couldn't update calendar. Try again."
                 );
             setError(errorMessage);
             showErrorToast(errorMessage);
@@ -132,8 +132,8 @@ const EditCalendarModal: React.FC<EditCalendarModalProps> = ({
                     </Button>
                     <Button type="submit" disabled={isSubmitting}>
                         {isSubmitting
-                            ? t('common.saving', 'Saving...')
-                            : t('common.save', 'Save')}
+                            ? t('common.saving', 'Saving…')
+                            : t('common.save', 'Save Changes')}
                     </Button>
                 </>
             }
@@ -241,13 +241,13 @@ const EditCalendarModal: React.FC<EditCalendarModalProps> = ({
                         <option value="pull_only">
                             {t(
                                 'profile.caldavWizard.pullOnly',
-                                'Pull only (from server to Tududi)'
+                                'Pull only (from server to Tasks)'
                             )}
                         </option>
                         <option value="push_only">
                             {t(
                                 'profile.caldavWizard.pushOnly',
-                                'Push only (from Tududi to server)'
+                                'Push only (from Tasks to server)'
                             )}
                         </option>
                     </select>

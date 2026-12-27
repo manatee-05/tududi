@@ -1,3 +1,4 @@
+import { errorText } from './errorText';
 import { getApiPath } from '../config/paths';
 import { Task } from '../entities/Task';
 import { getCsrfToken } from './csrfService';
@@ -20,7 +21,7 @@ export interface CheckInOptions {
 async function errorMessage(response: Response, fallback: string) {
     try {
         const data = await response.json();
-        return data.error || data.message || fallback;
+        return errorText(data.error || data.message || fallback);
     } catch {
         return fallback;
     }
@@ -49,7 +50,7 @@ export async function fetchHabits(archived = false): Promise<Task[]> {
         getApiPath(archived ? 'habits?archived=true' : 'habits'),
         { credentials: 'include' }
     );
-    if (!response.ok) throw new Error('Failed to fetch habits');
+    if (!response.ok) throw new Error("Couldn't load habits. Try again.");
     const data = await response.json();
     return data.habits;
 }
@@ -58,7 +59,7 @@ export async function fetchHabit(habitUid: string): Promise<Task> {
     const response = await fetch(getApiPath(`habits/${habitUid}`), {
         credentials: 'include',
     });
-    if (!response.ok) throw new Error('Failed to fetch habit');
+    if (!response.ok) throw new Error("Couldn't load habit. Try again.");
     const data = await response.json();
     return data.habit;
 }
@@ -126,7 +127,7 @@ export async function fetchHabitStats(
             credentials: 'include',
         }
     );
-    if (!response.ok) throw new Error('Failed to fetch stats');
+    if (!response.ok) throw new Error("Couldn't load stats. Try again.");
     return response.json();
 }
 
@@ -146,7 +147,7 @@ export async function deleteHabit(habitUid: string): Promise<void> {
             'x-csrf-token': await getCsrfToken(),
         },
     });
-    if (!response.ok) throw new Error('Failed to delete habit');
+    if (!response.ok) throw new Error("Couldn't delete habit. Try again.");
 }
 
 export async function fetchHabitCompletions(
@@ -164,7 +165,7 @@ export async function fetchHabitCompletions(
             credentials: 'include',
         }
     );
-    if (!response.ok) throw new Error('Failed to fetch completions');
+    if (!response.ok) throw new Error("Couldn't load completions. Try again.");
     const data = await response.json();
     return data.completions;
 }
@@ -183,6 +184,6 @@ export async function deleteHabitCompletion(
             },
         }
     );
-    if (!response.ok) throw new Error('Failed to delete completion');
+    if (!response.ok) throw new Error("Couldn't delete completion. Try again.");
     return response.json();
 }

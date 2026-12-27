@@ -138,7 +138,7 @@ const EventDialog: React.FC<EventDialogProps> = ({
     return (
         <>
             <Dialog
-                title={t('event.edit', 'Edit event')}
+                title={t('event.edit', 'Edit Event')}
                 description={event.feed_name}
                 onClose={onClose}
                 showClose
@@ -157,7 +157,7 @@ const EventDialog: React.FC<EventDialogProps> = ({
                             disabled={busy || !draft}
                             onClick={() => setAsking('delete')}
                         >
-                            {t('common.delete', 'Delete')}
+                            {t('actions.deleteEvent', 'Delete Event')}
                         </Button>
                         <Button
                             variant="secondary"
@@ -167,7 +167,7 @@ const EventDialog: React.FC<EventDialogProps> = ({
                             {t('common.cancel', 'Cancel')}
                         </Button>
                         <Button type="submit" disabled={!ready}>
-                            {t('common.save', 'Save')}
+                            {t('common.save', 'Save Changes')}
                         </Button>
                     </>
                 }
@@ -179,7 +179,7 @@ const EventDialog: React.FC<EventDialogProps> = ({
                         alreadyRepeats={repeats}
                     />
                 ) : (
-                    <p>{t('common.loading', 'Loading...')}</p>
+                    <p>{t('common.loading', 'Loading…')}</p>
                 )}
             </Dialog>
             {asking && (

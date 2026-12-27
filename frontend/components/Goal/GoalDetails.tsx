@@ -95,7 +95,10 @@ const GoalDetails: React.FC = () => {
             navigate('/goals');
         } catch {
             showErrorToast(
-                t('errors.failedToDeleteGoal', 'Failed to delete goal.')
+                t(
+                    'errors.failedToDeleteGoal',
+                    "Couldn't delete goal. Try again."
+                )
             );
         }
         setIsConfirmDeleteOpen(false);
@@ -113,7 +116,10 @@ const GoalDetails: React.FC = () => {
             loadGoals(true);
         } catch {
             showErrorToast(
-                t('errors.failedToUpdateGoal', 'Failed to update goal.')
+                t(
+                    'errors.failedToUpdateGoal',
+                    "Couldn't update goal. Try again."
+                )
             );
         }
     };
@@ -145,7 +151,7 @@ const GoalDetails: React.FC = () => {
     if (loading) {
         return (
             <div className="flex items-center justify-center h-64 text-gray-500 dark:text-gray-400">
-                {t('common.loading', 'Loading...')}
+                {t('common.loading', 'Loading…')}
             </div>
         );
     }

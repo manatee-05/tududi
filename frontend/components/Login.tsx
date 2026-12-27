@@ -50,10 +50,7 @@ const Login: React.FC = () => {
             setError(oidcError);
         } else if (verified === 'true') {
             setSuccessMessage(
-                t(
-                    'auth.email_verified',
-                    'Your email has been verified! You can now log in.'
-                )
+                t('auth.email_verified', 'Email verified. Sign in to continue.')
             );
         } else if (verified === 'false') {
             if (verifyError === 'expired') {
@@ -67,7 +64,7 @@ const Login: React.FC = () => {
                 setSuccessMessage(
                     t(
                         'auth.already_verified',
-                        'Your email is already verified. You can log in.'
+                        'Your email is already verified. Sign in to continue.'
                     )
                 );
             } else {
@@ -265,8 +262,8 @@ const Login: React.FC = () => {
         <AuthPageShell
             title={
                 mfaStep
-                    ? t('mfa.enterCode', 'Enter your code')
-                    : t('auth.login', 'Sign in')
+                    ? t('mfa.enterCode', 'Enter Your Code')
+                    : t('auth.login', 'Sign In')
             }
         >
             {successMessage && (
@@ -299,7 +296,7 @@ const Login: React.FC = () => {
                             >
                                 {t(
                                     'auth.resend_verification',
-                                    'Resend verification email'
+                                    'Resend Verification Email'
                                 )}
                             </button>
                         </>
@@ -319,7 +316,7 @@ const Login: React.FC = () => {
                     <p className="mb-4 text-sm text-gray-600 dark:text-gray-300">
                         {t(
                             'auth.sign_in_unavailable',
-                            'Could not load the sign-in options. Check your connection and try again.'
+                            "Couldn't load the sign-in options. Check your connection and try again."
                         )}
                     </p>
                     <button
@@ -328,7 +325,7 @@ const Login: React.FC = () => {
                         className={AUTH_PRIMARY}
                         data-testid="login-retry"
                     >
-                        {t('common.retry', 'Try again')}
+                        {t('common.retry', 'Try Again')}
                     </button>
                 </div>
             )}
@@ -345,7 +342,7 @@ const Login: React.FC = () => {
                         >
                             {t(
                                 'auth.use_email_password',
-                                'Use email and password'
+                                'Use Email and Password'
                             )}
                         </button>
                     )}
@@ -388,7 +385,7 @@ const Login: React.FC = () => {
                                     className={AUTH_PRIMARY}
                                     data-testid="login-submit"
                                 >
-                                    {t('auth.login', 'Sign in')}
+                                    {t('auth.login', 'Sign In')}
                                 </button>
                                 <div className="mt-4">
                                     <Link
@@ -417,7 +414,7 @@ const Login: React.FC = () => {
                         <p className="mt-6 text-sm text-gray-600 dark:text-gray-300">
                             {t('auth.no_account', "Don't have an account?")}{' '}
                             <Link to="/register" className={AUTH_LINK}>
-                                {t('auth.sign_up', 'Sign up')}
+                                {t('auth.sign_up', 'Sign Up')}
                             </Link>
                         </p>
                     )}

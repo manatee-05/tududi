@@ -208,7 +208,7 @@ describe('EveryoneDashboard', () => {
         );
 
         await userEvent.click(
-            screen.getByRole('button', { name: 'Mark as done' })
+            screen.getByRole('button', { name: 'Mark as Done' })
         );
         expect(toggleTaskCompletion).toHaveBeenCalledWith(
             't2',

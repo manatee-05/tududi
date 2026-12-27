@@ -430,7 +430,9 @@ const Tasks: React.FC = () => {
             showSuccessToast(taskLink);
         } catch (error) {
             console.error('Error creating task:', error);
-            setError('Error creating task.');
+            setError(
+                t('errors.createTask', "Couldn't create the task. Try again.")
+            );
             throw error;
         }
     };
@@ -475,11 +477,15 @@ const Tasks: React.FC = () => {
             } else {
                 const errorData = await response.json();
                 console.error('Failed to update task:', errorData.error);
-                setError('Failed to update task.');
+                setError(
+                    t('errors.updateTask', "Couldn't save the task. Try again.")
+                );
             }
         } catch (error) {
             console.error('Error updating task:', error);
-            setError('Error updating task.');
+            setError(
+                t('errors.updateTask', "Couldn't save the task. Try again.")
+            );
         }
     };
 
@@ -527,11 +533,18 @@ const Tasks: React.FC = () => {
             } else {
                 const errorData = await response.json();
                 console.error('Failed to delete task:', errorData.error);
-                setError('Failed to delete task.');
+                setError(
+                    t(
+                        'errors.deleteTask',
+                        "Couldn't delete the task. Try again."
+                    )
+                );
             }
         } catch (error) {
             console.error('Error deleting task:', error);
-            setError('Error deleting task.');
+            setError(
+                t('errors.deleteTask', "Couldn't delete the task. Try again.")
+            );
         }
     };
 
@@ -573,7 +586,7 @@ const Tasks: React.FC = () => {
             console.error('Error saving task order:', error);
             setTasks(prevTasks);
             showErrorToast(
-                t('tasks.reorderError', 'Failed to save task order')
+                t('tasks.reorderError', "Couldn't save task order. Try again.")
             );
         }
     };
@@ -641,14 +654,20 @@ const Tasks: React.FC = () => {
                             aria-expanded={isInfoExpanded}
                             aria-label={
                                 isInfoExpanded
-                                    ? 'Collapse info panel'
-                                    : 'Show tasks information'
+                                    ? t('tasks.hideInfo', 'Hide Info')
+                                    : t('tasks.about', 'About Tasks')
                             }
-                            title={isInfoExpanded ? 'Hide info' : 'About Tasks'}
+                            title={
+                                isInfoExpanded
+                                    ? t('tasks.hideInfo', 'Hide Info')
+                                    : t('tasks.about', 'About Tasks')
+                            }
                         >
                             <InformationCircleIcon className="h-5 w-5 text-blue-500" />
                             <span className="sr-only">
-                                {isInfoExpanded ? 'Hide info' : 'About Tasks'}
+                                {isInfoExpanded
+                                    ? t('tasks.hideInfo', 'Hide Info')
+                                    : t('tasks.about', 'About Tasks')}
                             </span>
                         </button>
                         {!isUpcomingView && (
@@ -662,20 +681,23 @@ const Tasks: React.FC = () => {
                                 aria-expanded={isSearchExpanded}
                                 aria-label={
                                     isSearchExpanded
-                                        ? 'Collapse search panel'
-                                        : 'Show search input'
+                                        ? t('actions.hideSearch', 'Hide Search')
+                                        : t('actions.search', 'Search')
                                 }
                                 title={
                                     isSearchExpanded
-                                        ? 'Hide search'
-                                        : 'Search Tasks'
+                                        ? t('actions.hideSearch', 'Hide Search')
+                                        : t('tasks.searchTasks', 'Search Tasks')
                                 }
                             >
                                 <MagnifyingGlassIcon className="h-5 w-5 text-gray-600 dark:text-gray-200" />
                                 <span className="sr-only">
                                     {isSearchExpanded
-                                        ? 'Hide search'
-                                        : 'Search Tasks'}
+                                        ? t('actions.hideSearch', 'Hide Search')
+                                        : t(
+                                              'tasks.searchTasks',
+                                              'Search Tasks'
+                                          )}
                                 </span>
                             </button>
                         )}
@@ -683,9 +705,9 @@ const Tasks: React.FC = () => {
                             options={sortOptions}
                             value={orderBy}
                             onChange={handleSortChange}
-                            ariaLabel={t('tasks.sortTasks', 'Sort tasks')}
-                            title={t('tasks.sortTasks', 'Sort tasks')}
-                            dropdownLabel={t('tasks.sortBy', 'Sort by')}
+                            ariaLabel={t('tasks.sortTasks', 'Sort Tasks')}
+                            title={t('tasks.sortTasks', 'Sort Tasks')}
+                            dropdownLabel={t('tasks.sortBy', 'Sort By')}
                             align="right"
                             footerContent={
                                 <div className="space-y-3">
@@ -960,7 +982,7 @@ const Tasks: React.FC = () => {
                 )}
 
                 {loading ? (
-                    <p>{t('common.loading', 'Loading...')}</p>
+                    <p>{t('common.loading', 'Loading…')}</p>
                 ) : error ? (
                     <p className="text-red-500">{error}</p>
                 ) : (
@@ -1114,7 +1136,7 @@ const Tasks: React.FC = () => {
                                                     </svg>
                                                     {t(
                                                         'common.loading',
-                                                        'Loading...'
+                                                        'Loading…'
                                                     )}
                                                 </>
                                             ) : (

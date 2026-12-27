@@ -65,24 +65,24 @@ const BlogPostPage: React.FC<BlogPageProps> = (props) => {
                     to={props.basePath || '/'}
                     className="relative text-sm font-medium text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white"
                 >
-                    &larr; {t('blog.allPosts', 'All posts')}
+                    {t('blog.allPosts', 'All Posts')}
                 </Link>
 
                 <div className="mt-4">
                     {stage === 'loading' && (
                         <p className="text-gray-500 dark:text-gray-400">
-                            {t('common.loading', 'Loading...')}
+                            {t('common.loading', 'Loading…')}
                         </p>
                     )}
                     {stage === 'unavailable' && (
                         <BlogMessage
                             title={t(
                                 'blog.missingTitle',
-                                'This post is not here'
+                                'This Post Is Not Here'
                             )}
                             body={t(
                                 'blog.missingBody',
-                                'It may have moved or been taken down. The other posts are one click away.'
+                                'It may have moved or been taken down. Go back to see the other posts.'
                             )}
                         />
                     )}
@@ -90,11 +90,11 @@ const BlogPostPage: React.FC<BlogPageProps> = (props) => {
                         <BlogMessage
                             title={t(
                                 'blog.failedTitle',
-                                'Could not load the blog'
+                                "The Blog Didn't Load"
                             )}
                             body={t(
                                 'blog.failedBody',
-                                'Something went wrong on our side. Try again in a moment.'
+                                'The server had a problem. Try again in a moment.'
                             )}
                         />
                     )}
@@ -121,7 +121,7 @@ const BlogPostPage: React.FC<BlogPageProps> = (props) => {
                         {post.more.length > 0 && (
                             <section className="relative mt-16">
                                 <h2 className="text-2xl font-bold tracking-tight mb-6">
-                                    {t('blog.morePosts', 'More from the blog')}
+                                    {t('blog.morePosts', 'More from the Blog')}
                                 </h2>
                                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                                     {post.more.map((more) => (

@@ -57,7 +57,10 @@ const GoogleCalendars: React.FC<GoogleCalendarsProps> = ({
             showErrorToast(
                 err instanceof Error
                     ? err.message
-                    : t('google.error', 'Could not reach Google Calendar.')
+                    : t(
+                          'google.error',
+                          "Couldn't reach Google Calendar. Try again."
+                      )
             );
         } finally {
             setBusy(false);
@@ -130,7 +133,7 @@ const GoogleCalendars: React.FC<GoogleCalendarsProps> = ({
                         disabled={busy}
                         onClick={() => setConfirmUnlink(true)}
                     >
-                        {t('google.unlink', 'Unlink')}
+                        {t('google.unlink', 'Unlink Google')}
                     </Button>
                 </div>
             )}
@@ -147,7 +150,7 @@ const GoogleCalendars: React.FC<GoogleCalendarsProps> = ({
                         )}
                     </span>
                     <Button onClick={() => void link()} disabled={busy}>
-                        {t('google.relink', 'Link again')}
+                        {t('google.relink', 'Link Again')}
                     </Button>
                 </div>
             )}
@@ -211,7 +214,7 @@ const GoogleCalendars: React.FC<GoogleCalendarsProps> = ({
                                             <p className="text-red-600 dark:text-red-400">
                                                 {t(
                                                     'google.syncError',
-                                                    'Last update failed: {{message}}',
+                                                    'Last update failed: {{message}}. It runs again in a few minutes.',
                                                     {
                                                         message:
                                                             calendar.last_error,
@@ -237,7 +240,7 @@ const GoogleCalendars: React.FC<GoogleCalendarsProps> = ({
                                                 >
                                                     {t(
                                                         'google.removeDuplicate',
-                                                        'Remove the link'
+                                                        'Remove the Link'
                                                     )}
                                                 </button>
                                             </p>

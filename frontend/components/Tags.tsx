@@ -114,7 +114,7 @@ const Tags: React.FC = () => {
         return (
             <div className="flex items-center justify-center h-screen bg-gray-100 dark:bg-gray-900">
                 <div className="text-xl font-semibold text-gray-700 dark:text-gray-200">
-                    {t('tags.loadingTags', 'Loading tags...')}
+                    {t('tags.loadingTags', 'Loading tags…')}
                 </div>
             </div>
         );
@@ -123,7 +123,7 @@ const Tags: React.FC = () => {
     if (isError) {
         return (
             <div className="text-red-500 p-4">
-                {t('tags.errorLoadingTags', 'Error loading tags.')}
+                {t('tags.errorLoadingTags', "Couldn't load tags. Try again.")}
             </div>
         );
     }
@@ -152,11 +152,11 @@ const Tags: React.FC = () => {
                                 isSearchExpanded
                                     ? t(
                                           'common.hideSearch',
-                                          'Collapse search panel'
+                                          'Collapse Search Panel'
                                       )
                                     : t(
                                           'common.showSearch',
-                                          'Show search input'
+                                          'Show Search Input'
                                       )
                             }
                         >
@@ -184,7 +184,7 @@ const Tags: React.FC = () => {
                             type="text"
                             placeholder={t(
                                 'tags.searchPlaceholder',
-                                'Search tags...'
+                                'Search tags'
                             )}
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
@@ -196,7 +196,7 @@ const Tags: React.FC = () => {
                 {/* Tags grid, grouped alphabetically */}
                 {filteredTags.length === 0 ? (
                     <p className="text-gray-700 dark:text-gray-300">
-                        {t('tags.noTagsFound', 'No tags found.')}
+                        {t('tags.noTagsFound', 'No tags found')}
                     </p>
                 ) : (
                     <div className="space-y-8">

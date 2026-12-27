@@ -19,8 +19,8 @@ const LoadingScreen: React.FC<LoadingScreenProps> = ({
     >
         <div className="text-lg text-gray-700 dark:text-gray-200">
             {fullScreen
-                ? i18n.t('common.appLoading', 'Loading...')
-                : i18n.t('common.loading', 'Loading...')}
+                ? i18n.t('common.appLoading', 'Loading…')
+                : i18n.t('common.loading', 'Loading…')}
         </div>
     </div>
 );

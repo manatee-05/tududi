@@ -76,7 +76,7 @@ const ProjectInsightsPanel: React.FC<ProjectInsightsPanelProps> = ({
                             {t('projects.progress', 'Progress')}
                         </p>
                         <h3 className="text-base font-semibold text-gray-900 dark:text-gray-100">
-                            {t('projects.taskMomentum', 'Task momentum')}
+                            {t('projects.taskMomentum', 'Task Momentum')}
                         </h3>
                     </div>
                     <span className="text-xs font-medium text-gray-600 dark:text-gray-300">
@@ -97,7 +97,7 @@ const ProjectInsightsPanel: React.FC<ProjectInsightsPanelProps> = ({
                                 {taskStats.completionRate}%
                             </span>
                             <span className="text-[12px] text-gray-500 dark:text-gray-400">
-                                {t('common.done', 'done')}
+                                {t('common.done', 'Done')}
                             </span>
                         </div>
                     </div>
@@ -118,7 +118,7 @@ const ProjectInsightsPanel: React.FC<ProjectInsightsPanelProps> = ({
                             <span className="w-2 h-2 rounded-full bg-red-500"></span>
                             <span>
                                 {taskStats.overdue}{' '}
-                                {t('tasks.overdue', 'overdue')},{' '}
+                                {t('tasks.overdue', 'Overdue')},{' '}
                                 {taskStats.dueSoon}{' '}
                                 {t('tasks.dueSoon', 'due soon')}
                             </span>
@@ -146,7 +146,7 @@ const ProjectInsightsPanel: React.FC<ProjectInsightsPanelProps> = ({
             <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl shadow-sm p-5">
                 <div className="flex items-center justify-between">
                     <h3 className="text-base font-semibold text-gray-900 dark:text-gray-100">
-                        {t('projects.dueSchedule', 'Due schedule')}
+                        {t('projects.dueSchedule', 'Due Schedule')}
                     </h3>
                     <span className="text-xs text-gray-500 dark:text-gray-400">
                         {t('projects.next14Days', 'Next 14 days')}
@@ -219,7 +219,7 @@ const ProjectInsightsPanel: React.FC<ProjectInsightsPanelProps> = ({
             <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl shadow-sm p-4">
                 <div className="flex items-center justify-between">
                     <h3 className="text-base font-semibold text-gray-900 dark:text-gray-100">
-                        {t('projects.recentCompletion', 'Recent completion')}
+                        {t('projects.recentCompletion', 'Recent Completion')}
                     </h3>
                     <span className="text-xs text-gray-500 dark:text-gray-400">
                         {t('projects.last7And30', 'Last 7 & 30 days')}
@@ -315,7 +315,7 @@ const ProjectInsightsPanel: React.FC<ProjectInsightsPanelProps> = ({
                             {t('projects.nextUp', 'Next best action')}
                         </p>
                         <h3 className="text-base font-semibold text-gray-900 dark:text-gray-100">
-                            {t('projects.focusTask', 'Most impactful task')}
+                            {t('projects.focusTask', 'Most Impactful Task')}
                         </h3>
                     </div>
                     {nextBestAction && (
@@ -355,7 +355,7 @@ const ProjectInsightsPanel: React.FC<ProjectInsightsPanelProps> = ({
                             {(nextBestAction.status === 'in_progress' ||
                                 nextBestAction.status === 1) && (
                                 <span className="px-2 py-1 rounded-full bg-blue-50 text-blue-700 dark:bg-blue-900/30 dark:text-blue-200">
-                                    {t('task.status.inProgress', 'In progress')}
+                                    {t('task.status.inProgress', 'In Progress')}
                                 </span>
                             )}
                         </div>
@@ -379,13 +379,13 @@ const ProjectInsightsPanel: React.FC<ProjectInsightsPanelProps> = ({
                                 {(nextBestAction.status === 'in_progress' ||
                                     nextBestAction.status === 1) &&
                                 isTaskInTodayPlan(nextBestAction)
-                                    ? t('tasks.inProgress', 'In progress')
-                                    : t('tasks.startNow', 'Start now')}
+                                    ? t('tasks.inProgress', 'In Progress')
+                                    : t('tasks.startNow', 'Start Now')}
                             </button>
                             <span className="text-xs text-gray-500 dark:text-gray-400">
                                 {t(
                                     'projects.focusHint',
-                                    'Shifts this task to in progress and today'
+                                    'Starts this task and adds it to Today'
                                 )}
                             </span>
                         </div>

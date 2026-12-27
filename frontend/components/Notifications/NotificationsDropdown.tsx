@@ -360,7 +360,7 @@ const NotificationsDropdown: React.FC<NotificationsDropdownProps> = ({
                             >
                                 {t(
                                     'notifications.markAllRead',
-                                    'Mark all as read'
+                                    'Mark All as Read'
                                 )}
                             </button>
                         )}
@@ -369,7 +369,7 @@ const NotificationsDropdown: React.FC<NotificationsDropdownProps> = ({
                         {loading ? (
                             <div className="p-4 text-center">
                                 <p className="text-sm text-gray-500 dark:text-gray-400">
-                                    {t('notifications.loading', 'Loading...')}
+                                    {t('notifications.loading', 'Loading…')}
                                 </p>
                             </div>
                         ) : notifications.length === 0 ? (
@@ -449,7 +449,7 @@ const NotificationsDropdown: React.FC<NotificationsDropdownProps> = ({
                                                             >
                                                                 {t(
                                                                     'shares.acceptInvitation',
-                                                                    'Accept'
+                                                                    'Accept Invitation'
                                                                 )}
                                                             </button>
                                                             <button
@@ -466,7 +466,7 @@ const NotificationsDropdown: React.FC<NotificationsDropdownProps> = ({
                                                             >
                                                                 {t(
                                                                     'shares.declineInvitation',
-                                                                    'Decline'
+                                                                    'Decline Invitation'
                                                                 )}
                                                             </button>
                                                         </div>
@@ -501,7 +501,7 @@ const NotificationsDropdown: React.FC<NotificationsDropdownProps> = ({
                                                             className="p-1 hover:bg-gray-200 dark:hover:bg-gray-600 rounded"
                                                             title={t(
                                                                 'notifications.markAsRead',
-                                                                'Mark as read'
+                                                                'Mark as Read'
                                                             )}
                                                         >
                                                             <CheckIcon className="h-4 w-4 text-gray-500 dark:text-gray-400" />

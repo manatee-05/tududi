@@ -57,7 +57,13 @@ const AdminWaitlistPage: React.FC = () => {
             setEntries(data.subscribers);
             setTotal(data.total);
         } catch (err: any) {
-            showErrorToast(err.message || 'Failed to load the waitlist');
+            showErrorToast(
+                err.message ||
+                    t(
+                        'errors.loadWaitlist',
+                        "Couldn't load the waitlist. Try again."
+                    )
+            );
         } finally {
             setLoading(false);
         }
@@ -72,7 +78,13 @@ const AdminWaitlistPage: React.FC = () => {
         try {
             await downloadWaitlistCsv();
         } catch (err: any) {
-            showErrorToast(err.message || 'Failed to export the waitlist');
+            showErrorToast(
+                err.message ||
+                    t(
+                        'errors.exportWaitlist',
+                        "Couldn't export the waitlist. Try again."
+                    )
+            );
         } finally {
             setExporting(false);
         }
@@ -90,7 +102,10 @@ const AdminWaitlistPage: React.FC = () => {
         } catch (err: any) {
             showErrorToast(
                 err.message ||
-                    t('admin.waitlist.removeFailed', 'Failed to remove entry')
+                    t(
+                        'admin.waitlist.removeFailed',
+                        "Couldn't remove entry. Try again."
+                    )
             );
         } finally {
             setEntryToDelete(null);
@@ -211,7 +226,7 @@ const AdminWaitlistPage: React.FC = () => {
                                     className="px-4 py-3 text-gray-500"
                                     colSpan={7}
                                 >
-                                    {t('common.loading', 'Loading...')}
+                                    {t('common.loading', 'Loading…')}
                                 </td>
                             </tr>
                         ) : entries.length === 0 ? (
@@ -228,7 +243,7 @@ const AdminWaitlistPage: React.FC = () => {
                                           )
                                         : t(
                                               'admin.waitlist.empty',
-                                              'Nobody has signed up yet'
+                                              'Nobody has signed up'
                                           )}
                                 </td>
                             </tr>
@@ -263,7 +278,10 @@ const AdminWaitlistPage: React.FC = () => {
                                                 setEntryToDelete(entry)
                                             }
                                             className="text-red-600 hover:text-red-900 dark:text-red-400 dark:hover:text-red-300"
-                                            title={t('common.delete', 'Delete')}
+                                            title={t(
+                                                'actions.removeFromWaitlist',
+                                                'Remove from Waitlist'
+                                            )}
                                             data-testid="admin-waitlist-delete"
                                         >
                                             <TrashIcon className="h-5 w-5" />

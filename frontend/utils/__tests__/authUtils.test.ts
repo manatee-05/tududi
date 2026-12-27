@@ -21,9 +21,13 @@ describe('isQueuedOfflineResponse', () => {
     it('is true only when the service worker set the queued marker header', () => {
         expect(
             isQueuedOfflineResponse(
-                makeResponse(202, { queued: true }, {
-                    'X-Tududi-Queued': '1',
-                })
+                makeResponse(
+                    202,
+                    { queued: true },
+                    {
+                        'X-Tududi-Queued': '1',
+                    }
+                )
             )
         ).toBe(true);
         expect(isQueuedOfflineResponse(makeResponse(200, { id: 1 }))).toBe(

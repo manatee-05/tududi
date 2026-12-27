@@ -78,7 +78,7 @@ const NotFound: React.FC = () => {
                         <p className="text-lg text-gray-600 dark:text-gray-400 max-w-md mx-auto">
                             {t(
                                 'notFound.description',
-                                "The page you're looking for doesn't exist. It might have been moved, deleted, or you entered the wrong URL."
+                                "This page doesn't exist. It may have been moved or deleted. Check the address."
                             )}
                         </p>
                     </div>

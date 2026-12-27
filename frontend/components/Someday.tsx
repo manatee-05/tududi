@@ -211,7 +211,7 @@ const Someday: React.FC = () => {
                 <div
                     className="space-y-2"
                     aria-busy="true"
-                    aria-label={t('common.loading', 'Loading...')}
+                    aria-label={t('common.loading', 'Loading…')}
                 >
                     {[0, 1, 2, 3].map((row) => (
                         <div
@@ -249,7 +249,7 @@ const Someday: React.FC = () => {
             return (
                 <>
                     <BlankSlate
-                        title={t('someday.empty', 'Nothing parked in Someday')}
+                        title={t('someday.empty', 'Nothing Parked in Someday')}
                         hint={t(
                             'someday.emptyHint',
                             'Add a task above, or choose Move to Someday in the menu of any task or project.'

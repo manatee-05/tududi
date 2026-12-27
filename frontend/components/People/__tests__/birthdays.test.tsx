@@ -126,13 +126,13 @@ describe('Google birthdays on the People page', () => {
 
     it('is not offered when the server has no Google client', async () => {
         await renderPage({ configured: false, linked: false, allowed: false });
-        expect(screen.queryByText('Google birthdays')).not.toBeInTheDocument();
+        expect(screen.queryByText('Google Birthdays')).not.toBeInTheDocument();
     });
 
     it('explains the permission before going to Google', async () => {
         (startGoogleLink as jest.Mock).mockRejectedValue(new Error('No luck'));
         await renderPage({ configured: true, linked: true, allowed: false });
-        fireEvent.click(await screen.findByText('Google birthdays'));
+        fireEvent.click(await screen.findByText('Google Birthdays'));
         expect(fetchGoogleContacts).not.toHaveBeenCalled();
         fireEvent.click(screen.getByText('Continue to Google'));
 
@@ -153,7 +153,7 @@ describe('Google birthdays on the People page', () => {
 
         fireEvent.click(await screen.findByRole('checkbox', { name: /Ben/ }));
         fireEvent.click(screen.getByRole('checkbox', { name: /Ana/ }));
-        fireEvent.click(screen.getByText('Save'));
+        fireEvent.click(screen.getByText('Save Changes'));
 
         await waitFor(() =>
             expect(screen.queryByRole('dialog')).not.toBeInTheDocument()

@@ -53,7 +53,7 @@ const useCompleteProject = () => {
             showErrorToast(
                 t(
                     'errors.projectStatusUpdateFailed',
-                    'Failed to update project status'
+                    "Couldn't update project status. Try again."
                 )
             );
         } finally {
@@ -103,7 +103,7 @@ const useCompleteProject = () => {
                         }
                         data-testid="complete-project-leave-tasks"
                     >
-                        {t('project.leaveTasksOpen', 'Leave them open')}
+                        {t('project.leaveTasksOpen', 'Leave Them Open')}
                     </Button>
                     <Button
                         disabled={saving}
@@ -112,7 +112,7 @@ const useCompleteProject = () => {
                         }
                         data-testid="complete-project-with-tasks"
                     >
-                        {t('project.completeTasksToo', 'Mark them done too')}
+                        {t('project.completeTasksToo', 'Mark Them Done Too')}
                     </Button>
                 </>
             }

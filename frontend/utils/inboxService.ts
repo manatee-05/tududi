@@ -1,3 +1,4 @@
+import { errorText } from './errorText';
 import { InboxItem } from '../entities/InboxItem';
 import { InboxAttachment } from '../entities/Attachment';
 import { Task, RecurrenceType } from '../entities/Task';
@@ -50,7 +51,7 @@ export const analyzeInboxText = async (
             parse_dates: options.parseDates,
         }),
     });
-    await handleAuthResponse(response, 'Failed to analyze text.');
+    await handleAuthResponse(response, "Couldn't analyze text. Try again.");
     return response.json();
 };
 
@@ -131,7 +132,7 @@ export const fetchInboxItems = async (
         },
     });
 
-    await handleAuthResponse(response, 'Failed to fetch inbox items.');
+    await handleAuthResponse(response, "Couldn't load inbox items. Try again.");
 
     const result = await response.json();
 
@@ -166,7 +167,10 @@ export const createInboxItem = async (
         body: JSON.stringify(source ? { content, source } : { content }),
     });
 
-    await handleAuthResponse(response, 'Failed to create inbox item.');
+    await handleAuthResponse(
+        response,
+        "Couldn't create inbox item. Try again."
+    );
     return await response.json();
 };
 
@@ -181,7 +185,10 @@ export const updateInboxItem = async (
         body: JSON.stringify({ content }),
     });
 
-    await handleAuthResponse(response, 'Failed to update inbox item.');
+    await handleAuthResponse(
+        response,
+        "Couldn't update inbox item. Try again."
+    );
     return await response.json();
 };
 
@@ -205,7 +212,10 @@ export const processInboxItem = async (
         body: into ? JSON.stringify(into) : undefined,
     });
 
-    await handleAuthResponse(response, 'Failed to process inbox item.');
+    await handleAuthResponse(
+        response,
+        "Couldn't process inbox item. Try again."
+    );
     return await response.json();
 };
 
@@ -219,7 +229,10 @@ export const deleteInboxItem = async (itemUid: string): Promise<void> => {
         },
     });
 
-    await handleAuthResponse(response, 'Failed to delete inbox item.');
+    await handleAuthResponse(
+        response,
+        "Couldn't delete inbox item. Try again."
+    );
 };
 
 // Track last check time to detect new items
@@ -288,7 +301,7 @@ export const loadInboxItemsToStore = async (
         inboxStore.setPagination(pagination);
         inboxStore.setError(false);
     } catch (error) {
-        console.error('Failed to load inbox items:', error);
+        console.error("Couldn't load inbox items:. Try again.", error);
         inboxStore.setError(true);
     } finally {
         // Only set loading to false if we were actually loading
@@ -317,7 +330,7 @@ export const loadMoreInboxItemsToStore = async (): Promise<void> => {
         inboxStore.setPagination(pagination);
         inboxStore.setError(false);
     } catch (error) {
-        console.error('Failed to load more inbox items:', error);
+        console.error("Couldn't load more inbox items:. Try again.", error);
         inboxStore.setError(true);
     } finally {
         inboxStore.setLoading(false);
@@ -335,7 +348,7 @@ export const createInboxItemWithStore = async (
         inboxStore.addInboxItem(newItem);
         return newItem;
     } catch (error) {
-        console.error('Failed to create inbox item:', error);
+        console.error("Couldn't create inbox item:. Try again.", error);
         throw error;
     }
 };
@@ -351,7 +364,7 @@ export const updateInboxItemWithStore = async (
         inboxStore.updateInboxItem(updatedItem);
         return updatedItem;
     } catch (error) {
-        console.error('Failed to update inbox item:', error);
+        console.error("Couldn't update inbox item:. Try again.", error);
         throw error;
     }
 };
@@ -367,7 +380,7 @@ export const processInboxItemWithStore = async (
         inboxStore.removeInboxItemByUid(itemUid);
         return processedItem;
     } catch (error) {
-        console.error('Failed to process inbox item:', error);
+        console.error("Couldn't process inbox item:. Try again.", error);
         throw error;
     }
 };
@@ -381,7 +394,7 @@ export const deleteInboxItemWithStore = async (
         await deleteInboxItem(itemUid);
         inboxStore.removeInboxItemByUid(itemUid);
     } catch (error) {
-        console.error('Failed to delete inbox item:', error);
+        console.error("Couldn't delete inbox item:. Try again.", error);
         throw error;
     }
 };
@@ -402,7 +415,11 @@ export const uploadInboxAttachment = async (
 
     if (!response.ok) {
         const errorData = await response.json().catch(() => ({}));
-        throw new Error(errorData.error || 'Failed to upload attachment');
+        throw new Error(
+            errorText(
+                errorData.error || "Couldn't upload attachment. Try again."
+            )
+        );
     }
     return await response.json();
 };

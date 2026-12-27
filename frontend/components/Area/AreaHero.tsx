@@ -105,7 +105,7 @@ const AreaHero: React.FC<AreaHeroProps> = ({
                             className={actionClass}
                         >
                             <ShareIcon className="h-4 w-4" />
-                            {t('projectItem.share', 'Share')}
+                            {t('actions.shareArea', 'Share Area')}
                         </button>
                         <button
                             type="button"
@@ -113,7 +113,7 @@ const AreaHero: React.FC<AreaHeroProps> = ({
                             className={actionClass}
                         >
                             <PencilSquareIcon className="h-4 w-4" />
-                            {t('common.edit', 'Edit')}
+                            {t('actions.editArea', 'Edit Area')}
                         </button>
                         {onLeaveClick && area.can_leave && (
                             <button
@@ -123,7 +123,7 @@ const AreaHero: React.FC<AreaHeroProps> = ({
                                 data-testid="area-leave"
                             >
                                 <ArrowRightStartOnRectangleIcon className="h-4 w-4" />
-                                {t('shares.leave.action', 'Leave')}
+                                {t('confirm.leaveArea', 'Leave Area')}
                             </button>
                         )}
                     </div>

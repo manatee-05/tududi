@@ -54,8 +54,8 @@ const TemplateEditModal: React.FC<{
         <Dialog
             title={
                 template?.uid
-                    ? t('templates.editTemplate', 'Edit template')
-                    : t('templates.newTemplate', 'New template')
+                    ? t('templates.editTemplate', 'Edit Template')
+                    : t('templates.newTemplate', 'New Template')
             }
             onClose={onClose}
             size="sm"
@@ -65,7 +65,9 @@ const TemplateEditModal: React.FC<{
                     <Button variant="secondary" onClick={onClose}>
                         {t('common.cancel', 'Cancel')}
                     </Button>
-                    <Button type="submit">{t('common.save', 'Save')}</Button>
+                    <Button type="submit">
+                        {t('common.save', 'Save Changes')}
+                    </Button>
                 </>
             }
         >
@@ -141,7 +143,7 @@ const Templates: React.FC = () => {
             setTemplates(results);
         } catch {
             showErrorToast(
-                t('templates.fetchError', 'Failed to load templates.')
+                t('templates.fetchError', "Couldn't load templates. Try again.")
             );
         } finally {
             setLoading(false);
@@ -156,7 +158,10 @@ const Templates: React.FC = () => {
             loadTemplates();
         } catch {
             showErrorToast(
-                t('templates.createError', 'Failed to create template.')
+                t(
+                    'templates.createError',
+                    "Couldn't create template. Try again."
+                )
             );
         }
     };
@@ -170,7 +175,10 @@ const Templates: React.FC = () => {
             loadTemplates();
         } catch {
             showErrorToast(
-                t('templates.updateError', 'Failed to update template.')
+                t(
+                    'templates.updateError',
+                    "Couldn't update template. Try again."
+                )
             );
         }
     };
@@ -184,7 +192,10 @@ const Templates: React.FC = () => {
             loadTemplates();
         } catch {
             showErrorToast(
-                t('templates.deleteError', 'Failed to delete template.')
+                t(
+                    'templates.deleteError',
+                    "Couldn't delete template. Try again."
+                )
             );
         }
     };
@@ -214,7 +225,7 @@ const Templates: React.FC = () => {
             showErrorToast(
                 t(
                     'templates.cloneError',
-                    'Failed to create project from template.'
+                    "Couldn't create project from template. Try again."
                 )
             );
         }
@@ -228,7 +239,10 @@ const Templates: React.FC = () => {
             setPreviewTarget(full);
         } catch {
             showErrorToast(
-                t('templates.previewError', 'Failed to load template preview.')
+                t(
+                    'templates.previewError',
+                    "Couldn't load template preview. Try again."
+                )
             );
         } finally {
             setLoadingPreview(false);
@@ -312,7 +326,7 @@ const Templates: React.FC = () => {
                                         {
                                             label: t(
                                                 'templates.createFirst',
-                                                'Create your first template'
+                                                'Create Your First Template'
                                             ),
                                             icon: PlusIcon,
                                             onClick: () =>
@@ -321,7 +335,7 @@ const Templates: React.FC = () => {
                                         {
                                             label: t(
                                                 'templates.browseMarketplace',
-                                                'Browse the marketplace'
+                                                'Browse the Marketplace'
                                             ),
                                             icon: ShoppingBagIcon,
                                             onClick: () =>
@@ -330,7 +344,7 @@ const Templates: React.FC = () => {
                                         {
                                             label: t(
                                                 'templates.fromProject',
-                                                'Save a project as a template'
+                                                'Save a Project as a Template'
                                             ),
                                             icon: FolderIcon,
                                             to: '/projects',

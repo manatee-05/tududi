@@ -82,7 +82,7 @@ const FeaturesTab: React.FC<FeaturesTabProps> = ({
     return (
         <div>
             <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-6">
-                {t('profile.featuresAddons', 'Features & Add-ons')}
+                {t('profile.featuresAddons', 'Features & Add-Ons')}
             </h3>
 
             <div className="space-y-0">
@@ -90,7 +90,7 @@ const FeaturesTab: React.FC<FeaturesTabProps> = ({
                     label={t('sidebar.habits', 'Habits')}
                     description={t(
                         'profile.habitsDescription',
-                        'Enable the Habits section for tracking recurring behaviours and streaks.'
+                        'Show Habits, for things you want to do regularly or quit.'
                     )}
                     value={habitsEnabled}
                     onToggle={onToggleHabits}
@@ -99,7 +99,7 @@ const FeaturesTab: React.FC<FeaturesTabProps> = ({
                     label={t('sidebar.eisenhower', 'Eisenhower Matrix')}
                     description={t(
                         'profile.eisenhowerDescription',
-                        'Enable the Eisenhower Matrix page for prioritising tasks by urgency and importance.'
+                        'Show the Eisenhower Matrix, which sorts tasks by urgency and importance.'
                     )}
                     value={eisenhowerEnabled}
                     onToggle={onToggleEisenhower}
@@ -108,7 +108,7 @@ const FeaturesTab: React.FC<FeaturesTabProps> = ({
                     label={t('sidebar.kanban', 'Kanban Board')}
                     description={t(
                         'profile.kanbanDescription',
-                        'Enable the Kanban Board for tracking task progress across swimlanes.'
+                        'Show the Kanban board, with a column for each status.'
                     )}
                     value={kanbanEnabled}
                     onToggle={onToggleKanban}
@@ -117,7 +117,7 @@ const FeaturesTab: React.FC<FeaturesTabProps> = ({
                     label={t('sidebar.calendar', 'Calendar')}
                     description={t(
                         'profile.calendarDescription',
-                        'Enable the Calendar view for visualising tasks by due date across day, week, and month.'
+                        'Show the calendar, with your tasks and events by day, week and month.'
                     )}
                     value={calendarEnabled}
                     onToggle={onToggleCalendar}
@@ -126,16 +126,16 @@ const FeaturesTab: React.FC<FeaturesTabProps> = ({
                     label={t('navigation.templates', 'Templates')}
                     description={t(
                         'profile.templatesDescription',
-                        'Enable Project Templates to save and reuse project structures.'
+                        'Show templates, for projects you start again and again.'
                     )}
                     value={templatesEnabled}
                     onToggle={onToggleTemplates}
                 />
                 <ToggleRow
-                    label={t('profile.enablePomodoro', 'Pomodoro Timer')}
+                    label={t('profile.enablePomodoro', 'Enable Pomodoro Timer')}
                     description={t(
                         'profile.pomodoroDescription',
-                        'Enable the Pomodoro timer in the navigation bar for focused work sessions.'
+                        'Show a Pomodoro timer in the top bar.'
                     )}
                     value={pomodoroEnabled}
                     onToggle={onTogglePomodoro}

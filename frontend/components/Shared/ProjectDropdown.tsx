@@ -1,7 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Project } from '../../entities/Project';
-import { ChevronDownIcon, ChevronUpIcon } from '@heroicons/react/24/outline';
+import {
+    ChevronDownIcon,
+    ChevronUpIcon,
+    XMarkIcon,
+} from '@heroicons/react/24/outline';
 
 interface ProjectDropdownProps {
     projectName: string;
@@ -188,9 +192,13 @@ const ProjectDropdown: React.FC<ProjectDropdownProps> = ({
                                 type="button"
                                 onClick={onClearProject}
                                 className="ml-1.5 text-blue-600 dark:text-blue-300 hover:text-blue-800 dark:hover:text-blue-100 focus:outline-none"
-                                aria-label={`Remove project ${selectedProject.name}`}
+                                aria-label={t(
+                                    'actions.removeNamed',
+                                    'Remove {{name}}',
+                                    { name: selectedProject.name }
+                                )}
                             >
-                                &times;
+                                <XMarkIcon className="h-3.5 w-3.5" />
                             </button>
                         )}
                     </span>
@@ -203,7 +211,7 @@ const ProjectDropdown: React.FC<ProjectDropdownProps> = ({
                                 placeholder ||
                                 t(
                                     'forms.task.projectSearchPlaceholder',
-                                    'Search or create a project...'
+                                    'Search or create a project'
                                 )
                             }
                             value={projectName}
@@ -221,8 +229,8 @@ const ProjectDropdown: React.FC<ProjectDropdownProps> = ({
                             className="absolute inset-y-0 right-0 flex items-center pr-1 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors disabled:cursor-not-allowed disabled:opacity-50"
                             aria-label={
                                 dropdownOpen
-                                    ? 'Hide projects'
-                                    : 'Show all projects'
+                                    ? t('project.hideList', 'Hide Projects')
+                                    : t('project.showList', 'Show All Projects')
                             }
                         >
                             {dropdownOpen ? (
@@ -280,7 +288,7 @@ const ProjectDropdown: React.FC<ProjectDropdownProps> = ({
                                           'forms.task.noMatchingProjects',
                                           'No matching projects'
                                       )
-                                    : 'No projects available'}
+                                    : t('project.noneToChoose', 'No projects')}
                             </div>
                         );
                     })()}
@@ -292,7 +300,7 @@ const ProjectDropdown: React.FC<ProjectDropdownProps> = ({
                             className="block w-full text-left px-4 py-2 bg-blue-500 text-white hover:bg-blue-600 transition-colors disabled:bg-blue-400 disabled:cursor-not-allowed"
                         >
                             {isCreatingProject
-                                ? t('forms.task.creatingProject', 'Creating...')
+                                ? t('forms.task.creatingProject', 'Creating…')
                                 : t('forms.task.createProject', '+ Create') +
                                   ` "${projectName}"`}
                         </button>

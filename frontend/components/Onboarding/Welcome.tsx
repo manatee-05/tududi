@@ -37,13 +37,13 @@ const Welcome: React.FC<WelcomeProps> = ({ onDone }) => {
         >
             <section className="flex w-full max-w-4xl flex-col items-center text-center">
                 <p className="mb-1 text-sm font-medium text-blue-600 dark:text-blue-400">
-                    {t('onboarding.starter.kicker', 'Welcome to Tasks')}
+                    {t('onboarding.starter.kicker', 'First Steps')}
                 </p>
                 <h1
                     id="welcome-title"
                     className="text-2xl font-normal text-gray-900 sm:text-3xl dark:text-gray-100"
                 >
-                    {t('onboarding.starter.welcomeTitle', 'A one minute tour')}
+                    {t('onboarding.starter.welcomeTitle', 'A One Minute Tour')}
                 </h1>
                 <div className="mt-6 w-full overflow-hidden rounded-2xl bg-gray-900 shadow-sm aspect-video">
                     <iframe
@@ -51,7 +51,7 @@ const Welcome: React.FC<WelcomeProps> = ({ onDone }) => {
                         src={`https://www.youtube-nocookie.com/embed/${WELCOME_VIDEO_ID}?rel=0&modestbranding=1`}
                         title={t(
                             'onboarding.starter.videoTitle',
-                            'A one minute tour of Tasks'
+                            'A One Minute Tour of Tasks'
                         )}
                         loading="lazy"
                         // The app sends Referrer-Policy: no-referrer, and YouTube
@@ -78,8 +78,11 @@ const Welcome: React.FC<WelcomeProps> = ({ onDone }) => {
                     className="mt-6 h-11 rounded-lg bg-blue-600 px-8 font-medium text-white shadow-sm hover:bg-blue-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-blue-500 dark:hover:bg-blue-600"
                 >
                     {busy
-                        ? t('onboarding.starter.settingUp', 'Setting up...')
-                        : t('onboarding.starter.letsStart', 'Start')}
+                        ? t('onboarding.starter.settingUp', 'Setting up…')
+                        : t(
+                              'onboarding.starter.letsStart',
+                              'Start Using Tasks'
+                          )}
                 </button>
             </section>
         </div>

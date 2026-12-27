@@ -1,7 +1,11 @@
 import React, { useRef, useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
-import { ArrowRightIcon, RectangleStackIcon, XMarkIcon } from '@heroicons/react/24/outline';
+import {
+    ArrowRightIcon,
+    RectangleStackIcon,
+    XMarkIcon,
+} from '@heroicons/react/24/outline';
 import { Area } from '../../../entities/Area';
 import { Task } from '../../../entities/Task';
 
@@ -74,7 +78,14 @@ const TaskAreaCard: React.FC<TaskAreaCardProps> = ({
                     <div className="flex items-center gap-2 min-w-0">
                         <span
                             className="inline-block w-3 h-3 rounded-full flex-shrink-0 border border-gray-300 dark:border-gray-600"
-                            style={effectiveArea.color ? { backgroundColor: effectiveArea.color, borderColor: effectiveArea.color } : {}}
+                            style={
+                                effectiveArea.color
+                                    ? {
+                                          backgroundColor: effectiveArea.color,
+                                          borderColor: effectiveArea.color,
+                                      }
+                                    : {}
+                            }
                         />
                         <span className="text-sm font-medium text-gray-700 dark:text-gray-300 truncate">
                             {effectiveArea.name}
@@ -87,7 +98,7 @@ const TaskAreaCard: React.FC<TaskAreaCardProps> = ({
                         <Link
                             to={getAreaLink(effectiveArea)}
                             className="p-1.5 rounded-full text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 hover:bg-blue-50 dark:hover:bg-blue-900/30 transition-colors flex-shrink-0"
-                            title={t('area.viewArea', 'Go to area')}
+                            title={t('area.viewArea', 'Go to Area')}
                         >
                             <ArrowRightIcon className="h-4 w-4" />
                         </Link>
@@ -117,7 +128,7 @@ const TaskAreaCard: React.FC<TaskAreaCardProps> = ({
                                     className="w-full text-left text-sm px-3 py-1.5 rounded text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 flex items-center gap-2"
                                 >
                                     <XMarkIcon className="h-3.5 w-3.5" />
-                                    {t('area.clearArea', 'Remove area')}
+                                    {t('area.clearArea', 'Remove Area')}
                                 </button>
                             )}
                             {filteredAreas.length === 0 ? (
@@ -133,7 +144,16 @@ const TaskAreaCard: React.FC<TaskAreaCardProps> = ({
                                     >
                                         <span
                                             className="inline-block w-2.5 h-2.5 rounded-full flex-shrink-0 border border-gray-300 dark:border-gray-600"
-                                            style={area.color ? { backgroundColor: area.color, borderColor: area.color } : {}}
+                                            style={
+                                                area.color
+                                                    ? {
+                                                          backgroundColor:
+                                                              area.color,
+                                                          borderColor:
+                                                              area.color,
+                                                      }
+                                                    : {}
+                                            }
                                         />
                                         {area.name}
                                     </button>
@@ -147,11 +167,21 @@ const TaskAreaCard: React.FC<TaskAreaCardProps> = ({
                     <div className="flex items-center justify-between gap-2">
                         <div
                             className="flex items-center gap-2 min-w-0 cursor-pointer flex-1"
-                            onClick={() => !isInherited && setDropdownOpen(true)}
+                            onClick={() =>
+                                !isInherited && setDropdownOpen(true)
+                            }
                         >
                             <span
                                 className="inline-block w-3 h-3 rounded-full flex-shrink-0 border border-gray-300 dark:border-gray-600"
-                                style={effectiveArea.color ? { backgroundColor: effectiveArea.color, borderColor: effectiveArea.color } : {}}
+                                style={
+                                    effectiveArea.color
+                                        ? {
+                                              backgroundColor:
+                                                  effectiveArea.color,
+                                              borderColor: effectiveArea.color,
+                                          }
+                                        : {}
+                                }
                             />
                             <span className="text-sm font-semibold text-gray-900 dark:text-gray-100 truncate">
                                 {effectiveArea.name}
@@ -163,7 +193,7 @@ const TaskAreaCard: React.FC<TaskAreaCardProps> = ({
                                     to={getAreaLink(effectiveArea)}
                                     onClick={(e) => e.stopPropagation()}
                                     className="p-1.5 rounded-full text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 hover:bg-blue-50 dark:hover:bg-blue-900/30 transition-colors"
-                                    title={t('area.viewArea', 'Go to area')}
+                                    title={t('area.viewArea', 'Go to Area')}
                                 >
                                     <ArrowRightIcon className="h-4 w-4" />
                                 </Link>
@@ -171,7 +201,7 @@ const TaskAreaCard: React.FC<TaskAreaCardProps> = ({
                             <button
                                 onClick={handleClear}
                                 className="p-1.5 rounded-full text-gray-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors"
-                                title={t('area.clearArea', 'Remove area')}
+                                title={t('area.clearArea', 'Remove Area')}
                             >
                                 <XMarkIcon className="h-4 w-4" />
                             </button>
