@@ -29,14 +29,14 @@ The brand stays the product's own: the Tasks mark, the blue accent, Outfit and I
 
 | Rule | Status | Where | Notes |
 | --- | --- | --- | --- |
-| NAV-1 | partly | `Sidebar/` | Items have icons and labels. There is no rail. |
+| NAV-1 | meets | `Sidebar/`, `Sidebar/SidebarRail.tsx` | Items have icons and labels. In the rail the label is a tooltip and the accessible name. |
 | NAV-2 | doesn't | `Layout.tsx`, `Navbar.tsx` | A sidebar and a top bar show together, and phones have no bottom bar. |
 | NAV-2a | meets | `Sidebar/` | More than five destinations, so a sidebar. |
 | NAV-3 | doesn't | `Layout.tsx` | The sidebar does not float. |
 | NAV-4 | doesn't | `Sidebar/` | The active pill does not glide. |
 | NAV-5 | doesn't | `Navbar.tsx` | Account is at the top right, though the app has a sidebar. |
 | NAV-6 | meets | `Shared/SignOutDialog.tsx` | Sign Out is in the account menu and always asks. |
-| NAV-7, NAV-7a | doesn't | `Layout.tsx` | The sidebar hides fully when closed and has no modes per page. |
+| NAV-7, NAV-7a | partly | `Layout.tsx`, `Sidebar/SidebarRail.tsx` | The sidebar collapses to a rail and the content moves with it. Pages do not declare a mode, the choice is not remembered per page type, and the rail does not peek open. |
 | NAV-8, NAV-8b | doesn't | | No phone bottom bar. |
 | NAV-8a | n.a. | | Optional. |
 | NAV-9 | n.a. | `backend/modules/landing` | The landing pages are the original project's hosted service and are not used here. |
@@ -95,7 +95,7 @@ The brand stays the product's own: the Tasks mark, the blue accent, Outfit and I
 | ACCT-1 to ACCT-3 | doesn't | `Profile/` | Profile has its own list of sections, some about the workspace. |
 | ACCT-4 | partly | `Profile/tabs/SecurityTab.tsx` | Changing the email has not been compared with the rule in detail. |
 | ACCT-5 | doesn't | `Profile/tabs/SecurityTab.tsx` | Deletes at once, not an hour later. |
-| ACCT-6 | partly | backend | Not checked for shared projects and areas. |
+| ACCT-6 | partly | `backend/modules/users/service.js` | The last administrator cannot delete their account. Shared projects and areas are not checked. |
 | ACCT-7, ACCT-8 | partly | `Onboarding/` | Setup can be skipped. The name step was not checked. |
 
 ## Forms
