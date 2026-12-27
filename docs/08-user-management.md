@@ -47,7 +47,7 @@ This document explains how user management works in tududi from a user behavior 
     - Email verification must be completed before login
     - Attempting to log in with an unverified email returns a specific error
     - Invalid credentials return a generic "Invalid credentials" error (security best practice)
-    - The bottom of the page links your privacy policy and terms of service when they are set up ([Public Pages](36-public-pages.md))
+    - The bottom of the page links your privacy policy and terms of service when they are set up ([Public Pages](37-public-pages.md))
 
 6. **Session-based authentication**
     - After successful login, a session is created and stored in a cookie
