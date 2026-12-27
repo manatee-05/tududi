@@ -6,6 +6,7 @@ const { generateToken } = require('../../middleware/csrf');
 const { isPasswordAuthEnabled } = require('../../config/authConfig');
 const { getConfig } = require('../../config/config');
 const auditService = require('../oidc/auditService');
+const { policyUrl } = require('../public-pages/policies');
 const signInLinkService = require('../members/signInLinkService');
 
 const authController = {
@@ -16,12 +17,18 @@ const authController = {
     getPublicConfig(req, res) {
         const config = getConfig();
         const { publicCaptchaConfig } = require('../../middleware/captcha');
+        const siteUrl = (
+            process.env.FRONTEND_URL ||
+            process.env.BASE_URL ||
+            `${req.protocol}://${req.get('host')}`
+        ).replace(/\/$/, '');
         res.json({
             fileUploadLimitMB: config.fileUploadLimitMB,
             captcha: publicCaptchaConfig(),
+            // Full addresses, because the Android app opens them too
             legal: {
-                privacy_url: config.legal.privacyUrl,
-                terms_url: config.legal.termsUrl,
+                privacy_url: policyUrl('privacy', `${siteUrl}/privacy`),
+                terms_url: policyUrl('terms', `${siteUrl}/terms`),
             },
         });
     },

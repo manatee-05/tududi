@@ -112,6 +112,13 @@ config:
   disableScheduler: false
   swaggerEnabled: false
 
+# Your own privacy policy and terms of service, in Markdown. They open at
+# /privacy and /terms without signing in. Load them from files:
+#   --set-file legal.privacyPolicy=privacy.md --set-file legal.terms=terms.md
+legal:
+  privacyPolicy: ""
+  terms: ""
+
 # Anything else from .env.example, as plain env entries.
 extraEnv: []
 #  - name: LLM_BASE_URL

@@ -9,7 +9,7 @@ Linking is separate from signing in. Someone who signs in with a password or SSO
 Until both variables below are set, nothing about linking Google shows anywhere.
 
 1. In the [Google Cloud console](https://console.cloud.google.com/), create a project and enable the **Google Calendar API**. For birthdays from Google Contacts, enable the **Google People API** as well.
-2. Open **Google Auth Platform** and fill in **Branding** (app name, support email). Under **Audience** choose **External**.
+2. Open **Google Auth Platform** and fill in **Branding**: the app name `Tasks`, a support email, and the addresses under [What to enter at Google](37-public-pages.md#what-to-enter-at-google). Under **Audience** choose **External**.
 3. Under **Data Access** add the scopes `openid`, `email`, `.../auth/calendar.events` and `.../auth/calendar.calendarlist.readonly`. For birthdays add `.../auth/contacts.readonly`.
 4. Under **Audience**, publish the app so its status is **In production**. While it is in **Testing**, Google ends every link after 7 days.
 5. Under **Clients**, create a client of the type **Web application** with this authorized redirect URI:

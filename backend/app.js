@@ -323,6 +323,11 @@ app.use(
     })
 );
 
+// The main page for signed-out visitors, and the operator's /privacy and
+// /terms. Before the static handlers and the app shell, which would answer '/'
+// with a page that is empty until scripts run.
+app.use(require('./modules/public-pages').routes);
+
 // Static files. Webpack output is content-hashed, so the bundles can be
 // cached for a year; the shell (index.html) and the service worker must
 // always be revalidated or a deploy would never reach returning visitors.

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title><%= policy.title %> · Tasks</title>
+    <%- include('head') %>
+    <style>
+        main { max-width: 760px; }
+        .home { display: inline-block; margin-bottom: 16px; font-weight: 600; }
+    </style>
+</head>
+<body>
+    <main>
+        <a class="home" href="<%= root %>">Tasks</a>
+        <article class="card">
+            <%- policy.html.replace(/<table>/g, '<div class="table"><table>').replace(/<\/table>/g, '</table></div>') %>
+        </article>
+    </main>
+    <%- include('footer') %>
+</body>
+</html>
