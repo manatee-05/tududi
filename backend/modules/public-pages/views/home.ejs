@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Tasks</title>
+    <meta name="description" content="Tasks is a planner for tasks, projects, habits, notes and your calendar.">
+    <%- include('head') %>
+    <style>
+        main { max-width: 560px; display: flex; align-items: center; }
+        .name { display: flex; align-items: center; gap: 12px; }
+        .name svg { width: 32px; height: 32px; flex: none; }
+        .backdrop { position: absolute; inset: 0; overflow: hidden; }
+        .backdrop svg { position: absolute; left: 58%; top: 36%; width: 56vw; max-width: 1000px; }
+        .backdrop rect { stroke: var(--mark); }
+        .name rect { stroke: var(--heading); }
+        circle { fill: var(--brand); }
+        @media (max-width: 767px) { .backdrop { display: none; } }
+    </style>
+</head>
+<body>
+    <div class="backdrop" aria-hidden="true">
+        <svg viewBox="0 0 80 80">
+            <rect x="4.8" y="4.8" width="70.4" height="70.4" rx="16" fill="none" stroke-width="9.6"/>
+            <circle cx="40" cy="40" r="16"/>
+        </svg>
+    </div>
+    <main>
+        <div class="card">
+            <h1 class="name">
+                <svg viewBox="0 0 80 80" aria-hidden="true">
+                    <rect x="4.8" y="4.8" width="70.4" height="70.4" rx="16" fill="none" stroke-width="9.6"/>
+                    <circle cx="40" cy="40" r="16"/>
+                </svg>
+                Tasks
+            </h1>
+            <p>
+                Tasks is a planner for tasks, projects, habits, notes and your
+                calendar. Sort your work into areas and projects, set due dates
+                and reminders, and choose when to work on each task.
+            </p>
+            <% if (google) { %>
+            <h2>Google Calendar and Contacts</h2>
+            <p>
+                Linking a Google account is optional. If you link one, Tasks
+                shows events from the calendars you choose. When you add, change
+                or delete an event in Tasks, it does the same in Google
+                Calendar.
+            </p>
+            <p>
+                If you also allow access to your contacts, Tasks reads their
+                names and birthdays so you can add birthdays to your calendar.
+                It never changes your contacts.
+            </p>
+            <p>
+                Tasks uses this data only for these features.
+                <% if (privacyUrl) { %>
+                The <a href="<%= privacyUrl %>">privacy policy</a> explains how
+                it is stored and deleted.
+                <% } %>
+            </p>
+            <% } %>
+            <a class="button" href="<%= root %>login">Sign in</a>
+        </div>
+    </main>
+    <%- include('footer') %>
+</body>
+</html>

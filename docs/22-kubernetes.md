@@ -116,6 +116,8 @@ extraEnvFrom:              # OIDC, SMTP, LLM keys and anything else from .env.ex
       name: tasks-extra
 ```
 
+To publish your own [privacy policy and terms](36-public-pages.md), keep them in Markdown files and add `--set-file legal.privacyPolicy=privacy.md --set-file legal.terms=terms.md` to the install or upgrade command.
+
 `helm show values ./charts/tududi` lists everything. `helm test tasks -n tasks` checks that the service answers `/api/health`.
 
 The generated Secrets and the uploads volume carry `helm.sh/resource-policy: keep`, so `helm uninstall` leaves them (and your sign-in and files) in place. Delete them by hand to start over.

@@ -1,7 +1,9 @@
 // v2: manifest.json gained a share_target member, and the static cache is
 // cache-first — existing installs need the stale copy evicted to pick it up
 // v3: push notifications
-const CACHE_VERSION = 'tududi-v3';
+// v4: the shell is cached from /login, since / is a public page when signed out
+const CACHE_VERSION = 'tududi-v4';
+const APP_SHELL = '/login';
 const API_CACHE = 'tududi-api-v1';
 const SYNC_QUEUE = 'tududi-sync-queue';
 
@@ -41,7 +43,7 @@ const PUSH_ONLY = new URL(self.location.href).searchParams.has('push-only');
 let sessionUserId = null;
 
 const STATIC_ASSETS = [
-    '/',
+    APP_SHELL,
     '/manifest.json',
     '/favicon.ico',
     '/apple-touch-icon.png',
@@ -146,7 +148,9 @@ self.addEventListener('fetch', (event) => {
     if (request.mode === 'navigate') {
         event.respondWith(
             fetch(request).catch(() =>
-                caches.match('/').then((cached) => cached || fetch(request))
+                caches
+                    .match(APP_SHELL)
+                    .then((cached) => cached || fetch(request))
             )
         );
         return;

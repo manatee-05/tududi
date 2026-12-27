@@ -281,10 +281,13 @@ const config = {
         siteUrl: blogSiteUrl(),
     },
 
-    // The operator's own policies, linked at the foot of the sign-in page. The
-    // /privacy and /terms of the landing module are tududi Cloud's, so there is
-    // no default: an unset address shows no link.
+    // The operator's own policies, linked at the foot of the signed-out pages.
+    // Either Markdown files, served at /privacy and /terms, or addresses of
+    // pages kept elsewhere. The landing module's policies are tududi Cloud's,
+    // so there is no default: with neither set, no link shows.
     legal: {
+        privacyFile: process.env.TUDUDI_PRIVACY_FILE || null,
+        termsFile: process.env.TUDUDI_TERMS_FILE || null,
         privacyUrl: webUrl(process.env.TUDUDI_PRIVACY_URL),
         termsUrl: webUrl(process.env.TUDUDI_TERMS_URL),
     },
