@@ -188,8 +188,8 @@ describe('Tags Routes', () => {
             const response = await agent.get('/api/tags');
 
             expect(response.status).toBe(200);
-            // 4 = 2 user tags + 2 system tags (someday, today) auto-created on user registration
-            expect(response.body).toHaveLength(4);
+            // 3 = 2 user tags + the Someday system tag every account has
+            expect(response.body).toHaveLength(3);
             expect(response.body.map((t) => t.uid)).toContain(tag1.uid);
             expect(response.body.map((t) => t.uid)).toContain(tag2.uid);
         });
@@ -198,11 +198,10 @@ describe('Tags Routes', () => {
             const response = await agent.get('/api/tags');
 
             expect(response.status).toBe(200);
-            // alphabetical: personal < someday < today < work
+            // alphabetical: personal < Someday < work
             expect(response.body[0].name).toBe('personal');
-            expect(response.body[1].name).toBe('someday');
-            expect(response.body[2].name).toBe('today');
-            expect(response.body[3].name).toBe('work');
+            expect(response.body[1].name).toBe('Someday');
+            expect(response.body[2].name).toBe('work');
         });
 
         describe('scoped to a focus', () => {

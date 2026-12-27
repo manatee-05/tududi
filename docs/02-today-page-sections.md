@@ -19,7 +19,7 @@ Each section follows specific rules to show the right tasks without duplication.
 
 **Only your own work.** Every section and its count, the Today and Upcoming lists, the planner's suggestions and the AI brief take tasks assigned to you (whoever created them) and tasks you own that are not assigned to another member. A task you assign to another member counts for them only, so setting up work for others does not fill your own Overdue. A task assigned to a contact without an account (a child, a plumber) is only a label and stays yours. Tasks you can see only because a project or area is shared with you stay on that project or area page, the Tasks page and search, so a shared area does not fill everyone's day with each other's tasks. Assign a task to yourself to bring it into your Today.
 
-Around these sections the page can also show panels that do not own tasks: the AI Daily Brief, the daily quote, metrics, Area Balance, Active Projects and a **today** list of open tasks carrying the `today` system tag (see [Other Panels](#other-panels)).
+Around these sections the page can also show panels that do not own tasks: the AI Daily Brief, the daily quote, metrics, Area Balance and Active Projects (see [Other Panels](#other-panels)).
 
 ---
 
@@ -134,7 +134,7 @@ If none of these are true, no suggestions are shown.
    - Tasks due today, tomorrow, or the day after are still eligible (and get a boost)
 
 4. **Excludes "someday" tasks by default**
-   - Tasks tagged "someday" are only included as a fallback if fewer than 6 suggestions exist
+   - Tasks parked in Someday are only included as a fallback if fewer than 6 suggestions exist
 
 5. **One task per project**
    - The system picks the single best next action per active project
@@ -300,12 +300,11 @@ You can customize what appears on your Today page:
 | Show Metrics | Off | Shows/hides task metrics widget |
 | Show Area Balance | On | Shows/hides the Area Balance panel |
 | Show Active Projects | On | Shows/hides the Active Projects panel |
-| Show Tagged Today | On | Shows/hides the **today** list of tasks tagged `today` |
 | Show Suggested | Off | Shows/hides Suggested section |
 | Show Due Today Tasks | On | Shows/hides Overdue and Due Today tasks |
 | Show Completed Tasks | On | Shows/hides Completed section |
 
-The progress bar is always shown and has no toggle. Settings missing from an account created before a toggle existed default to On for AI Daily Brief, Area Balance, Active Projects and Tagged Today.
+The progress bar is always shown and has no toggle. Settings missing from an account created before a toggle existed default to On for AI Daily Brief, Area Balance and Active Projects.
 
 ### Where to Change Settings
 
@@ -315,7 +314,6 @@ The progress bar is always shown and has no toggle. Settings missing from an acc
 
 ### Other Panels
 
-- **Tagged today**: open tasks (not done, archived or cancelled, not habits) carrying the `today` system tag, sorted by priority, then due date, then project. Tagging is a way to pin a task to today without changing its status or due date. The list is hidden when empty.
 - **Area Balance** and **Active Projects**: overview panels of how your open work spreads across areas and which projects are in progress.
 - **AI Daily Brief**: see [AI Assistant](13-ai-assistant.md).
 

@@ -143,6 +143,7 @@ describe('AppLauncherModal', () => {
                 'upcoming',
                 'calendar',
                 'tasks',
+                'someday',
                 'assigned-to-me',
                 'everyone',
                 'roadmap',

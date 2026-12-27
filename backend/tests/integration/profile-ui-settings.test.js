@@ -87,4 +87,48 @@ describe('PUT /api/profile/ui-settings', () => {
             'b',
         ]);
     });
+
+    describe('Eisenhower categories', () => {
+        const settings = {
+            quadrants: { do_now: { name: 'Today', color: '#15803d' } },
+            urgent: { tags: ['asap'], due_within_days: 2 },
+            important: { tags: [], min_priority: 2 },
+        };
+        const save = (eisenhower) =>
+            agent.put('/api/profile/ui-settings').send({ eisenhower });
+
+        it('saves them and keeps them on a full profile save', async () => {
+            expect((await save(settings)).status).toBe(200);
+            await agent
+                .patch('/api/profile')
+                .send({ ui_settings: { project: { details: {} } } });
+
+            const profile = await agent.get('/api/profile');
+            expect(profile.body.ui_settings.eisenhower).toEqual(settings);
+        });
+
+        it('trims names, drops repeated tags and unknown categories', async () => {
+            const res = await save({
+                ...settings,
+                quadrants: { do_now: { name: ' Now ' }, other: { name: 'x' } },
+                urgent: { tags: ['asap', ' ASAP '], due_within_days: null },
+            });
+            expect(res.body.ui_settings.eisenhower.quadrants).toEqual({
+                do_now: { name: 'Now' },
+            });
+            expect(res.body.ui_settings.eisenhower.urgent.tags).toEqual([
+                'asap',
+            ]);
+        });
+
+        it.each([
+            ['an empty rule', { urgent: { tags: [], due_within_days: null } }],
+            ['a shared tag', { important: { tags: ['ASAP'] } }],
+            ['a bad tag', { urgent: { tags: ['a/b'] } }],
+            ['a bad priority', { important: { min_priority: 9 } }],
+            ['a bad color', { quadrants: { do_now: { color: 'red;' } } }],
+        ])('rejects %s', async (_name, change) => {
+            expect((await save({ ...settings, ...change })).status).toBe(400);
+        });
+    });
 });

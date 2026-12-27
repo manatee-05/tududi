@@ -121,7 +121,7 @@ tududi/                      # Repository root
 │   │   ├── service.js
 │   │   └── controller.js
 │   ├── notes/            # Notes management, public note links
-│   ├── tags/             # Tag system, today/someday system tags
+│   ├── tags/             # Tag system, Someday system tag
 │   ├── comments/         # Task comments, replies, mentions, reactions
 │   ├── templates/        # Project templates and marketplace
 │   ├── users/            # User profile and settings

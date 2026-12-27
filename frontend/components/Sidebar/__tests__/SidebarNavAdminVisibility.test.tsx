@@ -107,6 +107,7 @@ describe('SidebarNav link order and visibility', () => {
             'sidebar-nav-upcoming',
             'sidebar-nav-calendar',
             'sidebar-nav-tasks',
+            'sidebar-nav-someday',
             'sidebar-nav-tasks',
             'sidebar-nav-everyone',
             'sidebar-nav-roadmap',
@@ -134,6 +135,7 @@ describe('SidebarNav link order and visibility', () => {
         ['inbox', 'Inbox'],
         ['today', 'Today'],
         ['allTasks', 'All Tasks'],
+        ['someday', 'Someday'],
         ['upcomingTasks', 'Upcoming'],
         ['assignedToMe', 'Assigned to me'],
     ])('hides %s when it is turned off', (key, label) => {

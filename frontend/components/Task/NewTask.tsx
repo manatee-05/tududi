@@ -47,7 +47,7 @@ const NewTask: React.FC<NewTaskProps> = ({ onTaskCreate }) => {
                     value={taskName}
                     onChange={handleInputChange}
                     onKeyDown={handleKeyDown}
-                    className="font-semibold text-base text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-600 bg-transparent dark:bg-transparent focus:outline-none focus:ring-0 w-full appearance-none"
+                    className="font-semibold text-base text-gray-900 dark:text-gray-100 placeholder-gray-500 dark:placeholder-gray-400 bg-transparent dark:bg-transparent focus:outline-none focus:ring-0 w-full appearance-none"
                     placeholder={t(
                         'tasks.addNewTask',
                         'Προσθήκη Νέας Εργασίας'

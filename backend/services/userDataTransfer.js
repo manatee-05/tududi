@@ -54,6 +54,7 @@ const {
 const { getConfig } = require('../config/config');
 const secretCipher = require('../shared/crypto/secretCipher');
 const { isAdmin } = require('./rolesService');
+const { canonicalTagName } = require('../modules/tags/systemTags');
 const { uid: generateUid } = require('../utils/uid');
 const packageJson = require('../../package.json');
 
@@ -956,8 +957,12 @@ async function importOwnData(
         // Tags are unique per user by name, and every user is seeded with
         // the same system tags, so a tag matches by name as well as by uid.
         for (const tag of d.tags || []) {
+            // Backups made before the built-in "today" tag was removed still
+            // carry it. Its items come across, the tag does not.
+            if (tag.tag_type === 'system' && tag.name === 'today') continue;
+            const name = canonicalTagName(tag.name);
             const byName = await Tag.findOne({
-                where: { user_id: userId, name: tag.name },
+                where: { user_id: userId, name },
                 attributes: ['id'],
                 transaction,
             });
@@ -968,7 +973,7 @@ async function importOwnData(
             }
             await upsertByUid(Tag, 'tags', tag.uid, async () => ({
                 ...keptDates(tag),
-                name: tag.name,
+                name,
                 tag_type: tag.tag_type || 'user',
                 pinned: !!tag.pinned,
                 color: tag.color || null,

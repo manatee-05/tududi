@@ -7,6 +7,12 @@ interface TagInputProps {
     onTagsChange: (tags: string[]) => void;
     availableTags: Tag[];
     onFocus?: () => void;
+    // Text typed but not yet turned into a tag, for forms that keep it on save.
+    onPendingChange?: (text: string) => void;
+    // Links the text field to its visible label and error.
+    inputId?: string;
+    describedBy?: string;
+    invalid?: boolean;
 }
 
 const MAX_QUICK_TAGS = 5;
@@ -16,6 +22,10 @@ const TagInput: React.FC<TagInputProps> = ({
     onTagsChange,
     availableTags,
     onFocus,
+    onPendingChange,
+    inputId,
+    describedBy,
+    invalid,
 }) => {
     const { t } = useTranslation();
     const [inputValue, setInputValue] = useState('');
@@ -26,6 +36,10 @@ const TagInput: React.FC<TagInputProps> = ({
     const inputRef = useRef<HTMLInputElement>(null);
     const containerRef = useRef<HTMLDivElement>(null);
     const dropdownRef = useRef<HTMLDivElement>(null);
+
+    useEffect(() => {
+        onPendingChange?.(inputValue);
+    }, [inputValue]);
 
     // Update internal tags state when initialTags prop changes
     useEffect(() => {
@@ -256,6 +270,9 @@ const TagInput: React.FC<TagInputProps> = ({
 
                 <input
                     type="text"
+                    id={inputId}
+                    aria-describedby={describedBy}
+                    aria-invalid={invalid || undefined}
                     ref={inputRef}
                     value={inputValue}
                     onChange={handleInputChange}

@@ -97,6 +97,7 @@ describe('SidebarLayoutEditor', () => {
                 'upcomingTasks',
                 'calendar',
                 'allTasks',
+                'someday',
                 'assignedToMe',
                 'everyone',
                 'roadmap',
@@ -112,7 +113,7 @@ describe('SidebarLayoutEditor', () => {
 
         const ids = renderedIds();
         expect(ids.slice(0, 2)).toEqual(['today', 'inbox']);
-        expect(ids.slice(8, 10)).toEqual(['notes', 'projects']);
+        expect(ids.slice(9, 11)).toEqual(['notes', 'projects']);
     });
 
     it('has a switch on every row that reflects what is visible', () => {
@@ -127,7 +128,7 @@ describe('SidebarLayoutEditor', () => {
         expect(
             screen.getByRole('switch', { name: 'Show Notes' })
         ).toHaveAttribute('aria-checked', 'true');
-        expect(screen.getAllByRole('switch')).toHaveLength(20);
+        expect(screen.getAllByRole('switch')).toHaveLength(21);
     });
 
     it('reports the item when a switch is clicked', () => {
@@ -233,6 +234,7 @@ describe('SidebarLayoutEditor', () => {
                 'inbox',
                 'calendar',
                 'allTasks',
+                'someday',
                 'assignedToMe',
                 'everyone',
                 'roadmap',
