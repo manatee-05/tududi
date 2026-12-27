@@ -48,8 +48,6 @@ export interface InboxCandidate {
 }
 
 export interface PlanCandidates {
-    // No longer sent; the planner components still read it when present.
-    tagged_today?: Task[];
     in_progress: Task[];
     overdue: Task[];
     due_today: Task[];

@@ -29,7 +29,7 @@ const currentPercent = () =>
 const flush = () => act(async () => {});
 
 const drag = (handle: HTMLElement, positions: number[]) => {
-    fireEvent.pointerDown(handle, { pointerId: 1, clientX: 352 });
+    fireEvent.pointerDown(handle, { pointerId: 1, clientX: 246 });
     for (const clientX of positions) {
         fireEvent.pointerMove(handle, { pointerId: 1, clientX });
     }
@@ -70,10 +70,10 @@ describe('SidebarResizeHandle', () => {
         render(<SidebarResizeHandle />);
         const handle = screen.getByTestId('sidebar-resize-handle');
 
-        fireEvent.pointerDown(handle, { pointerId: 1, clientX: 352 });
-        fireEvent.pointerMove(handle, { pointerId: 1, clientX: 340 });
+        fireEvent.pointerDown(handle, { pointerId: 1, clientX: 246 });
+        fireEvent.pointerMove(handle, { pointerId: 1, clientX: 239 });
         expect(currentPercent()).toBe(97);
-        fireEvent.pointerMove(handle, { pointerId: 1, clientX: 330 });
+        fireEvent.pointerMove(handle, { pointerId: 1, clientX: 232 });
         expect(currentPercent()).toBe(94);
         expect(mockSave).not.toHaveBeenCalled();
 
@@ -102,7 +102,7 @@ describe('SidebarResizeHandle', () => {
 
         fireEvent.pointerMove(screen.getByTestId('sidebar-resize-handle'), {
             pointerId: 1,
-            clientX: 330,
+            clientX: 232,
         });
 
         expect(currentPercent()).toBe(100);
@@ -111,7 +111,7 @@ describe('SidebarResizeHandle', () => {
     it('does not save when the width did not change', async () => {
         render(<SidebarResizeHandle />);
 
-        drag(screen.getByTestId('sidebar-resize-handle'), [352]);
+        drag(screen.getByTestId('sidebar-resize-handle'), [246]);
         await flush();
 
         expect(mockSave).not.toHaveBeenCalled();
@@ -121,7 +121,7 @@ describe('SidebarResizeHandle', () => {
         render(<SidebarResizeHandle />);
         const handle = screen.getByTestId('sidebar-resize-handle');
 
-        fireEvent.pointerDown(handle, { pointerId: 1, clientX: 352 });
+        fireEvent.pointerDown(handle, { pointerId: 1, clientX: 246 });
         expect(
             document.documentElement.classList.contains('sidebar-resizing')
         ).toBe(true);
@@ -136,7 +136,7 @@ describe('SidebarResizeHandle', () => {
         mockSave.mockRejectedValue(new Error('offline'));
         render(<SidebarResizeHandle />);
 
-        drag(screen.getByTestId('sidebar-resize-handle'), [330]);
+        drag(screen.getByTestId('sidebar-resize-handle'), [232]);
         await flush();
 
         expect(mockSave).toHaveBeenCalledWith(94);
@@ -147,7 +147,7 @@ describe('SidebarResizeHandle', () => {
         setPercent(94);
         render(<SidebarResizeHandle />);
 
-        drag(screen.getByTestId('sidebar-resize-handle'), [352]);
+        drag(screen.getByTestId('sidebar-resize-handle'), [246]);
         await flush();
 
         expect(mockSave).toHaveBeenCalledWith(100);
@@ -206,7 +206,7 @@ describe('SidebarResizeHandle', () => {
         render(<SidebarResizeHandle />);
         const handle = screen.getByTestId('sidebar-resize-handle');
 
-        drag(handle, [370]);
+        drag(handle, [258]);
         await flush();
 
         expect(currentPercent()).toBe(105);

@@ -101,12 +101,16 @@
     "allEntities": "All Pages",
     "resize": "Resize Sidebar",
     "templates": "Templates",
-    "collapseFavorites": "Collapse favorites",
-    "expandFavorites": "Expand favorites",
     "telegramConnected": "Telegram connected",
     "telegramProblem": "Telegram connection problem",
-    "collapseViews": "Collapse views list",
-    "expandViews": "Expand views list"
+    "collapse": "Collapse Sidebar",
+    "keepOpen": "Keep Sidebar Open",
+    "groups": {
+      "organize": "Organize",
+      "track": "Track"
+    },
+    "collapseList": "Collapse {{name}}",
+    "expandList": "Expand {{name}}"
   },
   "navigation": {
     "home": "Home",
@@ -123,7 +127,13 @@
     "search": "Search",
     "admin": "Admin",
     "adminBadge": "Admin",
-    "templates": "Templates"
+    "templates": "Templates",
+    "account": "Account",
+    "accountOf": "Account: {{name}}",
+    "browse": "Browse",
+    "darkMode": "Dark Mode",
+    "lightMode": "Light Mode",
+    "main": "Main"
   },
   "settings": {
     "todayPageSettings": "Today Page Settings",
@@ -3578,7 +3588,7 @@
     "confirmDeleteMessage": "Projects made from it stay as they are. This can't be undone."
   },
   "feedback": {
-    "title": "Send feedback",
+    "title": "Send Feedback",
     "subtitle": "Found a bug or have an idea? Let us know.",
     "placeholder": "What happened, or what would you change?",
     "contextNote": "The page you are on and the app version are sent with your message.",

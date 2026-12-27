@@ -6,6 +6,7 @@ import { useStore } from '../../../store/useStore';
 import {
     DEFAULT_LINK_ORDER,
     DEFAULT_SECTION_ORDER,
+    groupSections,
 } from '../../../utils/sidebarLayout';
 
 jest.mock('react-i18next', () => ({
@@ -84,7 +85,9 @@ describe('SidebarLayoutEditor', () => {
 
         expect(renderedIds()).toEqual([
             ...DEFAULT_LINK_ORDER,
-            ...DEFAULT_SECTION_ORDER,
+            ...groupSections(DEFAULT_SECTION_ORDER).flatMap(
+                (group) => group.sections
+            ),
             'templates',
         ]);
     });
@@ -246,18 +249,17 @@ describe('SidebarLayoutEditor', () => {
 
             act(() => {
                 dropHandlers[1]({
-                    active: { id: 'insights' },
-                    over: { id: 'favorites' },
+                    active: { id: 'notes' },
+                    over: { id: 'projects' },
                 });
             });
 
-            expect(onReorder).toHaveBeenCalledWith('sections', [
-                'insights',
-                'favorites',
-                ...DEFAULT_SECTION_ORDER.filter(
-                    (id) => id !== 'insights' && id !== 'favorites'
-                ),
-            ]);
+            const [list, order] = onReorder.mock.calls[0];
+            expect(list).toBe('sections');
+            expect(order.slice(0, 2)).toEqual(['notes', 'projects']);
+            expect([...order].sort()).toEqual(
+                [...DEFAULT_SECTION_ORDER].sort()
+            );
         });
 
         it('ignores a drop on the same item or outside the list', () => {

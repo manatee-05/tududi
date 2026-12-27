@@ -40,7 +40,7 @@ The **Inbox** is tududi's quick capture system - a temporary holding area where 
 
 ### The Add box (Inbox, Task, Note, Project)
 
-One box is used everywhere you add something. It is the input at the top of the Inbox page, a popover under the blue **Add** button in the navbar (wide screens), and a sheet opened by the round **Add** button at the bottom of the screen (phones and tablets, hidden on the Inbox page and while editing a task or note). `Alt+Shift+T` and the sidebar's New > Task open it on **Task**. Every other entry point opens it on **Inbox**.
+One box is used everywhere you add something. It is the input at the top of the Inbox page, a popover under the lightning button in the top bar (from 600px wide), and a sheet opened by the round **Add** button in the middle of the bottom bar on phones. `Alt+Shift+T` and **+** > Task at the top of the sidebar open it on **Task**. Every other entry point opens it on **Inbox**.
 
 **Add to.** A row of choices next to the Add button decides what the text becomes: Inbox, Task, Note or Project. Nothing is guessed. The selected choice is what gets created, and the box always starts on Inbox when it opens.
 

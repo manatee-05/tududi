@@ -98,3 +98,36 @@ export const sortByOrder = <T extends { id: string }>(
             (position.get(b.id) ?? order.length)
     );
 };
+
+export type SidebarGroupId = 'organize' | 'track' | 'favorites';
+
+// The labelled groups below the first links. People order the sections inside
+// a group; the groups themselves stay put, so the sidebar, the rail and the
+// Browse page on phones always read the same.
+export const SIDEBAR_GROUPS: readonly {
+    id: SidebarGroupId;
+    sections: readonly SidebarSectionId[];
+}[] = [
+    {
+        id: 'organize',
+        sections: [
+            'projects',
+            'areas',
+            'goals',
+            'notes',
+            'tags',
+            'people',
+            'views',
+        ],
+    },
+    { id: 'track', sections: ['habits', 'boards', 'insights'] },
+    { id: 'favorites', sections: ['favorites'] },
+];
+
+export const groupSections = (order: readonly string[]) =>
+    SIDEBAR_GROUPS.map((group) => ({
+        id: group.id,
+        sections: order.filter((id): id is SidebarSectionId =>
+            (group.sections as readonly string[]).includes(id)
+        ),
+    }));

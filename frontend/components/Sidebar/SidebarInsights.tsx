@@ -5,8 +5,8 @@ import {
     ChartBarIcon,
     ClipboardDocumentCheckIcon,
     LightBulbIcon,
-    ChevronRightIcon,
 } from '@heroicons/react/24/outline';
+import SidebarSection, { SidebarList, SidebarRow } from './SidebarSection';
 
 interface SidebarInsightsProps {
     handleNavClick: (path: string, title: string, icon: JSX.Element) => void;
@@ -27,11 +27,6 @@ const SidebarInsights: React.FC<SidebarInsightsProps> = ({
         setIsCollapsed(next);
         localStorage.setItem('insightsSidebarCollapsed', String(next));
     };
-
-    const isActive = (path: string) =>
-        location.pathname === path
-            ? 'bg-gray-100 dark:bg-gray-700 text-gray-500 dark:text-gray-300'
-            : 'text-gray-500 dark:text-gray-300';
 
     const links = [
         {
@@ -54,55 +49,26 @@ const SidebarInsights: React.FC<SidebarInsightsProps> = ({
     ];
 
     return (
-        <ul className="flex flex-col">
-            <li className="flex justify-between items-center px-[10px] py-[4px] max-sm:min-h-[44px] rounded-md">
-                <span
-                    className="flex items-center gap-[6px] text-[12px] max-sm:text-[13px] font-semibold cursor-pointer hover:text-gray-900 dark:hover:text-white text-gray-400 dark:text-gray-500"
-                    onClick={toggleCollapsed}
-                >
-                    <ChartBarIcon className="h-[14px] w-[14px]" />
-                    {t('sidebar.insights', 'Reports')}
-                </span>
-                <div className="flex items-center gap-1">
-                    <span className="h-3.5 w-3.5" aria-hidden="true" />
-                    <button
-                        onClick={toggleCollapsed}
-                        className="text-gray-400 dark:text-gray-500 hover:text-black dark:hover:text-white focus:outline-none"
-                    >
-                        <ChevronRightIcon
-                            className="h-3 w-3 transition-transform duration-150"
-                            style={{
-                                transform: !isCollapsed
-                                    ? 'rotate(90deg)'
-                                    : 'none',
-                            }}
-                        />
-                    </button>
-                </div>
-            </li>
-            {!isCollapsed && (
-                <li className="p-0 list-none">
-                    <div className="flex flex-col gap-0.5 mb-1.5">
-                        {links.map((link) => (
-                            <div
-                                key={link.path}
-                                className={`flex items-center gap-[4px] rounded-[8px] px-[10px] py-[4px] max-sm:min-h-[44px] text-[13.5px] max-sm:text-[16px] cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-700 ${isActive(link.path)}`}
-                                onClick={() =>
-                                    handleNavClick(
-                                        link.path,
-                                        link.title,
-                                        link.icon
-                                    )
-                                }
-                            >
-                                {link.icon}
-                                {link.title}
-                            </div>
-                        ))}
-                    </div>
-                </li>
-            )}
-        </ul>
+        <SidebarSection
+            label={t('sidebar.insights', 'Reports')}
+            Icon={ChartBarIcon}
+            canExpand
+            expanded={!isCollapsed}
+            onToggle={toggleCollapsed}
+        >
+            <SidebarList>
+                {links.map((link) => (
+                    <SidebarRow
+                        key={link.path}
+                        label={link.title}
+                        active={location.pathname === link.path}
+                        onClick={() =>
+                            handleNavClick(link.path, link.title, link.icon)
+                        }
+                    />
+                ))}
+            </SidebarList>
+        </SidebarSection>
     );
 };
 

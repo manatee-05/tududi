@@ -3,7 +3,7 @@ import {
     SIDEBAR_MAX_PERCENT,
     SIDEBAR_MIN_PERCENT,
     clampSidebarPercent,
-    sidebarPercentToRem,
+    sidebarPercentToPx,
     sidebarPxToPercent,
 } from '../sidebarWidth';
 
@@ -41,35 +41,29 @@ describe('sidebarWidth', () => {
         );
     });
 
-    describe('sidebarPercentToRem', () => {
-        it('maps the default to 22rem', () => {
-            expect(sidebarPercentToRem(100)).toBe(22);
+    describe('sidebarPercentToPx', () => {
+        it('maps the default to 240px', () => {
+            expect(sidebarPercentToPx(100)).toBe(240);
         });
 
-        it('maps the narrowest width to 19.8rem', () => {
-            expect(sidebarPercentToRem(90)).toBeCloseTo(19.8);
+        it('maps the narrowest width to 216px', () => {
+            expect(sidebarPercentToPx(90)).toBeCloseTo(216);
         });
 
-        it('maps the widest width to 24.2rem', () => {
-            expect(sidebarPercentToRem(110)).toBeCloseTo(24.2);
+        it('maps the widest width to 264px', () => {
+            expect(sidebarPercentToPx(110)).toBeCloseTo(264);
         });
     });
 
     describe('sidebarPxToPercent', () => {
         it('turns a pointer position into a percentage of the default width', () => {
-            expect(sidebarPxToPercent(330, 16)).toBe(94);
+            expect(sidebarPxToPercent(240)).toBe(100);
+            expect(sidebarPxToPercent(228)).toBe(95);
         });
 
         it('clamps a pointer far to the left or right', () => {
-            expect(sidebarPxToPercent(10, 16)).toBe(90);
-            expect(sidebarPxToPercent(900, 16)).toBe(110);
-        });
-
-        it('follows the root font size', () => {
-            expect(sidebarPxToPercent(352, 16)).toBe(100);
-            expect(sidebarPxToPercent(396, 18)).toBe(100);
-            expect(sidebarPxToPercent(356, 18)).toBe(90);
-            expect(sidebarPxToPercent(436, 18)).toBe(110);
+            expect(sidebarPxToPercent(10)).toBe(90);
+            expect(sidebarPxToPercent(900)).toBe(110);
         });
     });
 });

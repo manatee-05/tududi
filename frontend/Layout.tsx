@@ -8,7 +8,11 @@ import Breadcrumbs from './components/Shared/Breadcrumbs';
 import CaptureHost from './components/Capture/CaptureHost';
 import TaskPanelHost from './components/Task/TaskPanelHost';
 import { openCapture } from './utils/captureUi';
-import Sidebar, { SIDEBAR_CANVAS } from './components/Sidebar';
+import Sidebar from './components/Sidebar';
+import PhoneBar from './components/PhoneBar';
+import BrowsePage from './components/BrowsePage';
+import AccountPage from './components/Account/AccountPage';
+import { useNavMode } from './utils/navMode';
 import './styles/tailwind.css';
 import ProjectModal from './components/Project/ProjectModal';
 import AreaModal from './components/Area/AreaModal';
@@ -68,9 +72,12 @@ const Layout: React.FC<LayoutProps> = ({
     // over. Notes stays mounted from one note to the next, so a pending
     // autosave and the editor focus survive the switch (#2072).
     const pageKey = isNotesView ? '/notes' : location.pathname;
-    const [isSidebarOpen, setIsSidebarOpen] = useState(
-        window.innerWidth >= 1024
+    const { isOpen, setOpen } = useNavMode(
+        location.pathname,
+        currentUser.uid ?? currentUser.email
     );
+    const [isPeeking, setPeeking] = useState(false);
+    const isSidebarOpen = isOpen || isPeeking;
     const [isProjectModalOpen, setIsProjectModalOpen] = useState(false);
     const [isAreaModalOpen, setIsAreaModalOpen] = useState(false);
     const [isGoalModalOpen, setIsGoalModalOpen] = useState(false);
@@ -159,14 +166,6 @@ const Layout: React.FC<LayoutProps> = ({
     };
 
     useEffect(() => {
-        const handleResize = () => {
-            setIsSidebarOpen(window.innerWidth >= 1024);
-        };
-        window.addEventListener('resize', handleResize);
-        return () => window.removeEventListener('resize', handleResize);
-    }, []);
-
-    useEffect(() => {
         // Load projects into global store if not already loaded
         const loadProjects = async () => {
             if (projects.length === 0 && !isProjectsLoading) {
@@ -195,9 +194,6 @@ const Layout: React.FC<LayoutProps> = ({
         // Create notes in the Notes page editor instead of a modal: navigate
         // with a flag that Notes.tsx consumes to open a blank inline editor.
         navigate('/notes', { state: { newNote: Date.now() } });
-        if (window.innerWidth < 1024) {
-            setIsSidebarOpen(false);
-        }
     };
 
     const openProjectModal = () => {
@@ -378,9 +374,10 @@ const Layout: React.FC<LayoutProps> = ({
         }
     };
 
+    // The page moves aside for the sidebar, which never covers it.
     const mainContentMarginLeft = isSidebarOpen
-        ? 'ml-sidebar'
-        : 'ml-0 sm:ml-rail';
+        ? 'phone:ml-[calc(var(--sidebar-width,240px)+12px)]'
+        : 'phone:ml-[68px]';
 
     // Only show the full-screen loader for a store's *first* load. Once a
     // store has loaded once, subsequent background refreshes (e.g. a page
@@ -421,11 +418,9 @@ const Layout: React.FC<LayoutProps> = ({
         if (state.tasksStore.isError) state.tasksStore.setError(false);
     };
 
-    // The app canvas: the sidebar on it, and the page as a rounded panel
-    // beside it with its own top bar. The panel sits 8px in, so the bar ends
-    // 64px down, where fixed overlays (modals, toasts, search) expect it.
-    // The page background photo sits behind both the top bar and the page,
-    // so the bar reads as part of the panel.
+    // The page fills the window. The sidebar and the top bar float over it, 6px
+    // in from the edges; the bar ends 62px down, where fixed overlays (modals,
+    // toasts, search) start.
     const background = contentBackground ? (
         <>
             <div
@@ -447,48 +442,63 @@ const Layout: React.FC<LayoutProps> = ({
         </>
     ) : null;
 
+    const accountProps = {
+        currentUser,
+        setCurrentUser,
+        isDarkMode,
+        toggleDarkMode,
+    };
+    const navProps = {
+        openTaskModal,
+        openProjectModal,
+        onCreateNote: openNewNote,
+        openAreaModal,
+        openGoalModal,
+        openTagModal,
+        openPersonModal,
+        openNewHabit,
+        notes,
+        areas,
+        tags,
+    };
+    // Browse and Account are the phone bar's own pages. They need what the
+    // sidebar needs, so they are drawn here and not by a route.
+    const page =
+        location.pathname === '/browse' ? (
+            <BrowsePage
+                {...navProps}
+                currentUser={currentUser}
+                isDarkMode={isDarkMode}
+            />
+        ) : location.pathname === '/account' ? (
+            <AccountPage {...accountProps} />
+        ) : (
+            children
+        );
+
     const renderShell = (
         panel: React.ReactNode,
         overlays?: React.ReactNode
     ) => (
         <div className={`min-h-screen ${isDarkMode ? 'dark' : ''}`}>
-            <div className={`h-screen ${SIDEBAR_CANVAS}`}>
+            <div className="relative h-screen overflow-hidden bg-gray-100 text-gray-900 dark:bg-gray-800 dark:text-gray-100">
+                {background}
                 <Sidebar
-                    isSidebarOpen={isSidebarOpen}
-                    setIsSidebarOpen={setIsSidebarOpen}
-                    currentUser={currentUser}
-                    isDarkMode={isDarkMode}
-                    toggleDarkMode={toggleDarkMode}
-                    openTaskModal={openTaskModal}
-                    openProjectModal={openProjectModal}
-                    onCreateNote={openNewNote}
-                    openAreaModal={openAreaModal}
-                    openGoalModal={openGoalModal}
-                    openTagModal={openTagModal}
-                    openPersonModal={openPersonModal}
-                    openNewHabit={openNewHabit}
-                    notes={notes}
-                    areas={areas}
-                    tags={tags}
+                    {...navProps}
+                    {...accountProps}
+                    isOpen={isOpen}
+                    setOpen={setOpen}
+                    isPeeking={isPeeking}
+                    setPeeking={setPeeking}
                     keyboardShortcuts={keyboardShortcuts}
                 />
                 <div
-                    className={`transition-[margin] duration-emphasized ease-standard ${mainContentMarginLeft} h-screen flex flex-col sm:p-2 sm:pl-0`}
+                    className={`relative flex h-full flex-col pt-[env(safe-area-inset-top)] transition-[margin] duration-emphasized ease-standard ${mainContentMarginLeft}`}
                 >
-                    <div className="relative flex flex-col flex-1 min-h-0 overflow-hidden bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-gray-100 pt-[env(safe-area-inset-top)] sm:rounded-2xl sm:shadow-sm sm:pt-0">
-                        {background}
-                        <Navbar
-                            transparent={!!background}
-                            isDarkMode={isDarkMode}
-                            toggleDarkMode={toggleDarkMode}
-                            currentUser={currentUser}
-                            setCurrentUser={setCurrentUser}
-                            isSidebarOpen={isSidebarOpen}
-                            setIsSidebarOpen={setIsSidebarOpen}
-                        />
-                        {panel}
-                    </div>
+                    <Navbar isDarkMode={isDarkMode} />
+                    {panel}
                 </div>
+                <PhoneBar />
             </div>
             {overlays}
         </div>
@@ -525,7 +535,8 @@ const Layout: React.FC<LayoutProps> = ({
                                 isNotesView
                                     ? 'flex flex-col overflow-hidden'
                                     : 'overflow-auto'
-                            }`}
+                            } max-phone:pb-[calc(84px+env(safe-area-inset-bottom))]`}
+                            data-page-scroll
                         >
                             {isError && (
                                 <div
@@ -547,7 +558,7 @@ const Layout: React.FC<LayoutProps> = ({
                             <TrialBanner />
                             <Breadcrumbs />
                             <TaskRowExpansionProvider key={pageKey}>
-                                {children}
+                                {page}
                             </TaskRowExpansionProvider>
                         </div>
                     </div>
