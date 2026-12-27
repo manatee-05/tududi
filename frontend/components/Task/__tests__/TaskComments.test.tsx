@@ -513,7 +513,7 @@ describe('TaskComments', () => {
             );
 
             expect(
-                await screen.findByText('Uploading image...')
+                await screen.findByText('Uploading image…')
             ).toBeInTheDocument();
             expect(screen.getByText('Post Comment')).toBeDisabled();
 
@@ -523,7 +523,7 @@ describe('TaskComments', () => {
                 expect(screen.getByText('Post Comment')).not.toBeDisabled()
             );
             expect(
-                screen.queryByText('Uploading image...')
+                screen.queryByText('Uploading image…')
             ).not.toBeInTheDocument();
         });
 

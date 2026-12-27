@@ -278,11 +278,11 @@ describe('TaskRow', () => {
         const preview = screen.getByTestId('task-row-note-preview');
         expect(preview).toHaveTextContent('Gate B, seat 12');
         expect(
-            screen.queryByPlaceholderText('Add a note...')
+            screen.queryByPlaceholderText('Add a note')
         ).not.toBeInTheDocument();
 
         fireEvent.click(preview);
-        expect(screen.getByPlaceholderText('Add a note...')).toHaveValue(
+        expect(screen.getByPlaceholderText('Add a note')).toHaveValue(
             'Gate B, seat 12'
         );
     });
@@ -305,7 +305,7 @@ describe('TaskRow', () => {
             '- [x] milk'
         );
         expect(
-            screen.queryByPlaceholderText('Add a note...')
+            screen.queryByPlaceholderText('Add a note')
         ).not.toBeInTheDocument();
     });
 

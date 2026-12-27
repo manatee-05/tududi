@@ -308,7 +308,7 @@ describe('QuickCaptureInput files', () => {
 
         const add = screen.getByTestId('capture-add');
         expect(add).toBeDisabled();
-        expect(add).toHaveTextContent('Uploading...');
+        expect(add).toHaveTextContent('Uploading…');
         expect(screen.getByTestId('capture-add-spinner')).toBeInTheDocument();
 
         await act(async () => {
