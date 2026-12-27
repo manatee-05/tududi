@@ -136,7 +136,7 @@ describe('Blog front page', () => {
     it('says so when there is no blog yet', async () => {
         fetchBlogIndex.mockResolvedValue(null);
         renderAt('/blog');
-        expect(await screen.findByText('Nothing here yet')).toBeInTheDocument();
+        expect(await screen.findByText('Nothing here')).toBeInTheDocument();
         expect(screen.queryByTestId('blog-cta')).not.toBeInTheDocument();
     });
 
@@ -195,7 +195,7 @@ describe('Blog post', () => {
             'href',
             '/blog/why-cloud'
         );
-        expect(document.title).toBe('How to organize a family | tududi');
+        expect(document.title).toBe('How to organize a family | Tasks');
     });
 
     it('says so when the post is not on the blog', async () => {

@@ -62,6 +62,11 @@ Notable changes to tududi. Versions match the git tags and the
   every list, search, export, CalDAV and MCP, not only on the project page.
   Today, Upcoming, metrics and plan suggestions still show only your own work
   (#1968).
+- Someone you shared a project or goal with loses access to a task or note once
+  it moves out, and cannot refile your items somewhere only they can reach.
+- A recurring task includes the occurrence on its end date.
+- Buttons on an attachment no longer close the task.
+- New accounts start in the time zone of the browser they signed up with.
 
 ## 1.6.0
 
