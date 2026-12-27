@@ -2,6 +2,7 @@
 
 const { Task, Tag, Project, Area, Note, sequelize } = require('../../models');
 const { Op, QueryTypes } = require('sequelize');
+const { canonicalTagName } = require('../tags/systemTags');
 
 class SearchRepository {
     /**
@@ -13,7 +14,7 @@ class SearchRepository {
         const tags = await Tag.findAll({
             where: {
                 user_id: userId,
-                name: { [Op.in]: tagNames },
+                name: { [Op.in]: tagNames.map(canonicalTagName) },
             },
             attributes: ['id'],
         });

@@ -387,6 +387,10 @@ See [docs/architecture.md](docs/architecture.md) for full diagrams; the essentia
     - Suspending accounts, signing them out, revoking keys, the activity log, system checks and the test email
     - Every rule is enforced in `backend/modules/admin`, not in the interface
 
+45. **[Eisenhower Matrix](docs/36-eisenhower-matrix.md)**
+    - Four categories from two questions, urgent and important; names, colors and rules are per user in `ui_settings.eisenhower`
+    - What moving a task or adding one to a category changes on it
+
 46. **[Public Pages](docs/37-public-pages.md)**
     - The main page signed-out visitors see at `/`, and the operator's policies at `/privacy` and `/terms`; written by the server in `backend/modules/public-pages`
     - `TUDUDI_PRIVACY_FILE` / `TUDUDI_TERMS_FILE` (Markdown) or `TUDUDI_PRIVACY_URL` / `TUDUDI_TERMS_URL`

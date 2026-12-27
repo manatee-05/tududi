@@ -71,7 +71,8 @@ export interface InboxCandidate {
 }
 
 export interface PlanCandidates {
-    tagged_today: Task[];
+    // No longer sent; the planner components still read it when present.
+    tagged_today?: Task[];
     in_progress: Task[];
     overdue: Task[];
     due_today: Task[];
@@ -86,7 +87,7 @@ export interface PlanCandidates {
 }
 
 export type RankingGroup =
-    'tagged_today' | 'overdue' | 'due_today' | 'in_progress' | 'suggested';
+    'overdue' | 'due_today' | 'in_progress' | 'suggested';
 export type RankingBucket = `${RankingGroup}:${'project' | 'none'}`;
 
 export interface PlanRanking {

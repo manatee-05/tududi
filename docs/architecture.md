@@ -247,7 +247,7 @@ Located in `/backend/modules/`, each follows consistent architecture:
 | **areas** | Area categorization | Low |
 | **goals** | Outcome-level goals between areas and projects | Medium |
 | **notes** | Note-taking system, public note links | Medium |
-| **tags** | Tagging system, `today`/`someday` system tags | Low |
+| **tags** | Tagging system, `Someday` system tag | Low |
 | **comments** | Task comments, replies, @mentions, reactions | Medium |
 | **templates** | Project templates and the optional marketplace | Medium |
 | **habits** | Habit tracking | Medium |

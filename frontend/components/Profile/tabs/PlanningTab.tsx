@@ -333,11 +333,11 @@ const PlanningTab: React.FC<PlanningTabProps> = ({ isActive }) => {
             suggestions.horizonDays === 1
                 ? t(
                       'profile.planning.suggestedLeftOutDay',
-                      'Deferred tasks, someday tasks and tasks due more than a day out are left out.'
+                      'Deferred tasks, Someday tasks and tasks due more than a day out are left out.'
                   )
                 : t(
                       'profile.planning.suggestedLeftOutDays',
-                      'Deferred tasks, someday tasks and tasks due more than {{count}} days out are left out.',
+                      'Deferred tasks, Someday tasks and tasks due more than {{count}} days out are left out.',
                       { count: suggestions.horizonDays }
                   )
         );
@@ -363,13 +363,6 @@ const PlanningTab: React.FC<PlanningTabProps> = ({ isActive }) => {
     }
 
     const groups: Record<RankingGroup, { title: string; detail: string }> = {
-        tagged_today: {
-            title: t('profile.planning.taggedToday', 'Tagged #today'),
-            detail: t(
-                'profile.planning.taggedTodayDetail',
-                'Open tasks you tagged #today, whatever their dates.'
-            ),
-        },
         overdue: {
             title: t('profile.planning.overdue', 'Overdue'),
             detail: t(

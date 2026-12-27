@@ -42,6 +42,7 @@ function maskAiSettings(user) {
 }
 
 const usersRepository = require('./repository');
+const { sanitizeEisenhower } = require('./eisenhowerSettings');
 const {
     validateFirstDayOfWeek,
     validateTimeFormat,
@@ -339,6 +340,7 @@ class UsersService {
             if (current?.planning) kept.planning = current.planning;
             if (current?.focus !== undefined) kept.focus = current.focus;
             if (current?.everyone) kept.everyone = current.everyone;
+            if (current?.eisenhower) kept.eisenhower = current.eisenhower;
             allowedUpdates.ui_settings =
                 ui_settings && Object.keys(kept).length > 0
                     ? { ...ui_settings, ...kept }
@@ -791,7 +793,8 @@ class UsersService {
             throw new NotFoundError('User not found.');
         }
 
-        const { project, appearance, inbox, focus, everyone } = data;
+        const { project, appearance, inbox, focus, everyone, eisenhower } =
+            data;
 
         const currentSettings =
             user.ui_settings && typeof user.ui_settings === 'object'
@@ -838,6 +841,10 @@ class UsersService {
 
         if (everyone !== undefined) {
             newSettings.everyone = sanitizeEveryone(everyone);
+        }
+
+        if (eisenhower !== undefined) {
+            newSettings.eisenhower = sanitizeEisenhower(eisenhower);
         }
 
         await usersRepository.update(user, { ui_settings: newSettings });

@@ -28,6 +28,7 @@ import { useToast } from '../Shared/ToastContext';
 import { useStore } from '../../store/useStore';
 import { updateTag, deleteTag } from '../../utils/tagsService';
 import { getApiPath } from '../../config/paths';
+import { isSomedayName } from '../../utils/someday';
 import { getCsrfToken } from '../../utils/csrfService';
 import { SortOption } from '../Shared/SortFilterButton';
 import IconSortDropdown from '../Shared/IconSortDropdown';
@@ -231,6 +232,10 @@ const TagDetails: React.FC = () => {
                 const { fetchTagBySlug } =
                     await import('../../utils/tagsService');
                 const tagData = await fetchTagBySlug(uidSlug!);
+                if (isSomedayName(tagData.name)) {
+                    navigate('/someday', { replace: true });
+                    return;
+                }
                 setTag(tagData);
 
                 // Now fetch entities that have this tag using the tag name

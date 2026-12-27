@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
     CalendarIcon,
@@ -14,6 +14,7 @@ import {
     EllipsisVerticalIcon,
     PencilIcon,
     TrashIcon,
+    MoonIcon,
 } from '@heroicons/react/24/outline';
 import {
     FolderIcon,
@@ -35,6 +36,7 @@ import CopyTaskLinkButton from '../CopyTaskLinkButton';
 import QuickCaptureInput, {
     QuickCaptureInputHandle,
 } from '../../Inbox/QuickCaptureInput';
+import { isSomeday, isSomedayName } from '../../../utils/someday';
 import { useStore } from '../../../store/useStore';
 import PriorityBadge, {
     PriorityLevel,
@@ -64,6 +66,7 @@ interface TaskRowCollapsedProps {
     onSaveTitle?: (name: string) => void | Promise<void>;
     onEscape?: () => void;
     onEdit?: () => void;
+    onToggleSomeday?: () => void;
     onDelete?: (e: React.MouseEvent) => void;
     onActionsMenuOpenChange?: (open: boolean) => void;
 }
@@ -122,6 +125,7 @@ const TaskRowCollapsed: React.FC<TaskRowCollapsedProps> = ({
     onSaveTitle,
     onEscape,
     onEdit,
+    onToggleSomeday,
     onDelete,
     onActionsMenuOpenChange,
 }) => {
@@ -238,12 +242,17 @@ const TaskRowCollapsed: React.FC<TaskRowCollapsedProps> = ({
                   areas || []
               );
     const showArea = !!area?.name;
+    // On the Someday page every row would carry the same label.
+    const onSomedayPage = useLocation().pathname === '/someday';
+    const shownTags = (task.tags ?? []).filter(
+        (tag) => !onSomedayPage || !isSomedayName(tag.name)
+    );
     const hasMeta =
         !compact &&
         (!!toPriorityLevel(task.priority) ||
             showProject ||
             showArea ||
-            (task.tags && task.tags.length > 0) ||
+            shownTags.length > 0 ||
             !!task.due_date ||
             (isTaskCompleted(task.status) && !!task.completed_at) ||
             (task.recurrence_type && task.recurrence_type !== 'none') ||
@@ -460,9 +469,9 @@ const TaskRowCollapsed: React.FC<TaskRowCollapsedProps> = ({
                                 )}
                             </span>
                         )}
-                        {task.tags && task.tags.length > 0 && (
+                        {shownTags.length > 0 && (
                             <span className="flex flex-wrap items-center gap-1.5">
-                                {task.tags.map((tag) => (
+                                {shownTags.map((tag) => (
                                     <Link
                                         key={tag.uid || tag.name}
                                         to={`/tag/${tag.uid ? `${tag.uid}-` : ''}${slug(tag.name)}`}
@@ -551,7 +560,7 @@ const TaskRowCollapsed: React.FC<TaskRowCollapsedProps> = ({
                     {isActionsMenuOpen && (
                         <div
                             role="menu"
-                            className="absolute right-0 top-full mt-1 w-36 py-1 bg-white dark:bg-gray-800 rounded-lg shadow-lg z-50 overflow-hidden"
+                            className="absolute right-0 top-full mt-1 w-52 py-1 bg-white dark:bg-gray-800 rounded-lg shadow-lg z-50 overflow-hidden"
                         >
                             {onEdit && (
                                 <button
@@ -565,6 +574,29 @@ const TaskRowCollapsed: React.FC<TaskRowCollapsedProps> = ({
                                 >
                                     <PencilIcon className="h-4 w-4" />
                                     {t('common.edit', 'Edit')}
+                                </button>
+                            )}
+                            {onToggleSomeday && (
+                                <button
+                                    type="button"
+                                    role="menuitem"
+                                    onClick={() => {
+                                        setIsActionsMenuOpen(false);
+                                        onToggleSomeday();
+                                    }}
+                                    data-testid="task-someday"
+                                    className="flex items-center gap-2 w-full px-3 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
+                                >
+                                    <MoonIcon className="h-4 w-4" />
+                                    {isSomeday(task)
+                                        ? t(
+                                              'someday.moveOut',
+                                              'Move Out of Someday'
+                                          )
+                                        : t(
+                                              'someday.moveIn',
+                                              'Move to Someday'
+                                          )}
                                 </button>
                             )}
                             {onDelete && (

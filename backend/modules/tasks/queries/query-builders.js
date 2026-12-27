@@ -9,6 +9,8 @@ const {
 const { Op, QueryTypes } = require('sequelize');
 const permissionsService = require('../../../services/permissionsService');
 const scopeService = require('../../../services/scopeService');
+const { canonicalTagName } = require('../../tags/systemTags');
+const { somedayCondition } = require('./someday');
 const { blockedCondition } = require('../relations/service');
 const { customOrderClause } = require('../order/service');
 const {
@@ -364,7 +366,7 @@ async function filterTasksByParams(
              INNER JOIN tags ON tags.id = tasks_tags.tag_id
              WHERE tags.name = :tagName`,
             {
-                replacements: { tagName: params.tag },
+                replacements: { tagName: canonicalTagName(params.tag) },
                 type: QueryTypes.SELECT,
             }
         );
@@ -391,6 +393,15 @@ async function filterTasksByParams(
         whereClause[Op.and] = [
             ...(Array.isArray(whereClause[Op.and]) ? whereClause[Op.and] : []),
             blockedCondition(wantBlocked),
+        ];
+    }
+
+    // Opt-in only: 'exclude' leaves out open work parked in Someday, 'only'
+    // returns nothing else.
+    if (params.someday === 'exclude' || params.someday === 'only') {
+        whereClause[Op.and] = [
+            ...(Array.isArray(whereClause[Op.and]) ? whereClause[Op.and] : []),
+            await somedayCondition(userId, params.someday),
         ];
     }
 
