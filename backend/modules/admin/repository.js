@@ -19,8 +19,25 @@ class AdminRepository {
                 'password_digest',
                 'email_verified',
                 'account_id',
+                'suspended_at',
             ],
         });
+    }
+
+    // When each user last signed in, by user id.
+    async findLastSignIns(userIds = null) {
+        const { AuthAuditLog } = require('../../models');
+        const { fn, col, Op } = require('sequelize');
+        const rows = await AuthAuditLog.findAll({
+            where: {
+                event_type: 'login_success',
+                user_id: userIds || { [Op.ne]: null },
+            },
+            attributes: ['user_id', [fn('MAX', col('created_at')), 'last']],
+            group: ['user_id'],
+            raw: true,
+        });
+        return new Map(rows.map((r) => [r.user_id, r.last]));
     }
 
     // Items each user created, per kind, plus when they last created one.

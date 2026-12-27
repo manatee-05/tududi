@@ -5,6 +5,7 @@ const QRCode = require('qrcode');
 const { User } = require('../../models');
 const { createApiToken } = require('../users/apiTokenService');
 const { ValidationError, UnauthorizedError } = require('../../shared/errors');
+const { assertNotSuspended } = require('../../services/accountSuspension');
 
 // Pairing codes connect the Android app to an account without typing a
 // password into the phone: the web app (or an in-app browser tab, for SSO
@@ -134,11 +135,20 @@ async function redeemPairing(
     pending.delete(key);
 
     const user = await User.findByPk(entry.userId, {
-        attributes: ['id', 'uid', 'email', 'name', 'surname', 'timezone'],
+        attributes: [
+            'id',
+            'uid',
+            'email',
+            'name',
+            'surname',
+            'timezone',
+            'suspended_at',
+        ],
     });
     if (!user) {
         throw new UnauthorizedError('This account no longer exists.');
     }
+    assertNotSuspended(user);
 
     const device = cleanDeviceName(deviceName);
     const { rawToken, tokenRecord } = await createApiToken({

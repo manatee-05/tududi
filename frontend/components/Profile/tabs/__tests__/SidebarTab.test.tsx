@@ -57,11 +57,11 @@ describe('SidebarTab', () => {
 
     it('offers the Access row to admins only', () => {
         const { unmount } = renderTab();
-        expect(screen.queryByText('Access')).toBeNull();
+        expect(screen.queryByText('Administration')).toBeNull();
         unmount();
 
         renderTab({ isAdmin: true });
-        expect(screen.getByText('Access')).toBeInTheDocument();
+        expect(screen.getByText('Administration')).toBeInTheDocument();
     });
 
     it('passes a switch click on as the item key', () => {

@@ -568,20 +568,23 @@ describe('Sign-in link for a member without an email', () => {
             const kinds = events.map((e) => e.event_type);
 
             expect(kinds).toEqual([
+                'admin_user_created',
                 'sign_in_link_created',
                 'login_success',
                 'sign_in_link_revoked',
             ]);
-            for (const event of events) {
+            // Adding the account is recorded too, by its own rules.
+            const linkEvents = events.slice(1);
+            for (const event of linkEvents) {
                 expect(event.auth_method).toBe('sign_in_link');
             }
-            expect(JSON.parse(events[0].metadata)).toEqual({
+            expect(JSON.parse(linkEvents[0].metadata)).toEqual({
                 issued_by: admin.id,
             });
-            expect(JSON.parse(events[1].metadata)).toEqual({
+            expect(JSON.parse(linkEvents[1].metadata)).toEqual({
                 issued_by: admin.id,
             });
-            expect(JSON.parse(events[2].metadata)).toEqual({
+            expect(JSON.parse(linkEvents[2].metadata)).toEqual({
                 revoked_by: admin.id,
             });
             expect(JSON.stringify(events)).not.toContain(token);

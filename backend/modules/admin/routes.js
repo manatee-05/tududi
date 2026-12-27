@@ -34,6 +34,20 @@ router.post('/admin/users/:id/mfa/reset', adminController.resetUserMfa);
 router.post('/admin/toggle-registration', adminController.toggleRegistration);
 router.get('/admin/oidc-config', adminController.getOidcConfig);
 router.put('/admin/oidc-config', adminController.updateOidcConfig);
+router.post('/admin/oidc-config/test', adminController.testOidcIssuer);
+router.get('/admin/users/:id/access', adminController.userAccess);
+router.post('/admin/users/:id/suspend', adminController.suspendUser);
+router.post('/admin/users/:id/reactivate', adminController.reactivateUser);
+router.post('/admin/users/:id/sign-out', adminController.signOutUser);
+router.delete(
+    '/admin/users/:id/api-keys/:keyId',
+    adminController.revokeUserKey
+);
+router.delete('/admin/users/:id/apps/:uid', adminController.disconnectUserApp);
+router.get('/admin/activity', adminController.activity);
+router.get('/admin/status', adminController.systemStatus);
+router.get('/admin/email', adminController.emailStatus);
+router.post('/admin/email/test', adminController.sendTestEmail);
 router.get('/admin/blog', adminController.getBlog);
 router.put('/admin/blog', adminController.updateBlog);
 

@@ -263,8 +263,8 @@ const AppLauncherModal: React.FC<AppLauncherModalProps> = ({
                 id: 'access',
                 group: 'bottom',
                 orderKey: 'access',
-                path: '/admin/users',
-                title: t('admin.access.title', 'Access'),
+                path: '/admin',
+                title: t('adminArea.title', 'Administration'),
                 Icon: ShieldCheckIcon,
             },
         ];

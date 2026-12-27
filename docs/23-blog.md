@@ -7,7 +7,7 @@ The blog is made of public notes. One note is the front page; the public notes i
 1. Write a front page note. Its text is the intro. A paragraph that is only `[[Post title]]` links becomes post cards, in that order.
 2. Write the posts as ordinary notes. A post can link further notes with `[[...]]`; those become posts too.
 3. Share the front page and every post publicly (the globe on the note). Sharing is the publish switch: an unshared note drops off the blog on the next load.
-4. As the superadmin, open **Admin → Blog** and paste the front page note's link or uid. Only your own notes are accepted. **Turn off** takes the blog down.
+4. As the superadmin, open **Admin → Blog** and paste the front page note's link or uid. Only your own notes are accepted. **Turn Off Blog** takes the blog down.
 
 A public note that the blog does not link never appears on it, and neither does a private note or another user's note, even when a post links it.
 
@@ -38,4 +38,4 @@ The webpack dev server never sends the blog marker, so check blog-host behaviour
 - `backend/modules/blog/hostSwitch.js`: the blog hostnames and the server-rendered page.
 - `backend/modules/blog/render.js`: Markdown to HTML for the server-rendered page.
 - `GET` / `PUT /api/admin/blog` in the admin module, superadmin only.
-- `frontend/components/Blog/`: the pages; `frontend/components/Admin/AdminBlogSettings.tsx`: the admin popup.
+- `frontend/components/Blog/`: the pages; `frontend/components/Admin/AdminBlogPage.tsx`: the admin page.

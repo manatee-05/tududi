@@ -83,7 +83,7 @@ A person can have a birthday, with or without the year. Type it on the person's 
 
 14. **An email can be added later, but not removed.** Adding one is the first step to inviting them. Emails stay unique across accounts. Any number of accounts can have no email.
 
-14c. **A member without an email signs in with a sign-in link.** The person who created the account, or an admin, opens the member in People (or Admin > Access > Users) and chooses Sign-in link, then sends the link themselves (chat, message, in person). Opening it asks "Sign in as Emma?" and the button signs them in for 30 days. The link is only for accounts without an email and never for an admin account.
+14c. **A member without an email signs in with a sign-in link.** The person who created the account, or an admin, opens the member in People (or the account in Admin > Users) and chooses the sign-in link, then sends the link themselves (chat, message, in person). Opening it asks "Sign in as Emma?" and the button signs them in for 30 days. The link is only for accounts without an email and never for an admin account.
 
 14d. **A link works once and only for 24 hours.** Creating a new link replaces the old one, so an account has at most one live link. The link is shown once, right after it is created: only a hash is stored, so a lost link is replaced, not recovered. The 24 hours can be changed with `MEMBER_SIGN_IN_LINK_EXPIRY_HOURS`. The app shows the link on the address you are using it at (`FRONTEND_URL` is only used for the `url` field of the API), so a link made on your phone or another machine points there.
 
@@ -121,7 +121,7 @@ A person can have a birthday, with or without the year. Type it on the person's 
 
 16c. **On tududi Cloud a member who is not an admin sees only the people they work with.** On Everyone, the People list (and the assignee lists and sidebar built from it) and the Share dialog, a member of an account who is not an account admin sees themselves, their own contacts, and the members they share at least one project or area with, in either direction, directly or through a group. Account admins and the superadmin still see the whole account. Assigning a task to a project's owner or collaborators works as before. A self-hosted instance is not affected: everyone sees their whole workspace (`getVisibleMemberIds` in `backend/services/workspaceMembers.js`).
 
-17. **The Roles tab in Admin > Access shows each role, how many accounts hold it and what it may do.** The role of an account is chosen in the Users tab when adding or editing it. That form lists what the chosen role allows, but cannot change it for one account. The roles themselves are fixed for now.
+17. **Admin > Roles shows each role, how many accounts hold it and what it may do.** The role of an account is chosen in Admin > Users when adding or editing it. That form lists what the chosen role allows, but cannot change it for one account. The roles themselves are fixed for now.
 
 ### The Everyone board
 

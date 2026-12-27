@@ -9,6 +9,17 @@ function getRequesterId(req) {
     return req.currentUser?.id || req.session?.userId;
 }
 
+// Answers with what `run` returns, or 204 when it returns nothing.
+const answer = (run) => async (req, res, next) => {
+    try {
+        const result = await run(req, getRequesterId(req));
+        if (result === undefined) res.status(204).send();
+        else res.json(result);
+    } catch (error) {
+        next(error);
+    }
+};
+
 /**
  * Admin controller - handles HTTP requests/responses.
  */
@@ -22,7 +33,8 @@ const adminController = {
             const requesterId = getRequesterId(req);
             const result = await adminService.setAdminRole(
                 requesterId,
-                req.body
+                req.body,
+                req
             );
             res.json(result);
         } catch (error) {
@@ -84,7 +96,8 @@ const adminController = {
                 await adminService.sendUserEmail(
                     getRequesterId(req),
                     req.params.id,
-                    req.params.key
+                    req.params.key,
+                    req
                 )
             );
         } catch (error) {
@@ -158,7 +171,11 @@ const adminController = {
     async createUser(req, res, next) {
         try {
             const requesterId = getRequesterId(req);
-            const user = await adminService.createUser(requesterId, req.body);
+            const user = await adminService.createUser(
+                requesterId,
+                req.body,
+                req
+            );
             res.status(201).json(user);
         } catch (error) {
             next(error);
@@ -176,7 +193,7 @@ const adminController = {
                 requesterId,
                 req.params.id,
                 req.body,
-                { sessionId: req.sessionID }
+                { sessionId: req.sessionID, req }
             );
             res.json(user);
         } catch (error) {
@@ -202,7 +219,7 @@ const adminController = {
     async deleteUser(req, res, next) {
         try {
             const requesterId = getRequesterId(req);
-            await adminService.deleteUser(requesterId, req.params.id);
+            await adminService.deleteUser(requesterId, req.params.id, req);
             res.status(204).send();
         } catch (error) {
             next(error);
@@ -218,7 +235,8 @@ const adminController = {
             const requesterId = getRequesterId(req);
             const result = await adminService.toggleRegistration(
                 requesterId,
-                req.body
+                req.body,
+                req
             );
             res.json(result);
         } catch (error) {
@@ -249,13 +267,60 @@ const adminController = {
             const requesterId = getRequesterId(req);
             const result = await adminService.updateOidcConfig(
                 requesterId,
-                req.body
+                req.body,
+                req
             );
             res.json(result);
         } catch (error) {
             next(error);
         }
     },
+
+    testOidcIssuer: answer((req, requesterId) =>
+        adminService.testOidcIssuer(requesterId, req.body)
+    ),
+
+    userAccess: answer((req, requesterId) =>
+        adminService.userAccess(requesterId, req.params.id)
+    ),
+    suspendUser: answer((req, requesterId) =>
+        adminService.suspendUser(requesterId, req.params.id, req)
+    ),
+    reactivateUser: answer((req, requesterId) =>
+        adminService.reactivateUser(requesterId, req.params.id, req)
+    ),
+    signOutUser: answer((req, requesterId) =>
+        adminService.signOutUser(requesterId, req.params.id, req)
+    ),
+    revokeUserKey: answer((req, requesterId) =>
+        adminService.revokeUserKey(
+            requesterId,
+            req.params.id,
+            req.params.keyId,
+            req
+        )
+    ),
+    disconnectUserApp: answer((req, requesterId) =>
+        adminService.disconnectUserApp(
+            requesterId,
+            req.params.id,
+            req.params.uid,
+            req
+        )
+    ),
+
+    activity: answer((req, requesterId) =>
+        adminService.activity(requesterId, req.query)
+    ),
+    systemStatus: answer((req, requesterId) =>
+        adminService.systemStatus(requesterId)
+    ),
+    emailStatus: answer((req, requesterId) =>
+        adminService.emailStatus(requesterId)
+    ),
+    sendTestEmail: answer((req, requesterId) =>
+        adminService.sendTestEmail(requesterId)
+    ),
 
     // GET /api/admin/blog: the note picked as the blog's front page.
     async getBlog(req, res, next) {

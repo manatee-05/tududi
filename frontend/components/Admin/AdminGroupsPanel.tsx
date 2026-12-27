@@ -1,13 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
-import {
-    PencilIcon,
-    TrashIcon,
-    UserPlusIcon,
-} from '@heroicons/react/24/outline';
-import ConfirmDialog from '../Shared/ConfirmDialog';
 import { useToast } from '../Shared/ToastContext';
 import {
     AdminGroup,
@@ -22,11 +15,19 @@ import {
     removeGroupMember,
     updateAdminGroup,
 } from '../../utils/groupsService';
+import { SortHeader, useSortedRows } from './SortableTable';
 import {
-    ADMIN_TABLE_WRAPPER,
-    SortHeader,
-    useSortedRows,
-} from './SortableTable';
+    AdminConfirm,
+    AdminDialog,
+    AdminEmpty,
+    AdminError,
+    AdminPage,
+    AdminSkeleton,
+    BUTTON,
+    CARD,
+    INPUT,
+    MUTED,
+} from './ui';
 
 const MAX_SUGGESTIONS = 8;
 
@@ -77,24 +78,19 @@ const GroupModal: React.FC<GroupModalProps> = ({ group, onClose, onSaved }) => {
     };
 
     return (
-        <div
-            className="fixed inset-0 z-50 flex items-center justify-center bg-gray-900 bg-opacity-80"
-            onClick={onClose}
+        <AdminDialog
+            title={
+                group
+                    ? t('adminArea.groups.edit', 'Edit {{name}}', {
+                          name: group.name,
+                      })
+                    : t('adminArea.groups.add', 'Add Group')
+            }
+            onClose={onClose}
+            testId="group-modal"
         >
-            <form
-                onSubmit={submit}
-                onClick={(e) => e.stopPropagation()}
-                className="bg-white dark:bg-gray-800 rounded-lg shadow-xl w-full max-w-md mx-4"
-                data-testid="group-modal"
-            >
-                <div className="px-6 py-4 border-b border-gray-200 dark:border-gray-700">
-                    <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
-                        {group
-                            ? t('admin.groups.editGroup', 'Edit group')
-                            : t('admin.groups.addGroup', 'Add group')}
-                    </h3>
-                </div>
-                <div className="px-6 py-4 space-y-4">
+            <form onSubmit={submit}>
+                <div className="mt-4 space-y-4">
                     <div>
                         <label
                             htmlFor="group-name"
@@ -106,10 +102,10 @@ const GroupModal: React.FC<GroupModalProps> = ({ group, onClose, onSaved }) => {
                             id="group-name"
                             type="text"
                             maxLength={100}
-                            autoFocus
+                            data-autofocus
                             value={name}
                             onChange={(e) => setName(e.target.value)}
-                            className="w-full rounded border px-3 py-2 bg-white dark:bg-gray-700 border-gray-300 dark:border-gray-600 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                            className={INPUT}
                         />
                     </div>
                     <div>
@@ -125,35 +121,38 @@ const GroupModal: React.FC<GroupModalProps> = ({ group, onClose, onSaved }) => {
                             maxLength={500}
                             value={description}
                             onChange={(e) => setDescription(e.target.value)}
-                            className="w-full rounded border px-3 py-2 bg-white dark:bg-gray-700 border-gray-300 dark:border-gray-600 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                            className={INPUT}
                         />
                     </div>
                     {error && (
-                        <div className="text-sm text-red-500" role="alert">
+                        <div
+                            className="text-sm text-red-700 dark:text-red-400"
+                            role="alert"
+                        >
                             {error}
                         </div>
                     )}
                 </div>
-                <div className="flex justify-end space-x-2 px-6 pb-5">
+                <div className="mt-5 flex flex-wrap justify-end gap-2">
                     <button
                         type="button"
                         onClick={onClose}
-                        className="px-4 py-2 rounded bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200"
+                        className={BUTTON.secondary}
                     >
                         {t('common.cancel', 'Cancel')}
                     </button>
                     <button
                         type="submit"
                         disabled={saving}
-                        className="px-4 py-2 rounded bg-blue-600 text-white disabled:opacity-60"
+                        className={BUTTON.primary}
                     >
-                        {saving
-                            ? t('common.saving', 'Saving...')
-                            : t('common.save', 'Save')}
+                        {group
+                            ? t('adminArea.saveChanges', 'Save Changes')
+                            : t('adminArea.groups.create', 'Create Group')}
                     </button>
                 </div>
             </form>
-        </div>
+        </AdminDialog>
     );
 };
 
@@ -258,195 +257,180 @@ const MembersModal: React.FC<MembersModalProps> = ({
     };
 
     return (
-        <div
-            className="fixed inset-0 z-50 flex items-center justify-center bg-gray-900 bg-opacity-80"
-            onClick={onClose}
+        <AdminDialog
+            title={t('admin.groups.membersTitle', 'Members of {{name}}', {
+                name: group.name,
+            })}
+            onClose={onClose}
+            testId="group-members-modal"
         >
-            <div
-                onClick={(e) => e.stopPropagation()}
-                className="bg-white dark:bg-gray-800 rounded-lg shadow-xl w-full max-w-lg mx-4 max-h-[90vh] overflow-auto"
-                data-testid="group-members-modal"
-            >
-                <div className="px-6 py-4 border-b border-gray-200 dark:border-gray-700">
-                    <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
-                        {t('admin.groups.membersTitle', 'Members of {{name}}', {
-                            name: group.name,
-                        })}
-                    </h3>
-                </div>
-                <div className="px-6 py-4 space-y-5">
-                    {error && (
-                        <div className="text-sm text-red-500" role="alert">
-                            {error}
-                        </div>
-                    )}
-                    {loading ? (
-                        <div className="text-sm text-gray-500">
-                            {t('common.loading', 'Loading...')}
-                        </div>
-                    ) : (
-                        <>
-                            <div>
-                                <div className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                                    {t('admin.groups.members', 'Members')} (
-                                    {detail?.members.length ?? 0})
-                                </div>
-                                <div className="bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-md max-h-48 overflow-auto">
-                                    {detail && detail.members.length > 0 ? (
-                                        <ul className="divide-y divide-gray-200 dark:divide-gray-700">
-                                            {detail.members.map((m) => (
-                                                <li
-                                                    key={m.user_id}
-                                                    className="flex items-center justify-between px-3 py-2"
-                                                    data-testid={`group-member-${m.user_id}`}
-                                                >
-                                                    <div className="min-w-0">
-                                                        <div className="text-sm text-gray-900 dark:text-gray-100 truncate">
-                                                            {displayName(m)}
-                                                        </div>
-                                                        <div className="text-xs text-gray-500 truncate">
-                                                            {m.email ??
-                                                                t(
-                                                                    'admin.noEmail',
-                                                                    'No email'
-                                                                )}
-                                                        </div>
-                                                    </div>
-                                                    <button
-                                                        onClick={() =>
-                                                            remove(
-                                                                m.user_id,
-                                                                displayName(m)
-                                                            )
-                                                        }
-                                                        className="px-2 py-1 text-xs rounded bg-red-50 text-red-600 border border-red-200 hover:bg-red-100 dark:bg-transparent dark:text-red-400 dark:border-red-500"
-                                                    >
-                                                        {t(
-                                                            'admin.groups.removeMember',
-                                                            'Remove'
-                                                        )}
-                                                    </button>
-                                                </li>
-                                            ))}
-                                        </ul>
-                                    ) : (
-                                        <div className="p-3 text-sm text-gray-500">
-                                            {t(
-                                                'admin.groups.noMembers',
-                                                'No members yet'
-                                            )}
-                                        </div>
-                                    )}
-                                </div>
+            <div className="mt-4 space-y-5">
+                {error && (
+                    <div
+                        className="text-sm text-red-700 dark:text-red-400"
+                        role="alert"
+                    >
+                        {error}
+                    </div>
+                )}
+                {loading ? (
+                    <div className="text-sm text-gray-600 dark:text-gray-400">
+                        {t('common.loading', 'Loading...')}
+                    </div>
+                ) : (
+                    <>
+                        <div>
+                            <div className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                                {t('admin.groups.members', 'Members')} (
+                                {detail?.members.length ?? 0})
                             </div>
-
-                            <div>
-                                <label
-                                    htmlFor="group-member-search"
-                                    className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
-                                >
-                                    {t(
-                                        'admin.groups.addMembers',
-                                        'Add members'
-                                    )}
-                                </label>
-                                <input
-                                    id="group-member-search"
-                                    type="search"
-                                    value={query}
-                                    onChange={(e) => setQuery(e.target.value)}
-                                    placeholder={t(
-                                        'admin.groups.searchUsers',
-                                        'Search by name or email'
-                                    )}
-                                    className="w-full rounded border px-3 py-2 mb-2 bg-white dark:bg-gray-700 border-gray-300 dark:border-gray-600 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                                />
-                                <div className="bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-md">
-                                    {suggestions.length > 0 ? (
-                                        <ul className="divide-y divide-gray-200 dark:divide-gray-700">
-                                            {suggestions.map((u) => (
-                                                <li
-                                                    key={u.id}
-                                                    className="flex items-center justify-between px-3 py-2"
-                                                >
-                                                    <div className="min-w-0">
-                                                        <div className="text-sm text-gray-900 dark:text-gray-100 truncate">
-                                                            {displayName(u)}
-                                                        </div>
-                                                        <div className="text-xs text-gray-500 truncate">
-                                                            {u.email ??
-                                                                t(
-                                                                    'admin.noEmail',
-                                                                    'No email'
-                                                                )}
-                                                        </div>
-                                                    </div>
-                                                    <button
-                                                        onClick={() => add(u)}
-                                                        data-testid={`group-add-member-${u.id}`}
-                                                        className="px-2 py-1 text-xs rounded bg-blue-50 text-blue-600 border border-blue-200 hover:bg-blue-100 dark:bg-transparent dark:text-blue-400 dark:border-blue-500"
-                                                    >
-                                                        {t(
-                                                            'admin.groups.addMember',
-                                                            'Add'
-                                                        )}
-                                                    </button>
-                                                </li>
-                                            ))}
-                                        </ul>
-                                    ) : (
-                                        <div className="p-3 text-sm text-gray-500">
-                                            {t(
-                                                'admin.groups.noUsersToAdd',
-                                                'No matching users to add'
-                                            )}
-                                        </div>
-                                    )}
-                                </div>
-                                <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">
-                                    {t(
-                                        'admin.groups.memberInviteHint',
-                                        'New members are invited to everything already shared with this group.'
-                                    )}
-                                </p>
-                            </div>
-
-                            {detail && detail.shares.length > 0 && (
-                                <div>
-                                    <div className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                                        {t(
-                                            'admin.groups.sharedWith',
-                                            'Shared with this group'
-                                        )}
-                                    </div>
-                                    <ul className="text-sm text-gray-600 dark:text-gray-400 space-y-1">
-                                        {detail.shares.map((s) => (
+                            <div className="rounded-lg border border-gray-200 dark:border-gray-700 max-h-48 overflow-auto">
+                                {detail && detail.members.length > 0 ? (
+                                    <ul className="divide-y divide-gray-200 dark:divide-gray-700">
+                                        {detail.members.map((m) => (
                                             <li
-                                                key={`${s.resource_type}-${s.resource_uid}`}
+                                                key={m.user_id}
+                                                className="flex items-center justify-between px-3 py-2"
+                                                data-testid={`group-member-${m.user_id}`}
                                             >
-                                                <span className="uppercase text-xs text-gray-400 mr-2">
-                                                    {s.resource_type}
-                                                </span>
-                                                {s.resource_name ||
-                                                    s.resource_uid}
+                                                <div className="min-w-0">
+                                                    <div className="text-sm text-gray-900 dark:text-gray-100 truncate">
+                                                        {displayName(m)}
+                                                    </div>
+                                                    <div className="text-xs text-gray-600 dark:text-gray-400 truncate">
+                                                        {m.email ??
+                                                            t(
+                                                                'admin.noEmail',
+                                                                'No email'
+                                                            )}
+                                                    </div>
+                                                </div>
+                                                <button
+                                                    onClick={() =>
+                                                        remove(
+                                                            m.user_id,
+                                                            displayName(m)
+                                                        )
+                                                    }
+                                                    className={
+                                                        BUTTON.quietDanger
+                                                    }
+                                                >
+                                                    {t(
+                                                        'admin.groups.removeMember',
+                                                        'Remove'
+                                                    )}
+                                                </button>
                                             </li>
                                         ))}
                                     </ul>
+                                ) : (
+                                    <div className="p-3 text-sm text-gray-600 dark:text-gray-400">
+                                        {t(
+                                            'adminArea.groups.noMembers',
+                                            'Nobody is in this group'
+                                        )}
+                                    </div>
+                                )}
+                            </div>
+                        </div>
+
+                        <div>
+                            <label
+                                htmlFor="group-member-search"
+                                className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
+                            >
+                                {t('admin.groups.addMembers', 'Add members')}
+                            </label>
+                            <input
+                                id="group-member-search"
+                                type="search"
+                                value={query}
+                                onChange={(e) => setQuery(e.target.value)}
+                                placeholder={t(
+                                    'admin.groups.searchUsers',
+                                    'Search by name or email'
+                                )}
+                                className={`${INPUT} mb-2`}
+                            />
+                            <div className="rounded-lg border border-gray-200 dark:border-gray-700">
+                                {suggestions.length > 0 ? (
+                                    <ul className="divide-y divide-gray-200 dark:divide-gray-700">
+                                        {suggestions.map((u) => (
+                                            <li
+                                                key={u.id}
+                                                className="flex items-center justify-between px-3 py-2"
+                                            >
+                                                <div className="min-w-0">
+                                                    <div className="text-sm text-gray-900 dark:text-gray-100 truncate">
+                                                        {displayName(u)}
+                                                    </div>
+                                                    <div className="text-xs text-gray-600 dark:text-gray-400 truncate">
+                                                        {u.email ??
+                                                            t(
+                                                                'admin.noEmail',
+                                                                'No email'
+                                                            )}
+                                                    </div>
+                                                </div>
+                                                <button
+                                                    onClick={() => add(u)}
+                                                    data-testid={`group-add-member-${u.id}`}
+                                                    className={BUTTON.secondary}
+                                                >
+                                                    {t(
+                                                        'admin.groups.addMember',
+                                                        'Add'
+                                                    )}
+                                                </button>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                ) : (
+                                    <div className="p-3 text-sm text-gray-600 dark:text-gray-400">
+                                        {t(
+                                            'admin.groups.noUsersToAdd',
+                                            'No matching users to add'
+                                        )}
+                                    </div>
+                                )}
+                            </div>
+                            <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">
+                                {t(
+                                    'admin.groups.memberInviteHint',
+                                    'New members are invited to everything already shared with this group.'
+                                )}
+                            </p>
+                        </div>
+
+                        {detail && detail.shares.length > 0 && (
+                            <div>
+                                <div className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                                    {t(
+                                        'admin.groups.sharedWith',
+                                        'Shared with this group'
+                                    )}
                                 </div>
-                            )}
-                        </>
-                    )}
-                </div>
-                <div className="flex justify-end px-6 pb-5">
-                    <button
-                        onClick={onClose}
-                        className="px-4 py-2 rounded bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200"
-                    >
-                        {t('common.close', 'Close')}
-                    </button>
-                </div>
+                                <ul className="text-sm text-gray-600 dark:text-gray-400 space-y-1">
+                                    {detail.shares.map((s) => (
+                                        <li
+                                            key={`${s.resource_type}-${s.resource_uid}`}
+                                        >
+                                            {`${s.resource_name || s.resource_uid} (${s.resource_type})`}
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
+                        )}
+                    </>
+                )}
             </div>
-        </div>
+            <div className="mt-5 flex justify-end">
+                <button onClick={onClose} className={BUTTON.secondary}>
+                    {t('adminArea.done', 'Done')}
+                </button>
+            </div>
+        </AdminDialog>
     );
 };
 
@@ -517,195 +501,187 @@ const AdminGroupsPanel: React.FC = () => {
         shares: (g) => g.share_count,
     });
 
-    const headerCell =
-        'px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider';
+    const headerCell = `px-4 py-2 text-left text-xs font-medium ${MUTED}`;
+    const sortProps = { sortKey, sortDir, onSort: toggle };
 
     return (
-        <div className="w-full space-y-6" data-testid="admin-groups-panel">
-            <div className="flex items-start justify-between gap-4">
-                <p className="text-sm text-gray-500 dark:text-gray-400">
-                    {t(
-                        'admin.groups.intro',
-                        'Groups let people share a project, area, goal, note or task with several users at once. Members are invited to everything shared with the group.'
-                    )}
-                </p>
+        <AdminPage
+            title={t('adminArea.groups.title', 'Groups')}
+            description={t(
+                'adminArea.groups.description',
+                'People can share a project, area, goal, note or task with a group instead of one person at a time.'
+            )}
+            testId="admin-groups-panel"
+            actions={
                 <button
+                    type="button"
                     onClick={() => setCreating(true)}
                     data-testid="add-group-button"
-                    className="shrink-0 px-4 py-2 rounded-md bg-blue-600 text-white hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600 focus:outline-none transition duration-150 ease-in-out text-sm"
+                    className={BUTTON.primary}
                 >
-                    {t('admin.groups.addGroup', 'Add group')}
+                    {t('adminArea.groups.add', 'Add Group')}
                 </button>
-            </div>
+            }
+        >
+            {error && <AdminError message={error} onRetry={load} />}
+            {loading && <AdminSkeleton rows={3} />}
 
-            {error && (
-                <div className="p-4 rounded-md bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-400 border border-red-200 dark:border-red-800">
-                    {error}
+            {groups && (
+                <div className={`${CARD} overflow-x-auto`}>
+                    {groups.length === 0 ? (
+                        <AdminEmpty testId="groups-empty">
+                            {t(
+                                'adminArea.groups.empty',
+                                'No groups. Add one to share with several people at once.'
+                            )}
+                        </AdminEmpty>
+                    ) : (
+                        <table className="w-full text-sm">
+                            <thead className="border-b border-gray-200 dark:border-gray-800">
+                                <tr>
+                                    <SortHeader
+                                        column="name"
+                                        label={t('admin.groups.name', 'Name')}
+                                        className={headerCell}
+                                        {...sortProps}
+                                    />
+                                    <SortHeader
+                                        column="members"
+                                        label={t(
+                                            'admin.groups.members',
+                                            'Members'
+                                        )}
+                                        className={headerCell}
+                                        {...sortProps}
+                                    />
+                                    <SortHeader
+                                        column="shares"
+                                        label={t(
+                                            'adminArea.groups.shares',
+                                            'Shared Items'
+                                        )}
+                                        className={`${headerCell} max-sm:hidden`}
+                                        {...sortProps}
+                                    />
+                                    <th className={headerCell}>
+                                        <span className="sr-only">
+                                            {t('admin.actions', 'Actions')}
+                                        </span>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody className="divide-y divide-gray-200 dark:divide-gray-800">
+                                {sorted.map((g) => (
+                                    <tr
+                                        key={g.uid}
+                                        data-testid={`group-row-${g.uid}`}
+                                    >
+                                        <td className="px-4 py-3">
+                                            <div className="font-medium text-gray-900 dark:text-gray-100">
+                                                {g.name}
+                                            </div>
+                                            {g.description && (
+                                                <div
+                                                    className={`line-clamp-1 ${MUTED}`}
+                                                >
+                                                    {g.description}
+                                                </div>
+                                            )}
+                                        </td>
+                                        <td className={`px-4 py-3 ${MUTED}`}>
+                                            {g.member_count}
+                                        </td>
+                                        <td
+                                            className={`px-4 py-3 max-sm:hidden ${MUTED}`}
+                                        >
+                                            {g.share_count}
+                                        </td>
+                                        <td className="px-4 py-3">
+                                            <div className="flex flex-wrap justify-end gap-2">
+                                                <button
+                                                    type="button"
+                                                    onClick={() =>
+                                                        setManaging(g)
+                                                    }
+                                                    className={BUTTON.secondary}
+                                                >
+                                                    {t(
+                                                        'admin.groups.members',
+                                                        'Members'
+                                                    )}
+                                                </button>
+                                                <button
+                                                    type="button"
+                                                    onClick={() =>
+                                                        setEditing(g)
+                                                    }
+                                                    className={BUTTON.secondary}
+                                                >
+                                                    {t('common.edit', 'Edit')}
+                                                </button>
+                                                <button
+                                                    type="button"
+                                                    onClick={() =>
+                                                        setToDelete(g)
+                                                    }
+                                                    className={
+                                                        BUTTON.quietDanger
+                                                    }
+                                                >
+                                                    {t(
+                                                        'common.delete',
+                                                        'Delete'
+                                                    )}
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                ))}
+                            </tbody>
+                        </table>
+                    )}
                 </div>
             )}
 
-            <div className={ADMIN_TABLE_WRAPPER}>
-                <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
-                    <thead className="bg-gray-50 dark:bg-gray-900">
-                        <tr>
-                            <SortHeader
-                                column="name"
-                                label={t('admin.groups.name', 'Name')}
-                                sortKey={sortKey}
-                                sortDir={sortDir}
-                                onSort={toggle}
-                                className={headerCell}
-                            />
-                            <SortHeader
-                                column="members"
-                                label={t('admin.groups.members', 'Members')}
-                                sortKey={sortKey}
-                                sortDir={sortDir}
-                                onSort={toggle}
-                                className={headerCell}
-                            />
-                            <SortHeader
-                                column="shares"
-                                label={t('admin.groups.shares', 'Shared items')}
-                                sortKey={sortKey}
-                                sortDir={sortDir}
-                                onSort={toggle}
-                                className={headerCell}
-                            />
-                            <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
-                                {t('admin.actions', 'Actions')}
-                            </th>
-                        </tr>
-                    </thead>
-                    <tbody className="bg-white dark:bg-gray-800 divide-y divide-gray-200 dark:divide-gray-700">
-                        {loading && (
-                            <tr>
-                                <td
-                                    colSpan={4}
-                                    className="px-6 py-8 text-center text-sm text-gray-500 dark:text-gray-400"
-                                >
-                                    {t(
-                                        'admin.groups.loading',
-                                        'Loading groups...'
-                                    )}
-                                </td>
-                            </tr>
-                        )}
-                        {!loading && groups && groups.length === 0 && (
-                            <tr>
-                                <td
-                                    colSpan={4}
-                                    className="px-6 py-8 text-center text-sm text-gray-500 dark:text-gray-400"
-                                    data-testid="groups-empty"
-                                >
-                                    {t(
-                                        'admin.groups.empty',
-                                        'No groups yet. Create one to start sharing with several people at once.'
-                                    )}
-                                </td>
-                            </tr>
-                        )}
-                        {!loading &&
-                            groups &&
-                            sorted.map((g) => (
-                                <tr
-                                    key={g.uid}
-                                    data-testid={`group-row-${g.uid}`}
-                                    className="hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors duration-150"
-                                >
-                                    <td className="px-6 py-4 text-sm">
-                                        <div className="font-medium text-gray-900 dark:text-gray-100">
-                                            {g.name}
-                                        </div>
-                                        {g.description && (
-                                            <div className="text-gray-500 dark:text-gray-400 line-clamp-1">
-                                                {g.description}
-                                            </div>
-                                        )}
-                                    </td>
-                                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">
-                                        {g.member_count}
-                                    </td>
-                                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">
-                                        {g.share_count}
-                                    </td>
-                                    <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
-                                        <div className="flex items-center justify-end space-x-3">
-                                            <button
-                                                onClick={() => setManaging(g)}
-                                                className="text-blue-600 hover:text-blue-900 dark:text-blue-400 dark:hover:text-blue-300"
-                                                title={t(
-                                                    'admin.groups.manageMembers',
-                                                    'Manage members'
-                                                )}
-                                            >
-                                                <UserPlusIcon className="h-5 w-5" />
-                                            </button>
-                                            <button
-                                                onClick={() => setEditing(g)}
-                                                className="text-blue-600 hover:text-blue-900 dark:text-blue-400 dark:hover:text-blue-300"
-                                                title={t('common.edit', 'Edit')}
-                                            >
-                                                <PencilIcon className="h-5 w-5" />
-                                            </button>
-                                            <button
-                                                onClick={() => setToDelete(g)}
-                                                className="text-red-600 hover:text-red-900 dark:text-red-400 dark:hover:text-red-300"
-                                                title={t(
-                                                    'common.delete',
-                                                    'Delete'
-                                                )}
-                                            >
-                                                <TrashIcon className="h-5 w-5" />
-                                            </button>
-                                        </div>
-                                    </td>
-                                </tr>
-                            ))}
-                    </tbody>
-                </table>
-            </div>
-
-            {createPortal(
-                <>
-                    {(creating || editing) && (
-                        <GroupModal
-                            group={editing}
-                            onClose={() => {
-                                setCreating(false);
-                                setEditing(null);
-                            }}
-                            onSaved={handleSaved}
-                        />
-                    )}
-
-                    {managing && (
-                        <MembersModal
-                            group={managing}
-                            onClose={() => setManaging(null)}
-                            onChanged={load}
-                        />
-                    )}
-
-                    {toDelete && (
-                        <ConfirmDialog
-                            title={t(
-                                'admin.groups.deleteGroup',
-                                'Delete group'
-                            )}
-                            message={t(
-                                'admin.groups.confirmDelete',
-                                'Delete "{{name}}"? Members lose the access they got through this group. Projects and other items shared with it are not deleted.',
-                                { name: toDelete.name }
-                            )}
-                            onConfirm={handleDelete}
-                            onCancel={() => setToDelete(null)}
-                        />
-                    )}
-                </>,
-                document.body
+            {(creating || editing) && (
+                <GroupModal
+                    group={editing}
+                    onClose={() => {
+                        setCreating(false);
+                        setEditing(null);
+                    }}
+                    onSaved={handleSaved}
+                />
             )}
-        </div>
+
+            {managing && (
+                <MembersModal
+                    group={managing}
+                    onClose={() => setManaging(null)}
+                    onChanged={load}
+                />
+            )}
+
+            {toDelete && (
+                <AdminConfirm
+                    title={t(
+                        'adminArea.groups.deleteTitle',
+                        'Delete {{name}}?',
+                        {
+                            name: toDelete.name,
+                        }
+                    )}
+                    message={t(
+                        'adminArea.groups.deleteBody',
+                        'Members lose the access they got through this group. The items shared with it are kept.'
+                    )}
+                    confirmLabel={t('adminArea.groups.delete', 'Delete Group')}
+                    cancelLabel={t('adminArea.groups.keep', 'Keep Group')}
+                    onConfirm={handleDelete}
+                    onCancel={() => setToDelete(null)}
+                />
+            )}
+        </AdminPage>
     );
 };
 

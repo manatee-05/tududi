@@ -380,7 +380,7 @@ tududi/                      # Repository root
 │   │   ├── LoadingScreen.tsx
 │   │   └── ...
 │   │
-│   ├── Admin/          # Admin dashboard, users, roles, groups, waitlist, billing, AI usage
+│   ├── Admin/          # Admin area: own layout, overview, accounts, sign-in, activity, system, email, hosted pages
 │   ├── Backup/         # Backup/restore UI
 │   ├── Profile/        # User profile settings
 │   │   ├── ProfileSettings.tsx

@@ -2,8 +2,11 @@ import React from 'react';
 import { webcrypto } from 'crypto';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import '@testing-library/jest-dom';
-import { MemoryRouter, useLocation } from 'react-router-dom';
+import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
 import AdminUsersPage from '../AdminUsersPage';
+import AdminUserPage from '../AdminUserPage';
+import AdminGroupsPanel from '../AdminGroupsPanel';
+import AdminRolesPanel from '../AdminRolesPanel';
 import { fetchWithCsrf } from '../../../utils/csrfService';
 import { fetchPeople } from '../../../utils/peopleService';
 
@@ -103,18 +106,25 @@ const mockAdminApi = (
 
 const LocationProbe = () => {
     const location = useLocation();
-    return <div data-testid="location">{location.search}</div>;
+    return (
+        <div data-testid="location">{location.pathname + location.search}</div>
+    );
 };
 
 const renderPage = (initialEntry = '/admin/users') =>
     render(
         <MemoryRouter initialEntries={[initialEntry]}>
-            <AdminUsersPage />
+            <Routes>
+                <Route path="/admin/users" element={<AdminUsersPage />} />
+                <Route path="/admin/users/:id" element={<AdminUserPage />} />
+                <Route path="/admin/groups" element={<AdminGroupsPanel />} />
+                <Route path="/admin/roles" element={<AdminRolesPanel />} />
+            </Routes>
             <LocationProbe />
         </MemoryRouter>
     );
 
-describe('Admin users and groups page', () => {
+describe('Admin accounts', () => {
     beforeEach(() => {
         (global as any).fetch = jest.fn().mockResolvedValue({
             ok: true,
@@ -122,49 +132,108 @@ describe('Admin users and groups page', () => {
         });
     });
 
-    it('opens on the Users tab by default', async () => {
+    it('lists the accounts and nothing from the other pages', async () => {
         renderPage();
 
         expect(await screen.findByTestId('admin-users-panel')).toBeVisible();
         expect(screen.queryByTestId('admin-groups-panel')).toBeNull();
-        expect(screen.getByTestId('admin-tab-users')).toHaveAttribute(
-            'aria-selected',
-            'true'
-        );
-        expect(screen.getByTestId('admin-tab-groups')).toHaveAttribute(
-            'aria-selected',
-            'false'
-        );
+        expect(screen.queryByRole('tab')).toBeNull();
     });
 
-    it('opens on the Groups tab from the URL', async () => {
-        renderPage('/admin/users?tab=groups');
+    it.each(['groups', 'roles'])(
+        'sends the old %s tab to its own page',
+        async (tab) => {
+            mockAdminApi();
+            renderPage(`/admin/users?tab=${tab}`);
 
-        expect(await screen.findByTestId('admin-groups-panel')).toBeVisible();
-        expect(screen.queryByTestId('admin-users-panel')).toBeNull();
-        expect(screen.getByTestId('admin-tab-groups')).toHaveAttribute(
-            'aria-selected',
-            'true'
-        );
-    });
+            expect(
+                await screen.findByTestId(`admin-${tab}-panel`)
+            ).toBeVisible();
+            expect(screen.getByTestId('location')).toHaveTextContent(
+                `/admin/${tab}`
+            );
+        }
+    );
 
-    it('falls back to Users for an unknown tab value', async () => {
-        renderPage('/admin/users?tab=nope');
+    describe('finding an account', () => {
+        const people = [
+            {
+                id: 1,
+                name: 'Ana',
+                email: 'ana@example.com',
+                role: 'admin',
+                email_verified: true,
+                has_password: true,
+                mfa_enabled: true,
+            },
+            {
+                id: 2,
+                name: 'Ben',
+                email: 'ben@example.com',
+                role: 'user',
+                email_verified: true,
+                suspended_at: new Date().toISOString(),
+            },
+            {
+                id: 3,
+                name: 'Cleo',
+                email: 'cleo@example.com',
+                role: 'user',
+                account_status: 'invited',
+            },
+        ].map((u) => ({ ...u, created_at: new Date().toISOString() }));
 
-        expect(await screen.findByTestId('admin-users-panel')).toBeVisible();
-    });
+        const shown = () =>
+            screen
+                .queryAllByTestId(/^user-row-/)
+                .map((row) => row.getAttribute('data-testid'));
 
-    it('switches tabs and keeps the choice in the URL', async () => {
-        renderPage();
-        await screen.findByTestId('admin-users-panel');
+        it('searches by name and email', async () => {
+            mockAdminApi(people);
+            renderPage();
+            await screen.findByTestId('user-row-1');
 
-        fireEvent.click(screen.getByTestId('admin-tab-groups'));
-        expect(await screen.findByTestId('admin-groups-panel')).toBeVisible();
-        expect(screen.getByTestId('location')).toHaveTextContent('?tab=groups');
+            fireEvent.change(screen.getByTestId('users-search'), {
+                target: { value: 'BEN@' },
+            });
+            expect(shown()).toEqual(['user-row-2']);
 
-        fireEvent.click(screen.getByTestId('admin-tab-users'));
-        expect(await screen.findByTestId('admin-users-panel')).toBeVisible();
-        expect(screen.getByTestId('location').textContent).toBe('');
+            fireEvent.change(screen.getByTestId('users-search'), {
+                target: { value: 'nobody' },
+            });
+            expect(screen.getByTestId('users-empty')).toBeVisible();
+        });
+
+        it('opens filtered from a link and keeps the filter in the URL', async () => {
+            mockAdminApi(people);
+            renderPage('/admin/users?show=invited');
+            await screen.findByTestId('user-row-3');
+            expect(shown()).toEqual(['user-row-3']);
+
+            fireEvent.change(screen.getByTestId('users-filter'), {
+                target: { value: 'suspended' },
+            });
+            expect(shown()).toEqual(['user-row-2']);
+            expect(screen.getByTestId('user-status-2')).toHaveTextContent(
+                'Suspended'
+            );
+            expect(screen.getByTestId('location')).toHaveTextContent(
+                '?show=suspended'
+            );
+        });
+
+        it('opens the account from its row', async () => {
+            mockAdminApi(people);
+            renderPage();
+            fireEvent.click(await screen.findByTestId('user-row-2'));
+
+            expect(screen.getByTestId('location')).toHaveTextContent(
+                '/admin/users/2'
+            );
+            expect(await screen.findByTestId('user-state')).toHaveTextContent(
+                'Suspended'
+            );
+        });
     });
 
     it('no longer shows the global registration toggle', async () => {
@@ -183,7 +252,7 @@ describe('Admin users and groups page', () => {
         const openAddForm = async () => {
             renderPage();
             await screen.findByTestId('admin-users-panel');
-            fireEvent.click(screen.getByText('Add user'));
+            fireEvent.click(screen.getByTestId('add-user'));
             fireEvent.change(await screen.findByTestId('admin-user-email'), {
                 target: { value: 'new@example.com' },
             });
@@ -266,7 +335,7 @@ describe('Admin users and groups page', () => {
             const generated = (
                 screen.getByTestId('admin-user-password') as HTMLInputElement
             ).value;
-            fireEvent.click(screen.getByText('Create'));
+            fireEvent.click(screen.getByText('Create Account'));
 
             await waitFor(() => expect(fetchWithCsrf).toHaveBeenCalled());
             const body = JSON.parse(
@@ -299,7 +368,7 @@ describe('Admin users and groups page', () => {
             });
             fireEvent.click(toggle);
             expect(toggle).toHaveAttribute('aria-checked', 'true');
-            fireEvent.click(screen.getByText('Create'));
+            fireEvent.click(screen.getByText('Create Account'));
 
             await waitFor(() => expect(fetchWithCsrf).toHaveBeenCalled());
             const body = JSON.parse(
@@ -310,40 +379,32 @@ describe('Admin users and groups page', () => {
         });
 
         it('does not offer the switch when editing a user', async () => {
-            (global as any).fetch = jest.fn().mockResolvedValue({
-                ok: true,
-                json: async () => [
-                    {
-                        id: 3,
-                        email: 'a@example.com',
-                        created_at: new Date().toISOString(),
-                        role: 'user',
-                    },
-                ],
-            });
-            renderPage();
-            fireEvent.click(await screen.findByTitle('Edit'));
+            mockAdminApi([
+                {
+                    id: 3,
+                    email: 'a@example.com',
+                    created_at: new Date().toISOString(),
+                    role: 'user',
+                },
+            ]);
+            renderPage('/admin/users/3');
+            fireEvent.click(await screen.findByTestId('user-edit'));
 
-            expect(await screen.findByText('Edit user')).toBeVisible();
+            expect(await screen.findByTestId('admin-user-form')).toBeVisible();
             expect(
                 screen.queryByTestId('require-verification-switch')
             ).toBeNull();
         });
     });
 
-    describe('roles tab', () => {
-        it('opens from the URL and lists the three roles', async () => {
+    describe('roles page', () => {
+        it('lists the three roles', async () => {
             mockAdminApi();
-            renderPage('/admin/users?tab=roles');
+            renderPage('/admin/roles');
 
             expect(
                 await screen.findByTestId('admin-roles-panel')
             ).toBeVisible();
-            expect(screen.queryByTestId('admin-users-panel')).toBeNull();
-            expect(screen.getByTestId('admin-tab-roles')).toHaveAttribute(
-                'aria-selected',
-                'true'
-            );
             expect(
                 await screen.findByTestId('role-column-admin')
             ).toHaveTextContent('Admin');
@@ -357,18 +418,17 @@ describe('Admin users and groups page', () => {
 
         it('says the roles are fixed and does not promise per-account permissions', async () => {
             mockAdminApi();
-            renderPage('/admin/users?tab=roles');
+            renderPage('/admin/roles');
 
             const panel = await screen.findByTestId('admin-roles-panel');
 
-            expect(panel).toHaveTextContent('The roles are fixed for now.');
+            expect(panel).toHaveTextContent('The roles are built in.');
             expect(panel).not.toHaveTextContent('more or fewer permissions');
-            expect(panel).not.toHaveTextContent('from the Users tab');
         });
 
         it('shows how many accounts hold each role', async () => {
             mockAdminApi();
-            renderPage('/admin/users?tab=roles');
+            renderPage('/admin/roles');
 
             expect(
                 await screen.findByTestId('role-members-user')
@@ -385,7 +445,7 @@ describe('Admin users and groups page', () => {
 
         it('shows what each role is allowed to do', async () => {
             mockAdminApi();
-            renderPage('/admin/users?tab=roles');
+            renderPage('/admin/roles');
 
             await screen.findByTestId('role-column-admin');
             const allowed = (capability: string, role: string) =>
@@ -403,7 +463,7 @@ describe('Admin users and groups page', () => {
 
         it('says only admins manage users, roles and groups', async () => {
             mockAdminApi();
-            renderPage('/admin/users?tab=roles');
+            renderPage('/admin/roles');
 
             const row = await screen.findByTestId('role-row-manage_accounts');
             const marks = Array.from(
@@ -412,46 +472,11 @@ describe('Admin users and groups page', () => {
             expect(marks).toEqual(['true', 'false', 'false']);
         });
 
-        it('switches to the roles tab and keeps the choice in the URL', async () => {
-            mockAdminApi();
-            renderPage();
-            await screen.findByTestId('admin-users-panel');
-
-            fireEvent.click(screen.getByTestId('admin-tab-roles'));
-
-            expect(
-                await screen.findByTestId('admin-roles-panel')
-            ).toBeVisible();
-            expect(screen.getByTestId('location')).toHaveTextContent(
-                '?tab=roles'
-            );
-        });
-
         it('says so when the roles cannot be loaded', async () => {
             mockAdminApi([], { error: 'nope' }, 403);
-            renderPage('/admin/users?tab=roles');
+            renderPage('/admin/roles');
 
             expect(await screen.findByRole('alert')).toBeVisible();
-        });
-    });
-
-    describe('page heading', () => {
-        it('is called Access and offers Users, Groups and Roles', async () => {
-            mockAdminApi();
-            renderPage();
-
-            expect(
-                await screen.findByRole('heading', { name: 'Access' })
-            ).toBeVisible();
-            expect(screen.getByTestId('admin-tab-users')).toHaveTextContent(
-                'Users'
-            );
-            expect(screen.getByTestId('admin-tab-groups')).toHaveTextContent(
-                'Groups'
-            );
-            expect(screen.getByTestId('admin-tab-roles')).toHaveTextContent(
-                'Roles'
-            );
         });
     });
 
@@ -504,13 +529,10 @@ describe('Admin users and groups page', () => {
             renderPage();
 
             expect(
-                await screen.findByTestId('user-verified-1')
-            ).toHaveTextContent('Verified');
-            expect(screen.getByTestId('user-verified-2')).toHaveTextContent(
-                'Not verified'
-            );
-            expect(screen.getByTestId('user-verified-3')).toHaveTextContent(
-                '-'
+                await screen.findByTestId('user-status-1')
+            ).toHaveTextContent('Active');
+            expect(screen.getByTestId('user-status-2')).toHaveTextContent(
+                'Email not verified'
             );
         });
 
@@ -518,7 +540,7 @@ describe('Admin users and groups page', () => {
             mockAdminApi();
             renderPage();
             await screen.findByTestId('admin-users-panel');
-            fireEvent.click(screen.getByText('Add user'));
+            fireEvent.click(screen.getByTestId('add-user'));
             return await screen.findByTestId('permissions-section');
         };
 
@@ -612,7 +634,7 @@ describe('Admin users and groups page', () => {
             );
             await pickRole('guest');
 
-            fireEvent.click(screen.getByText('Create'));
+            fireEvent.click(screen.getByText('Create Account'));
 
             await waitFor(() => expect(fetchWithCsrf).toHaveBeenCalled());
             const body = JSON.parse(
@@ -633,8 +655,8 @@ describe('Admin users and groups page', () => {
                     },
                 },
             ]);
-            renderPage();
-            fireEvent.click(await screen.findByTitle('Edit'));
+            renderPage('/admin/users/4');
+            fireEvent.click(await screen.findByTestId('user-edit'));
 
             await screen.findByTestId('permissions-section');
             expect(allowed('invite_members')).toBe('true');
@@ -652,8 +674,8 @@ describe('Admin users and groups page', () => {
                     },
                 },
             ]);
-            renderPage();
-            fireEvent.click(await screen.findByTitle('Edit'));
+            renderPage('/admin/users/4');
+            fireEvent.click(await screen.findByTestId('user-edit'));
             await screen.findByTestId('permissions-section');
 
             await pickRole('guest');
@@ -667,11 +689,11 @@ describe('Admin users and groups page', () => {
                 jsonResponse(account(4, 'helper@example.com', 'user'))
             );
             mockAdminApi([account(4, 'helper@example.com', 'user')]);
-            renderPage();
-            fireEvent.click(await screen.findByTitle('Edit'));
+            renderPage('/admin/users/4');
+            fireEvent.click(await screen.findByTestId('user-edit'));
             await screen.findByTestId('permissions-section');
 
-            fireEvent.click(screen.getByText('Save'));
+            fireEvent.click(screen.getByText('Save Changes'));
 
             await waitFor(() => expect(fetchWithCsrf).toHaveBeenCalled());
             const body = JSON.parse(
@@ -691,7 +713,7 @@ describe('Admin users and groups page', () => {
             mockAdminApi();
             renderPage();
             await screen.findByTestId('admin-users-panel');
-            fireEvent.click(screen.getByText('Add user'));
+            fireEvent.click(screen.getByTestId('add-user'));
             return await screen.findByTestId('admin-user-email');
         };
 
@@ -771,7 +793,7 @@ describe('Admin users and groups page', () => {
                 }
             );
 
-            fireEvent.click(screen.getByText('Create'));
+            fireEvent.click(screen.getByText('Create Account'));
 
             await waitFor(() => expect(fetchWithCsrf).toHaveBeenCalled());
             const body = JSON.parse(
@@ -797,7 +819,7 @@ describe('Admin users and groups page', () => {
                 }
             );
 
-            fireEvent.click(screen.getByText('Create'));
+            fireEvent.click(screen.getByText('Create Account'));
 
             await waitFor(() => expect(fetchWithCsrf).toHaveBeenCalled());
             const body = JSON.parse(
@@ -809,7 +831,7 @@ describe('Admin users and groups page', () => {
         it('asks for a name when there is neither a name nor an email', async () => {
             await openPlainForm();
 
-            fireEvent.click(screen.getByText('Create'));
+            fireEvent.click(screen.getByText('Create Account'));
 
             expect(
                 await screen.findByText('Enter a name when there is no email')
@@ -821,7 +843,7 @@ describe('Admin users and groups page', () => {
             const email = await openPlainForm();
             fireEvent.change(email, { target: { value: 'nope' } });
 
-            fireEvent.click(screen.getByText('Create'));
+            fireEvent.click(screen.getByText('Create Account'));
 
             // The browser's own check on the email field stops the form.
             expect(fetchWithCsrf).not.toHaveBeenCalled();
@@ -854,47 +876,36 @@ describe('Admin users and groups page', () => {
             ]);
             renderPage();
 
-            expect(await screen.findByText('No email')).toBeVisible();
-            expect(screen.getByTestId('user-status-5')).toHaveTextContent(
-                'No email: can sign in with a link'
-            );
+            expect(
+                await screen.findByTestId('user-status-5')
+            ).toHaveTextContent('No email');
             expect(screen.getByTestId('user-status-7')).toHaveTextContent(
-                'Invitation pending'
+                'Invited'
             );
-            expect(screen.queryByTestId('user-status-6')).toBeNull();
+            expect(screen.getByTestId('user-status-6')).toHaveTextContent(
+                'Active'
+            );
         });
 
-        it('offers a sign-in link only for a member without an email who is not an admin', async () => {
+        it.each([
+            ['a member without an email', null, 'user', true],
+            ['a member with an email', 'wife@example.com', 'user', false],
+            ['an admin', null, 'admin', false],
+        ])('sign-in link for %s', async (_who, email, role, offered) => {
             mockAdminApi([
                 {
                     id: 5,
-                    email: null,
+                    email,
                     name: 'Emma',
                     created_at: new Date().toISOString(),
-                    role: 'user',
-                    account_status: 'no_sign_in',
-                },
-                {
-                    id: 6,
-                    email: 'wife@example.com',
-                    created_at: new Date().toISOString(),
-                    role: 'user',
-                    account_status: 'active',
-                },
-                {
-                    id: 8,
-                    email: null,
-                    name: 'Boss',
-                    created_at: new Date().toISOString(),
-                    role: 'admin',
-                    account_status: 'no_sign_in',
+                    role,
+                    account_status: email ? 'active' : 'no_sign_in',
                 },
             ]);
-            renderPage();
+            renderPage('/admin/users/5');
 
-            expect(await screen.findByTestId('sign-in-link-5')).toBeVisible();
-            expect(screen.queryByTestId('sign-in-link-6')).toBeNull();
-            expect(screen.queryByTestId('sign-in-link-8')).toBeNull();
+            await screen.findByTestId('user-sign-in');
+            expect(!!screen.queryByTestId('sign-in-link-5')).toBe(offered);
         });
 
         it('opens the sign-in link dialog for that member', async () => {
@@ -908,7 +919,7 @@ describe('Admin users and groups page', () => {
                     account_status: 'no_sign_in',
                 },
             ]);
-            renderPage();
+            renderPage('/admin/users/5');
 
             fireEvent.click(await screen.findByTestId('sign-in-link-5'));
 
@@ -943,7 +954,7 @@ describe('Admin users and groups page', () => {
             mockAdminApi();
             renderPage();
             await screen.findByTestId('admin-users-panel');
-            fireEvent.click(screen.getByText('Add user'));
+            fireEvent.click(screen.getByTestId('add-user'));
 
             const select = await screen.findByTestId('admin-user-contact');
             expect(screen.queryByTestId('admin-user-contact-note')).toBeNull();
@@ -952,7 +963,7 @@ describe('Admin users and groups page', () => {
             expect(
                 screen.getByTestId('admin-user-contact-note')
             ).toHaveTextContent('not carried over');
-            fireEvent.click(screen.getByText('Create'));
+            fireEvent.click(screen.getByText('Create Account'));
 
             await waitFor(() => expect(fetchWithCsrf).toHaveBeenCalled());
             const body = JSON.parse(
@@ -985,8 +996,8 @@ describe('Admin users and groups page', () => {
                     account_status: 'no_sign_in',
                 },
             ]);
-            renderPage();
-            fireEvent.click(await screen.findByTitle('Edit'));
+            renderPage('/admin/users/5');
+            fireEvent.click(await screen.findByTestId('user-edit'));
 
             const email = await screen.findByTestId('admin-user-email');
             expect(email).toHaveValue('');
@@ -994,7 +1005,7 @@ describe('Admin users and groups page', () => {
                 'Add one to invite them'
             );
             fireEvent.change(email, { target: { value: 'emma@example.com' } });
-            fireEvent.click(screen.getByText('Save'));
+            fireEvent.click(screen.getByText('Save Changes'));
 
             await waitFor(() => expect(fetchWithCsrf).toHaveBeenCalled());
             const body = JSON.parse(

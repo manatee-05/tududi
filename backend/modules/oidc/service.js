@@ -41,6 +41,29 @@ async function discoverProvider(config) {
     }
 }
 
+// Whether a provider answers at this address with what a sign-in needs. The
+// answer says what went wrong in words for the admin setting it up, never
+// what the address returned.
+async function testIssuer(issuerUrl) {
+    try {
+        const issuer = await Issuer.discover(issuerUrl);
+        const missing = [
+            'authorization_endpoint',
+            'token_endpoint',
+            'jwks_uri',
+        ].filter((field) => !issuer.metadata[field]);
+        if (missing.length > 0) {
+            return { ok: false, issuer: null, reason: 'incomplete' };
+        }
+        return { ok: true, issuer: issuer.metadata.issuer, reason: null };
+    } catch (error) {
+        console.warn(
+            `OIDC issuer test failed for ${issuerUrl}: ${error.message}`
+        );
+        return { ok: false, issuer: null, reason: 'unreachable' };
+    }
+}
+
 function getRedirectUri(providerSlug, baseUrl) {
     const base = baseUrl || process.env.BASE_URL || 'http://localhost:3002';
     return `${base}/api/oidc/callback/${providerSlug}`;
@@ -243,6 +266,7 @@ function clearIssuerCache() {
 
 module.exports = {
     discoverProvider,
+    testIssuer,
     initiateAuthFlow,
     handleCallback,
     validateIdToken,

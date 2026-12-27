@@ -7,6 +7,10 @@ const { User } = require('../../models');
 const mfaService = require('../mfa/service');
 const mfaSession = require('../mfa/session');
 const { OidcUserError, toUserMessage } = require('./errors');
+const {
+    isSuspended,
+    SUSPENDED_MESSAGE,
+} = require('../../services/accountSuspension');
 
 // Ties a callback to the browser that started the flow: the random value in
 // this cookie is hashed into the stored state, and the callback is refused
@@ -156,6 +160,8 @@ async function handleCallback(req, res) {
             result.claims,
             req
         );
+
+        if (isSuspended(user)) throw new OidcUserError(SUSPENDED_MESSAGE);
 
         await auditService.logOidcProvision(user.id, slug, req, isNewUser);
 

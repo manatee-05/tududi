@@ -1,6 +1,7 @@
 const https = require('https');
 const { User, InboxItem } = require('../../models');
 const { getConfig } = require('../../config/config');
+const { isUserIdSuspended } = require('../../services/accountSuspension');
 
 const isTelegramEnabled = () => getConfig().telegramEnabled === true;
 
@@ -381,6 +382,9 @@ const processMessage = async (user, update) => {
     const text = message.text;
     const chatId = message.chat.id.toString();
     const messageId = message.message_id;
+
+    // The polling list holds a copy of the account from when it was added.
+    if (await isUserIdSuspended(user.id)) return;
 
     // Check if the user is authorized to send messages to this bot
     if (!isAuthorizedTelegramUser(user, message)) {

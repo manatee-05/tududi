@@ -139,6 +139,7 @@ const fetchUsersForFrequency = async (frequency) => {
             telegram_chat_id: { [require('sequelize').Op.ne]: null },
             task_summary_enabled: true,
             task_summary_frequency: frequency,
+            suspended_at: null,
         },
     });
 };

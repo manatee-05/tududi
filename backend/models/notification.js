@@ -168,6 +168,11 @@ module.exports = (sequelize) => {
             channel_sent_at,
         });
 
+        // A suspended account keeps the notification for when it is back, but
+        // nothing leaves the server for it.
+        const { isUserIdSuspended } = require('../services/accountSuspension');
+        if (await isUserIdSuspended(userId)) return notification;
+
         if (sources.includes('email')) {
             await sendEmailNotification(userId, title, message, Notification);
         }

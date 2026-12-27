@@ -155,13 +155,13 @@ describe('SidebarAdmin templates and access visibility', () => {
             />
         );
 
-    it('shows Templates and Access to an admin by default', () => {
+    it('shows Templates and the admin area to an admin by default', () => {
         setSettings({ templatesEnabled: true });
 
         renderAdmin(true);
 
         expect(screen.getByText('Templates')).toBeInTheDocument();
-        expect(screen.getByText('Access')).toBeInTheDocument();
+        expect(screen.getByText('Administration')).toBeInTheDocument();
     });
 
     it('hides Templates when it is turned off', () => {
@@ -170,15 +170,15 @@ describe('SidebarAdmin templates and access visibility', () => {
         renderAdmin(true);
 
         expect(screen.queryByText('Templates')).toBeNull();
-        expect(screen.getByText('Access')).toBeInTheDocument();
+        expect(screen.getByText('Administration')).toBeInTheDocument();
     });
 
-    it('hides Access when it is turned off', () => {
+    it('hides the admin area when it is turned off', () => {
         setSettings({ templatesEnabled: true }, { access: false });
 
         renderAdmin(true);
 
-        expect(screen.queryByText('Access')).toBeNull();
+        expect(screen.queryByText('Administration')).toBeNull();
         expect(screen.getByText('Templates')).toBeInTheDocument();
     });
 
@@ -193,12 +193,12 @@ describe('SidebarAdmin templates and access visibility', () => {
         expect(container).toBeEmptyDOMElement();
     });
 
-    it('never shows Access to a non-admin', () => {
+    it('never shows the admin area to a non-admin', () => {
         setSettings({ templatesEnabled: true });
 
         renderAdmin(false);
 
-        expect(screen.queryByText('Access')).toBeNull();
+        expect(screen.queryByText('Administration')).toBeNull();
         expect(screen.getByText('Templates')).toBeInTheDocument();
     });
 });

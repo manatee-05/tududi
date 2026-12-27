@@ -4,6 +4,10 @@ const { User } = require('../../models');
 const mfaService = require('./service');
 const mfaSession = require('./session');
 const auditService = require('../oidc/auditService');
+const {
+    isSuspended,
+    SUSPENDED_MESSAGE,
+} = require('../../services/accountSuspension');
 const { InvalidCodeError } = mfaService;
 const { getAuthenticatedUserId } = require('../../utils/request-utils');
 const { UnauthorizedError, ValidationError } = require('../../shared/errors');
@@ -49,6 +53,11 @@ const controller = {
                 return res
                     .status(401)
                     .json({ error: 'Invalid credentials', mfa_expired: true });
+            }
+            if (isSuspended(user)) {
+                return res
+                    .status(403)
+                    .json({ error: SUSPENDED_MESSAGE, mfa_expired: true });
             }
 
             await mfaSession.signIn(req, user);

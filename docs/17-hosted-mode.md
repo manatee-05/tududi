@@ -133,7 +133,7 @@ Whoever signs up owns a new account and is an **admin** of it (role
 any other admin of the account, join the same account; a partner with an
 email, or a child without one.
 
-Admins of an account open **Access** (Users, Groups, Roles) and see only their
+Admins of an account open **Administration** (Users, Groups, Roles) and see only their
 own account there. They add and remove members, make a member an admin or
 take that back, set permissions, set a password for a user or guest, and
 manage the account's groups (group names are unique per account, and a group
@@ -144,7 +144,7 @@ password. Only the owner manages billing.
 
 The instance admin is the **Superadmin** (`is_admin`), and there is only one:
 making a second is refused, including through an OIDC admin email domain.
-Every other admin page (dashboard, billing, AI usage, feedback, waitlist,
+Every other admin page (overview, activity, system, email, usage, billing, AI usage, feedback, waitlist,
 registration, OIDC) is the superadmin's alone. A customer never gets
 `is_admin`, which would bypass every access check.
 `cloud-superadmin-isolation.test.js` and `cloud-accounts.test.js` check that
@@ -415,7 +415,7 @@ dashboard shows the total and the last seven days beside it.
 
 ## Visits and dashboard metrics
 
-The admin dashboard (`/admin`) shows three panels. **Trial funnel, last 30
+The usage page (`/admin/usage`) shows three panels. **Trial funnel, last 30
 days** follows the people who signed up in that span: site visitors
 (marketing site and blog), trial signups (people who made their own account;
 members added to another account are left out), activated users (5 or more

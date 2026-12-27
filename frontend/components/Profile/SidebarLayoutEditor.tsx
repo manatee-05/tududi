@@ -420,7 +420,7 @@ const SidebarLayoutEditor: React.FC<SidebarLayoutEditorProps> = ({
             ? [
                   {
                       id: 'access',
-                      label: t('admin.access.title', 'Access'),
+                      label: t('adminArea.title', 'Administration'),
                       Icon: UsersIcon,
                   },
               ]

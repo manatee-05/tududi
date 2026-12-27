@@ -77,6 +77,7 @@ import { invalidateProfileCache } from './utils/profileService';
 import { notifySwSession, notifySwClearCache } from './utils/swUtils';
 import { resyncPush } from './utils/pushService';
 import { resetSessionState } from './utils/sessionReset';
+import { signOut } from './utils/signOut';
 import {
     clearSharedText,
     hasPendingSharedText,
@@ -92,13 +93,43 @@ const Tasks = lazy(() => import('./components/Tasks'));
 const ProjectHistory = lazy(
     () => import('./components/Project/ProjectHistory')
 );
-// Declared at module scope: the users page switches tabs through the query
-// string, and a lazy component created inside render would remount and
-// re-suspend on every navigation.
-const AdminUsersPage = lazy(() => import('./components/Admin/AdminUsersPage'));
+// Declared at module scope: a lazy component created inside render would
+// remount and suspend again on every navigation.
+const AdminLayout = lazy(() => import('./components/Admin/AdminLayout'));
 const AdminMfaRequired = lazy(
     () => import('./components/Admin/AdminMfaRequired')
 );
+const AdminUsersPage = lazy(() => import('./components/Admin/AdminUsersPage'));
+const AdminUserPage = lazy(() => import('./components/Admin/AdminUserPage'));
+const AdminGroupsPanel = lazy(
+    () => import('./components/Admin/AdminGroupsPanel')
+);
+const AdminRolesPanel = lazy(
+    () => import('./components/Admin/AdminRolesPanel')
+);
+// Pages for whoever runs the server; an admin of a customer account on a
+// hosted instance has only the three above.
+const SERVER_ADMIN_PAGES = {
+    '/admin': lazy(() => import('./components/Admin/AdminOverviewPage')),
+    '/admin/sign-in': lazy(() => import('./components/Admin/AdminSignInPage')),
+    '/admin/activity': lazy(
+        () => import('./components/Admin/AdminActivityPage')
+    ),
+    '/admin/system': lazy(() => import('./components/Admin/AdminSystemPage')),
+    '/admin/email': lazy(() => import('./components/Admin/AdminEmailPage')),
+    '/admin/feedback': lazy(
+        () => import('./components/Admin/AdminFeedbackPage')
+    ),
+    '/admin/blog': lazy(() => import('./components/Admin/AdminBlogPage')),
+    '/admin/usage': lazy(() => import('./components/Admin/AdminDashboardPage')),
+    '/admin/billing': lazy(() => import('./components/Admin/AdminBillingPage')),
+    '/admin/ai-usage': lazy(
+        () => import('./components/Admin/AdminAiUsagePage')
+    ),
+    '/admin/waitlist': lazy(
+        () => import('./components/Admin/AdminWaitlistPage')
+    ),
+};
 
 const App: React.FC = () => {
     const { i18n } = useTranslation();
@@ -110,6 +141,38 @@ const App: React.FC = () => {
     // until two-factor sign-in is on.
     const adminElement = (element: React.ReactElement) =>
         currentUser?.admin_mfa_required ? <AdminMfaRequired /> : element;
+    const adminRoutes = (
+        <>
+            <Route
+                path="/admin/users"
+                element={adminElement(<AdminUsersPage />)}
+            />
+            <Route
+                path="/admin/users/:id"
+                element={adminElement(<AdminUserPage />)}
+            />
+            <Route
+                path="/admin/groups"
+                element={adminElement(<AdminGroupsPanel />)}
+            />
+            <Route
+                path="/admin/roles"
+                element={adminElement(<AdminRolesPanel />)}
+            />
+            {currentUser?.is_admin === true &&
+                Object.entries(SERVER_ADMIN_PAGES).map(([path, Page]) => (
+                    <Route
+                        key={path}
+                        path={path}
+                        element={adminElement(<Page />)}
+                    />
+                ))}
+            <Route
+                path="/admin/*"
+                element={<Navigate to="/admin/users" replace />}
+            />
+        </>
+    );
 
     const fetchCurrentUser = async () => {
         try {
@@ -703,162 +766,36 @@ const App: React.FC = () => {
                                 path="/groups/:uid"
                                 element={<GroupPage />}
                             />
-                            <Route
-                                path="/admin/billing"
-                                element={
-                                    currentUser?.is_admin === true ? (
-                                        adminElement(
-                                            <React.Suspense
-                                                fallback={
-                                                    <div className="p-4">
-                                                        Loading...
-                                                    </div>
-                                                }
-                                            >
-                                                {React.createElement(
-                                                    React.lazy(
-                                                        () =>
-                                                            import('./components/Admin/AdminBillingPage')
-                                                    )
-                                                )}
-                                            </React.Suspense>
-                                        )
-                                    ) : (
-                                        <Navigate to="/today" replace />
-                                    )
-                                }
-                            />
-                            <Route
-                                path="/admin"
-                                element={
-                                    currentUser?.is_admin === true ? (
-                                        adminElement(
-                                            <React.Suspense
-                                                fallback={
-                                                    <div className="p-4">
-                                                        Loading...
-                                                    </div>
-                                                }
-                                            >
-                                                {React.createElement(
-                                                    React.lazy(
-                                                        () =>
-                                                            import('./components/Admin/AdminDashboardPage')
-                                                    )
-                                                )}
-                                            </React.Suspense>
-                                        )
-                                    ) : (
-                                        <Navigate to="/today" replace />
-                                    )
-                                }
-                            />
-                            <Route
-                                path="/admin/ai-usage"
-                                element={
-                                    currentUser?.is_admin === true ? (
-                                        adminElement(
-                                            <React.Suspense
-                                                fallback={
-                                                    <div className="p-4">
-                                                        Loading...
-                                                    </div>
-                                                }
-                                            >
-                                                {React.createElement(
-                                                    React.lazy(
-                                                        () =>
-                                                            import('./components/Admin/AdminAiUsagePage')
-                                                    )
-                                                )}
-                                            </React.Suspense>
-                                        )
-                                    ) : (
-                                        <Navigate to="/today" replace />
-                                    )
-                                }
-                            />
-                            <Route
-                                path="/admin/feedback"
-                                element={
-                                    currentUser?.is_admin === true ? (
-                                        adminElement(
-                                            <React.Suspense
-                                                fallback={
-                                                    <div className="p-4">
-                                                        Loading...
-                                                    </div>
-                                                }
-                                            >
-                                                {React.createElement(
-                                                    React.lazy(
-                                                        () =>
-                                                            import('./components/Admin/AdminFeedbackPage')
-                                                    )
-                                                )}
-                                            </React.Suspense>
-                                        )
-                                    ) : (
-                                        <Navigate to="/today" replace />
-                                    )
-                                }
-                            />
-                            <Route
-                                path="/admin/waitlist"
-                                element={
-                                    currentUser?.is_admin === true ? (
-                                        adminElement(
-                                            <React.Suspense
-                                                fallback={
-                                                    <div className="p-4">
-                                                        Loading...
-                                                    </div>
-                                                }
-                                            >
-                                                {React.createElement(
-                                                    React.lazy(
-                                                        () =>
-                                                            import('./components/Admin/AdminWaitlistPage')
-                                                    )
-                                                )}
-                                            </React.Suspense>
-                                        )
-                                    ) : (
-                                        <Navigate to="/today" replace />
-                                    )
-                                }
-                            />
-                            <Route
-                                path="/admin/users"
-                                element={
-                                    canOpenAccess(currentUser) ? (
-                                        adminElement(
-                                            <React.Suspense
-                                                fallback={
-                                                    <div className="p-4">
-                                                        Loading...
-                                                    </div>
-                                                }
-                                            >
-                                                <AdminUsersPage />
-                                            </React.Suspense>
-                                        )
-                                    ) : (
-                                        <Navigate to="/today" replace />
-                                    )
-                                }
-                            />
-                            <Route
-                                path="/admin/groups"
-                                element={
-                                    <Navigate
-                                        to="/admin/users?tab=groups"
-                                        replace
-                                    />
-                                }
-                            />
                             <Route path="*" element={<NotFound />} />
                         </Route>
+                        {canOpenAccess(currentUser) && (
+                            <Route
+                                element={
+                                    <SubscriptionGate>
+                                        {currentUser.onboarding_starter ===
+                                        null ? (
+                                            <Navigate to="/welcome" replace />
+                                        ) : (
+                                            <AdminLayout
+                                                currentUser={currentUser}
+                                                onSignOut={async () => {
+                                                    if (await signOut()) {
+                                                        setCurrentUser(null);
+                                                        navigate('/login');
+                                                    }
+                                                }}
+                                            />
+                                        )}
+                                    </SubscriptionGate>
+                                }
+                            >
+                                {adminRoutes}
+                            </Route>
+                        )}
+                        <Route
+                            path="/admin/*"
+                            element={<Navigate to="/today" replace />}
+                        />
                     </>
                 ) : (
                     <>

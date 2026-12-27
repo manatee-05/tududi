@@ -4,6 +4,10 @@ const { validateAccessToken } = require('../modules/oidc/service');
 const providerConfig = require('../modules/oidc/providerConfig');
 const oauthSettings = require('../modules/oauth/settings');
 const oauthService = require('../modules/oauth/service');
+const {
+    isSuspended,
+    SUSPENDED_MESSAGE,
+} = require('../services/accountSuspension');
 
 const normalizeIssuer = (issuer) => String(issuer || '').replace(/\/+$/, '');
 
@@ -59,6 +63,10 @@ const requireAuth = async (req, res, next) => {
                 req.session.destroy();
                 return res.status(401).json({ error: 'User not found' });
             }
+            if (isSuspended(user)) {
+                req.session.destroy();
+                return res.status(401).json({ error: SUSPENDED_MESSAGE });
+            }
             req.currentUser = user;
             return next();
         }
@@ -78,6 +86,9 @@ const requireAuth = async (req, res, next) => {
             const user = await User.findByPk(apiToken.user_id);
             if (!user) {
                 return unauthorized(res, 'User not found', req);
+            }
+            if (isSuspended(user)) {
+                return unauthorized(res, SUSPENDED_MESSAGE, req);
             }
 
             req.currentUser = user;
@@ -111,6 +122,9 @@ const requireAuth = async (req, res, next) => {
                     'Invalid or expired access token',
                     req
                 );
+            }
+            if (isSuspended(result.user)) {
+                return unauthorized(res, SUSPENDED_MESSAGE, req);
             }
             if (!oauthSettings.isMcpPath(requestPath(req))) {
                 res.set(
@@ -174,6 +188,10 @@ const requireAuth = async (req, res, next) => {
                     'No account found for this identity. Please log in via OIDC first.',
                     req
                 );
+            }
+
+            if (isSuspended(identity.User)) {
+                return unauthorized(res, SUSPENDED_MESSAGE, req);
             }
 
             req.currentUser = identity.User;

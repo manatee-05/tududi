@@ -129,43 +129,6 @@ const mockFetch = (hosted: boolean, trendsOverride: object = {}) => {
     }) as any;
 };
 
-describe('Admin dashboard billing/AI usage links', () => {
-    afterEach(() => {
-        jest.restoreAllMocks();
-    });
-
-    it('shows Billing and AI Usage links when hosted', async () => {
-        mockFetch(true);
-
-        render(
-            <MemoryRouter>
-                <AdminDashboardPage />
-            </MemoryRouter>
-        );
-
-        await waitFor(() =>
-            expect(screen.getByText('Billing')).toBeInTheDocument()
-        );
-        expect(screen.getByText('AI Usage')).toBeInTheDocument();
-    });
-
-    it('hides Billing and AI Usage links on a self-hosted instance', async () => {
-        mockFetch(false);
-
-        render(
-            <MemoryRouter>
-                <AdminDashboardPage />
-            </MemoryRouter>
-        );
-
-        await waitFor(() =>
-            expect(screen.getByTestId('admin-stat-users')).toBeInTheDocument()
-        );
-        expect(screen.queryByText('Billing')).toBeNull();
-        expect(screen.queryByText('AI Usage')).toBeNull();
-    });
-});
-
 describe('Admin dashboard waitlist', () => {
     it('does not list the latest waitlist signups', async () => {
         mockFetch(false);
