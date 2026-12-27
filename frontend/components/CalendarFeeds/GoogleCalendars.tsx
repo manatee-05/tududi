@@ -204,7 +204,7 @@ const GoogleCalendars: React.FC<GoogleCalendarsProps> = ({
                                             />
                                             {t(
                                                 'google.countsAsBusy',
-                                                'Counts as busy when I plan my day'
+                                                'Counts as busy time'
                                             )}
                                         </label>
                                         {calendar.last_error && (
@@ -293,8 +293,11 @@ const GoogleCalendars: React.FC<GoogleCalendarsProps> = ({
                         'google.unlinkMessage',
                         'Your Google events will no longer show here. Nothing in Google Calendar changes.'
                     )}
-                    confirmButtonText={t('google.unlink', 'Unlink')}
-                    onCancel={() => setConfirmUnlink(false)}
+                    confirmButtonText={t(
+                        'confirm.unlinkGoogle',
+                        'Unlink Google Calendar'
+                    )}
+                    keepButtonText={t('confirm.keepLinked', 'Keep It Linked')}
                     onConfirm={() => {
                         setConfirmUnlink(false);
                         void run(async () => {
@@ -306,6 +309,7 @@ const GoogleCalendars: React.FC<GoogleCalendarsProps> = ({
                             });
                         });
                     }}
+                    onCancel={() => setConfirmUnlink(false)}
                 />
             )}
         </section>

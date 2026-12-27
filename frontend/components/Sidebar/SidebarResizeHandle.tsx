@@ -98,7 +98,7 @@ const SidebarResizeHandle: React.FC = () => {
         <div
             role="separator"
             aria-orientation="vertical"
-            aria-label={t('sidebar.resize', 'Resize sidebar')}
+            aria-label={t('sidebar.resize', 'Resize Sidebar')}
             aria-valuemin={SIDEBAR_MIN_PERCENT}
             aria-valuemax={SIDEBAR_MAX_PERCENT}
             aria-valuenow={percent}

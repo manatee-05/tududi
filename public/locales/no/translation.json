@@ -622,7 +622,6 @@
     },
     "planning": {
       "title": "Planlegging",
-      "description": "Slik ordner \"Hva kunne du gjort i dag?\" oppgavene dine når du planlegger dagen. Dra radene i den rekkefølgen du vil; de samme oppgavene kommer alltid i samme rekkefølge.",
       "orderTitle": "Rekkefølge (dra for å endre)",
       "reset": "Tilbakestill til standard",
       "overdue": "Forfalt",
@@ -642,7 +641,6 @@
       "moveDown": "Flytt {{name}} ned",
       "loadError": "Kunne ikke laste planleggingsrekkefølgen",
       "saveError": "Kunne ikke lagre planleggingsrekkefølgen",
-      "open": "Planlegg dagen min",
       "suggestionsLoadError": "Kunne ikke laste forslagsinnstillingene dine",
       "suggestedLoading": "Åpne oppgaver du kan ta fatt på.",
       "listOr": "{{first}} eller {{last}}",
@@ -680,10 +678,8 @@
       "maxTitle": "Vis opptil",
       "maxDescription": "Det høyeste antallet oppgaver som foreslås under Alt annet.",
       "maxOption": "{{count}} oppgaver",
-      "intro": "Hvordan Planlegg dagen min legger opp dagen din, og hvilke oppgaver den foreslår.",
       "suggestedTitle": "Hva som foreslås",
       "suggestedDescription": "Hvilke åpne oppgaver som kan dukke opp under Alt annet, og hvor mange. Forfalte oppgaver, oppgaver som forfaller i dag og pågående oppgaver vises alltid.",
-      "hoursDescription": "Timene tidslinjen viser på I dag og når du planlegger dagen. Nye oppgaver og AI-utkast får et tidspunkt innenfor dem. Tidene er i din tidssone ({{timezone}}).",
       "hoursFrom": "Fra",
       "hoursLoadError": "Kunne ikke laste dagtimene dine",
       "hoursSaveError": "Kunne ikke lagre dagtimene dine",
@@ -875,10 +871,8 @@
     "nothingYet": "Ingenting å gå gjennom ennå.",
     "blankSlateHint": "Assistenten går gjennom oppgavene og prosjektene dine etter ting som trenger oppmerksomhet, for eksempel vage oppgaver, arbeid som står stille eller prosjekter som har stoppet opp. Legg til noen oppgaver og kom tilbake senere.",
     "noIssues": "Alt ser bra ut!",
-    "allClearHint": "Ingen vage oppgaver, arbeid som står stille eller prosjekter som har stoppet opp akkurat nå. Et godt tidspunkt å planlegge det neste.",
     "goToTasks": "Gå til oppgaver",
-    "goToProjects": "Gå til prosjekter",
-    "planDay": "Planlegg dagen"
+    "goToProjects": "Gå til prosjekter"
   },
   "modals": {
     "confirmDelete": "Er du sikker på at du vil slette?",
@@ -1395,7 +1389,6 @@
     "upcoming": "kommende",
     "assigneeUpdateError": "Kunne ikke oppdatere tildelt",
     "estimate": "Estimat",
-    "estimateHint": "Omtrent hvor lenge? Brukes når du planlegger dagen.",
     "estimateClearHint": "Klikk igjen for å fjerne",
     "estimateError": "Kunne ikke oppdatere estimatet",
     "noGoal": "Knytt til et mål",
@@ -1871,7 +1864,6 @@
   },
   "about": {
     "title": "Om",
-    "version": "Versjon",
     "description": "Selvhostet oppgavehåndtering med hierarkisk organisering og flerspråklig støtte. Bygget med kjærlighet for produktivitetsentusiaster.",
     "madeWithLove": "Lag med kjærlighet",
     "appreciation": "Takk for at du bruker tududi! Din støtte bidrar til å holde dette prosjektet i live og voksende. Hvis du finner det nyttig, vurder å støtte utviklingen.",
@@ -2879,7 +2871,6 @@
     "anytime": "Når som helst",
     "markDone": "Ferdig",
     "loadError": "Kunne ikke laste inn i dag.",
-    "saveError": "Kunne ikke lagre planen.",
     "noFreeSlot": "Det er ingen ledige luker igjen i dag, så den ble lagt til uten tidspunkt.",
     "slotTaken": "Det tidspunktet overlapper en annen oppgave.",
     "planTitle": "Plan for {{date}}",

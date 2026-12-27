@@ -278,8 +278,16 @@ const GoalDetails: React.FC = () => {
 
             {isConfirmDeleteOpen && (
                 <ConfirmDialog
-                    title={t('modals.deleteGoal.title', 'Delete Goal')}
-                    message={`${t('modals.deleteGoal.message', 'Are you sure you want to delete')} "${goal.title}"?`}
+                    title={t('modals.deleteGoal.title', 'Delete {{title}}?', {
+                        title: goal.title,
+                    })}
+                    message={t(
+                        'modals.deleteGoal.message',
+                        "Its projects stay, without a goal. This can't be undone.",
+                        { title: goal.title }
+                    )}
+                    confirmButtonText={t('confirm.deleteGoal', 'Delete Goal')}
+                    keepButtonText={t('confirm.keepGoal', 'Keep Goal')}
                     onConfirm={handleDeleteGoal}
                     onCancel={() => setIsConfirmDeleteOpen(false)}
                 />

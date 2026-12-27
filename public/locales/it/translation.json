@@ -621,7 +621,6 @@
     },
     "planning": {
       "title": "Pianificazione",
-      "description": "Come «Cosa potresti fare oggi?» ordina le tue attività quando pianifichi la giornata. Trascina le righe nell’ordine che preferisci; le stesse attività escono sempre nello stesso ordine.",
       "orderTitle": "Ordine (trascina per cambiarlo)",
       "reset": "Ripristina predefinito",
       "overdue": "In ritardo",
@@ -641,11 +640,9 @@
       "moveDown": "Sposta giù {{name}}",
       "loadError": "Impossibile caricare l’ordine di pianificazione",
       "saveError": "Impossibile salvare l’ordine di pianificazione",
-      "open": "Pianifica la mia giornata",
       "hoursLoadError": "Impossibile caricare le ore della tua giornata",
       "hoursSaveError": "Impossibile salvare le ore della tua giornata",
       "hoursTitle": "La tua giornata",
-      "hoursDescription": "Le ore mostrate dalla timeline in Oggi e quando pianifichi. Le nuove attività e le bozze IA ricevono un orario al loro interno. Orari nel tuo fuso ({{timezone}}).",
       "hoursFrom": "Dalle",
       "hoursTo": "alle",
       "suggestionsLoadError": "Impossibile caricare le impostazioni dei suggerimenti",
@@ -685,7 +682,6 @@
       "maxTitle": "Mostra fino a",
       "maxDescription": "Il numero massimo di attività suggerite in Tutto il resto.",
       "maxOption": "{{count}} attività",
-      "intro": "Come Pianifica la mia giornata organizza la tua giornata e quali attività ti propone.",
       "suggestedTitle": "Cosa viene suggerito",
       "suggestedDescription": "Quali attività aperte possono comparire in Tutto il resto, e quante. Quelle scadute, in scadenza oggi e in corso compaiono sempre."
     },
@@ -874,10 +870,8 @@
     "nothingYet": "Ancora niente da esaminare.",
     "blankSlateHint": "L'assistente esamina attività e progetti per trovare ciò che richiede attenzione, come attività vaghe, lavoro fermo o progetti bloccati. Aggiungi qualche attività e torna più tardi.",
     "noIssues": "Tutto a posto!",
-    "allClearHint": "Al momento nessuna attività vaga, nessun lavoro fermo e nessun progetto bloccato. Un buon momento per pianificare il prossimo passo.",
     "goToTasks": "Vai alle attività",
-    "goToProjects": "Vai ai progetti",
-    "planDay": "Pianifica la giornata"
+    "goToProjects": "Vai ai progetti"
   },
   "modals": {
     "confirmDelete": "Sei sicuro di voler eliminare?",
@@ -1395,7 +1389,6 @@
     "upcoming": "imminente",
     "assigneeUpdateError": "Aggiornamento dell'assegnatario non riuscito",
     "estimate": "Stima",
-    "estimateHint": "Quanto tempo, più o meno? Serve per pianificare la giornata.",
     "estimateClearHint": "Clicca di nuovo per cancellare",
     "estimateError": "Impossibile aggiornare la stima",
     "noGoal": "Assegna a un obiettivo",
@@ -1872,7 +1865,6 @@
   },
   "about": {
     "title": "Informazioni",
-    "version": "Versione",
     "description": "Gestione delle attività self-hosted con organizzazione gerarchica e supporto multilingue. Costruito con amore per gli appassionati di produttività.",
     "madeWithLove": "Fatto con amore",
     "appreciation": "Grazie per utilizzare tududi! Il tuo supporto aiuta a mantenere vivo e in crescita questo progetto. Se lo trovi utile, considera di supportare lo sviluppo.",
@@ -2877,7 +2869,6 @@
     "anytime": "In qualsiasi momento",
     "markDone": "Fatto",
     "loadError": "Impossibile caricare la giornata.",
-    "saveError": "Impossibile salvare il piano.",
     "noFreeSlot": "Oggi non ci sono più spazi liberi, quindi è stata aggiunta senza orario.",
     "slotTaken": "Quell'orario si sovrappone a un'altra attività.",
     "planTitle": "Piano di {{date}}",

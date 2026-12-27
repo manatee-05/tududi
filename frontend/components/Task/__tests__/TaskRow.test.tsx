@@ -460,7 +460,7 @@ describe('TaskRow', () => {
             fireEvent.click(screen.getByTestId('task-actions-menu-button'));
             fireEvent.click(screen.getByRole('menuitem', { name: 'Delete' }));
             expect(onTaskDelete).not.toHaveBeenCalled();
-            fireEvent.click(screen.getByRole('button', { name: 'Delete' }));
+            fireEvent.click(screen.getByTestId('confirm-dialog-confirm'));
             expect(onTaskDelete).toHaveBeenCalledWith('task-1');
         });
 
@@ -721,10 +721,7 @@ describe('TaskRow', () => {
                 expect.objectContaining({ uid: 'task-1' })
             )
         );
-        expect(screen.queryByText('Task is blocked')).not.toBeInTheDocument();
-        expect(
-            screen.queryByText(/Complete it anyway/)
-        ).not.toBeInTheDocument();
+        expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument();
     });
 
     it('still asks before completing a task the server says is blocked', async () => {
@@ -743,8 +740,9 @@ describe('TaskRow', () => {
             screen.getByRole('button', { name: 'complete Buy tickets' })
         );
 
-        expect(await screen.findByText('Task is blocked')).toBeInTheDocument();
-        expect(screen.getByText(/Complete it anyway/)).toBeInTheDocument();
+        expect(await screen.findByRole('alertdialog')).toHaveTextContent(
+            /still blocked/
+        );
         expect(toggleMock).not.toHaveBeenCalled();
     });
 

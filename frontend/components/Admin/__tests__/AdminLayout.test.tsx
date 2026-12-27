@@ -63,6 +63,8 @@ describe('AdminLayout', () => {
             'page'
         );
         fireEvent.click(screen.getByTestId('admin-sign-out'));
+        expect(onSignOut).not.toHaveBeenCalled();
+        fireEvent.click(screen.getByTestId('confirm-dialog-confirm'));
         expect(onSignOut).toHaveBeenCalled();
     });
 

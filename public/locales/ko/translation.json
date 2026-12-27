@@ -621,7 +621,6 @@
     },
     "planning": {
       "title": "계획",
-      "description": "하루를 계획할 때 \"오늘 무엇을 할 수 있을까요?\"가 작업을 정렬하는 방식입니다. 행을 원하는 순서로 끌어 놓으세요. 같은 작업은 항상 같은 순서로 표시됩니다.",
       "orderTitle": "순서 (끌어서 변경)",
       "reset": "기본값으로 재설정",
       "overdue": "기한 지남",
@@ -641,7 +640,6 @@
       "moveDown": "{{name}} 아래로 이동",
       "loadError": "계획 순서를 불러올 수 없습니다",
       "saveError": "계획 순서를 저장할 수 없습니다",
-      "open": "하루 계획하기",
       "suggestionsLoadError": "제안 설정을 불러올 수 없습니다",
       "suggestedLoading": "시작할 수 있는 열린 작업.",
       "listOr": "{{first}} 또는 {{last}}",
@@ -679,10 +677,8 @@
       "maxTitle": "최대 표시",
       "maxDescription": "그 밖의 모든 작업에서 제안할 최대 작업 수.",
       "maxOption": "{{count}}개",
-      "intro": "하루 계획하기가 하루를 어떻게 구성하고 어떤 작업을 제안하는지 설정합니다.",
       "suggestedTitle": "제안 대상",
       "suggestedDescription": "그 밖의 모든 작업에 표시될 수 있는 열린 작업과 그 개수입니다. 기한이 지난 작업, 오늘 마감인 작업, 진행 중인 작업은 항상 표시됩니다.",
-      "hoursDescription": "오늘 화면과 하루를 계획할 때 타임라인에 표시되는 시간대입니다. 새 작업과 AI 초안은 이 범위 안의 시간을 받습니다. 시간은 내 시간대({{timezone}}) 기준입니다.",
       "hoursFrom": "시작",
       "hoursLoadError": "하루 시간대를 불러올 수 없습니다",
       "hoursSaveError": "하루 시간대를 저장할 수 없습니다",
@@ -874,10 +870,8 @@
     "nothingYet": "아직 검토할 항목이 없습니다.",
     "blankSlateHint": "도우미는 모호한 작업, 멈춘 작업, 막힌 프로젝트처럼 주의가 필요한 것이 있는지 작업과 프로젝트를 살펴봅니다. 작업을 몇 개 추가하고 나중에 다시 확인하세요.",
     "noIssues": "모두 괜찮아 보입니다!",
-    "allClearHint": "지금은 모호한 작업, 멈춘 작업, 막힌 프로젝트가 없습니다. 다음 계획을 세우기 좋은 때입니다.",
     "goToTasks": "작업으로 이동",
-    "goToProjects": "프로젝트로 이동",
-    "planDay": "하루 계획하기"
+    "goToProjects": "프로젝트로 이동"
   },
   "modals": {
     "confirmDelete": "정말 삭제하시겠습니까?",
@@ -1393,7 +1387,6 @@
     "upcoming": "예정",
     "assigneeUpdateError": "담당자 업데이트 실패",
     "estimate": "예상 시간",
-    "estimateHint": "대략 얼마나 걸리나요? 하루를 계획할 때 사용됩니다.",
     "estimateClearHint": "다시 클릭하면 지워집니다",
     "estimateError": "예상 시간을 업데이트할 수 없습니다",
     "noGoal": "목표에 할당",
@@ -1868,7 +1861,6 @@
   },
   "about": {
     "title": "정보",
-    "version": "버전",
     "description": "계층적 조직과 다국어 지원이 포함된 자체 호스팅 작업 관리. 생산성 애호가를 위해 사랑으로 만들어졌습니다.",
     "madeWithLove": "사랑으로 만들어짐",
     "appreciation": "tududi를 사용해 주셔서 감사합니다! 여러분의 지원은 이 프로젝트를 지속 가능하게 하고 성장시키는 데 도움이 됩니다. 유용하다고 생각되면 개발 지원을 고려해 주세요.",
@@ -2872,7 +2864,6 @@
     "anytime": "언제든지",
     "markDone": "완료",
     "loadError": "오늘을 불러올 수 없습니다.",
-    "saveError": "계획을 저장할 수 없습니다.",
     "noFreeSlot": "오늘은 빈 시간이 없어 시간 없이 추가했습니다.",
     "slotTaken": "그 시간은 다른 할 일과 겹칩니다.",
     "planTitle": "{{date}} 계획",

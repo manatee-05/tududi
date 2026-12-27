@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Navigate } from 'react-router-dom';
-import { getApiPath } from '../config/paths';
 import { getFeatureFlags } from '../utils/featureFlags';
 
 interface AboutProps {
@@ -10,28 +9,12 @@ interface AboutProps {
 
 const About: React.FC<AboutProps> = ({ isDarkMode = false }) => {
     const { t } = useTranslation();
-    const [version, setVersion] = useState<string>('0.3');
     // The page is about the open source project and its donations, which
     // is not what a hosted account is paying for, so hosted sends it home.
     const [hosted, setHosted] = useState(false);
 
     useEffect(() => {
         getFeatureFlags().then((flags) => setHosted(flags.hosted));
-    }, []);
-
-    useEffect(() => {
-        // Fetch version from the deployed app
-        fetch(getApiPath('version'))
-            .then((response) => response.json())
-            .then((data) => {
-                if (data.version) {
-                    setVersion(data.version);
-                }
-            })
-            .catch((error) => {
-                console.error('Error fetching version:', error);
-                // Keep default version if fetch fails
-            });
     }, []);
 
     if (hosted) return <Navigate to="/today" replace />;
@@ -46,7 +29,7 @@ const About: React.FC<AboutProps> = ({ isDarkMode = false }) => {
                 </div>
 
                 <div className="max-w-2xl mx-auto">
-                    {/* Logo and Version */}
+                    {/* Logo and credit */}
                     <div className="text-center mb-8">
                         <div className="flex justify-center mb-4">
                             <img
@@ -59,9 +42,6 @@ const About: React.FC<AboutProps> = ({ isDarkMode = false }) => {
                                 className="h-16 w-auto"
                             />
                         </div>
-                        <p className="text-lg text-gray-600 dark:text-gray-400">
-                            {t('about.version', 'Version')} {version}
-                        </p>
                         <p
                             className="mt-2 text-sm text-gray-500 dark:text-gray-400"
                             data-testid="about-upstream-credit"

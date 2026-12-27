@@ -621,7 +621,6 @@
     },
     "planning": {
       "title": "计划",
-      "description": "规划一天时,\"今天可以做些什么?\"如何排列你的任务。拖动各行调整为你想要的顺序;相同的任务总是以相同的顺序出现。",
       "orderTitle": "顺序(拖动以更改)",
       "reset": "恢复默认",
       "overdue": "已逾期",
@@ -641,7 +640,6 @@
       "moveDown": "下移 {{name}}",
       "loadError": "无法加载计划顺序",
       "saveError": "无法保存计划顺序",
-      "open": "规划我的一天",
       "suggestionsLoadError": "无法加载你的推荐设置",
       "suggestedLoading": "你可以着手处理的未完成任务。",
       "listOr": "{{first}} 或 {{last}}",
@@ -679,10 +677,8 @@
       "maxTitle": "最多显示",
       "maxDescription": "在其他所有任务中推荐的最多任务数。",
       "maxOption": "{{count}} 个任务",
-      "intro": "规划我的一天如何安排你的一天,以及向你推荐哪些任务。",
       "suggestedTitle": "推荐内容",
       "suggestedDescription": "哪些未完成的任务可以出现在其他所有任务中,以及数量。已逾期、今天到期和进行中的任务总会显示。",
-      "hoursDescription": "今天页面和规划一天时时间线显示的时段。新任务和 AI 草稿会被安排在此时段内。时间按你的时区({{timezone}})计算。",
       "hoursFrom": "从",
       "hoursLoadError": "无法加载你的一天时段",
       "hoursSaveError": "无法保存你的一天时段",
@@ -874,10 +870,8 @@
     "nothingYet": "暂时没有需要查看的内容。",
     "blankSlateHint": "助手会检查你的任务和项目，找出需要关注的地方，比如含糊的任务、停滞的工作或卡住的项目。先添加一些任务，稍后再来看看。",
     "noIssues": "一切正常！",
-    "allClearHint": "目前没有含糊的任务、停滞的工作或卡住的项目。正是规划下一步的好时机。",
     "goToTasks": "前往任务",
-    "goToProjects": "前往项目",
-    "planDay": "规划今天"
+    "goToProjects": "前往项目"
   },
   "modals": {
     "confirmDelete": "您确定要删除吗？",
@@ -1393,7 +1387,6 @@
     "upcoming": "即将到来",
     "assigneeUpdateError": "更新受托人失败",
     "estimate": "预估",
-    "estimateHint": "大约需要多久?用于规划一天。",
     "estimateClearHint": "再次点击即可清除",
     "estimateError": "无法更新预估",
     "noGoal": "分配到目标",
@@ -1868,7 +1861,6 @@
   },
   "about": {
     "title": "关于",
-    "version": "版本",
     "description": "自托管的任务管理，具有层级组织和多语言支持。为生产力爱好者倾注热情而构建。",
     "madeWithLove": "用爱构建",
     "appreciation": "感谢您使用tududi！您的支持帮助这个项目持续发展。如果您觉得它有用，请考虑支持开发。",
@@ -2872,7 +2864,6 @@
     "anytime": "随时",
     "markDone": "完成",
     "loadError": "无法加载今天。",
-    "saveError": "无法保存计划。",
     "noFreeSlot": "今天已没有空闲时段,所以未设时间就加入了。",
     "slotTaken": "这个时间与另一个任务重叠。",
     "planTitle": "{{date}} 的计划",

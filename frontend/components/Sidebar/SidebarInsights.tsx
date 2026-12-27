@@ -36,7 +36,7 @@ const SidebarInsights: React.FC<SidebarInsightsProps> = ({
     const links = [
         {
             path: '/insights/weekly-review',
-            title: t('weeklyReview.title', 'Weekly review'),
+            title: t('weeklyReview.title', 'Weekly Review'),
             icon: (
                 <ClipboardDocumentCheckIcon className="h-4 w-4 flex-shrink-0" />
             ),

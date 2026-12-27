@@ -1,8 +1,8 @@
 import { useSyncExternalStore } from 'react';
 import { CaptureTarget, CapturedItem } from './captureText';
 
-// "today": opened from Plan my day, so the box only makes tasks and each
-// one goes on today's plan.
+// "today": opened from the Today page, so the box only makes tasks and each
+// one goes on today's list.
 export type CaptureScope = 'today';
 
 // The project the box was opened from. Matched by uid, since two projects

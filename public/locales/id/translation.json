@@ -621,7 +621,6 @@
     },
     "planning": {
       "title": "Perencanaan",
-      "description": "Cara \"Apa yang bisa kamu kerjakan hari ini?\" mengurutkan tugasmu saat kamu merencanakan hari. Seret baris ke urutan yang kamu mau; tugas yang sama selalu muncul dalam urutan yang sama.",
       "orderTitle": "Urutan (seret untuk mengubah)",
       "reset": "Kembalikan ke bawaan",
       "overdue": "Terlambat",
@@ -641,7 +640,6 @@
       "moveDown": "Pindahkan {{name}} ke bawah",
       "loadError": "Tidak dapat memuat urutan perencanaan",
       "saveError": "Tidak dapat menyimpan urutan perencanaan",
-      "open": "Rencanakan hariku",
       "suggestionsLoadError": "Tidak dapat memuat pengaturan saranmu",
       "suggestedLoading": "Tugas terbuka yang bisa kamu kerjakan.",
       "listOr": "{{first}} atau {{last}}",
@@ -679,10 +677,8 @@
       "maxTitle": "Tampilkan hingga",
       "maxDescription": "Jumlah maksimum tugas yang disarankan di Lainnya.",
       "maxOption": "{{count}} tugas",
-      "intro": "Cara Rencanakan hariku menyusun harimu dan tugas mana yang ditawarkan.",
       "suggestedTitle": "Apa yang disarankan",
       "suggestedDescription": "Tugas terbuka mana yang bisa muncul di Lainnya, dan berapa banyak. Tugas terlambat, jatuh tempo hari ini, dan sedang dikerjakan selalu tampil.",
-      "hoursDescription": "Jam yang ditampilkan linimasa di Hari Ini dan saat kamu merencanakan hari. Tugas baru dan draf AI mendapat waktu di dalam rentang ini. Waktu dalam zona waktumu ({{timezone}}).",
       "hoursFrom": "Dari",
       "hoursLoadError": "Tidak dapat memuat jam harianmu",
       "hoursSaveError": "Tidak dapat menyimpan jam harianmu",
@@ -874,10 +870,8 @@
     "nothingYet": "Belum ada yang perlu ditinjau.",
     "blankSlateHint": "Asisten memeriksa tugas dan proyek Anda untuk hal-hal yang perlu perhatian, seperti tugas yang tidak jelas, pekerjaan yang terbengkalai, atau proyek yang macet. Tambahkan beberapa tugas dan periksa lagi nanti.",
     "noIssues": "Semuanya terlihat baik!",
-    "allClearHint": "Saat ini tidak ada tugas yang tidak jelas, pekerjaan terbengkalai, atau proyek macet. Saat yang tepat untuk merencanakan langkah berikutnya.",
     "goToTasks": "Buka tugas",
-    "goToProjects": "Buka proyek",
-    "planDay": "Rencanakan hari Anda"
+    "goToProjects": "Buka proyek"
   },
   "modals": {
     "confirmDelete": "Apakah Anda yakin ingin menghapus?",
@@ -1393,7 +1387,6 @@
     "upcoming": "mendatang",
     "assigneeUpdateError": "Gagal memperbarui penugasan",
     "estimate": "Perkiraan",
-    "estimateHint": "Kira-kira berapa lama? Dipakai saat merencanakan hari.",
     "estimateClearHint": "Klik lagi untuk menghapus",
     "estimateError": "Gagal memperbarui perkiraan",
     "noGoal": "Tetapkan ke tujuan",
@@ -1868,7 +1861,6 @@
   },
   "about": {
     "title": "Tentang",
-    "version": "Versi",
     "description": "Manajemen tugas yang dihosting sendiri dengan organisasi hierarkis dan dukungan multi-bahasa. Dibangun dengan cinta untuk para penggemar produktivitas.",
     "madeWithLove": "Dibuat dengan cinta",
     "appreciation": "Terima kasih telah menggunakan tududi! Dukungan Anda membantu menjaga proyek ini tetap hidup dan berkembang. Jika Anda merasa ini berguna, pertimbangkan untuk mendukung pengembangannya.",
@@ -2872,7 +2864,6 @@
     "anytime": "Kapan saja",
     "markDone": "Selesai",
     "loadError": "Tidak dapat memuat hari ini.",
-    "saveError": "Tidak dapat menyimpan rencana.",
     "noFreeSlot": "Tidak ada slot luang lagi hari ini, jadi ditambahkan tanpa jam.",
     "slotTaken": "Waktu itu bertabrakan dengan tugas lain.",
     "planTitle": "Rencana {{date}}",

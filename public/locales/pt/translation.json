@@ -621,7 +621,6 @@
     },
     "planning": {
       "title": "Planeamento",
-      "description": "Como \"O que poderia fazer hoje?\" ordena as suas tarefas quando planeia o seu dia. Arraste as linhas para a ordem que preferir; as mesmas tarefas aparecem sempre pela mesma ordem.",
       "orderTitle": "Ordem (arraste para alterar)",
       "reset": "Repor predefinição",
       "overdue": "Em atraso",
@@ -641,7 +640,6 @@
       "moveDown": "Descer {{name}}",
       "loadError": "Não foi possível carregar a ordem de planeamento",
       "saveError": "Não foi possível guardar a ordem de planeamento",
-      "open": "Planear o meu dia",
       "suggestionsLoadError": "Não foi possível carregar as definições de sugestões",
       "suggestedLoading": "Tarefas em aberto que pode pegar.",
       "listOr": "{{first}} ou {{last}}",
@@ -679,10 +677,8 @@
       "maxTitle": "Mostrar até",
       "maxDescription": "O número máximo de tarefas sugeridas em Tudo o resto.",
       "maxOption": "{{count}} tarefas",
-      "intro": "Como o Planear o meu dia organiza o seu dia e que tarefas lhe propõe.",
       "suggestedTitle": "O que é sugerido",
       "suggestedDescription": "Que tarefas em aberto podem aparecer em Tudo o resto, e quantas. As tarefas em atraso, a vencer hoje e em curso aparecem sempre.",
-      "hoursDescription": "As horas que a linha temporal mostra em Hoje e quando planeia o dia. As novas tarefas e os rascunhos da IA recebem uma hora dentro deste intervalo. As horas estão no seu fuso horário ({{timezone}}).",
       "hoursFrom": "Das",
       "hoursLoadError": "Não foi possível carregar as horas do seu dia",
       "hoursSaveError": "Não foi possível guardar as horas do seu dia",
@@ -874,10 +870,8 @@
     "nothingYet": "Ainda não há nada para revisar.",
     "blankSlateHint": "O assistente analisa suas tarefas e projetos em busca do que precisa de atenção, como tarefas vagas, trabalho parado ou projetos travados. Adicione algumas tarefas e volte depois.",
     "noIssues": "Tudo certo!",
-    "allClearHint": "Nenhuma tarefa vaga, trabalho parado ou projeto travado no momento. Um bom momento para planejar o próximo passo.",
     "goToTasks": "Ir para tarefas",
-    "goToProjects": "Ir para projetos",
-    "planDay": "Planeje seu dia"
+    "goToProjects": "Ir para projetos"
   },
   "modals": {
     "confirmDelete": "Você tem certeza de que deseja excluir?",
@@ -1395,7 +1389,6 @@
     "upcoming": "próximo",
     "assigneeUpdateError": "Falha ao atualizar o responsável",
     "estimate": "Estimativa",
-    "estimateHint": "Quanto tempo, mais ou menos? Usado ao planear o dia.",
     "estimateClearHint": "Clique de novo para limpar",
     "estimateError": "Não foi possível atualizar a estimativa",
     "noGoal": "Atribuir a uma meta",
@@ -1872,7 +1865,6 @@
   },
   "about": {
     "title": "Sobre",
-    "version": "Versão",
     "description": "Gerenciamento de tarefas auto-hospedado com organização hierárquica e suporte a múltiplos idiomas. Construído com amor para entusiastas da produtividade.",
     "madeWithLove": "Feito com amor",
     "appreciation": "Obrigado por usar o tududi! Seu apoio ajuda a manter este projeto vivo e em crescimento. Se você achar útil, considere apoiar o desenvolvimento.",
@@ -2877,7 +2869,6 @@
     "anytime": "A qualquer hora",
     "markDone": "Concluir",
     "loadError": "Não foi possível carregar o dia.",
-    "saveError": "Não foi possível guardar o plano.",
     "noFreeSlot": "Já não há espaço livre hoje, por isso foi adicionada sem hora.",
     "slotTaken": "Essa hora sobrepõe-se a outra tarefa.",
     "planTitle": "Plano de {{date}}",

@@ -621,7 +621,6 @@
     },
     "planning": {
       "title": "Suunnittelu",
-      "description": "Näin \"Mitä voisit tehdä tänään?\" järjestää tehtäväsi, kun suunnittelet päivääsi. Vedä rivit haluamaasi järjestykseen; samat tehtävät tulevat aina samassa järjestyksessä.",
       "orderTitle": "Järjestys (muuta vetämällä)",
       "reset": "Palauta oletus",
       "overdue": "Myöhässä",
@@ -641,7 +640,6 @@
       "moveDown": "Siirrä {{name}} alas",
       "loadError": "Suunnittelujärjestystä ei voitu ladata",
       "saveError": "Suunnittelujärjestystä ei voitu tallentaa",
-      "open": "Suunnittele päiväni",
       "suggestionsLoadError": "Ehdotusasetusten lataaminen epäonnistui",
       "suggestedLoading": "Avoimet tehtävät, joihin voisit tarttua.",
       "listOr": "{{first}} tai {{last}}",
@@ -679,10 +677,8 @@
       "maxTitle": "Näytä enintään",
       "maxDescription": "Enimmäismäärä tehtäviä, joita ehdotetaan kohdassa Kaikki muu.",
       "maxOption": "{{count}} tehtävää",
-      "intro": "Miten Suunnittele päiväni rakentaa päiväsi ja mitä tehtäviä se sinulle tarjoaa.",
       "suggestedTitle": "Mitä ehdotetaan",
       "suggestedDescription": "Mitkä avoimet tehtävät voivat näkyä kohdassa Kaikki muu, ja kuinka monta. Myöhässä olevat, tänään erääntyvät ja käynnissä olevat tehtävät näkyvät aina.",
-      "hoursDescription": "Tunnit, jotka aikajana näyttää Tänään-sivulla ja päivää suunnitellessa. Uudet tehtävät ja AI-luonnokset saavat ajan niiden sisältä. Ajat ovat aikavyöhykkeessäsi ({{timezone}}).",
       "hoursFrom": "Alkaen",
       "hoursLoadError": "Päiväsi tuntien lataaminen epäonnistui",
       "hoursSaveError": "Päiväsi tuntien tallentaminen epäonnistui",
@@ -874,10 +870,8 @@
     "nothingYet": "Ei vielä mitään tarkistettavaa.",
     "blankSlateHint": "Avustaja käy läpi tehtäväsi ja projektisi ja etsii asioita, jotka vaativat huomiota, kuten epämääräisiä tehtäviä, pysähtynyttä työtä tai jumiin jääneitä projekteja. Lisää muutama tehtävä ja palaa myöhemmin.",
     "noIssues": "Kaikki näyttää hyvältä!",
-    "allClearHint": "Ei epämääräisiä tehtäviä, pysähtynyttä työtä tai jumiin jääneitä projekteja juuri nyt. Hyvä hetki suunnitella seuraava askel.",
     "goToTasks": "Siirry tehtäviin",
-    "goToProjects": "Siirry projekteihin",
-    "planDay": "Suunnittele päiväsi"
+    "goToProjects": "Siirry projekteihin"
   },
   "modals": {
     "confirmDelete": "Oletko varma, että haluat poistaa?",
@@ -1394,7 +1388,6 @@
     "upcoming": "tulossa",
     "assigneeUpdateError": "Vastaavan päivittäminen epäonnistui",
     "estimate": "Arvio",
-    "estimateHint": "Suunnilleen kuinka kauan? Käytetään päivän suunnittelussa.",
     "estimateClearHint": "Tyhjennä napsauttamalla uudelleen",
     "estimateError": "Arvion päivittäminen epäonnistui",
     "noGoal": "Liitä tavoitteeseen",
@@ -1870,7 +1863,6 @@
   },
   "about": {
     "title": "Tietoa",
-    "version": "Versio",
     "description": "Itse isännöity tehtävienhallinta hierarkkisella organisaatiolla ja monikielisellä tuella. Rakennettu rakkaudella tuottavuuden ystäville.",
     "madeWithLove": "Rakennettu rakkaudella",
     "appreciation": "Kiitos, että käytät tududia! Tuki auttaa pitämään tämän projektin elävänä ja kasvavana. Jos löydät sen hyödylliseksi, harkitse kehityksen tukemista.",
@@ -2874,7 +2866,6 @@
     "anytime": "Milloin tahansa",
     "markDone": "Valmis",
     "loadError": "Tätä päivää ei voitu ladata.",
-    "saveError": "Suunnitelmaa ei voitu tallentaa.",
     "noFreeSlot": "Tänään ei ole enää vapaata kohtaa, joten se lisättiin ilman aikaa.",
     "slotTaken": "Tämä aika menee päällekkäin toisen tehtävän kanssa.",
     "planTitle": "Suunnitelma: {{date}}",

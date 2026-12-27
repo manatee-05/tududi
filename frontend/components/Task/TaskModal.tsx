@@ -773,11 +773,21 @@ const TaskModal: React.FC<TaskModalProps> = ({
                     // Above the panel, which sits at z-[60]
                     <div className="relative z-[70]">
                         <ConfirmDialog
-                            title={t('task.deleteConfirmTitle', 'Delete Task')}
+                            title={t(
+                                'task.deleteConfirmTitle',
+                                'Delete {{name}}?',
+                                { name: task.name }
+                            )}
                             message={t(
                                 'task.deleteConfirmMessage',
-                                'Are you sure you want to delete this task? This action cannot be undone.'
+                                "Its comments and files go with it, and its subtasks become separate tasks. This can't be undone.",
+                                { name: task.name }
                             )}
+                            confirmButtonText={t(
+                                'confirm.deleteTask',
+                                'Delete Task'
+                            )}
+                            keepButtonText={t('confirm.keepTask', 'Keep Task')}
                             onConfirm={handleDeleteConfirm}
                             onCancel={() => setConfirmDelete(false)}
                         />

@@ -751,10 +751,29 @@ const Notes: React.FC = () => {
 
                 {isConfirmDialogOpen && noteToDelete && (
                     <ConfirmDialog
-                        title={t('modals.deleteNote.title')}
-                        message={t('modals.deleteNote.message', {
-                            noteTitle: noteToDelete.title,
-                        })}
+                        title={t(
+                            'modals.deleteNote.title',
+                            'Delete {{noteTitle}}?',
+                            {
+                                noteTitle:
+                                    noteToDelete.title ||
+                                    t('notes.untitled', 'Untitled'),
+                            }
+                        )}
+                        message={t(
+                            'modals.deleteNote.message',
+                            "The note is gone for good. This can't be undone.",
+                            {
+                                noteTitle:
+                                    noteToDelete.title ||
+                                    t('notes.untitled', 'Untitled'),
+                            }
+                        )}
+                        confirmButtonText={t(
+                            'confirm.deleteNote',
+                            'Delete Note'
+                        )}
+                        keepButtonText={t('confirm.keepNote', 'Keep Note')}
                         onConfirm={handleDeleteNote}
                         onCancel={() => setIsConfirmDialogOpen(false)}
                     />

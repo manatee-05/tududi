@@ -206,7 +206,7 @@ describe('AreaDetails leaving a shared area', () => {
         renderPage();
 
         fireEvent.click(await screen.findByTestId('area-leave'));
-        expect(screen.getByText('Leave area')).toBeInTheDocument();
+        expect(screen.getByRole('alertdialog')).toBeInTheDocument();
         fireEvent.click(screen.getByTestId('confirm-dialog-confirm'));
 
         await waitFor(() =>

@@ -621,7 +621,6 @@
     },
     "planning": {
       "title": "Planification",
-      "description": "Comment « Que pourriez-vous faire aujourd'hui ? » ordonne vos tâches quand vous planifiez votre journée. Faites glisser les lignes dans l'ordre voulu ; les mêmes tâches apparaissent toujours dans le même ordre.",
       "orderTitle": "Ordre (glisser pour modifier)",
       "reset": "Rétablir par défaut",
       "overdue": "En retard",
@@ -641,11 +640,9 @@
       "moveDown": "Descendre {{name}}",
       "loadError": "Impossible de charger l'ordre de planification",
       "saveError": "Impossible d'enregistrer l'ordre de planification",
-      "open": "Planifier ma journée",
       "hoursLoadError": "Impossible de charger vos heures de journée",
       "hoursSaveError": "Impossible d'enregistrer vos heures de journée",
       "hoursTitle": "Votre journée",
-      "hoursDescription": "Les heures affichées par la chronologie dans Aujourd'hui et lors de la planification. Les nouvelles tâches et les brouillons IA y reçoivent un horaire. Heures dans votre fuseau ({{timezone}}).",
       "hoursFrom": "De",
       "hoursTo": "à",
       "suggestionsLoadError": "Impossible de charger vos réglages de suggestions",
@@ -685,7 +682,6 @@
       "maxTitle": "Afficher jusqu'à",
       "maxDescription": "Le nombre maximal de tâches suggérées dans Tout le reste.",
       "maxOption": "{{count}} tâches",
-      "intro": "Comment Planifier ma journée organise votre journée et quelles tâches il vous propose.",
       "suggestedTitle": "Ce qui est suggéré",
       "suggestedDescription": "Quelles tâches ouvertes peuvent apparaître dans Tout le reste, et combien. Les tâches en retard, dues aujourd'hui et en cours s'affichent toujours."
     },
@@ -874,10 +870,8 @@
     "nothingYet": "Rien à examiner pour l'instant.",
     "blankSlateHint": "L'assistant passe en revue vos tâches et projets pour repérer ce qui demande de l'attention, comme les tâches vagues, le travail en sommeil ou les projets bloqués. Ajoutez quelques tâches et revenez plus tard.",
     "noIssues": "Tout va bien !",
-    "allClearHint": "Aucune tâche vague, aucun travail en sommeil ni projet bloqué pour le moment. C'est le bon moment pour planifier la suite.",
     "goToTasks": "Aller aux tâches",
-    "goToProjects": "Aller aux projets",
-    "planDay": "Planifier la journée"
+    "goToProjects": "Aller aux projets"
   },
   "modals": {
     "confirmDelete": "Êtes-vous sûr de vouloir supprimer ?",
@@ -1395,7 +1389,6 @@
     "upcoming": "à venir",
     "assigneeUpdateError": "Échec de la mise à jour de l'assigné",
     "estimate": "Estimation",
-    "estimateHint": "Combien de temps environ ? Utilisé pour planifier votre journée.",
     "estimateClearHint": "Cliquez à nouveau pour effacer",
     "estimateError": "Impossible de mettre à jour l'estimation",
     "noGoal": "Associer à un objectif",
@@ -1872,7 +1865,6 @@
   },
   "about": {
     "title": "À propos",
-    "version": "Version",
     "description": "Gestion des tâches auto-hébergée avec organisation hiérarchique et support multilingue. Construit avec amour pour les passionnés de productivité.",
     "madeWithLove": "Fait avec amour",
     "appreciation": "Merci d'utiliser tududi ! Votre soutien aide à maintenir ce projet vivant et en croissance. Si vous le trouvez utile, envisagez de soutenir le développement.",
@@ -2877,7 +2869,6 @@
     "anytime": "N'importe quand",
     "markDone": "Terminé",
     "loadError": "Impossible de charger la journée.",
-    "saveError": "Impossible d'enregistrer le plan.",
     "noFreeSlot": "Plus de créneau libre aujourd'hui, elle a donc été ajoutée sans horaire.",
     "slotTaken": "Cet horaire chevauche une autre tâche.",
     "planTitle": "Plan du {{date}}",

@@ -621,7 +621,6 @@
     },
     "planning": {
       "title": "Načrtovanje",
-      "description": "Kako »Kaj bi lahko naredil danes?« razvrsti tvoja opravila, ko načrtuješ dan. Povleci vrstice v želeni vrstni red; ista opravila se vedno pojavijo v enakem vrstnem redu.",
       "orderTitle": "Vrstni red (povleci za spremembo)",
       "reset": "Ponastavi na privzeto",
       "overdue": "Zamujeno",
@@ -641,7 +640,6 @@
       "moveDown": "Premakni {{name}} dol",
       "loadError": "Vrstnega reda načrtovanja ni bilo mogoče naložiti",
       "saveError": "Vrstnega reda načrtovanja ni bilo mogoče shraniti",
-      "open": "Načrtuj moj dan",
       "suggestionsLoadError": "Nastavitev predlogov ni bilo mogoče naložiti",
       "suggestedLoading": "Odprta opravila, ki bi se jih lahko lotil.",
       "listOr": "{{first}} ali {{last}}",
@@ -679,10 +677,8 @@
       "maxTitle": "Prikaži do",
       "maxDescription": "Največ opravil, predlaganih pod Vse ostalo.",
       "maxOption": "{{count}} opravil",
-      "intro": "Kako Načrtuj moj dan razporedi tvoj dan in katera opravila ti ponudi.",
       "suggestedTitle": "Kaj se predlaga",
       "suggestedDescription": "Katera odprta opravila se lahko pojavijo pod Vse ostalo in koliko. Zapadla, današnja in opravila v teku so vedno prikazana.",
-      "hoursDescription": "Ure, ki jih časovnica prikazuje v Danes in ko načrtuješ dan. Nova opravila in osnutki AI dobijo čas znotraj njih. Časi so v tvojem časovnem pasu ({{timezone}}).",
       "hoursFrom": "Od",
       "hoursLoadError": "Ur tvojega dneva ni bilo mogoče naložiti",
       "hoursSaveError": "Ur tvojega dneva ni bilo mogoče shraniti",
@@ -874,10 +870,8 @@
     "nothingYet": "Še ni ničesar za pregled.",
     "blankSlateHint": "Asistent pregleda vaše naloge in projekte ter poišče, kar potrebuje pozornost, na primer nejasne naloge, zastalo delo ali obtičale projekte. Dodajte nekaj nalog in se vrnite pozneje.",
     "noIssues": "Vse je videti v redu!",
-    "allClearHint": "Trenutno ni nejasnih nalog, zastalega dela ali obtičalih projektov. Dober trenutek, da načrtujete naslednji korak.",
     "goToTasks": "Pojdi na naloge",
-    "goToProjects": "Pojdi na projekte",
-    "planDay": "Načrtujte svoj dan"
+    "goToProjects": "Pojdi na projekte"
   },
   "modals": {
     "confirmDelete": "Ali ste prepričani, da želite izbrisati?",
@@ -1396,7 +1390,6 @@
     "upcoming": "prihajajoč",
     "assigneeUpdateError": "Posodobitev dodeljenega uporabnika ni uspela",
     "estimate": "Ocena",
-    "estimateHint": "Približno koliko časa? Uporabi se pri načrtovanju dneva.",
     "estimateClearHint": "Klikni znova za brisanje",
     "estimateError": "Ocene ni bilo mogoče posodobiti",
     "noGoal": "Dodeli cilju",
@@ -1874,7 +1867,6 @@
   },
   "about": {
     "title": "O",
-    "version": "Različica",
     "description": "Samostojno upravljanje nalog s hierarhično organizacijo in podporo za več jezikov. Zgrajeno z ljubeznijo do navdušencev nad produktivnostjo.",
     "madeWithLove": "Zgrajeno z ljubeznijo",
     "appreciation": "Hvala, da uporabljate tududi! Vaša podpora pomaga ohranjati ta projekt živ in rastoč. Če ga najdete koristnega, razmislite o podpori razvoju.",
@@ -2882,7 +2874,6 @@
     "anytime": "Kadar koli",
     "markDone": "Opravljeno",
     "loadError": "Dneva ni bilo mogoče naložiti.",
-    "saveError": "Načrta ni bilo mogoče shraniti.",
     "noFreeSlot": "Danes ni več proste reže, zato je bilo dodano brez ure.",
     "slotTaken": "Ta čas se prekriva z drugim opravilom.",
     "planTitle": "Načrt za {{date}}",

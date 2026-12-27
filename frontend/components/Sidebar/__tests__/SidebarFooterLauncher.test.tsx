@@ -1,5 +1,5 @@
 import React from 'react';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import SidebarFooter from '../SidebarFooter';
 
@@ -47,7 +47,9 @@ const renderFooter = async (setIsSidebarOpen = jest.fn()) => {
             openTagModal={noop}
         />
     );
-    await screen.findByText('v1');
+    await waitFor(() => expect(fetch).toHaveBeenCalled());
+    // Only admins see the version, under Admin > System.
+    expect(screen.queryByText('v1')).not.toBeInTheDocument();
     return { setIsSidebarOpen };
 };
 

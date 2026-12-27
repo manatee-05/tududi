@@ -22,6 +22,7 @@ import {
     XMarkIcon,
 } from '@heroicons/react/24/outline';
 import { getAssetPath } from '../../config/paths';
+import SignOutDialog from '../Shared/SignOutDialog';
 import { User } from '../../entities/User';
 import { useHostedMode } from '../../hooks/useHostedMode';
 import UpgradeModal from '../Billing/UpgradeModal';
@@ -54,6 +55,7 @@ const AdminLayout: React.FC<{
     const hosted = useHostedMode();
     const location = useLocation();
     const [menuOpen, setMenuOpen] = useState(false);
+    const [askSignOut, setAskSignOut] = useState(false);
     // An admin of a customer account on a hosted instance manages people only.
     const runsServer = currentUser.is_admin === true;
 
@@ -323,7 +325,7 @@ const AdminLayout: React.FC<{
                     </div>
                     <button
                         type="button"
-                        onClick={onSignOut}
+                        onClick={() => setAskSignOut(true)}
                         aria-label={t('adminArea.signOut', 'Sign Out')}
                         title={t('adminArea.signOut', 'Sign Out')}
                         className={`rounded-lg p-2 text-gray-300 hover:bg-gray-800 hover:text-white ${FOCUS}`}
@@ -339,6 +341,15 @@ const AdminLayout: React.FC<{
                     <Outlet />
                 </React.Suspense>
             </main>
+            {askSignOut && (
+                <SignOutDialog
+                    onConfirm={() => {
+                        setAskSignOut(false);
+                        onSignOut();
+                    }}
+                    onCancel={() => setAskSignOut(false)}
+                />
+            )}
         </div>
     );
 };

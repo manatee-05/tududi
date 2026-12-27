@@ -339,7 +339,7 @@ const SidebarLayoutEditor: React.FC<SidebarLayoutEditorProps> = ({
         },
         {
             id: 'assignedToMe',
-            label: t('sidebar.assignedToMe', 'Assigned to me'),
+            label: t('sidebar.assignedToMe', 'Assigned to Me'),
             Icon: UserIcon,
         },
         {

@@ -17,13 +17,16 @@ const DiscardChangesDialog: React.FC<DiscardChangesDialogProps> = ({
 
     return (
         <Dialog
-            title={t('common.discardChanges', 'Discard changes?')}
+            title={t('common.discardChanges', 'Discard Your Changes?')}
             description={t(
                 'common.discardChangesMessage',
                 'Your changes have not been saved.'
             )}
             onClose={onCancel}
             initialFocusRef={cancelRef}
+            role="alertdialog"
+            size="xs"
+            sheet
             raised
             footer={
                 <>
@@ -33,14 +36,14 @@ const DiscardChangesDialog: React.FC<DiscardChangesDialogProps> = ({
                         onClick={onCancel}
                         data-testid="discard-dialog-cancel"
                     >
-                        {t('common.no', 'Keep editing')}
+                        {t('common.no', 'Keep Editing')}
                     </Button>
                     <Button
                         variant="danger"
                         onClick={onDiscard}
                         data-testid="discard-dialog-confirm"
                     >
-                        {t('common.yesDiscard', 'Discard')}
+                        {t('common.yesDiscard', 'Discard Changes')}
                     </Button>
                 </>
             }

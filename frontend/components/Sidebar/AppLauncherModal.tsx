@@ -125,7 +125,7 @@ const AppLauncherModal: React.FC<AppLauncherModalProps> = ({
                 group: 'links',
                 orderKey: 'assignedToMe',
                 path: '/tasks?assigned_to=me&status=active',
-                title: t('sidebar.assignedToMe', 'Assigned to me'),
+                title: t('sidebar.assignedToMe', 'Assigned to Me'),
                 Icon: UserIcon,
             },
             hasCollaborators && {
@@ -229,7 +229,7 @@ const AppLauncherModal: React.FC<AppLauncherModalProps> = ({
                 group: 'sections',
                 orderKey: 'insights',
                 path: '/insights/weekly-review',
-                title: t('weeklyReview.title', 'Weekly review'),
+                title: t('weeklyReview.title', 'Weekly Review'),
                 Icon: ClipboardDocumentCheckIcon,
             },
             {
@@ -300,7 +300,7 @@ const AppLauncherModal: React.FC<AppLauncherModalProps> = ({
 
     return (
         <Dialog
-            title={t('sidebar.allEntities', 'All pages')}
+            title={t('sidebar.allEntities', 'All Pages')}
             onClose={onClose}
             size="lg"
             showClose

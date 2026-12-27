@@ -63,7 +63,7 @@ describe('SidebarResizeHandle', () => {
         expect(handle).toHaveAttribute('aria-valuemin', '90');
         expect(handle).toHaveAttribute('aria-valuemax', '110');
         expect(handle).toHaveAttribute('aria-valuenow', '100');
-        expect(handle).toHaveAttribute('aria-label', 'Resize sidebar');
+        expect(handle).toHaveAttribute('aria-label', 'Resize Sidebar');
     });
 
     it('follows the pointer while dragging and saves once on release', async () => {

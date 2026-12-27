@@ -1028,12 +1028,16 @@ const TagDetails: React.FC = () => {
             {/* Confirm Dialog for Tag */}
             {isConfirmDialogOpen && tag && (
                 <ConfirmDialog
-                    title={t('tags.deleteTag', 'Delete Tag')}
-                    message={t('tags.deleteTagConfirm', {
-                        name: tag.name,
-                        defaultValue:
-                            'Are you sure you want to delete the tag "{{name}}"?',
+                    title={t('modals.deleteTag.title', 'Delete {{tagName}}?', {
+                        tagName: tag.name,
                     })}
+                    message={t(
+                        'modals.deleteTag.message',
+                        "It comes off every task, note and project that has it. This can't be undone.",
+                        { tagName: tag.name }
+                    )}
+                    confirmButtonText={t('confirm.deleteTag', 'Delete Tag')}
+                    keepButtonText={t('confirm.keepTag', 'Keep Tag')}
                     onConfirm={handleDeleteTag}
                     onCancel={() => setIsConfirmDialogOpen(false)}
                 />
@@ -1042,12 +1046,26 @@ const TagDetails: React.FC = () => {
             {/* Confirm Dialog for Note Deletion */}
             {isNoteConfirmDialogOpen && noteToDelete && (
                 <ConfirmDialog
-                    title={t('notes.deleteNote', 'Delete Note')}
-                    message={t('notes.deleteNoteConfirm', {
-                        title: noteToDelete.title,
-                        defaultValue:
-                            'Are you sure you want to delete the note "{{title}}"?',
-                    })}
+                    title={t(
+                        'modals.deleteNote.title',
+                        'Delete {{noteTitle}}?',
+                        {
+                            noteTitle:
+                                noteToDelete.title ||
+                                t('notes.untitled', 'Untitled'),
+                        }
+                    )}
+                    message={t(
+                        'modals.deleteNote.message',
+                        "The note is gone for good. This can't be undone.",
+                        {
+                            noteTitle:
+                                noteToDelete.title ||
+                                t('notes.untitled', 'Untitled'),
+                        }
+                    )}
+                    confirmButtonText={t('confirm.deleteNote', 'Delete Note')}
+                    keepButtonText={t('confirm.keepNote', 'Keep Note')}
                     onConfirm={handleConfirmDeleteNote}
                     onCancel={() => {
                         setIsNoteConfirmDialogOpen(false);
