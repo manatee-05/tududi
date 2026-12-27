@@ -95,7 +95,7 @@ async function emptyAccountVars(user) {
 }
 
 async function comeBackVars(user) {
-    return emailVars(user, '/today/plan');
+    return emailVars(user, '/today');
 }
 
 async function sendEmptyAccount(user, { triggeredBy = null } = {}) {

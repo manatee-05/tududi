@@ -86,7 +86,6 @@ const PublicNotePage = lazy(
     () => import('./components/PublicNote/PublicNotePage')
 );
 const BlogApp = lazy(() => import('./components/Blog/BlogApp'));
-const PlanMyDay = lazy(() => import('./components/DailyPlan/PlanMyDay'));
 const Welcome = lazy(() => import('./components/Onboarding/Welcome'));
 // Lazy load Tasks component to prevent issues with tags loading
 const Tasks = lazy(() => import('./components/Tasks'));
@@ -433,10 +432,7 @@ const App: React.FC = () => {
     const LoadingComponent = () => (
         <div className="flex items-center justify-center h-screen bg-gray-100 dark:bg-gray-900">
             <div className="text-xl font-semibold text-gray-700 dark:text-gray-200">
-                {i18n.t(
-                    'common.loading',
-                    'Loading application... Please wait.'
-                )}
+                {i18n.t('common.loading', 'Loading Tasks…')}
             </div>
         </div>
     );
@@ -569,20 +565,7 @@ const App: React.FC = () => {
                             />
                             <Route
                                 path="/today/plan"
-                                element={
-                                    <Suspense
-                                        fallback={
-                                            <div className="p-4">
-                                                {i18n.t(
-                                                    'common.loading',
-                                                    'Loading...'
-                                                )}
-                                            </div>
-                                        }
-                                    >
-                                        <PlanMyDay />
-                                    </Suspense>
-                                }
+                                element={<Navigate to="/today" replace />}
                             />
                             <Route
                                 path="/task/:uid"
