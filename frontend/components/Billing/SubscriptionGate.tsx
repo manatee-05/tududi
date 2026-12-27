@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
+import { Skeleton } from '../Shared/Skeleton';
 import { Navigate, useLocation } from 'react-router-dom';
-import { useTranslation } from 'react-i18next';
 import { fetchBillingStatus } from '../../utils/billingService';
 
 // On an instance that sells access, an account with no subscription is sent
@@ -15,7 +15,6 @@ import { fetchBillingStatus } from '../../utils/billingService';
 const SubscriptionGate: React.FC<{ children: React.ReactNode }> = ({
     children,
 }) => {
-    const { t } = useTranslation();
     const location = useLocation();
     const [locked, setLocked] = useState(false);
     const [checked, setChecked] = useState(false);
@@ -44,13 +43,7 @@ const SubscriptionGate: React.FC<{ children: React.ReactNode }> = ({
     }, [location.pathname === '/profile']);
 
     if (!checked) {
-        return (
-            <div className="flex items-center justify-center h-screen bg-gray-100 dark:bg-gray-900">
-                <div className="text-xl font-semibold text-gray-700 dark:text-gray-200">
-                    {t('common.loading', 'Loading…')}
-                </div>
-            </div>
-        );
+        return <Skeleton kind="page" />;
     }
     if (locked && location.pathname !== '/profile') {
         return <Navigate to="/subscription/new" replace />;

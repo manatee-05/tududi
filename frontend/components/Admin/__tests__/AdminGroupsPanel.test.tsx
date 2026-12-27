@@ -24,9 +24,10 @@ jest.mock('react-i18next', () => ({
 }));
 
 const showSuccessToast = jest.fn();
+const showUndoToast = jest.fn();
 const showErrorToast = jest.fn();
 jest.mock('../../Shared/ToastContext', () => ({
-    useToast: () => ({ showSuccessToast, showErrorToast }),
+    useToast: () => ({ showSuccessToast, showErrorToast, showUndoToast }),
 }));
 
 const fetchAdminGroups = jest.fn();
@@ -384,8 +385,9 @@ describe('Admin groups panel', () => {
             await waitFor(() =>
                 expect(removeGroupMember).toHaveBeenCalledWith('g1', 10)
             );
-            expect(showSuccessToast).toHaveBeenCalledWith(
-                'Alice Smith removed from the group'
+            expect(showUndoToast).toHaveBeenCalledWith(
+                'Alice Smith removed from the group',
+                expect.any(Function)
             );
         });
 

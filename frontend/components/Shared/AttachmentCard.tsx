@@ -1,4 +1,5 @@
 import React from 'react';
+import { getIntlLocale } from '../../utils/dateUtils';
 import {
     TrashIcon,
     ArrowDownTrayIcon,
@@ -122,7 +123,10 @@ const AttachmentCard: React.FC<AttachmentCardProps> = ({
 
                 {/* Date */}
                 <p className="text-xs text-gray-400 dark:text-gray-500 mt-2">
-                    {new Date(attachment.created_at).toLocaleDateString()}
+                    {new Date(attachment.created_at).toLocaleDateString(
+                        getIntlLocale(),
+                        { dateStyle: 'medium' }
+                    )}
                 </p>
             </div>
         </div>

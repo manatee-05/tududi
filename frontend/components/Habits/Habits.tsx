@@ -1,4 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { useToast } from '../Shared/ToastContext';
+import { Skeleton } from '../Shared/Skeleton';
 import { useNavigate } from 'react-router-dom';
 import { useStore } from '../../store/useStore';
 import { Task, HabitTimeOfDay } from '../../entities/Task';
@@ -33,6 +35,7 @@ type Group = HabitTimeOfDay | 'anytime';
 
 const Habits: React.FC = () => {
     const { t } = useTranslation();
+    const { showErrorToast, showUndoToast } = useToast();
     const navigate = useNavigate();
     const { habits, isLoading, loadHabits, logCompletion } = useStore(
         (state) => state.habitsStore
@@ -78,6 +81,13 @@ const Habits: React.FC = () => {
             if (created.uid) navigate(`/habit/${created.uid}`);
         } catch (error) {
             console.error('Failed to create habit:', error);
+            showErrorToast(
+                t(
+                    'errors.changeNotSaved',
+                    "Couldn't save your change. Try again."
+                ),
+                error
+            );
         }
     };
 
@@ -90,6 +100,13 @@ const Habits: React.FC = () => {
             await logCompletion(habit.uid!, undefined, options);
         } catch (error) {
             console.error('Failed to log completion:', error);
+            showErrorToast(
+                t(
+                    'errors.changeNotSaved',
+                    "Couldn't save your change. Try again."
+                ),
+                error
+            );
         }
     };
 
@@ -98,8 +115,31 @@ const Habits: React.FC = () => {
             await setHabitArchived(habit.uid!, false);
             setArchived((prev) => prev.filter((h) => h.uid !== habit.uid));
             loadHabits();
+            showUndoToast(t('habits.restoredDone', 'Habit restored'), () => {
+                setHabitArchived(habit.uid!, true)
+                    .then(() => {
+                        setArchived((prev) => [...prev, habit]);
+                        return loadHabits();
+                    })
+                    .catch((error) =>
+                        showErrorToast(
+                            t(
+                                'errors.changeNotSaved',
+                                "Couldn't save your change. Try again."
+                            ),
+                            error
+                        )
+                    );
+            });
         } catch (error) {
             console.error('Failed to restore habit:', error);
+            showErrorToast(
+                t(
+                    'errors.changeNotSaved',
+                    "Couldn't save your change. Try again."
+                ),
+                error
+            );
         }
     };
 
@@ -151,13 +191,7 @@ const Habits: React.FC = () => {
         })[group];
 
     if (isLoading && habits.length === 0) {
-        return (
-            <div className="flex justify-center items-center h-64">
-                <div className="text-lg dark:text-white">
-                    {t('common.loading', 'Loading…')}
-                </div>
-            </div>
-        );
+        return <Skeleton kind="cards" page />;
     }
 
     const overview = [

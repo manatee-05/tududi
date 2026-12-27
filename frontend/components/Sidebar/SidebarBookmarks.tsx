@@ -1,4 +1,5 @@
 import React from 'react';
+import { useToast } from '../Shared/ToastContext';
 import { useTranslation } from 'react-i18next';
 import { Location } from 'react-router-dom';
 import {
@@ -63,12 +64,10 @@ const SidebarBookmarks: React.FC<SidebarBookmarksProps> = ({
     location,
 }) => {
     const { t } = useTranslation();
+    const { showErrorToast, showUndoToast } = useToast();
     const projects = useStore((state) => state.projectsStore.projects);
-    const setProjects = useStore((state) => state.projectsStore.setProjects);
     const notes = useStore((state) => state.notesStore.notes);
-    const setNotes = useStore((state) => state.notesStore.setNotes);
     const tags = useStore((state) => state.tagsStore.tags);
-    const setTags = useStore((state) => state.tagsStore.setTags);
 
     const pinnedProjects = projects.filter((p) => p.pin_to_sidebar);
     const pinnedNotes = notes.filter((n) => n.pin_to_sidebar);
@@ -76,59 +75,122 @@ const SidebarBookmarks: React.FC<SidebarBookmarksProps> = ({
 
     const isActive = (path: string) => location.pathname === path;
 
-    const unpinProject = async (project: Project, e: React.MouseEvent) => {
-        e.stopPropagation();
+    const setProjectPinned = async (project: Project, pinned: boolean) => {
         if (!project.uid) return;
-        setProjects(
-            projects.map((p) =>
-                p.uid === project.uid ? { ...p, pin_to_sidebar: false } : p
-            )
-        );
-        try {
-            await updateProject(project.uid, { pin_to_sidebar: false });
-        } catch {
-            setProjects(
-                projects.map((p) =>
-                    p.uid === project.uid ? { ...p, pin_to_sidebar: true } : p
+        const show = (value: boolean) => {
+            const store = useStore.getState().projectsStore;
+            store.setProjects(
+                store.projects.map((item: Project) =>
+                    item.uid === project.uid
+                        ? { ...item, pin_to_sidebar: value }
+                        : item
                 )
+            );
+        };
+        show(pinned);
+        try {
+            await updateProject(project.uid, { pin_to_sidebar: pinned });
+            if (!pinned) {
+                showUndoToast(
+                    t('sidebar.unpinned', '"{{name}}" unpinned', {
+                        name: project.name,
+                    }),
+                    () => void setProjectPinned(project, true)
+                );
+            }
+        } catch (error) {
+            show(!pinned);
+            showErrorToast(
+                t(
+                    'errors.changeNotSaved',
+                    "Couldn't save your change. Try again."
+                ),
+                error
             );
         }
     };
 
-    const unpinNote = async (note: Note, e: React.MouseEvent) => {
+    const unpinProject = (project: Project, e: React.MouseEvent) => {
         e.stopPropagation();
+        void setProjectPinned(project, false);
+    };
+
+    const setNotePinned = async (note: Note, pinned: boolean) => {
         if (!note.uid) return;
-        setNotes(
-            notes.map((n) =>
-                n.uid === note.uid ? { ...n, pin_to_sidebar: false } : n
-            )
-        );
-        try {
-            await updateNote(note.uid, { ...note, pin_to_sidebar: false });
-        } catch {
-            setNotes(
-                notes.map((n) =>
-                    n.uid === note.uid ? { ...n, pin_to_sidebar: true } : n
+        const show = (value: boolean) => {
+            const store = useStore.getState().notesStore;
+            store.setNotes(
+                store.notes.map((item: Note) =>
+                    item.uid === note.uid
+                        ? { ...item, pin_to_sidebar: value }
+                        : item
                 )
+            );
+        };
+        show(pinned);
+        try {
+            await updateNote(note.uid, { ...note, pin_to_sidebar: pinned });
+            if (!pinned) {
+                showUndoToast(
+                    t('sidebar.unpinned', '"{{name}}" unpinned', {
+                        name: note.title,
+                    }),
+                    () => void setNotePinned(note, true)
+                );
+            }
+        } catch (error) {
+            show(!pinned);
+            showErrorToast(
+                t(
+                    'errors.changeNotSaved',
+                    "Couldn't save your change. Try again."
+                ),
+                error
             );
         }
     };
 
-    const unpinTag = async (tag: Tag, e: React.MouseEvent) => {
+    const unpinNote = (note: Note, e: React.MouseEvent) => {
         e.stopPropagation();
+        void setNotePinned(note, false);
+    };
+
+    const setTagPinned = async (tag: Tag, pinned: boolean) => {
         if (!tag.uid) return;
-        setTags(
-            tags.map((t) => (t.uid === tag.uid ? { ...t, pinned: false } : t))
-        );
-        try {
-            await updateTag(tag.uid, { ...tag, pinned: false });
-        } catch {
-            setTags(
-                tags.map((t) =>
-                    t.uid === tag.uid ? { ...t, pinned: true } : t
+        const show = (value: boolean) => {
+            const store = useStore.getState().tagsStore;
+            store.setTags(
+                store.tags.map((item: Tag) =>
+                    item.uid === tag.uid ? { ...item, pinned: value } : item
                 )
             );
+        };
+        show(pinned);
+        try {
+            await updateTag(tag.uid, { ...tag, pinned });
+            if (!pinned) {
+                showUndoToast(
+                    t('sidebar.unpinned', '"{{name}}" unpinned', {
+                        name: tag.name,
+                    }),
+                    () => void setTagPinned(tag, true)
+                );
+            }
+        } catch (error) {
+            show(!pinned);
+            showErrorToast(
+                t(
+                    'errors.changeNotSaved',
+                    "Couldn't save your change. Try again."
+                ),
+                error
+            );
         }
+    };
+
+    const unpinTag = (tag: Tag, e: React.MouseEvent) => {
+        e.stopPropagation();
+        void setTagPinned(tag, false);
     };
 
     return (

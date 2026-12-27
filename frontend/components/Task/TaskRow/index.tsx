@@ -109,7 +109,7 @@ const TaskRow: React.FC<TaskRowProps> = ({
     const navigate = useNavigate();
     const location = useLocation();
     const { t } = useTranslation();
-    const { showSuccessToast, showErrorToast, showUndoToast } = useToast();
+    const { showErrorToast, showUndoToast } = useToast();
 
     const [projectList, setProjectList] = useState<Project[]>(projects);
     const [isConfirmDialogOpen, setIsConfirmDialogOpen] = useState(false);
@@ -345,12 +345,16 @@ const TaskRow: React.FC<TaskRowProps> = ({
 
     const handleToggleSomeday = async () => {
         const parked = isSomeday(task);
+        const before = (task.tags || []).map((tag) => tag.name);
         try {
             await setters.setTags(toggledSomedayTags(task));
-            showSuccessToast(
+            showUndoToast(
                 parked
                     ? t('someday.movedOut', 'Moved out of Someday')
-                    : t('someday.movedIn', 'Moved to Someday')
+                    : t('someday.movedIn', 'Moved to Someday'),
+                () => {
+                    setters.setTags(before).catch(() => undefined);
+                }
             );
         } catch {
             // setTags already said that it failed
@@ -492,12 +496,26 @@ const TaskRow: React.FC<TaskRowProps> = ({
                             error
                         );
                         window.location.reload();
+                        showErrorToast(
+                            t(
+                                'errors.changeNotSaved',
+                                "Couldn't save your change. Try again."
+                            ),
+                            error
+                        );
                     }
                 }, 200);
             }
         } catch (error) {
             console.error('Error toggling task completion:', error);
             setIsAnimatingOut(false);
+            showErrorToast(
+                t(
+                    'errors.changeNotSaved',
+                    "Couldn't save your change. Try again."
+                ),
+                error
+            );
         }
     };
 
@@ -683,12 +701,19 @@ const TaskRow: React.FC<TaskRowProps> = ({
                                                     )
                                                 )
                                             )
-                                            .catch((err) =>
+                                            .catch((err) => {
                                                 console.error(
                                                     'Error deleting subtask:',
                                                     err
-                                                )
-                                            );
+                                                );
+                                                showErrorToast(
+                                                    t(
+                                                        'errors.notDeleted',
+                                                        "Couldn't delete it. Try again."
+                                                    ),
+                                                    err
+                                                );
+                                            });
                                     }}
                                     projects={projects}
                                     hideProjectName

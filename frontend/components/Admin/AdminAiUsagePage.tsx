@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
+import { Skeleton } from '../Shared/Skeleton';
 import { useTranslation } from 'react-i18next';
 import { SparklesIcon } from '@heroicons/react/24/outline';
 import { useToast } from '../Shared/ToastContext';
@@ -164,7 +165,7 @@ const AdminAiUsagePage: React.FC = () => {
                                     className="px-4 py-3 text-gray-500"
                                     colSpan={5}
                                 >
-                                    {t('common.loading', 'Loading…')}
+                                    <Skeleton kind="lines" rows={4} />
                                 </td>
                             </tr>
                         ) : users.length === 0 ? (

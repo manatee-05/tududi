@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { Skeleton } from '../Shared/Skeleton';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import {
@@ -130,7 +131,6 @@ const Templates: React.FC = () => {
     const [cloneTarget, setCloneTarget] = useState<Template | null>(null);
     const [previewTarget, setPreviewTarget] = useState<Template | null>(null);
     const [deleteTarget, setDeleteTarget] = useState<Template | null>(null);
-    const [loadingPreview, setLoadingPreview] = useState(false);
 
     useEffect(() => {
         loadTemplates();
@@ -233,7 +233,6 @@ const Templates: React.FC = () => {
 
     const handlePreview = async (template: Template) => {
         if (!template.uid) return;
-        setLoadingPreview(true);
         try {
             const full = await fetchTemplate(template.uid);
             setPreviewTarget(full);
@@ -244,8 +243,6 @@ const Templates: React.FC = () => {
                     "Couldn't load template preview. Try again."
                 )
             );
-        } finally {
-            setLoadingPreview(false);
         }
     };
 
@@ -309,9 +306,7 @@ const Templates: React.FC = () => {
                     <div>
                         {activeTab === 'my' &&
                             (loading ? (
-                                <div className="flex items-center justify-center py-16">
-                                    <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500" />
-                                </div>
+                                <Skeleton kind="cards" />
                             ) : templates.length === 0 ? (
                                 <BlankSlate
                                     title={t(
@@ -406,12 +401,6 @@ const Templates: React.FC = () => {
                         setPreviewTarget(null);
                     }}
                 />
-            )}
-
-            {loadingPreview && (
-                <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-30 z-50">
-                    <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-white" />
-                </div>
             )}
 
             {deleteTarget && (

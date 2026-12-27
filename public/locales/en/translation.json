@@ -127,7 +127,8 @@
       "track": "Track"
     },
     "collapseList": "Collapse {{name}}",
-    "expandList": "Expand {{name}}"
+    "expandList": "Expand {{name}}",
+    "unpinned": "\"{{name}}\" unpinned"
   },
   "navigation": {
     "home": "Home",
@@ -1448,7 +1449,10 @@
     "loadFileContent": "Couldn't load file content. Try again.",
     "loadPlans": "Couldn't load the plans. Try again.",
     "startCheckout": "Couldn't start the checkout. Try again.",
-    "projectNameTooLong": "Use a shorter project name."
+    "projectNameTooLong": "Use a shorter project name.",
+    "notDeleted": "Couldn't delete it. Try again.",
+    "changeNotSaved": "Couldn't save your change. Try again.",
+    "notCopied": "Couldn't copy. Select the text and copy it."
   },
   "inbox": {
     "title": "Inbox",
@@ -1942,7 +1946,8 @@
     "reorderError": "Couldn't save area order. Try again.",
     "edit": "Edit Area",
     "delete": "Delete Area",
-    "toggleDropdownMenu": "Open Menu"
+    "toggleDropdownMenu": "Open Menu",
+    "goalRemoved": "Goal removed from the area"
   },
   "notes": {
     "addNote": "Add Note",
@@ -2233,7 +2238,9 @@
     "presetReview": "Weekly review",
     "deleteTitle": "Delete {{name}}?",
     "deleteMessage": "Its whole history goes with it. This can't be undone. Archive it instead to keep the history.",
-    "newHabit": "New Habit"
+    "newHabit": "New Habit",
+    "archivedDone": "Habit archived",
+    "restoredDone": "Habit restored"
   },
   "recurrence": {
     "none": "None",
@@ -3497,7 +3504,8 @@
     "burndown": "4-Week Burndown",
     "tasksCreated": "Tasks created",
     "noTaskData": "No tasks to chart",
-    "allHaveNextAction": "Every active project has a next action ({{count}})"
+    "allHaveNextAction": "Every active project has a next action ({{count}})",
+    "loadError": "Couldn't load your reports."
   },
   "subscription": {
     "title": "Subscription",
@@ -5080,5 +5088,10 @@
     "diagramError": "Couldn't draw this diagram. Check its Mermaid code.",
     "diagramLoading": "Drawing the diagram",
     "diagram": "Diagram"
+  },
+  "offline": {
+    "back": "Back online",
+    "notice": "You are offline. You can read what was loaded before.",
+    "queued": "Saved on this device. It is sent when you are back online."
   }
 }

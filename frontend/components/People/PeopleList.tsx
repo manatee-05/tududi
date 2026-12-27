@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { Skeleton } from '../Shared/Skeleton';
 import { useSearchParams } from 'react-router-dom';
 import { CakeIcon, PlusIcon } from '@heroicons/react/24/outline';
 import PersonModal from './PersonModal';
@@ -274,9 +275,7 @@ const PeopleList: React.FC = () => {
                 </div>
 
                 {isLoading ? (
-                    <div className="text-center py-12 text-gray-400 dark:text-gray-500">
-                        {t('common.loading', 'Loading…')}
-                    </div>
+                    <Skeleton kind="list" />
                 ) : displayPeople.length === 0 ? (
                     <div className="text-center py-16">
                         <p className="text-gray-500 dark:text-gray-400 text-sm">

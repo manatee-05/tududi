@@ -58,7 +58,6 @@ const InboxItemDetail: React.FC<InboxItemDetailProps> = ({
         tagsStore: { tags },
     } = useStore();
     const [showConfirmDialog, setShowConfirmDialog] = useState(false);
-    const [loading, setLoading] = useState(false);
     const [isEditing, setIsEditing] = useState(false);
     // The edit box opens with the cleaned title (tokens like #tag, ~area,
     // dates and @person removed). Null until the analysis returns. The
@@ -519,7 +518,6 @@ const InboxItemDetail: React.FC<InboxItemDetailProps> = ({
             const { isUrl: detectUrl, extractUrlTitle } =
                 await import('../../utils/urlService');
             if (detectUrl(sourceText.trim())) {
-                setLoading(true);
                 try {
                     const result = (await Promise.race([
                         extractUrlTitle(sourceText.trim()),
@@ -533,12 +531,10 @@ const InboxItemDetail: React.FC<InboxItemDetailProps> = ({
                     }
                 } catch {
                     isBookmark = true;
-                } finally {
-                    setLoading(false);
                 }
             }
         } catch {
-            setLoading(false);
+            // The text itself is the title then
         }
 
         const payload = buildConversionPayload(
@@ -595,9 +591,6 @@ const InboxItemDetail: React.FC<InboxItemDetailProps> = ({
             )}
             <div className="mt-2 flex items-center justify-between gap-2 flex-wrap h-5">
                 <div className="flex items-center gap-3.5">
-                    {loading && (
-                        <div className="h-3.5 w-3.5 border-2 border-gray-300 border-t-blue-500 rounded-full animate-spin" />
-                    )}
                     <span className="text-[12px] text-gray-400 dark:text-gray-500">
                         {t('inbox.saveAs', 'Save as')}
                     </span>

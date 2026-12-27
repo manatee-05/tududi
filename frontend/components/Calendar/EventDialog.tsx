@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { Skeleton } from '../Shared/Skeleton';
 import { useTranslation } from 'react-i18next';
 import { CalendarRangeEvent } from '../../utils/calendarFeedsService';
 import {
@@ -179,7 +180,7 @@ const EventDialog: React.FC<EventDialogProps> = ({
                         alreadyRepeats={repeats}
                     />
                 ) : (
-                    <p>{t('common.loading', 'Loading…')}</p>
+                    <Skeleton kind="lines" />
                 )}
             </Dialog>
             {asking && (

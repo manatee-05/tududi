@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { getIntlLocale } from '../../../utils/dateUtils';
 import { useTranslation } from 'react-i18next';
 import {
     CpuChipIcon,
@@ -98,7 +99,11 @@ const McpTab: React.FC<McpTabProps> = ({ isActive }) => {
     };
 
     const formatDate = (value: string | null) =>
-        value ? new Date(value).toLocaleDateString() : null;
+        value
+            ? new Date(value).toLocaleDateString(getIntlLocale(), {
+                  dateStyle: 'medium',
+              })
+            : null;
 
     const loadMcpConfig = async () => {
         setLoading(true);

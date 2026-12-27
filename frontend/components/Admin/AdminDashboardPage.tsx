@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { Skeleton } from '../Shared/Skeleton';
 import { useTranslation } from 'react-i18next';
 import { getApiPath } from '../../config/paths';
 import { handleAuthResponse } from '../../utils/authUtils';
@@ -89,11 +90,7 @@ const AdminDashboardPage: React.FC = () => {
     }
 
     if (!data) {
-        return (
-            <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 text-gray-500 dark:text-gray-400">
-                {t('common.loading', 'Loading…')}
-            </div>
-        );
+        return <Skeleton kind="cards" page />;
     }
 
     const { trends, funnel } = data;

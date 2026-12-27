@@ -1,4 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import LoadError from '../Shared/LoadError';
+import { Skeleton } from '../Shared/Skeleton';
 import { useTranslation } from 'react-i18next';
 import {
     AdjustmentsHorizontalIcon,
@@ -548,12 +550,8 @@ const EisenhowerMatrix: React.FC = () => {
                 </Button>
             </div>
 
-            {loading && (
-                <p className="text-sm text-gray-500 dark:text-gray-400">
-                    {t('common.loading', 'Loading…')}
-                </p>
-            )}
-            {error && <p className="text-sm text-red-500">{error}</p>}
+            {loading && <Skeleton kind="matrix" />}
+            {error && <LoadError>{error}</LoadError>}
 
             {!loading && !error && (
                 <div className="flex-1 flex flex-col min-h-0">

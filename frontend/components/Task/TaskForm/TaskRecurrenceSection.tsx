@@ -1,4 +1,6 @@
 import React, { useState } from 'react';
+import Notice from '../../Shared/Notice';
+import { Skeleton } from '../../Shared/Skeleton';
 import { RecurrenceType } from '../../../entities/Task';
 import { useTranslation } from 'react-i18next';
 import RecurrenceSelectDropdown from '../../Shared/RecurrenceSelectDropdown';
@@ -293,9 +295,7 @@ const TaskRecurrenceSection: React.FC<TaskRecurrenceSectionProps> = ({
                 <h3 className="text-sm font-medium text-gray-900 dark:text-gray-100 mb-4">
                     {t('forms.task.recurrenceSettings', 'Recurrence Settings')}
                 </h3>
-                <div className="text-sm text-gray-600 dark:text-gray-400">
-                    {t('recurrence.loadingParentSettings', 'Loading…')}
-                </div>
+                <Skeleton kind="lines" />
             </div>
         );
     }
@@ -355,14 +355,12 @@ const TaskRecurrenceSection: React.FC<TaskRecurrenceSectionProps> = ({
                     }
                 >
                     {editingParentRecurrence && (
-                        <div className="mb-4 p-2 bg-yellow-50 dark:bg-yellow-900/30 border border-yellow-200 dark:border-yellow-800 rounded-md">
-                            <div className="text-xs text-yellow-800 dark:text-yellow-200">
-                                {t(
-                                    'recurrence.editingParent',
-                                    'You are changing the repeating task. This changes every later task it creates.'
-                                )}
-                            </div>
-                        </div>
+                        <Notice severity="warning" className="mb-4">
+                            {t(
+                                'recurrence.editingParent',
+                                'You are changing the repeating task. This changes every later task it creates.'
+                            )}
+                        </Notice>
                     )}
                     {recurrenceType === 'none' ? (
                         renderRecurrenceTypeSelect(

@@ -1,4 +1,6 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
+import LoadError from '../Shared/LoadError';
+import { Skeleton } from '../Shared/Skeleton';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { usePersistedModal } from '../../hooks/usePersistedModal';
@@ -323,6 +325,13 @@ const TagDetails: React.FC = () => {
             }
         } catch (error) {
             console.error('Error updating task:', error);
+            showErrorToast(
+                t(
+                    'errors.changeNotSaved',
+                    "Couldn't save your change. Try again."
+                ),
+                error
+            );
         }
     };
 
@@ -345,6 +354,10 @@ const TagDetails: React.FC = () => {
             }
         } catch (error) {
             console.error('Error deleting task:', error);
+            showErrorToast(
+                t('errors.notDeleted', "Couldn't delete it. Try again."),
+                error
+            );
         }
     };
 
@@ -387,6 +400,12 @@ const TagDetails: React.FC = () => {
             await updateProject(project.uid, { status: newStatus });
         } catch {
             setProjects(prevProjects);
+            showErrorToast(
+                t(
+                    'errors.changeNotSaved',
+                    "Couldn't save your change. Try again."
+                )
+            );
         }
     };
 
@@ -423,6 +442,12 @@ const TagDetails: React.FC = () => {
                     t.uid === tag.uid ? { ...t, pinned: !newValue } : t
                 )
             );
+            showErrorToast(
+                t(
+                    'errors.changeNotSaved',
+                    "Couldn't save your change. Try again."
+                )
+            );
         }
     };
 
@@ -434,6 +459,10 @@ const TagDetails: React.FC = () => {
             }
         } catch (error) {
             console.error('Error deleting tag:', error);
+            showErrorToast(
+                t('errors.notDeleted', "Couldn't delete it. Try again."),
+                error
+            );
         }
     };
 
@@ -492,17 +521,15 @@ const TagDetails: React.FC = () => {
     const showCompletedTasks = taskStatusFilter !== 'active';
 
     if (loading) {
-        return (
-            <div className="flex items-center justify-center h-screen bg-gray-100 dark:bg-gray-900">
-                <div className="text-xl font-semibold text-gray-700 dark:text-gray-200">
-                    {t('tags.loading')}
-                </div>
-            </div>
-        );
+        return <Skeleton kind="page" />;
     }
 
     if (error) {
-        return <div className="text-red-500 p-4">{error}</div>;
+        return (
+            <div className="mx-auto w-full max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
+                <LoadError>{error}</LoadError>
+            </div>
+        );
     }
 
     if (!tag) {

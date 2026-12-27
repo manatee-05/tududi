@@ -357,7 +357,7 @@ const TaskAIInsights = forwardRef<TaskAIInsightsHandle, TaskAIInsightsProps>(
                     )}
 
                     {isLoading && (
-                        <div className="space-y-3 animate-pulse">
+                        <div className="space-y-3 animate-fade-in">
                             {[...Array(3)].map((_, i) => (
                                 <div
                                     key={i}

@@ -1,4 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import LoadError from '../Shared/LoadError';
+import { Skeleton } from '../Shared/Skeleton';
 import { useTranslation } from 'react-i18next';
 import { UsersIcon } from '@heroicons/react/24/outline';
 import {
@@ -521,21 +523,13 @@ function PeopleBoard<T extends EveryoneResponse>({
     if (error) {
         return (
             <div className="px-4 sm:px-6 py-6">
-                <p className="text-sm text-red-600 dark:text-red-400">
-                    {error}
-                </p>
+                <LoadError>{error}</LoadError>
             </div>
         );
     }
 
     if (!columns || !ordered) {
-        return (
-            <div className="px-4 sm:px-6 py-6">
-                <p className="text-sm text-gray-500 dark:text-gray-400">
-                    {t('common.loading', 'Loading…')}
-                </p>
-            </div>
-        );
+        return <Skeleton kind="columns" page />;
     }
 
     const anyTasks = columns.some((c) =>

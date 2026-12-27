@@ -1,4 +1,5 @@
 import React, { useEffect, useState, useCallback } from 'react';
+import { Skeleton } from '../Shared/Skeleton';
 import { ChevronRightIcon } from '@heroicons/react/24/outline';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -30,7 +31,7 @@ const AreaDetails: React.FC = () => {
     const { t } = useTranslation();
     const { uidSlug } = useParams<{ uidSlug: string }>();
     const navigate = useNavigate();
-    const { showSuccessToast, showErrorToast } = useToast();
+    const { showSuccessToast, showErrorToast, showUndoToast } = useToast();
 
     const areasStore = useStore((state: any) => state.areasStore);
     const projectsStore = useStore((state: any) => state.projectsStore);
@@ -170,19 +171,35 @@ const AreaDetails: React.FC = () => {
             g.Area?.uid === areaUid || (area && g.area_id === (area as any).id)
     );
 
-    const handleRemoveGoalFromArea = async (goal: Goal) => {
+    const setGoalArea = async (goal: Goal, areaId: number | null) => {
         if (!goal.uid) return;
         try {
-            const result = await updateGoal(goal.uid, { area_id: null });
-            goalsStore.setGoals(
-                goalsStore.goals.map((g: Goal) =>
+            const result = await updateGoal(goal.uid, { area_id: areaId });
+            const store = useStore.getState().goalsStore;
+            store.setGoals(
+                store.goals.map((g: Goal) =>
                     g.uid === result.goal.uid ? result.goal : g
                 )
             );
-        } catch {
-            // silently ignore
+            if (areaId === null) {
+                const before = goal.area_id ?? (area as any)?.id ?? null;
+                showUndoToast(
+                    t('areas.goalRemoved', 'Goal removed from the area'),
+                    () => void setGoalArea(goal, before)
+                );
+            }
+        } catch (error) {
+            showErrorToast(
+                t(
+                    'errors.changeNotSaved',
+                    "Couldn't save your change. Try again."
+                ),
+                error
+            );
         }
     };
+
+    const handleRemoveGoalFromArea = (goal: Goal) => setGoalArea(goal, null);
 
     const handleTaskUpdate = async (updatedTask: Task) => {
         setAreaTasks((prev) =>
@@ -248,11 +265,7 @@ const AreaDetails: React.FC = () => {
     };
 
     if (isLoading) {
-        return (
-            <div className="flex items-center justify-center h-64 text-gray-500 dark:text-gray-400">
-                {t('areas.loading', 'Loading area details…')}
-            </div>
-        );
+        return <Skeleton kind="page" />;
     }
 
     if (isError || !area) {

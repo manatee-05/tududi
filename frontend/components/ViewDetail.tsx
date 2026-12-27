@@ -5,6 +5,8 @@ import React, {
     useMemo,
     useCallback,
 } from 'react';
+import { useToast } from './Shared/ToastContext';
+import { Skeleton } from './Shared/Skeleton';
 import { useParams, useNavigate, Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
@@ -50,6 +52,7 @@ interface View {
 
 const ViewDetail: React.FC = () => {
     const { t } = useTranslation();
+    const { showErrorToast } = useToast();
     const { uid } = useParams<{ uid: string }>();
     const navigate = useNavigate();
     const location = useLocation();
@@ -539,6 +542,13 @@ const ViewDetail: React.FC = () => {
             }
         } catch (error) {
             console.error('Error updating task:', error);
+            showErrorToast(
+                t(
+                    'errors.changeNotSaved',
+                    "Couldn't save your change. Try again."
+                ),
+                error
+            );
         }
     };
 
@@ -561,6 +571,10 @@ const ViewDetail: React.FC = () => {
             }
         } catch (error) {
             console.error('Error deleting task:', error);
+            showErrorToast(
+                t('errors.notDeleted', "Couldn't delete it. Try again."),
+                error
+            );
         }
     };
 
@@ -603,6 +617,12 @@ const ViewDetail: React.FC = () => {
             await updateProject(project.uid, { status: newStatus });
         } catch {
             setProjects(prevProjects);
+            showErrorToast(
+                t(
+                    'errors.changeNotSaved',
+                    "Couldn't save your change. Try again."
+                )
+            );
         }
     };
 
@@ -636,6 +656,13 @@ const ViewDetail: React.FC = () => {
             }
         } catch (error) {
             console.error('Error updating view name:', error);
+            showErrorToast(
+                t(
+                    'errors.changeNotSaved',
+                    "Couldn't save your change. Try again."
+                ),
+                error
+            );
         }
     };
 
@@ -666,6 +693,13 @@ const ViewDetail: React.FC = () => {
             }
         } catch (error) {
             console.error('Error toggling pin:', error);
+            showErrorToast(
+                t(
+                    'errors.changeNotSaved',
+                    "Couldn't save your change. Try again."
+                ),
+                error
+            );
         }
     };
 
@@ -687,6 +721,10 @@ const ViewDetail: React.FC = () => {
             }
         } catch (error) {
             console.error('Error deleting view:', error);
+            showErrorToast(
+                t('errors.notDeleted', "Couldn't delete it. Try again."),
+                error
+            );
         } finally {
             setIsConfirmDialogOpen(false);
         }
@@ -701,13 +739,7 @@ const ViewDetail: React.FC = () => {
     };
 
     if (isLoading) {
-        return (
-            <div className="flex items-center justify-center h-screen bg-gray-100 dark:bg-gray-900">
-                <div className="text-xl font-semibold text-gray-700 dark:text-gray-200">
-                    {t('views.loadingOne', 'Loading view')}
-                </div>
-            </div>
-        );
+        return <Skeleton kind="page" />;
     }
 
     if (!view) {

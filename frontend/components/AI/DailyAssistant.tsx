@@ -1,4 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
+import { formatDate } from '../../utils/dateUtils';
+import Notice from '../Shared/Notice';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
@@ -8,7 +10,6 @@ import {
     FlagIcon,
     ExclamationTriangleIcon,
     FolderIcon,
-    ClockIcon,
     ChartBarIcon,
     InformationCircleIcon,
 } from '@heroicons/react/24/outline';
@@ -126,20 +127,14 @@ const DailyAssistant: React.FC = () => {
 
             {/* Stale warning */}
             {isStale && brief && !isLoading && (
-                <div className="flex items-center gap-2 px-4 py-2 bg-amber-50 dark:bg-amber-900/10 border-b border-amber-100 dark:border-amber-800/30">
-                    <ClockIcon className="h-3.5 w-3.5 flex-shrink-0 text-amber-500" />
-                    <span className="text-xs text-amber-700 dark:text-amber-400">
-                        {t('aiAssistant.pastBriefWarning', {
-                            date: new Date(
-                                brief.generated_at
-                            ).toLocaleDateString([], {
-                                weekday: 'long',
-                                month: 'short',
-                                day: 'numeric',
-                            }),
-                        })}
-                    </span>
-                </div>
+                <Notice severity="warning" className="mx-4 mt-3">
+                    {t('aiAssistant.pastBriefWarning', {
+                        date: formatDate(
+                            new Date(brief.generated_at),
+                            'weekdayLong'
+                        ),
+                    })}
+                </Notice>
             )}
 
             {/* Body */}
@@ -175,7 +170,7 @@ const DailyAssistant: React.FC = () => {
 
                 {/* Skeleton */}
                 {(isLoading || isLoadingCached) && (
-                    <div className="space-y-3 animate-pulse">
+                    <div className="space-y-3 animate-fade-in">
                         <div className="h-10 bg-gray-50 dark:bg-gray-800/60 rounded-lg" />
                         <div className="space-y-2">
                             {[...Array(3)].map((_, i) => (

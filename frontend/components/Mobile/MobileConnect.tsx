@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { Skeleton } from '../Shared/Skeleton';
 import { Navigate, useLocation, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { DevicePhoneMobileIcon } from '@heroicons/react/24/outline';
@@ -66,11 +67,7 @@ const MobileConnect: React.FC<MobileConnectProps> = ({
 
     if (!isSignedIn) {
         if (valid && PROVIDER_SLUG.test(provider)) {
-            return (
-                <div className="bg-gray-100 dark:bg-gray-900 min-h-screen flex items-center justify-center text-gray-500 dark:text-gray-400">
-                    {t('common.loading', 'Loading…')}
-                </div>
-            );
+            return <Skeleton kind="page" />;
         }
         rememberConsentPage(`${location.pathname}${location.search}`);
         return <Navigate to="/login" replace />;

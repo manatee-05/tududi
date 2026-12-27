@@ -656,19 +656,6 @@ const NotificationsTab: React.FC<NotificationsTabProps> = ({
             </div>
 
             <WebhooksCard />
-
-            {/* Help Text */}
-            <div className="mt-6 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg border border-blue-200 dark:border-blue-800">
-                <p className="text-sm text-blue-800 dark:text-blue-200">
-                    <span className="font-medium">
-                        {t('notifications.info.title', 'Note:')}
-                    </span>{' '}
-                    {t(
-                        'notifications.info.message',
-                        'In-app, push and Telegram notifications are available.'
-                    )}
-                </p>
-            </div>
         </div>
     );
 };

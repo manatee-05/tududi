@@ -1,11 +1,10 @@
 import React, { useCallback, useEffect, useState } from 'react';
+import { getIntlLocale } from '../../../utils/dateUtils';
+import Notice from '../../Shared/Notice';
+import { Skeleton } from '../../Shared/Skeleton';
 import { useTranslation } from 'react-i18next';
 import { useLocation, useNavigate } from 'react-router-dom';
-import {
-    CreditCardIcon,
-    CheckIcon,
-    ExclamationTriangleIcon,
-} from '@heroicons/react/24/outline';
+import { CreditCardIcon, CheckIcon } from '@heroicons/react/24/outline';
 import type { BillingStatus, BillingCatalog } from '../../../entities/Billing';
 import {
     fetchBillingStatus,
@@ -156,7 +155,11 @@ const BillingTab: React.FC<BillingTabProps> = ({ isActive }) => {
     };
 
     const formatDate = (value?: string | null) =>
-        value ? new Date(value).toLocaleDateString() : '';
+        value
+            ? new Date(value).toLocaleDateString(getIntlLocale(), {
+                  dateStyle: 'medium',
+              })
+            : '';
 
     const proPlan = catalog?.plans.find((p) => p.key === 'pro');
     const isPro = isPaidPlan(status?.plan);
@@ -178,32 +181,25 @@ const BillingTab: React.FC<BillingTabProps> = ({ isActive }) => {
             </h3>
 
             {loading && !status ? (
-                <div className="text-sm text-gray-500">
-                    {t('common.loading', 'Loading…')}
-                </div>
+                <Skeleton kind="lines" />
             ) : status ? (
                 <div className="space-y-6">
                     {status.subscription?.status === 'past_due' && (
-                        <div className="p-4 rounded-lg border border-amber-300 bg-amber-50 dark:bg-amber-900/20 dark:border-amber-700 text-amber-800 dark:text-amber-200 flex items-start">
-                            <ExclamationTriangleIcon className="w-5 h-5 mr-2 flex-shrink-0" />
-                            <div className="text-sm">
-                                {t(
-                                    'billing.pastDue',
-                                    'Your last payment did not go through. Update your card to keep your plan.'
-                                )}
-                                {status.grace_until && (
-                                    <span className="ml-1">
-                                        {t('billing.graceUntil', {
-                                            defaultValue:
-                                                'Pro stays active until {{date}}.',
-                                            date: formatDate(
-                                                status.grace_until
-                                            ),
-                                        })}
-                                    </span>
-                                )}
-                            </div>
-                        </div>
+                        <Notice severity="error">
+                            {t(
+                                'billing.pastDue',
+                                'Your last payment did not go through. Update your card to keep your plan.'
+                            )}
+                            {status.grace_until && (
+                                <span className="ml-1">
+                                    {t('billing.graceUntil', {
+                                        defaultValue:
+                                            'Pro stays active until {{date}}.',
+                                        date: formatDate(status.grace_until),
+                                    })}
+                                </span>
+                            )}
+                        </Notice>
                     )}
 
                     <div className="p-4 bg-gray-50 dark:bg-gray-900 rounded-lg">

@@ -1,4 +1,6 @@
 import React, { useEffect, useState } from 'react';
+import Notice from './Notice';
+import { Skeleton } from './Skeleton';
 import { useTranslation } from 'react-i18next';
 import {
     AccessLevel,
@@ -17,7 +19,6 @@ import { clearProjectShareCache } from '../../utils/projectShareCache';
 import { getCurrentUser } from '../../utils/userUtils';
 import {
     CheckCircleIcon,
-    ExclamationCircleIcon,
     UserGroupIcon,
     XMarkIcon,
 } from '@heroicons/react/24/outline';
@@ -545,15 +546,7 @@ const ShareModal: React.FC<ShareModalProps> = ({
                         </button>
                     </div>
 
-                    {error && (
-                        <div
-                            role="alert"
-                            className="flex items-start gap-2 rounded-lg px-3 py-2 text-sm bg-red-50 text-red-700 dark:bg-red-500/10 dark:text-red-300"
-                        >
-                            <ExclamationCircleIcon className="w-4 h-4 mt-0.5 flex-shrink-0" />
-                            {error}
-                        </div>
-                    )}
+                    {error && <Notice severity="error">{error}</Notice>}
                     {notice && (
                         <div
                             role="status"
@@ -571,9 +564,7 @@ const ShareModal: React.FC<ShareModalProps> = ({
                             {t('shares.currentShares', 'Users with access')}
                         </div>
                         {loadingList && !rows ? (
-                            <div className="py-2 text-sm text-gray-500">
-                                {t('common.loading', 'Loading…')}
-                            </div>
+                            <Skeleton kind="lines" />
                         ) : sortedRows.length === 0 ? (
                             <div className="py-2 text-sm text-gray-500">
                                 {t('shares.noShares', 'Not shared')}

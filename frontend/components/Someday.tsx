@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { Skeleton } from './Shared/Skeleton';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ArrowPathIcon } from '@heroicons/react/24/outline';
@@ -207,20 +208,7 @@ const Someday: React.FC = () => {
 
     const renderBody = () => {
         if (loading) {
-            return (
-                <div
-                    className="space-y-2"
-                    aria-busy="true"
-                    aria-label={t('common.loading', 'Loading…')}
-                >
-                    {[0, 1, 2, 3].map((row) => (
-                        <div
-                            key={row}
-                            className="h-12 rounded-lg bg-gray-100 motion-safe:animate-pulse dark:bg-gray-800"
-                        />
-                    ))}
-                </div>
-            );
+            return <Skeleton kind="list" />;
         }
         if (failed) {
             return (

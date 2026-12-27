@@ -1,4 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
+import { getIntlLocale } from '../../utils/dateUtils';
+import { Skeleton } from '../Shared/Skeleton';
 import { useTranslation } from 'react-i18next';
 import {
     CreditCardIcon,
@@ -89,7 +91,11 @@ const AdminBillingPage: React.FC = () => {
     }, [load]);
 
     const formatDate = (value: string | null) =>
-        value ? new Date(value).toLocaleDateString() : '';
+        value
+            ? new Date(value).toLocaleDateString(getIntlLocale(), {
+                  dateStyle: 'medium',
+              })
+            : '';
 
     const formatTokens = (value: number) => {
         if (value >= 1_000_000) return `${(value / 1_000_000).toFixed(1)}M`;
@@ -327,7 +333,7 @@ const AdminBillingPage: React.FC = () => {
                                     className="px-4 py-3 text-gray-500"
                                     colSpan={7}
                                 >
-                                    {t('common.loading', 'Loading…')}
+                                    <Skeleton kind="lines" rows={4} />
                                 </td>
                             </tr>
                         ) : accounts.length === 0 ? (

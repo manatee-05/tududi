@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useToast } from '../Shared/ToastContext';
 import { Location } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { QueueListIcon } from '@heroicons/react/24/outline';
@@ -109,6 +110,7 @@ const SidebarViews: React.FC<SidebarViewsProps> = ({
     location,
 }) => {
     const { t } = useTranslation();
+    const { showErrorToast, showUndoToast } = useToast();
     const [isExpanded, setIsExpanded] = useSidebarSectionExpanded('views');
     const [pinnedViews, setPinnedViews] = useState<View[]>([]);
     const [sidebarSettings, setSidebarSettings] = useState<{
@@ -183,8 +185,12 @@ const SidebarViews: React.FC<SidebarViewsProps> = ({
         }
     };
 
-    const togglePin = async (view: View, e: React.MouseEvent) => {
+    const togglePin = (view: View, e: React.MouseEvent) => {
         e.stopPropagation();
+        void setPinned(view, !view.is_pinned);
+    };
+
+    const setPinned = async (view: View, pinned: boolean) => {
         try {
             const response = await fetch(getApiPath(`views/${view.uid}`), {
                 method: 'PATCH',
@@ -194,15 +200,29 @@ const SidebarViews: React.FC<SidebarViewsProps> = ({
                 },
                 credentials: 'include',
                 body: JSON.stringify({
-                    is_pinned: !view.is_pinned,
+                    is_pinned: pinned,
                 }),
             });
 
-            if (response.ok) {
-                fetchPinnedViews();
+            if (!response.ok) throw new Error('Could not save the pin');
+            fetchPinnedViews();
+            if (!pinned) {
+                showUndoToast(
+                    t('sidebar.unpinned', '"{{name}}" unpinned', {
+                        name: view.name,
+                    }),
+                    () => void setPinned(view, true)
+                );
             }
         } catch (error) {
             console.error('Error toggling pin:', error);
+            showErrorToast(
+                t(
+                    'errors.changeNotSaved',
+                    "Couldn't save your change. Try again."
+                ),
+                error
+            );
         }
     };
 
@@ -236,6 +256,13 @@ const SidebarViews: React.FC<SidebarViewsProps> = ({
                 console.error('Error saving view order:', error);
                 // Revert on error
                 fetchUserSettings();
+                showErrorToast(
+                    t(
+                        'errors.changeNotSaved',
+                        "Couldn't save your change. Try again."
+                    ),
+                    error
+                );
             }
         }
     };

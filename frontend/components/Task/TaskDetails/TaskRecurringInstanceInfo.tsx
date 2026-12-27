@@ -1,4 +1,5 @@
 import React from 'react';
+import { Skeleton } from '../../Shared/Skeleton';
 import { useTranslation } from 'react-i18next';
 import { Task } from '../../../entities/Task';
 import { openTaskPanel } from '../../../store/taskPanelStore';
@@ -29,14 +30,7 @@ const TaskRecurringInstanceInfo: React.FC<TaskRecurringInstanceInfoProps> = ({
                         'This is an instance of a recurring task'
                     )}
                 </p>
-                {loadingParent && (
-                    <div className="flex items-center">
-                        <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-gray-500 mr-2"></div>
-                        <span className="text-sm text-gray-600 dark:text-gray-400">
-                            {t('common.loading', 'Loading…')}
-                        </span>
-                    </div>
-                )}
+                {loadingParent && <Skeleton kind="lines" />}
                 {parentTask && (
                     <p className="text-sm text-gray-600 dark:text-gray-400">
                         <strong>{t('task.parentTask', 'Parent Task')}:</strong>{' '}

@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { getIntlLocale } from '../../utils/dateUtils';
 import { useTranslation } from 'react-i18next';
 import {
     PencilIcon,
@@ -36,7 +37,7 @@ export const formatEditedAt = (updatedAt: string, now = new Date()): string => {
     const date = new Date(updatedAt);
     return date.toDateString() === now.toDateString()
         ? formatTimeOfDay(date)
-        : date.toLocaleDateString();
+        : date.toLocaleDateString(getIntlLocale(), { dateStyle: 'medium' });
 };
 
 interface NoteEditorViewProps {

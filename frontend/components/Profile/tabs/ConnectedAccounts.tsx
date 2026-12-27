@@ -1,10 +1,9 @@
 import React, { useState, useEffect } from 'react';
+import { getIntlLocale } from '../../../utils/dateUtils';
+import Notice from '../../Shared/Notice';
+import { Skeleton } from '../../Shared/Skeleton';
 import { useTranslation } from 'react-i18next';
-import {
-    LinkIcon,
-    TrashIcon,
-    ExclamationTriangleIcon,
-} from '@heroicons/react/24/outline';
+import { LinkIcon, TrashIcon } from '@heroicons/react/24/outline';
 import {
     fetchOIDCProviders,
     fetchOIDCIdentities,
@@ -123,7 +122,7 @@ const ConnectedAccounts: React.FC<ConnectedAccountsProps> = ({
     };
 
     const formatDate = (dateString: string): string => {
-        return new Date(dateString).toLocaleDateString(undefined, {
+        return new Date(dateString).toLocaleDateString(getIntlLocale(), {
             year: 'numeric',
             month: 'short',
             day: 'numeric',
@@ -149,18 +148,13 @@ const ConnectedAccounts: React.FC<ConnectedAccountsProps> = ({
             </p>
 
             {error && (
-                <div className="mb-4 p-3 bg-red-50 dark:bg-red-900 border border-red-200 dark:border-red-800 rounded text-red-800 dark:text-red-200">
-                    <p className="text-sm flex items-center">
-                        <ExclamationTriangleIcon className="w-4 h-4 inline mr-2" />
-                        {error}
-                    </p>
-                </div>
+                <Notice severity="error" className="mb-4">
+                    {error}
+                </Notice>
             )}
 
             {loading ? (
-                <div className="text-center py-4 text-gray-500 dark:text-gray-400">
-                    {t('common.loading', 'Loading…')}
-                </div>
+                <Skeleton kind="lines" />
             ) : (
                 <div className="space-y-3">
                     {providers.map((provider) => {
@@ -277,15 +271,12 @@ const ConnectedAccounts: React.FC<ConnectedAccountsProps> = ({
             )}
 
             {!hasPassword && identities.length > 0 && (
-                <div className="mt-4 p-3 bg-yellow-50 dark:bg-yellow-900 border border-yellow-200 dark:border-yellow-800 rounded text-yellow-800 dark:text-yellow-200">
-                    <p className="text-sm flex items-center">
-                        <ExclamationTriangleIcon className="w-4 h-4 inline mr-2" />
-                        {t(
-                            'profile.connectedAccounts.noPasswordWarning',
-                            'You have no password. Set one first, so you can still sign in.'
-                        )}
-                    </p>
-                </div>
+                <Notice severity="warning" className="mt-4">
+                    {t(
+                        'profile.connectedAccounts.noPasswordWarning',
+                        'You have no password. Set one first, so you can still sign in.'
+                    )}
+                </Notice>
             )}
         </div>
     );

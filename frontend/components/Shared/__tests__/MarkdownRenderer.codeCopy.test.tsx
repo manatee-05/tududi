@@ -4,6 +4,13 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import MarkdownRenderer from '../MarkdownRenderer';
 
 // Renders a fenced code block through the component's own pre override.
+jest.mock('../../Shared/ToastContext', () => ({
+    useToast: () => ({
+        showSuccessToast: jest.fn(),
+        showErrorToast: jest.fn(),
+        showUndoToast: jest.fn(),
+    }),
+}));
 jest.mock('react-markdown', () => {
     return function ReactMarkdown({ components }: any) {
         const Pre = components?.pre || 'pre';

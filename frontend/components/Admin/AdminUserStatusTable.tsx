@@ -1,4 +1,6 @@
 import React, { Fragment, useEffect, useMemo, useState } from 'react';
+import { getIntlLocale } from '../../utils/dateUtils';
+import { Skeleton } from '../Shared/Skeleton';
 import { useTranslation } from 'react-i18next';
 import { getApiPath } from '../../config/paths';
 import { ChevronDownIcon } from '@heroicons/react/24/outline';
@@ -182,7 +184,7 @@ const AdminUserStatusTable: React.FC = () => {
     }
 
     const formatDate = (value: string) =>
-        new Date(value).toLocaleDateString(undefined, {
+        new Date(value).toLocaleDateString(getIntlLocale(), {
             year: 'numeric',
             month: 'short',
             day: 'numeric',
@@ -308,7 +310,7 @@ const AdminUserStatusTable: React.FC = () => {
                                     className="px-4 py-3 text-gray-500"
                                     colSpan={COLUMNS}
                                 >
-                                    {t('common.loading', 'Loading…')}
+                                    <Skeleton kind="lines" rows={4} />
                                 </td>
                             </tr>
                         ) : sorted.length === 0 ? (

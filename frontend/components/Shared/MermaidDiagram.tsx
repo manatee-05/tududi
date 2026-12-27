@@ -139,11 +139,10 @@ const MermaidDiagram: React.FC<MermaidDiagramProps> = ({ code }) => {
     if (svg === null) {
         return (
             <div
-                className="mb-4 rounded-lg bg-gray-100 dark:bg-gray-800 p-4 text-sm text-gray-500 dark:text-gray-400"
-                aria-busy="true"
-            >
-                {t('editor.diagramLoading', 'Drawing the diagram')}
-            </div>
+                className="mb-4 h-40 rounded-lg bg-gray-100 dark:bg-gray-800 animate-fade-in"
+                role="status"
+                aria-label={t('editor.diagramLoading', 'Drawing the diagram')}
+            />
         );
     }
 

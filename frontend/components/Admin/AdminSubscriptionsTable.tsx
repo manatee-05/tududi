@@ -1,4 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
+import { getIntlLocale } from '../../utils/dateUtils';
+import { Skeleton } from '../Shared/Skeleton';
 import { useTranslation } from 'react-i18next';
 import { ArrowPathIcon } from '@heroicons/react/24/outline';
 import {
@@ -25,7 +27,11 @@ const formatMoney = (cents: number, currency: string | null) => {
 };
 
 const formatDate = (value: string | null) =>
-    value ? new Date(value).toLocaleDateString() : '';
+    value
+        ? new Date(value).toLocaleDateString(getIntlLocale(), {
+              dateStyle: 'medium',
+          })
+        : '';
 
 const time = (value: string | null) =>
     value ? new Date(value).getTime() : null;
@@ -222,7 +228,7 @@ const AdminSubscriptionsTable: React.FC = () => {
                                     className="px-4 py-3 text-gray-500"
                                     colSpan={7}
                                 >
-                                    {t('common.loading', 'Loading…')}
+                                    <Skeleton kind="lines" rows={4} />
                                 </td>
                             </tr>
                         ) : error ? (

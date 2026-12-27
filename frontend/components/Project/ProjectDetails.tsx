@@ -5,6 +5,7 @@ import React, {
     useRef,
     useState,
 } from 'react';
+import { Skeleton } from '../Shared/Skeleton';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { getCsrfToken } from '../../utils/csrfService';
@@ -38,7 +39,6 @@ import {
 } from '../../utils/tasksService';
 import { mergeVisibleOrder } from '../Shared/sortableList';
 import IconSortDropdown from '../Shared/IconSortDropdown';
-import LoadingSpinner from '../Shared/LoadingSpinner';
 import { getApiPath } from '../../config/paths';
 import ProjectHero from './ProjectHero';
 import ImportWizard from '../Spreadsheet/ImportWizard';
@@ -656,12 +656,7 @@ const ProjectDetails: React.FC = () => {
         showSuccessToast
     );
 
-    if (loading)
-        return (
-            <LoadingSpinner
-                message={t('project.loadingDetails', 'Loading project')}
-            />
-        );
+    if (loading) return <Skeleton kind="page" />;
     if (error) return <ProjectUnavailable reason={error} />;
     if (!project) return <ProjectUnavailable reason="notFound" />;
 

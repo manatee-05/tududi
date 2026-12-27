@@ -1,4 +1,5 @@
 import React, { useMemo } from 'react';
+import { getIntlLocale } from '../../utils/dateUtils';
 import { useTranslation } from 'react-i18next';
 import { ChevronLeftIcon, ChevronRightIcon } from '@heroicons/react/24/outline';
 import { Task } from '../../entities/Task';
@@ -71,7 +72,7 @@ const HabitHeatmap: React.FC<HabitHeatmapProps> = ({
         );
         if (!firstOfMonth && index !== 0) return null;
         const date = firstOfMonth || new Date(year, 0, 1);
-        return date.toLocaleDateString(undefined, { month: 'short' });
+        return date.toLocaleDateString(getIntlLocale(), { month: 'short' });
     });
 
     const cell = (date: Date) => {
@@ -86,7 +87,7 @@ const HabitHeatmap: React.FC<HabitHeatmapProps> = ({
         if (outside) {
             className = 'bg-transparent';
         } else if (loading) {
-            className = 'bg-gray-100 dark:bg-gray-800 animate-pulse';
+            className = 'bg-gray-100 dark:bg-gray-800';
         } else if (quit) {
             if (dayTotals && dayTotals.checkIns > 0) {
                 className = 'bg-red-400 dark:bg-red-500';
@@ -109,7 +110,7 @@ const HabitHeatmap: React.FC<HabitHeatmapProps> = ({
             label = t('habits.dayOff', 'Day off');
         }
 
-        const title = `${date.toLocaleDateString(undefined, {
+        const title = `${date.toLocaleDateString(getIntlLocale(), {
             weekday: 'short',
             month: 'short',
             day: 'numeric',

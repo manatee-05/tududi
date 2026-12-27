@@ -1,4 +1,5 @@
 import React, { ChangeEvent } from 'react';
+import Notice from '../../Shared/Notice';
 import { useTranslation } from 'react-i18next';
 import {
     InformationCircleIcon,
@@ -155,18 +156,16 @@ const TelegramTab: React.FC<TelegramTabProps> = ({
                     </div>
 
                     {profile?.telegram_chat_id && (
-                        <div className="p-2 bg-green-50 dark:bg-green-900 border border-green-200 dark:border-green-800 rounded text-green-800 dark:text-green-200">
-                            <p className="text-sm">
-                                {t(
-                                    'profile.telegramConnected',
-                                    'Telegram is connected. Messages you send to your bot go to your inbox.'
-                                )}
-                            </p>
-                        </div>
+                        <Notice severity="info">
+                            {t(
+                                'profile.telegramConnected',
+                                'Telegram is connected. Messages you send to your bot go to your inbox.'
+                            )}
+                        </Notice>
                     )}
 
                     {(telegramBotInfo || profile?.telegram_bot_token) && (
-                        <div className="p-2 bg-blue-50 dark:bg-blue-900 border border-blue-200 dark:border-blue-800 rounded text-blue-800 dark:text-blue-200">
+                        <div className="text-gray-700 dark:text-gray-300">
                             <p className="font-medium mb-2">
                                 {t('profile.botConfigured', 'Bot connected')}
                             </p>

@@ -1,4 +1,6 @@
 import React, { useEffect, useState } from 'react';
+import { timeAgo } from '../../utils/timeAgo';
+import { Skeleton } from '../Shared/Skeleton';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { hashColor } from '../../constants/colorPalette';
@@ -206,20 +208,6 @@ function patchReactionInTree(
     });
 }
 
-function formatTimeAgo(dateString: string) {
-    const date = new Date(dateString);
-    const diffMs = Date.now() - date.getTime();
-    const diffMinutes = Math.floor(diffMs / (1000 * 60));
-    const diffHours = Math.floor(diffMs / (1000 * 60 * 60));
-    const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
-
-    if (diffMinutes < 1) return 'Just now';
-    if (diffMinutes < 60) return `${diffMinutes}m ago`;
-    if (diffHours < 24) return `${diffHours}h ago`;
-    if (diffDays < 7) return `${diffDays}d ago`;
-    return date.toLocaleDateString();
-}
-
 interface CommentRowProps {
     comment: Comment;
     isReply: boolean;
@@ -268,7 +256,7 @@ const CommentRow: React.FC<CommentRowProps> = ({
                         </span>
                     )}
                     <span className="text-xs text-gray-400 dark:text-gray-500">
-                        {formatTimeAgo(comment.created_at)}
+                        {timeAgo(comment.created_at)}
                     </span>
                 </div>
                 {isDeleted ? (
@@ -449,13 +437,7 @@ const TaskComments: React.FC<TaskCommentsProps> = ({
     };
 
     if (loading) {
-        return (
-            <div className="flex items-center h-32 text-gray-500 dark:text-gray-400">
-                <span className="text-sm">
-                    {t('comments.loading', 'Loading comments…')}
-                </span>
-            </div>
-        );
+        return <Skeleton kind="lines" />;
     }
 
     if (error) {

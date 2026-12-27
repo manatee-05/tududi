@@ -5,7 +5,6 @@ import {
     UserIcon,
     EyeIcon,
     EyeSlashIcon,
-    InformationCircleIcon,
     TrashIcon,
 } from '@heroicons/react/24/outline';
 import type { ProfileFormData } from '../types';
@@ -84,20 +83,17 @@ const SecurityTab: React.FC<SecurityTabProps> = ({
                         : t('profile.setPassword', 'Set Password')}
                 </h4>
 
-                <div className="mb-4 p-3 bg-blue-50 dark:bg-blue-900 border border-blue-200 dark:border-blue-800 rounded text-blue-800 dark:text-blue-200">
-                    <p className="text-sm">
-                        <InformationCircleIcon className="w-4 h-4 inline mr-1" />
-                        {hasPassword
-                            ? t(
-                                  'profile.passwordChangeOptional',
-                                  'Leave password fields empty to update other settings without changing your password.'
-                              )
-                            : t(
-                                  'profile.setPasswordInfo',
-                                  'You have no password. Set one to sign in directly and use CalDAV.'
-                              )}
-                    </p>
-                </div>
+                <p className="mb-4 text-sm text-gray-600 dark:text-gray-300">
+                    {hasPassword
+                        ? t(
+                              'profile.passwordChangeOptional',
+                              'Leave password fields empty to update other settings without changing your password.'
+                          )
+                        : t(
+                              'profile.setPasswordInfo',
+                              'You have no password. Set one to sign in directly and use CalDAV.'
+                          )}
+                </p>
 
                 <div className="space-y-4">
                     {hasPassword && (

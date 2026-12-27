@@ -1,4 +1,5 @@
-import React, { useState, useRef, useEffect, useMemo } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
+import { getIntlLocale } from '../../utils/dateUtils';
 import { createPortal } from 'react-dom';
 import {
     CalendarDaysIcon,
@@ -12,7 +13,6 @@ import {
 } from '../../utils/profileService';
 import { useTranslation } from 'react-i18next';
 import { FORM } from '../../constants/formClasses';
-import { resolveUserLocale } from '../../utils/localeUtils';
 
 interface DatePickerProps {
     value: string;
@@ -36,11 +36,6 @@ const DatePicker: React.FC<DatePickerProps> = ({
     renderTrigger,
 }) => {
     const { t } = useTranslation();
-    const { i18n } = useTranslation();
-    const displayLocale = useMemo(
-        () => resolveUserLocale(i18n?.language),
-        [i18n?.language]
-    );
     const [isOpen, setIsOpen] = useState(false);
     const [position, setPosition] = useState({
         top: 0,
@@ -93,7 +88,7 @@ const DatePicker: React.FC<DatePickerProps> = ({
         if (!dateString) return placeholder;
         const date = parseDate(dateString);
         if (!date || isNaN(date.getTime())) return placeholder;
-        return date.toLocaleDateString(displayLocale, {
+        return date.toLocaleDateString(getIntlLocale(), {
             year: 'numeric',
             month: 'short',
             day: 'numeric',

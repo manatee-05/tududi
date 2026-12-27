@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { Skeleton } from '../Shared/Skeleton';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { FORM } from '../../constants/formClasses';
@@ -213,9 +214,7 @@ const GoogleContactsDialog: React.FC<GoogleContactsDialogProps> = ({
         >
             <div className="space-y-3">
                 {errorText}
-                {!contacts && !error && (
-                    <p>{t('common.loading', 'Loading…')}</p>
-                )}
+                {!contacts && !error && <Skeleton kind="lines" />}
                 {contacts?.length === 0 && (
                     <p>
                         {t(

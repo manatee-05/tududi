@@ -1,4 +1,7 @@
 import React, { useState, useEffect } from 'react';
+import { useToast } from './Shared/ToastContext';
+import LoadError from './Shared/LoadError';
+import { Skeleton } from './Shared/Skeleton';
 import { useTranslation } from 'react-i18next';
 import { MagnifyingGlassIcon } from '@heroicons/react/24/outline';
 import ConfirmDialog from './Shared/ConfirmDialog';
@@ -16,6 +19,7 @@ import { useStore } from '../store/useStore';
 
 const Tags: React.FC = () => {
     const { t } = useTranslation();
+    const { showErrorToast } = useToast();
     const {
         tagsStore: { tags, setTags, isLoading, isError, hasLoaded, loadTags },
     } = useStore();
@@ -43,6 +47,10 @@ const Tags: React.FC = () => {
             setTagToDelete(null);
         } catch (err) {
             console.error('Failed to delete tag:', err);
+            showErrorToast(
+                t('errors.notDeleted', "Couldn't delete it. Try again."),
+                err
+            );
         }
     };
 
@@ -111,19 +119,18 @@ const Tags: React.FC = () => {
     });
 
     if (isLoading) {
-        return (
-            <div className="flex items-center justify-center h-screen bg-gray-100 dark:bg-gray-900">
-                <div className="text-xl font-semibold text-gray-700 dark:text-gray-200">
-                    {t('tags.loadingTags', 'Loading tags…')}
-                </div>
-            </div>
-        );
+        return <Skeleton kind="cards" page />;
     }
 
     if (isError) {
         return (
-            <div className="text-red-500 p-4">
-                {t('tags.errorLoadingTags', "Couldn't load tags. Try again.")}
+            <div className="mx-auto w-full max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
+                <LoadError>
+                    {t(
+                        'tags.errorLoadingTags',
+                        "Couldn't load tags. Try again."
+                    )}
+                </LoadError>
             </div>
         );
     }
@@ -243,6 +250,13 @@ const Tags: React.FC = () => {
                                 setSelectedTag(null);
                             } catch (error) {
                                 console.error('Error deleting tag:', error);
+                                showErrorToast(
+                                    t(
+                                        'errors.notDeleted',
+                                        "Couldn't delete it. Try again."
+                                    ),
+                                    error
+                                );
                             }
                         }}
                         tag={selectedTag}

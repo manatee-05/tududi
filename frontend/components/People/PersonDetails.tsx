@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { Skeleton } from '../Shared/Skeleton';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
@@ -41,7 +42,7 @@ const RELATIONSHIP_LABELS: Record<string, string> = {
 const PersonDetails: React.FC = () => {
     const { uid } = useParams<{ uid: string }>();
     const navigate = useNavigate();
-    const { showSuccessToast, showErrorToast } = useToast();
+    const { showSuccessToast, showErrorToast, showUndoToast } = useToast();
     const { t } = useTranslation();
 
     const [person, setPerson] = useState<Person | null>(null);
@@ -107,18 +108,22 @@ const PersonDetails: React.FC = () => {
         showSuccessToast(t('people.updated', 'Person updated'));
     };
 
-    const handleArchive = async () => {
+    const setArchived = async (archived: boolean, undoable = true) => {
         if (!person?.uid) return;
         try {
-            const result = await updatePerson(person.uid, {
-                archived: !person.archived,
-            });
+            const result = await updatePerson(person.uid, { archived });
             setPerson(result.person);
-            showSuccessToast(
-                person.archived
-                    ? t('people.unarchived', 'Person unarchived')
-                    : t('people.archivedDone', 'Person archived')
-            );
+            const message = archived
+                ? t('people.archivedDone', 'Person archived')
+                : t('people.unarchived', 'Person unarchived');
+            if (undoable) {
+                showUndoToast(
+                    message,
+                    () => void setArchived(!archived, false)
+                );
+            } else {
+                showSuccessToast(message);
+            }
         } catch (err: unknown) {
             showErrorToast(
                 err instanceof Error
@@ -178,11 +183,7 @@ const PersonDetails: React.FC = () => {
         person.can_edit === false;
 
     if (loading) {
-        return (
-            <div className="flex items-center justify-center h-64 text-gray-500 dark:text-gray-400">
-                {t('common.loading', 'Loading…')}
-            </div>
-        );
+        return <Skeleton kind="page" />;
     }
 
     if (!person) {
@@ -347,7 +348,9 @@ const PersonDetails: React.FC = () => {
                                 <>
                                     <button
                                         type="button"
-                                        onClick={handleArchive}
+                                        onClick={() =>
+                                            void setArchived(!person.archived)
+                                        }
                                         className={pillClass}
                                         title={
                                             person.archived

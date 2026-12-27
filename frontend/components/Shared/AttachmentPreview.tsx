@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Skeleton } from './Skeleton';
 import { useTranslation } from 'react-i18next';
 import { FileAttachment } from '../../entities/Attachment';
 import { getAttachmentType } from '../../utils/attachmentsService';
@@ -83,11 +84,7 @@ const AttachmentPreview: React.FC<AttachmentPreviewProps> = ({
 
     if (type === 'text') {
         if (loading) {
-            return (
-                <div className="text-sm text-gray-500 dark:text-gray-400">
-                    {t('common.loading', 'Loading…')}
-                </div>
-            );
+            return <Skeleton kind="lines" />;
         }
 
         if (error) {

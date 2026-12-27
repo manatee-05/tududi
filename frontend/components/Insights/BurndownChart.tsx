@@ -5,6 +5,8 @@ import React, {
     useRef,
     useState,
 } from 'react';
+import { getIntlLocale } from '../../utils/dateUtils';
+import { Skeleton } from '../Shared/Skeleton';
 import { useTranslation } from 'react-i18next';
 import { Task } from '../../entities/Task';
 import { getApiPath } from '../../config/paths';
@@ -127,12 +129,16 @@ const BurndownChart: React.FC = () => {
 
     const todayCount = dataPoints[dataPoints.length - 1]?.count ?? 0;
 
+    const weeksAgo = new Intl.RelativeTimeFormat(getIntlLocale(), {
+        numeric: 'auto',
+        style: 'narrow',
+    });
     const X_LABELS: { i: number; label: string }[] = [
-        { i: 0, label: '4w ago' },
-        { i: 7, label: '3w ago' },
-        { i: 14, label: '2w ago' },
-        { i: 21, label: 'Last week' },
-        { i: DAYS - 1, label: 'Today' },
+        ...[4, 3, 2, 1].map((weeks) => ({
+            i: (4 - weeks) * 7,
+            label: weeksAgo.format(-weeks, 'week'),
+        })),
+        { i: DAYS - 1, label: t('sidebar.today', 'Today') },
     ];
 
     const Y_TICKS = useMemo(() => {
@@ -154,13 +160,7 @@ const BurndownChart: React.FC = () => {
                 </p>
             )}
             <div ref={containerRef} className="flex-1 min-h-0 relative">
-                {loading && (
-                    <div className="flex items-center justify-center h-full">
-                        <span className="text-xs text-gray-400 dark:text-gray-500">
-                            {t('common.loading', 'Loading…')}
-                        </span>
-                    </div>
-                )}
+                {loading && <Skeleton kind="lines" />}
                 {!loading && allTasks.length === 0 && (
                     <div className="flex items-center justify-center h-full">
                         <span className="text-xs text-gray-400 dark:text-gray-500">

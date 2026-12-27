@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { getIntlLocale } from '../../utils/dateUtils';
 import { useTranslation } from 'react-i18next';
 import {
     TrashIcon,
@@ -111,7 +112,7 @@ const HabitDayPanel: React.FC<HabitDayPanelProps> = ({
         });
     };
 
-    const heading = date.toLocaleDateString(undefined, {
+    const heading = date.toLocaleDateString(getIntlLocale(), {
         weekday: 'long',
         month: 'long',
         day: 'numeric',

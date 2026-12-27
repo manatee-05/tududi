@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import Notice from '../Shared/Notice';
 import { useTranslation } from 'react-i18next';
 import Button from '../Shared/Button';
 import Dialog from '../Shared/Dialog';
@@ -331,13 +332,7 @@ const EditCalendarModal: React.FC<EditCalendarModalProps> = ({
                     </select>
                 </div>
 
-                {error && (
-                    <div className="p-3 bg-red-50 dark:bg-red-900/30 border border-red-200 dark:border-red-700 rounded-md">
-                        <p className="text-sm text-red-800 dark:text-red-200">
-                            {error}
-                        </p>
-                    </div>
-                )}
+                {error && <Notice severity="error">{error}</Notice>}
             </div>
         </Dialog>
     );

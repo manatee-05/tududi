@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { Skeleton } from '../Shared/Skeleton';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { clearCsrfToken } from '../../utils/csrfService';
@@ -68,11 +69,7 @@ const SignInLink: React.FC = () => {
 
     return (
         <AuthPageShell title={t('signInLink.pageTitle', 'Sign In')}>
-            {stage === 'checking' && (
-                <p className="text-gray-600 dark:text-gray-300">
-                    {t('common.loading', 'Loading…')}
-                </p>
-            )}
+            {stage === 'checking' && <Skeleton kind="lines" />}
 
             {stage === 'invalid' && (
                 <div data-testid="sign-in-link-invalid">

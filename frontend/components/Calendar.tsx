@@ -837,6 +837,13 @@ const Calendar: React.FC = () => {
         } catch (error) {
             console.error('Error updating task:', error);
             await loadTasks();
+            showErrorToast(
+                t(
+                    'errors.changeNotSaved',
+                    "Couldn't save your change. Try again."
+                ),
+                error
+            );
         }
     };
 
@@ -1011,15 +1018,15 @@ const Calendar: React.FC = () => {
 
                 {/* Loading indicator */}
                 {isLoadingTasks && (
-                    <div className="text-center py-3 px-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg border border-blue-100 dark:border-blue-800 mb-3">
-                        <span className="text-sm text-blue-600 dark:text-blue-400">
-                            {t('calendar.loadingTasks')}
-                        </span>
-                    </div>
+                    <span role="status" className="sr-only">
+                        {t('calendar.loadingTasks', 'Loading tasks…')}
+                    </span>
                 )}
 
                 {/* Calendar view */}
-                <div className="flex flex-1 gap-4 overflow-hidden min-h-0">
+                <div
+                    className={`flex flex-1 gap-4 overflow-hidden min-h-0 transition-opacity ${isLoadingTasks ? 'opacity-60' : ''}`}
+                >
                     <div className="h-full min-w-0 flex-1">
                         {view === 'month' && (
                             <CalendarMonthView

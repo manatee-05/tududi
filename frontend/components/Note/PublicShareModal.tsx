@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { Skeleton } from '../Shared/Skeleton';
 import { useTranslation } from 'react-i18next';
 import {
     ArrowPathIcon,
@@ -401,11 +402,7 @@ const PublicShareModal: React.FC<PublicShareModalProps> = ({
                     </div>
                 )}
 
-                {loading && (
-                    <div className="px-6 pb-2 text-sm text-gray-500">
-                        {t('common.loading', 'Loading…')}
-                    </div>
-                )}
+                {loading && <Skeleton kind="lines" />}
                 {error && (
                     <div
                         role="alert"

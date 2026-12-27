@@ -5,6 +5,7 @@ import React, {
     FormEvent,
     useCallback,
 } from 'react';
+import { Skeleton } from '../Shared/Skeleton';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { getLocalesPath, getApiPath } from '../../config/paths';
@@ -39,7 +40,7 @@ import {
     getTimezonesByRegion,
     getRegionDisplayName,
 } from '../../utils/timezoneUtils';
-import { setUserTimezone } from '../../utils/dateUtils';
+import { setUserTimezone, getIntlLocale } from '../../utils/dateUtils';
 import { getThemePreference } from '../../utils/themePreference';
 import type { ApiKeySummary } from '../../utils/apiKeysService';
 import {
@@ -534,7 +535,7 @@ const ProfileSettings: React.FC<ProfileSettingsProps> = ({
         if (Number.isNaN(parsed.getTime())) {
             return value;
         }
-        return `${parsed.toLocaleDateString()} ${formatTimeOfDay(parsed)}`;
+        return `${parsed.toLocaleDateString(getIntlLocale(), { dateStyle: 'medium' })} ${formatTimeOfDay(parsed)}`;
     };
 
     useEffect(() => {
@@ -1408,13 +1409,7 @@ const ProfileSettings: React.FC<ProfileSettingsProps> = ({
     };
 
     if (loading) {
-        return (
-            <div className="flex items-center justify-center h-screen bg-gray-100 dark:bg-gray-900">
-                <div className="text-xl font-semibold text-gray-700 dark:text-gray-200">
-                    {t('common.loading')}
-                </div>
-            </div>
-        );
+        return <Skeleton kind="page" />;
     }
 
     const tabs: TabConfig[] = [

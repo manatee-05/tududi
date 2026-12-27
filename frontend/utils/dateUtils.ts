@@ -3,7 +3,7 @@ import { toZonedTime } from 'date-fns-tz';
 import { enUS } from 'date-fns/locale/en-US';
 import { es } from 'date-fns/locale/es';
 import { el } from 'date-fns/locale/el';
-import i18n from '../i18n';
+import i18n from 'i18next';
 import {
     isTaskInProgress,
     isTaskPlanned,

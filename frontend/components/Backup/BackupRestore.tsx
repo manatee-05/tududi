@@ -1,4 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { getIntlLocale } from '../../utils/dateUtils';
+import { Skeleton } from '../Shared/Skeleton';
 import { useToast } from '../Shared/ToastContext';
 import { useTranslation } from 'react-i18next';
 import ConfirmDialog from '../Shared/ConfirmDialog';
@@ -265,7 +267,10 @@ const BackupRestore: React.FC<BackupRestoreProps> = ({
 
     const formatDate = (dateString: string) => {
         const date = new Date(dateString);
-        return date.toLocaleString();
+        return date.toLocaleString(getIntlLocale(), {
+            dateStyle: 'medium',
+            timeStyle: 'short',
+        });
     };
 
     const formatFileSize = (bytes: number) => {
@@ -441,9 +446,7 @@ const BackupRestore: React.FC<BackupRestoreProps> = ({
                                     </div>
 
                                     {isLoadingBackups ? (
-                                        <div className="text-center py-8 text-gray-500 dark:text-gray-400">
-                                            {t('common.loading', 'Loading…')}
-                                        </div>
+                                        <Skeleton kind="lines" />
                                     ) : savedBackups.length === 0 ? (
                                         <div className="text-center py-8 text-gray-500 dark:text-gray-400">
                                             {t(

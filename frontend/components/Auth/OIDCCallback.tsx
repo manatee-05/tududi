@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { Skeleton } from '../Shared/Skeleton';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import AuthPageShell from './AuthPageShell';
@@ -18,11 +19,7 @@ const OIDCCallback: React.FC = () => {
 
     return (
         <AuthPageShell title={t('auth.oidc.completing_signin', 'Signing in…')}>
-            <div
-                className="h-8 w-8 animate-spin rounded-full border-2 border-gray-200 border-t-blue-600 dark:border-gray-700 dark:border-t-blue-400"
-                role="status"
-                aria-label={t('auth.oidc.completing_signin', 'Signing in…')}
-            />
+            <Skeleton kind="lines" />
         </AuthPageShell>
     );
 };

@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
+import Notice from '../Shared/Notice';
 import { useTranslation } from 'react-i18next';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeftIcon } from '@heroicons/react/24/outline';
@@ -344,16 +345,13 @@ const AdminUserPage: React.FC = () => {
             }
         >
             {suspended && (
-                <p
-                    className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800 dark:border-red-900 dark:bg-red-900/20 dark:text-red-300"
-                    data-testid="user-suspended-note"
-                >
+                <Notice severity="warning" data-testid="user-suspended-note">
                     {t(
                         'adminArea.suspend.note',
                         'Suspended on {{date}}. Sign-in, API keys and notifications are blocked.',
                         { date: formatDateTime(user.suspended_at as string) }
                     )}
-                </p>
+                </Notice>
             )}
 
             <AdminSection title={t('adminArea.user.account', 'Account')}>

@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { useToast } from '../Shared/ToastContext';
 import { TFunction } from 'i18next';
 import { differenceInCalendarDays } from 'date-fns';
 import { formatDate } from '../../utils/dateUtils';
@@ -69,6 +70,7 @@ const ProjectHero: React.FC<ProjectHeroProps> = ({
     onImportClick,
     onExport,
 }) => {
+    const { showErrorToast } = useToast();
     const [menuOpen, setMenuOpen] = useState(false);
     const menuRef = useRef<HTMLDivElement>(null);
     const [statusOpen, setStatusOpen] = useState(false);
@@ -133,6 +135,12 @@ const ProjectHero: React.FC<ProjectHeroProps> = ({
             await onUpdate({ name: next });
         } catch {
             setNameDraft(project.name);
+            showErrorToast(
+                t(
+                    'errors.changeNotSaved',
+                    "Couldn't save your change. Try again."
+                )
+            );
         }
     };
 
@@ -147,6 +155,12 @@ const ProjectHero: React.FC<ProjectHeroProps> = ({
             await onUpdate({ description: next });
         } catch {
             setDescriptionDraft(project.description || '');
+            showErrorToast(
+                t(
+                    'errors.changeNotSaved',
+                    "Couldn't save your change. Try again."
+                )
+            );
         }
     };
 

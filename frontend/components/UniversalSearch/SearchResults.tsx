@@ -190,7 +190,7 @@ const SearchResults: React.FC<SearchResultsProps> = ({
                 className="p-8 text-center text-gray-500 dark:text-gray-400"
                 data-testid="search-loading"
             >
-                <div className="animate-pulse">
+                <div className="animate-fade-in">
                     {t('search.searching', 'Searching')}
                 </div>
             </div>

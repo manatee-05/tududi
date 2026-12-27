@@ -1,4 +1,7 @@
 import { isSomeday } from '../../utils/someday';
+import { useToast } from '../Shared/ToastContext';
+import LoadError from '../Shared/LoadError';
+import { Skeleton } from '../Shared/Skeleton';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Cog6ToothIcon } from '@heroicons/react/24/outline';
@@ -141,6 +144,7 @@ const COL_CONFIG: Record<
 
 const KanbanBoard: React.FC = () => {
     const { t } = useTranslation();
+    const { showErrorToast } = useToast();
     const projects: Project[] = useStore(
         (state: any) => state.projectsStore.projects
     );
@@ -243,6 +247,13 @@ const KanbanBoard: React.FC = () => {
             }
         } catch (e) {
             console.error('Error updating task:', e);
+            showErrorToast(
+                t(
+                    'errors.changeNotSaved',
+                    "Couldn't save your change. Try again."
+                ),
+                e
+            );
         }
     };
 
@@ -266,6 +277,10 @@ const KanbanBoard: React.FC = () => {
             }
         } catch (e) {
             console.error('Error deleting task:', e);
+            showErrorToast(
+                t('errors.notDeleted', "Couldn't delete it. Try again."),
+                e
+            );
         }
     };
 
@@ -386,11 +401,11 @@ const KanbanBoard: React.FC = () => {
             </div>
 
             {loading && (
-                <p className="text-sm text-gray-500 dark:text-gray-400">
-                    {t('common.loading', 'Loading…')}
-                </p>
+                <div className="px-4 sm:px-6">
+                    <Skeleton kind="columns" />
+                </div>
             )}
-            {error && <p className="text-sm text-red-500">{error}</p>}
+            {error && <LoadError className="mx-4 sm:mx-6">{error}</LoadError>}
 
             {!loading && !error && (
                 <div className="flex-1 flex min-h-0 overflow-auto px-4 sm:px-6 gap-3">

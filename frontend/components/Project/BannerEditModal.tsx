@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
+import Notice from '../Shared/Notice';
 import { XMarkIcon } from '@heroicons/react/24/outline';
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
@@ -230,11 +231,12 @@ const BannerEditModal: React.FC<BannerEditModalProps> = ({
                                     </h2>
 
                                     {error && (
-                                        <div className="mb-4 p-3 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-md">
-                                            <p className="text-red-600 dark:text-red-400 text-sm">
-                                                {error}
-                                            </p>
-                                        </div>
+                                        <Notice
+                                            severity="error"
+                                            className="mb-4"
+                                        >
+                                            {error}
+                                        </Notice>
                                     )}
 
                                     {imagePreview && (

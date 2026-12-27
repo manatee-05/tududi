@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { getIntlLocale } from '../../utils/dateUtils';
 import { useTranslation } from 'react-i18next';
 import { FORM, buttonClass } from '../../constants/formClasses';
 import Button from '../Shared/Button';
@@ -151,7 +152,10 @@ const SignInLinkModal: React.FC<SignInLinkModalProps> = ({
                                     {
                                         date: new Date(
                                             link.expires_at
-                                        ).toLocaleString(),
+                                        ).toLocaleString(getIntlLocale(), {
+                                            dateStyle: 'medium',
+                                            timeStyle: 'short',
+                                        }),
                                     }
                                 )}
                             </p>

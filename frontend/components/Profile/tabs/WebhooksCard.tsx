@@ -1,4 +1,5 @@
 import React from 'react';
+import { getIntlLocale } from '../../../utils/dateUtils';
 import { useTranslation } from 'react-i18next';
 import { TFunction } from 'i18next';
 import {
@@ -320,7 +321,10 @@ const DeliveryList: React.FC<{ uid: string }> = ({ uid }) => {
                     <span className="truncate">
                         {eventLabel(t, row.event)}
                         <span className="ml-2 text-gray-400">
-                            {new Date(row.created_at).toLocaleString()}
+                            {new Date(row.created_at).toLocaleString(
+                                getIntlLocale(),
+                                { dateStyle: 'medium', timeStyle: 'short' }
+                            )}
                         </span>
                     </span>
                     <span
@@ -485,7 +489,10 @@ const WebhooksCard: React.FC = () => {
                 'notifications.webhooks.lastDelivered',
                 'Last delivered {{when}}.',
                 {
-                    when: new Date(webhook.last_delivery_at).toLocaleString(),
+                    when: new Date(webhook.last_delivery_at).toLocaleString(
+                        getIntlLocale(),
+                        { dateStyle: 'medium', timeStyle: 'short' }
+                    ),
                 }
             );
         }

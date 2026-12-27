@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { Skeleton } from '../Shared/Skeleton';
 import { Link, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { MoonIcon, SunIcon } from '@heroicons/react/24/solid';
@@ -152,12 +153,9 @@ const PublicNotePage: React.FC<PublicNotePageProps> = ({
                 className={`relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 ${showSignUp ? 'pb-24' : 'pb-16'}`}
             >
                 {stage === 'loading' && (
-                    <p
-                        className="text-center text-gray-600 dark:text-gray-300"
-                        data-testid="public-note-loading"
-                    >
-                        {t('common.loading', 'Loading…')}
-                    </p>
+                    <div data-testid="public-note-loading">
+                        <Skeleton kind="page" />
+                    </div>
                 )}
 
                 {stage === 'unavailable' && (

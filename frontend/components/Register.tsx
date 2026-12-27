@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Skeleton } from './Shared/Skeleton';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { getApiPath } from '../config/paths';
@@ -141,9 +142,7 @@ const Register: React.FC = () => {
     if (loading) {
         return (
             <AuthPageShell title={t('auth.sign_up', 'Sign Up')}>
-                <p className="text-sm text-gray-600 dark:text-gray-300">
-                    {t('common.loading', 'Loading…')}
-                </p>
+                <Skeleton kind="lines" />
             </AuthPageShell>
         );
     }

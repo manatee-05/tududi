@@ -1,4 +1,6 @@
 import React, { useEffect, useState } from 'react';
+import LoadError from '../Shared/LoadError';
+import { Skeleton } from '../Shared/Skeleton';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Goal, GoalStatus } from '../../entities/Goal';
@@ -149,17 +151,15 @@ const GoalDetails: React.FC = () => {
     };
 
     if (loading) {
-        return (
-            <div className="flex items-center justify-center h-64 text-gray-500 dark:text-gray-400">
-                {t('common.loading', 'Loading…')}
-            </div>
-        );
+        return <Skeleton kind="page" />;
     }
 
     if (error || !goal) {
         return (
-            <div className="text-red-500 p-4">
-                {error ?? t('goals.notFound', 'Goal not found')}
+            <div className="mx-auto w-full max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
+                <LoadError>
+                    {error ?? t('goals.notFound', 'Goal not found')}
+                </LoadError>
             </div>
         );
     }

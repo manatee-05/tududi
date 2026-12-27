@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { Skeleton } from './Skeleton';
 import { useTranslation } from 'react-i18next';
 import {
     CloudArrowUpIcon,
@@ -197,11 +198,7 @@ const AttachmentsPanel: React.FC<AttachmentsPanelProps> = ({
                         {t('attachments.title', 'Title')}
                     </h4>
                 )}
-                <div className="rounded-lg shadow-sm bg-white dark:bg-gray-900 border-2 border-gray-50 dark:border-gray-800 p-6">
-                    <p className="text-sm text-gray-500 dark:text-gray-400">
-                        {t('common.loading', 'Loading…')}
-                    </p>
-                </div>
+                <Skeleton kind="lines" />
             </div>
         );
     }

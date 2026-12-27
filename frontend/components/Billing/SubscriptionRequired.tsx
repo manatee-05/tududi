@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { getIntlLocale } from '../../utils/dateUtils';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { CheckIcon } from '@heroicons/react/24/outline';
@@ -131,7 +132,11 @@ const SubscriptionRequired: React.FC = () => {
     const onTrial = status?.reason === 'trial';
     const readOnly = !!status?.read_only;
     const formatDate = (value?: string | null) =>
-        value ? new Date(value).toLocaleDateString() : '';
+        value
+            ? new Date(value).toLocaleDateString(getIntlLocale(), {
+                  dateStyle: 'medium',
+              })
+            : '';
 
     // What the trial left out, when the visitor was sent here by trying it.
     const lockedFeature = new URLSearchParams(window.location.search).get(

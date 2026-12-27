@@ -1,4 +1,5 @@
-import React, { useMemo } from 'react';
+import React from 'react';
+import { Skeleton } from '../../Shared/Skeleton';
 import { useTranslation } from 'react-i18next';
 import RecurrenceDisplay from '../RecurrenceDisplay';
 import TaskRecurrenceSection from '../TaskForm/TaskRecurrenceSection';
@@ -6,8 +7,11 @@ import TaskRecurringInstanceInfo from './TaskRecurringInstanceInfo';
 import TaskRecurringHistory from './TaskRecurringHistory';
 import { Task, RecurrenceType } from '../../../entities/Task';
 import { TaskIteration } from '../../../utils/tasksService';
-import { getTodayDateString, parseDateString } from '../../../utils/dateUtils';
-import { resolveUserLocale } from '../../../utils/localeUtils';
+import {
+    getTodayDateString,
+    parseDateString,
+    getIntlLocale,
+} from '../../../utils/dateUtils';
 
 interface TaskRecurrenceCardProps {
     task: Task;
@@ -47,11 +51,7 @@ const TaskRecurrenceCard: React.FC<TaskRecurrenceCardProps> = ({
     nextIterations,
     canEdit,
 }) => {
-    const { t, i18n } = useTranslation();
-    const displayLocale = useMemo(
-        () => resolveUserLocale(i18n.language),
-        [i18n.language]
-    );
+    const { t } = useTranslation();
 
     const formatDateWithDayName = (dateString: string) => {
         // Parse date string as local midnight to avoid timezone shifts
@@ -68,10 +68,10 @@ const TaskRecurrenceCard: React.FC<TaskRecurrenceCardProps> = ({
         const today = getTodayDateString();
         const isToday = dateString === today;
 
-        const dayName = date.toLocaleDateString(displayLocale, {
+        const dayName = date.toLocaleDateString(getIntlLocale(), {
             weekday: 'long',
         });
-        const formattedDate = date.toLocaleDateString(displayLocale, {
+        const formattedDate = date.toLocaleDateString(getIntlLocale(), {
             day: 'numeric',
             month: 'long',
         });
@@ -86,14 +86,7 @@ const TaskRecurrenceCard: React.FC<TaskRecurrenceCardProps> = ({
 
     const renderNextIterations = () => {
         if (loadingIterations) {
-            return (
-                <div className="flex items-center justify-center py-4">
-                    <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-blue-500"></div>
-                    <span className="ml-2 text-sm text-gray-500 dark:text-gray-400">
-                        {t('common.loading', 'Loading…')}
-                    </span>
-                </div>
-            );
+            return <Skeleton kind="lines" />;
         }
 
         if (nextIterations.length === 0) {

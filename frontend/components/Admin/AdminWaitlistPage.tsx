@@ -1,4 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
+import { getIntlLocale } from '../../utils/dateUtils';
+import { Skeleton } from '../Shared/Skeleton';
 import { useTranslation } from 'react-i18next';
 import {
     EnvelopeIcon,
@@ -226,7 +228,7 @@ const AdminWaitlistPage: React.FC = () => {
                                     className="px-4 py-3 text-gray-500"
                                     colSpan={7}
                                 >
-                                    {t('common.loading', 'Loading…')}
+                                    <Skeleton kind="lines" rows={4} />
                                 </td>
                             </tr>
                         ) : entries.length === 0 ? (
@@ -266,7 +268,10 @@ const AdminWaitlistPage: React.FC = () => {
                                     <td className="px-4 py-2 text-gray-500 dark:text-gray-400">
                                         {new Date(
                                             entry.created_at
-                                        ).toLocaleString()}
+                                        ).toLocaleString(getIntlLocale(), {
+                                            dateStyle: 'medium',
+                                            timeStyle: 'short',
+                                        })}
                                     </td>
                                     <td className="px-4 py-2 text-gray-500 dark:text-gray-400 font-mono text-xs">
                                         {entry.ip_address || '-'}

@@ -110,6 +110,12 @@ const Goals: React.FC = () => {
             return localStorage.getItem('goalsSortOrder') || 'title:asc';
         } catch {
             return 'title:asc';
+            showErrorToast(
+                t(
+                    'errors.changeNotSaved',
+                    "Couldn't save your change. Try again."
+                )
+            );
         }
     });
 

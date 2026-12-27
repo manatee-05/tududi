@@ -1,4 +1,6 @@
 import React, { useState, useEffect } from 'react';
+import { useToast } from './Shared/ToastContext';
+import { Skeleton } from './Shared/Skeleton';
 import { useTranslation } from 'react-i18next';
 import { MagnifyingGlassIcon, XMarkIcon } from '@heroicons/react/24/outline';
 import ConfirmDialog from './Shared/ConfirmDialog';
@@ -11,6 +13,7 @@ import { TASK_SHEET_CLASS } from './Task/taskSheet';
 
 const Views: React.FC = () => {
     const { t } = useTranslation();
+    const { showErrorToast } = useToast();
     const [views, setViews] = useState<View[]>([]);
     const [isLoading, setIsLoading] = useState(true);
     const [searchQuery, setSearchQuery] = useState('');
@@ -61,6 +64,10 @@ const Views: React.FC = () => {
             }
         } catch (error) {
             console.error('Error deleting view:', error);
+            showErrorToast(
+                t('errors.notDeleted', "Couldn't delete it. Try again."),
+                error
+            );
         } finally {
             setIsConfirmDialogOpen(false);
             setViewToDelete(null);
@@ -84,6 +91,13 @@ const Views: React.FC = () => {
             }
         } catch (error) {
             console.error('Error toggling pin:', error);
+            showErrorToast(
+                t(
+                    'errors.changeNotSaved',
+                    "Couldn't save your change. Try again."
+                ),
+                error
+            );
         }
     };
 
@@ -109,13 +123,7 @@ const Views: React.FC = () => {
         (view.extras?.length ?? 0);
 
     if (isLoading) {
-        return (
-            <div className="flex items-center justify-center h-screen bg-gray-100 dark:bg-gray-900">
-                <div className="text-xl font-semibold text-gray-700 dark:text-gray-200">
-                    {t('views.loading')}
-                </div>
-            </div>
-        );
+        return <Skeleton kind="cards" page />;
     }
 
     return (

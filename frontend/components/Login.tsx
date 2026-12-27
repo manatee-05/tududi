@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
+import { useToast } from './Shared/ToastContext';
 import { useNavigate, useSearchParams, Link } from 'react-router-dom';
 import i18n from 'i18next';
 import { useTranslation } from 'react-i18next';
@@ -37,6 +38,7 @@ const Login: React.FC = () => {
     >([]);
     const navigate = useNavigate();
     const { t } = useTranslation();
+    const { showErrorToast } = useToast();
     const [searchParams] = useSearchParams();
     const [emailFormOpen, setEmailFormOpen] = useState(false);
 
@@ -180,6 +182,13 @@ const Login: React.FC = () => {
             });
         } catch (err) {
             console.error('Error resending verification email:', err);
+            showErrorToast(
+                t(
+                    'errors.changeNotSaved',
+                    "Couldn't save your change. Try again."
+                ),
+                err
+            );
         }
         setResendState('sent');
     };

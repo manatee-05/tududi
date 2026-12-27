@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState, useMemo } from 'react';
+import { useToast } from './ToastContext';
 import ReactDOM from 'react-dom';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -37,6 +38,7 @@ const CodeBlock: React.FC<React.HTMLAttributes<HTMLPreElement>> = ({
     ...props
 }) => {
     const { t } = useTranslation();
+    const { showErrorToast } = useToast();
     const preRef = useRef<HTMLPreElement>(null);
     const [copied, setCopied] = useState(false);
 
@@ -49,6 +51,12 @@ const CodeBlock: React.FC<React.HTMLAttributes<HTMLPreElement>> = ({
             setTimeout(() => setCopied(false), 2000);
         } catch (err) {
             console.error('Failed to copy code:', err);
+            showErrorToast(
+                t(
+                    'errors.notCopied',
+                    "Couldn't copy. Select the text and copy it."
+                )
+            );
         }
     };
 

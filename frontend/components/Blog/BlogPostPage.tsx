@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { Skeleton } from '../Shared/Skeleton';
 import { Link, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import PublicNoteArticle, {
@@ -69,11 +70,7 @@ const BlogPostPage: React.FC<BlogPageProps> = (props) => {
                 </Link>
 
                 <div className="mt-4">
-                    {stage === 'loading' && (
-                        <p className="text-gray-500 dark:text-gray-400">
-                            {t('common.loading', 'Loading…')}
-                        </p>
-                    )}
+                    {stage === 'loading' && <Skeleton kind="lines" />}
                     {stage === 'unavailable' && (
                         <BlogMessage
                             title={t(

@@ -5,6 +5,13 @@ import MarkdownRenderer from '../MarkdownRenderer';
 
 // The mock turns every fenced block in the content into a hast-shaped <pre>
 // node and hands it to the renderer's `pre` override, as react-markdown does.
+jest.mock('../../Shared/ToastContext', () => ({
+    useToast: () => ({
+        showSuccessToast: jest.fn(),
+        showErrorToast: jest.fn(),
+        showUndoToast: jest.fn(),
+    }),
+}));
 jest.mock('react-markdown', () => {
     return function ReactMarkdown({ children, components }: any) {
         const blocks = [

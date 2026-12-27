@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Skeleton } from '../Shared/Skeleton';
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import {
@@ -233,11 +234,8 @@ const ConflictResolver: React.FC<ConflictResolverProps> = ({
     if (isLoading) {
         return createPortal(
             <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center">
-                <div className="bg-white dark:bg-gray-900 rounded-lg p-8">
-                    <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto"></div>
-                    <p className="mt-4 text-gray-600 dark:text-gray-400">
-                        {t('common.loading', 'Loading…')}
-                    </p>
+                <div className="w-full max-w-md rounded-nav bg-white p-8 dark:bg-gray-900">
+                    <Skeleton kind="lines" />
                 </div>
             </div>,
             document.body

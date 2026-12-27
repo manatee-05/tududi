@@ -100,6 +100,12 @@ const Areas: React.FC = () => {
             return localStorage.getItem('areasSortOrder') || 'name:asc';
         } catch {
             return 'name:asc';
+            showErrorToast(
+                t(
+                    'errors.changeNotSaved',
+                    "Couldn't save your change. Try again."
+                )
+            );
         }
     });
     const sensors = useSortableSensors();
@@ -193,6 +199,13 @@ const Areas: React.FC = () => {
         } catch (error) {
             console.error('Error saving area:', error);
             useStore.getState().areasStore.setError(true);
+            showErrorToast(
+                t(
+                    'errors.changeNotSaved',
+                    "Couldn't save your change. Try again."
+                ),
+                error
+            );
         } finally {
             useStore.getState().areasStore.setLoading(false);
         }
@@ -220,6 +233,13 @@ const Areas: React.FC = () => {
         } catch (error) {
             console.error('Error creating area:', error);
             useStore.getState().areasStore.setError(true);
+            showErrorToast(
+                t(
+                    'errors.changeNotSaved',
+                    "Couldn't save your change. Try again."
+                ),
+                error
+            );
         }
     };
 
@@ -266,6 +286,10 @@ const Areas: React.FC = () => {
         } catch (error) {
             console.error('Error deleting area:', error);
             useStore.getState().areasStore.setError(true);
+            showErrorToast(
+                t('errors.notDeleted', "Couldn't delete it. Try again."),
+                error
+            );
         } finally {
             useStore.getState().areasStore.setLoading(false);
         }
@@ -594,6 +618,13 @@ const Areas: React.FC = () => {
                                     error
                                 );
                                 useStore.getState().areasStore.setError(true);
+                                showErrorToast(
+                                    t(
+                                        'errors.notDeleted',
+                                        "Couldn't delete it. Try again."
+                                    ),
+                                    error
+                                );
                             }
                         }}
                         area={selectedArea}

@@ -1,4 +1,7 @@
 import React, { useEffect, useState, useRef, useMemo } from 'react';
+import { formatDate } from '../utils/dateUtils';
+import LoadError from './Shared/LoadError';
+import { Skeleton } from './Shared/Skeleton';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import TaskList from './Task/TaskList';
@@ -982,9 +985,9 @@ const Tasks: React.FC = () => {
                 )}
 
                 {loading ? (
-                    <p>{t('common.loading', 'Loading…')}</p>
+                    <Skeleton kind="list" />
                 ) : error ? (
-                    <p className="text-red-500">{error}</p>
+                    <LoadError>{error}</LoadError>
                 ) : (
                     <>
                         {displayTasks.length > 0 ||
@@ -1054,9 +1057,12 @@ const Tasks: React.FC = () => {
                                                                             :{' '}
                                                                         </span>
                                                                         <span className="font-medium">
-                                                                            {new Date(
-                                                                                project.due_date_at
-                                                                            ).toLocaleDateString()}
+                                                                            {formatDate(
+                                                                                new Date(
+                                                                                    project.due_date_at
+                                                                                ),
+                                                                                'medium'
+                                                                            )}
                                                                         </span>
                                                                     </div>
                                                                 </div>

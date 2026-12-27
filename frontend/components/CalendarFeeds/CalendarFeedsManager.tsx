@@ -1,4 +1,6 @@
 import React, { useState } from 'react';
+import { getIntlLocale } from '../../utils/dateUtils';
+import { Skeleton } from '../Shared/Skeleton';
 import { useTranslation } from 'react-i18next';
 import { TrashIcon } from '@heroicons/react/24/outline';
 import { useToast } from '../Shared/ToastContext';
@@ -118,11 +120,7 @@ const CalendarFeedsManager: React.FC<CalendarFeedsManagerProps> = ({
     return (
         <>
             <div className="mb-8 space-y-3">
-                {loading && (
-                    <p className="text-sm text-gray-500 dark:text-gray-400">
-                        {t('common.loading', 'Loading…')}
-                    </p>
-                )}
+                {loading && <Skeleton kind="lines" />}
                 {!loading && feeds.length === 0 && (
                     <p className="rounded-lg border-2 border-dashed border-gray-300 bg-gray-50 px-4 py-6 text-center text-sm text-gray-600 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-400">
                         {t(
@@ -155,7 +153,13 @@ const CalendarFeedsManager: React.FC<CalendarFeedsManagerProps> = ({
                                             {
                                                 time: new Date(
                                                     feed.last_fetched_at
-                                                ).toLocaleString(),
+                                                ).toLocaleString(
+                                                    getIntlLocale(),
+                                                    {
+                                                        dateStyle: 'medium',
+                                                        timeStyle: 'short',
+                                                    }
+                                                ),
                                             }
                                         )}`
                                       : ''}

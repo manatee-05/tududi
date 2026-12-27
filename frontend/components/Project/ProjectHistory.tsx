@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { Skeleton } from '../Shared/Skeleton';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { differenceInCalendarDays } from 'date-fns';
@@ -14,7 +15,6 @@ import { useToast } from '../Shared/ToastContext';
 import { getAssetPath } from '../../config/paths';
 import { formatDate } from '../../utils/dateUtils';
 import BlankSlate from '../Shared/BlankSlate';
-import LoadingSpinner from '../Shared/LoadingSpinner';
 
 const SHOW_CANCELLED_KEY = 'projectsHistoryShowCancelled';
 
@@ -76,7 +76,7 @@ export const groupByFinish = (projects: Project[]): YearGroup[] => {
 
 const ProjectHistory: React.FC = () => {
     const { t } = useTranslation();
-    const { showErrorToast, showSuccessToast } = useToast();
+    const { showErrorToast, showUndoToast } = useToast();
     const { projects, setProjects, hasLoaded } = useStore(
         (state: any) => state.projectsStore
     );
@@ -133,34 +133,41 @@ const ProjectHistory: React.FC = () => {
     );
     const years = useMemo(() => groupByFinish(finished), [finished]);
 
-    const reopen = async (project: Project) => {
-        if (!project.uid) return;
+    const setStatus = async (project: Project, status: Project['status']) => {
+        if (!project.uid) return false;
         try {
-            const saved = await updateProject(project.uid, {
-                status: 'in_progress',
-            });
-            setProjects(
-                (projects as Project[]).map((p) =>
+            const saved = await updateProject(project.uid, { status });
+            const store = useStore.getState().projectsStore;
+            store.setProjects(
+                store.projects.map((p) =>
                     p.uid === saved.uid ? { ...p, ...saved } : p
                 )
             );
-            showSuccessToast(
-                t('projects.reopened', '"{{name}}" is back in progress', {
-                    name: project.name,
-                })
-            );
-        } catch {
+            return true;
+        } catch (error) {
             showErrorToast(
                 t(
                     'errors.projectStatusUpdateFailed',
                     "Couldn't update project status. Try again."
-                )
+                ),
+                error
             );
+            return false;
         }
     };
 
+    const reopen = async (project: Project) => {
+        if (!(await setStatus(project, 'in_progress'))) return;
+        showUndoToast(
+            t('projects.reopened', '"{{name}}" is back in progress', {
+                name: project.name,
+            }),
+            () => void setStatus(project, project.status)
+        );
+    };
+
     if (loading && finished.length === 0) {
-        return <LoadingSpinner message={t('common.loading', 'Loading…')} />;
+        return <Skeleton kind="cards" page />;
     }
 
     return (

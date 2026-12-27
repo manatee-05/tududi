@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import Notice, { NOTICE_ACTION } from '../Shared/Notice';
 import { useTranslation } from 'react-i18next';
 import { FORM } from '../../constants/formClasses';
 import { deleteCalendarFeed } from '../../utils/calendarFeedsService';
@@ -139,20 +140,25 @@ const GoogleCalendars: React.FC<GoogleCalendarsProps> = ({
             )}
 
             {account?.needs_relink && (
-                <div
-                    role="alert"
-                    className="mt-2 flex flex-wrap items-center justify-between gap-3 rounded-lg bg-amber-50 px-4 py-3 text-sm text-amber-900 dark:bg-amber-900/30 dark:text-amber-100"
+                <Notice
+                    severity="warning"
+                    className="mt-2"
+                    action={
+                        <button
+                            type="button"
+                            className={NOTICE_ACTION}
+                            onClick={() => void link()}
+                            disabled={busy}
+                        >
+                            {t('google.relink', 'Link Again')}
+                        </button>
+                    }
                 >
-                    <span>
-                        {t(
-                            'google.relinkHelp',
-                            'Google stopped accepting this link. Events here may be out of date.'
-                        )}
-                    </span>
-                    <Button onClick={() => void link()} disabled={busy}>
-                        {t('google.relink', 'Link Again')}
-                    </Button>
-                </div>
+                    {t(
+                        'google.relinkHelp',
+                        'Google stopped accepting this link. Events here may be out of date.'
+                    )}
+                </Notice>
             )}
 
             {linked && (

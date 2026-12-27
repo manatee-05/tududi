@@ -1,7 +1,10 @@
 import { formatTimeOfDay } from '../../utils/timeFormat';
+import { getIntlLocale } from '../../utils/dateUtils';
 
 export const formatDate = (value: string) =>
-    new Date(value).toLocaleDateString(undefined, { dateStyle: 'medium' });
+    new Date(value).toLocaleDateString(getIntlLocale(), {
+        dateStyle: 'medium',
+    });
 
 export const formatDateTime = (value: string) =>
     `${formatDate(value)}, ${formatTimeOfDay(new Date(value))}`;
@@ -25,7 +28,7 @@ export const formatBytes = (bytes: number) => {
         unit += 1;
     }
     const digits = unit > 1 && value < 10 ? 1 : 0;
-    return `${value.toLocaleString(undefined, { maximumFractionDigits: digits })} ${units[unit]}`;
+    return `${value.toLocaleString(getIntlLocale(), { maximumFractionDigits: digits })} ${units[unit]}`;
 };
 
 export const formatUptime = (seconds: number) => {

@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { Skeleton } from '../Shared/Skeleton';
 import { Navigate, useLocation, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ShieldCheckIcon } from '@heroicons/react/24/outline';
@@ -92,9 +93,7 @@ const OAuthConsent: React.FC<OAuthConsentProps> = ({
                         {error}
                     </p>
                 ) : !request ? (
-                    <p className="text-center text-gray-500 dark:text-gray-400">
-                        {t('common.loading', 'Loading…')}
-                    </p>
+                    <Skeleton kind="lines" />
                 ) : (
                     <>
                         <div className="flex justify-center mb-4">

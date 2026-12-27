@@ -8,6 +8,7 @@ import React, {
     useState,
 } from 'react';
 import { useTranslation } from 'react-i18next';
+import { OfflineQueuedError } from '../../utils/authUtils';
 import { errorText } from '../../utils/errorText';
 import {
     CheckCircleIcon,
@@ -28,7 +29,9 @@ interface Toast {
 
 interface ToastContextProps {
     showSuccessToast: (message: ToastMessage) => void;
-    showErrorToast: (message: ToastMessage) => void;
+    // With the error itself, a change that waits for a connection is told apart
+    // from one that failed.
+    showErrorToast: (message: ToastMessage, error?: unknown) => void;
     showUndoToast: (message: ToastMessage, onUndo: () => void) => void;
 }
 
@@ -49,6 +52,7 @@ const ToastContext = createContext<ToastContextProps | undefined>(undefined);
 export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({
     children,
 }) => {
+    const { t } = useTranslation();
     const [toasts, setToasts] = useState<Toast[]>([]);
     const nextId = useRef(0);
 
@@ -92,14 +96,24 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({
     const value = useMemo<ToastContextProps>(
         () => ({
             showSuccessToast: (message) => add('success', message),
-            showErrorToast: (message) =>
-                add(
-                    'error',
-                    typeof message === 'string' ? errorText(message) : message
-                ),
+            showErrorToast: (message, error) =>
+                error instanceof OfflineQueuedError
+                    ? add(
+                          'success',
+                          t(
+                              'offline.queued',
+                              'Saved on this device. It is sent when you are back online.'
+                          )
+                      )
+                    : add(
+                          'error',
+                          typeof message === 'string'
+                              ? errorText(message)
+                              : message
+                      ),
             showUndoToast: (message, onUndo) => add('success', message, onUndo),
         }),
-        [add]
+        [add, t]
     );
 
     return (

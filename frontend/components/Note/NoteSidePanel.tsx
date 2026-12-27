@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { Skeleton } from '../Shared/Skeleton';
 import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -207,9 +208,7 @@ const NoteSidePanel: React.FC<NoteSidePanelProps> = ({
                         }
                     />
                 ) : (
-                    <p className="p-6 text-sm text-gray-400">
-                        {t('common.loading', 'Loading…')}
-                    </p>
+                    <Skeleton kind="lines" />
                 )}
             </aside>
 

@@ -30,6 +30,7 @@ import {
     getTodayDateString,
     getTomorrowDateString,
     getYesterdayDateString,
+    getIntlLocale,
 } from '../../../utils/dateUtils';
 import TaskStatusControl from '../TaskStatusControl';
 import CopyTaskLinkButton from '../CopyTaskLinkButton';
@@ -193,7 +194,7 @@ const TaskRowCollapsed: React.FC<TaskRowCollapsedProps> = ({
             return t('dateIndicators.yesterday', 'yesterday');
         const date = parseDateString(d);
         return date
-            ? date.toLocaleDateString(undefined, {
+            ? date.toLocaleDateString(getIntlLocale(), {
                   year: 'numeric',
                   month: 'short',
                   day: 'numeric',
@@ -204,7 +205,7 @@ const TaskRowCollapsed: React.FC<TaskRowCollapsedProps> = ({
     const formatDefer = (v: string): string | null => {
         const date = new Date(v);
         if (Number.isNaN(date.getTime())) return null;
-        const datePart = date.toLocaleDateString(undefined, {
+        const datePart = date.toLocaleDateString(getIntlLocale(), {
             weekday: 'short',
             month: 'short',
             day: 'numeric',

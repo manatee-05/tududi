@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { Skeleton } from '../Shared/Skeleton';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { CheckIcon } from '@heroicons/react/24/outline';
@@ -259,11 +260,7 @@ const WeeklyReviewPage: React.FC = () => {
                 <p className="mb-4 mt-1 text-sm text-gray-600 dark:text-gray-300">
                     {text[step].help}
                 </p>
-                {!review && !failed && (
-                    <p className="text-sm text-gray-600 dark:text-gray-300">
-                        {t('common.loading', 'Loading…')}
-                    </p>
-                )}
+                {!review && !failed && <Skeleton kind="list" />}
                 {!review && failed && (
                     <p
                         role="alert"

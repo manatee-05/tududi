@@ -6,6 +6,8 @@ import React, {
     useCallback,
     useLayoutEffect,
 } from 'react';
+import LoadError from './Shared/LoadError';
+import { Skeleton } from './Shared/Skeleton';
 import { useTranslation } from 'react-i18next';
 import { useDebouncedCallback } from 'use-debounce';
 import { FolderIcon, PlusIcon } from '@heroicons/react/24/outline';
@@ -52,7 +54,7 @@ const mergeSavedNote = (current: Note | null, saved: Note): Note | null => {
 const Notes: React.FC = () => {
     const { t } = useTranslation();
     const focus = useFocus();
-    const { showSuccessToast } = useToast();
+    const { showErrorToast, showSuccessToast } = useToast();
     const { uid } = useParams<{ uid?: string }>();
     const navigate = useNavigate();
     const location = useLocation();
@@ -225,6 +227,13 @@ const Notes: React.FC = () => {
                     await persistNote(editingNote);
                 } catch (err) {
                     console.error('Error saving note:', err);
+                    showErrorToast(
+                        t(
+                            'errors.changeNotSaved',
+                            "Couldn't save your change. Try again."
+                        ),
+                        err
+                    );
                 }
             }
 
@@ -260,6 +269,10 @@ const Notes: React.FC = () => {
             navigate('/notes', { replace: true });
         } catch (err) {
             console.error('Error deleting note:', err);
+            showErrorToast(
+                t('errors.notDeleted', "Couldn't delete it. Try again."),
+                err
+            );
         }
     };
 
@@ -336,6 +349,13 @@ const Notes: React.FC = () => {
             }
         } catch (err) {
             console.error('Error updating note look:', err);
+            showErrorToast(
+                t(
+                    'errors.changeNotSaved',
+                    "Couldn't save your change. Try again."
+                ),
+                err
+            );
         }
     };
 
@@ -355,6 +375,13 @@ const Notes: React.FC = () => {
             setSelectedNote(null);
         } catch (err) {
             console.error('Error saving note:', err);
+            showErrorToast(
+                t(
+                    'errors.changeNotSaved',
+                    "Couldn't save your change. Try again."
+                ),
+                err
+            );
         }
     };
 
@@ -394,6 +421,13 @@ const Notes: React.FC = () => {
                 notes.map((n) =>
                     n.uid === note.uid ? { ...n, pin_to_sidebar: !newValue } : n
                 )
+            );
+            showErrorToast(
+                t(
+                    'errors.changeNotSaved',
+                    "Couldn't save your change. Try again."
+                ),
+                err
             );
         }
     };
@@ -546,19 +580,13 @@ const Notes: React.FC = () => {
     }
 
     if ((isLoading || (!hasLoaded && !isError)) && !previewNote && !isEditing) {
-        return (
-            <div className="flex items-center justify-center h-screen bg-gray-100 dark:bg-gray-900">
-                <div className="text-xl font-semibold text-gray-700 dark:text-gray-200">
-                    {t('notes.loading')}
-                </div>
-            </div>
-        );
+        return <Skeleton kind="page" />;
     }
 
     if (isError) {
         return (
-            <div className="flex items-center justify-center h-screen bg-gray-100 dark:bg-gray-900">
-                <div className="text-red-500 text-lg">{t('notes.error')}</div>
+            <div className="mx-auto w-full max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
+                <LoadError>{t('notes.error')}</LoadError>
             </div>
         );
     }
@@ -700,6 +728,13 @@ const Notes: React.FC = () => {
                                 setSelectedNote(null);
                             } catch (err) {
                                 console.error('Error deleting note:', err);
+                                showErrorToast(
+                                    t(
+                                        'errors.notDeleted',
+                                        "Couldn't delete it. Try again."
+                                    ),
+                                    err
+                                );
                             }
                         }}
                         note={selectedNote}

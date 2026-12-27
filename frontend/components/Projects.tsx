@@ -1,4 +1,6 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
+import LoadError from './Shared/LoadError';
+import { Skeleton } from './Shared/Skeleton';
 import {
     Bars3Icon,
     ChevronUpDownIcon,
@@ -145,7 +147,7 @@ const cacheListFilters = (filters: ProjectsListFilters) => {
 const Projects: React.FC = () => {
     const { t } = useTranslation();
     const focus = useFocus();
-    const { showErrorToast, showSuccessToast } = useToast();
+    const { showErrorToast, showSuccessToast, showUndoToast } = useToast();
     const {
         areas,
         setAreas,
@@ -549,19 +551,30 @@ const Projects: React.FC = () => {
 
     const handleToggleSomeday = async (project: Project) => {
         if (!project.uid) return;
+        const uid = project.uid;
         const parked = isSomeday(project);
-        try {
-            await updateProject(project.uid, {
-                tags: toggledSomedayTags(project).map((name) => ({ name })),
-            });
-            setProjects(await fetchProjects('all', ''));
-            showSuccessToast(
+        const before = (project.tags || []).map((tag) => tag.name);
+        const setTagNames = async (names: string[]) => {
+            try {
+                await updateProject(uid, {
+                    tags: names.map((name) => ({ name })),
+                });
+                setProjects(await fetchProjects('all', ''));
+                return true;
+            } catch {
+                showErrorToast(
+                    t('someday.moveFailed', 'Move failed. Try again.')
+                );
+                return false;
+            }
+        };
+        if (await setTagNames(toggledSomedayTags(project))) {
+            showUndoToast(
                 parked
                     ? t('someday.movedOut', 'Moved out of Someday')
-                    : t('someday.movedIn', 'Moved to Someday')
+                    : t('someday.movedIn', 'Moved to Someday'),
+                () => void setTagNames(before)
             );
-        } catch {
-            showErrorToast(t('someday.moveFailed', 'Move failed. Try again.'));
         }
     };
 
@@ -795,21 +808,13 @@ const Projects: React.FC = () => {
         ) : null;
 
     if (isLoading) {
-        return (
-            <div className="flex items-center justify-center h-screen bg-gray-100 dark:bg-gray-900">
-                <div className="text-xl font-semibold text-gray-700 dark:text-gray-200">
-                    {t('projects.loading')}
-                </div>
-            </div>
-        );
+        return <Skeleton kind="cards" page />;
     }
 
     if (isError) {
         return (
-            <div className="flex items-center justify-center h-screen bg-gray-100 dark:bg-gray-900">
-                <div className="text-red-500 text-lg">
-                    {t('projects.error')}
-                </div>
+            <div className="mx-auto w-full max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
+                <LoadError>{t('projects.error')}</LoadError>
             </div>
         );
     }
@@ -1161,6 +1166,13 @@ const Projects: React.FC = () => {
                             });
                         } catch (error) {
                             console.error('Error deleting project:', error);
+                            showErrorToast(
+                                t(
+                                    'errors.notDeleted',
+                                    "Couldn't delete it. Try again."
+                                ),
+                                error
+                            );
                         }
                     }}
                     project={modalState.projectToEdit || undefined}

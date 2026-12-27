@@ -1,4 +1,5 @@
-import React, { useState, useRef, useEffect, useMemo } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
+import { getIntlLocale } from '../../utils/dateUtils';
 import { createPortal } from 'react-dom';
 import {
     ChevronLeftIcon,
@@ -11,7 +12,6 @@ import {
     getLocaleFirstDayOfWeek,
 } from '../../utils/profileService';
 import { useTranslation } from 'react-i18next';
-import { resolveUserLocale } from '../../utils/localeUtils';
 import { FORM } from '../../constants/formClasses';
 import {
     DATE_SHORTCUTS,
@@ -41,11 +41,7 @@ const DateTimePicker: React.FC<DateTimePickerProps> = ({
     className = '',
     renderTrigger,
 }) => {
-    const { t, i18n } = useTranslation();
-    const displayLocale = useMemo(
-        () => resolveUserLocale(i18n?.language),
-        [i18n?.language]
-    );
+    const { t } = useTranslation();
     const [isOpen, setIsOpen] = useState(false);
     const [position, setPosition] = useState({
         top: 0,
@@ -128,7 +124,7 @@ const DateTimePicker: React.FC<DateTimePickerProps> = ({
             displayDate.setHours(parseInt(hours), parseInt(minutes), 0, 0);
         }
 
-        const dateStr = displayDate.toLocaleDateString(displayLocale, {
+        const dateStr = displayDate.toLocaleDateString(getIntlLocale(), {
             year: 'numeric',
             month: 'short',
             day: 'numeric',
@@ -397,7 +393,7 @@ const DateTimePicker: React.FC<DateTimePickerProps> = ({
                                         kind,
                                         new Date(),
                                         firstDayOfWeek
-                                    ).toLocaleDateString(displayLocale, {
+                                    ).toLocaleDateString(getIntlLocale(), {
                                         weekday: 'short',
                                         month: 'short',
                                         day: 'numeric',

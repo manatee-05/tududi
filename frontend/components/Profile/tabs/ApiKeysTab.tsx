@@ -1,4 +1,5 @@
 import React from 'react';
+import { Skeleton } from '../../Shared/Skeleton';
 import { useTranslation } from 'react-i18next';
 import {
     ClipboardDocumentListIcon,
@@ -162,11 +163,7 @@ const ApiKeysTab: React.FC<ApiKeysTabProps> = ({
             )}
 
             <div className="mt-6">
-                {apiKeysLoading && (
-                    <p className="text-sm text-gray-600 dark:text-gray-300">
-                        {t('profile.apiKeys.loading', 'Loading API keys…')}
-                    </p>
-                )}
+                {apiKeysLoading && <Skeleton kind="lines" />}
 
                 {!apiKeysLoading && apiKeys.length === 0 && (
                     <p className="text-sm text-gray-600 dark:text-gray-300">

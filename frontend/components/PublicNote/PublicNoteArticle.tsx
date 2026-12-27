@@ -1,4 +1,5 @@
 import React from 'react';
+import { getIntlLocale } from '../../utils/dateUtils';
 import { useTranslation } from 'react-i18next';
 import MarkdownRenderer, { PublicNoteLink } from '../Shared/MarkdownRenderer';
 import PhotoCredit from '../Shared/PhotoCredit';
@@ -28,11 +29,11 @@ const PublicNoteArticle: React.FC<PublicNoteArticleProps> = ({
     linkedNotes,
     linkHref,
 }) => {
-    const { t, i18n } = useTranslation();
+    const { t } = useTranslation();
 
     const updated =
         updatedAt &&
-        new Date(updatedAt).toLocaleDateString(i18n.language, {
+        new Date(updatedAt).toLocaleDateString(getIntlLocale(), {
             year: 'numeric',
             month: 'long',
             day: 'numeric',

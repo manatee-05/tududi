@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
+import { getIntlLocale } from '../../../utils/dateUtils';
 import { useTranslation } from 'react-i18next';
 import { DevicePhoneMobileIcon } from '@heroicons/react/24/outline';
 import {
@@ -317,7 +318,13 @@ const TwoFactorCard: React.FC = () => {
                                                               'last used {{date}}',
                                                           date: new Date(
                                                               key.last_used_at
-                                                          ).toLocaleDateString(),
+                                                          ).toLocaleDateString(
+                                                              getIntlLocale(),
+                                                              {
+                                                                  dateStyle:
+                                                                      'medium',
+                                                              }
+                                                          ),
                                                       })
                                                     : t(
                                                           'mfa.keyNeverUsed',

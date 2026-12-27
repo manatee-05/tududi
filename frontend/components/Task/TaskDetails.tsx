@@ -49,7 +49,7 @@ import {
     isTaskPastDue,
     getTodayDateString,
 } from '../../utils/dateUtils';
-import { toggledSomedayTags } from '../../utils/someday';
+import { isSomeday, toggledSomedayTags } from '../../utils/someday';
 import { isTaskDone } from '../../constants/taskStatus';
 import { isStartAfterDue } from '../../utils/dueDateTime';
 
@@ -61,8 +61,16 @@ const TaskDetails: React.FC = () => {
     const isNewTask = location.state?.isNew === true;
     const isNewTaskRef = useRef(isNewTask);
     const taskModifiedRef = useRef(false);
+    // Undo runs after the page has changed, so it needs the handlers as they
+    // are then.
+    const latest = useRef<{
+        project: (project: any) => Promise<void>;
+        area: (area: any) => Promise<void>;
+        goal: (goal: any) => Promise<void>;
+        tags: (tags: string[]) => Promise<void>;
+    }>(null!);
     const hasFetchedRef = useRef<string | null>(null);
-    const { showSuccessToast, showErrorToast } = useToast();
+    const { showSuccessToast, showErrorToast, showUndoToast } = useToast();
 
     // Clear navigation state so refresh/back doesn't re-trigger edit mode
     useEffect(() => {
@@ -339,8 +347,6 @@ const TaskDetails: React.FC = () => {
                     tasksStore.setTasks(updatedTasks);
                 }
             }
-
-            showSuccessToast(t('task.recurrenceUpdated', 'Recurrence updated'));
             setIsEditingRecurrence(false);
             setTimelineRefreshKey((prev) => prev + 1);
         } catch (error) {
@@ -460,8 +466,6 @@ const TaskDetails: React.FC = () => {
                     tasksStore.setTasks(updatedTasks);
                 }
             }
-
-            showSuccessToast(t('task.dueDateUpdated', 'Due date updated'));
             setIsEditingDueDate(false);
 
             setTimelineRefreshKey((prev) => prev + 1);
@@ -546,8 +550,6 @@ const TaskDetails: React.FC = () => {
                     tasksStore.setTasks(updatedTasks);
                 }
             }
-
-            showSuccessToast(t('task.startDateUpdated', 'Start date updated'));
             setIsEditingStartDate(false);
             setTimelineRefreshKey((prev) => prev + 1);
         } catch (error) {
@@ -620,10 +622,6 @@ const TaskDetails: React.FC = () => {
                     tasksStore.setTasks(updatedTasks);
                 }
             }
-
-            showSuccessToast(
-                t('task.deferUntilUpdated', 'Defer until updated')
-            );
             setIsEditingDeferUntil(false);
             setTimelineRefreshKey((prev) => prev + 1);
         } catch (error: any) {
@@ -1044,8 +1042,6 @@ const TaskDetails: React.FC = () => {
                 }
             }
 
-            showSuccessToast(t('task.projectUpdated', 'Project updated'));
-
             setTimelineRefreshKey((prev) => prev + 1);
         } catch (error) {
             console.error('Error updating project:', error);
@@ -1077,7 +1073,13 @@ const TaskDetails: React.FC = () => {
                 }
             }
 
-            showSuccessToast(t('task.projectCleared', 'Project cleared'));
+            const before = task.Project;
+            if (before) {
+                showUndoToast(
+                    t('task.projectCleared', 'Project cleared'),
+                    () => void latest.current.project(before)
+                );
+            }
 
             setTimelineRefreshKey((prev) => prev + 1);
         } catch (error) {
@@ -1166,7 +1168,6 @@ const TaskDetails: React.FC = () => {
 
             await refreshRecurringSetup(mergedTask);
             setTimelineRefreshKey((prev) => prev + 1);
-            showSuccessToast(t('task.statusUpdated', 'Status updated'));
         } catch (error) {
             console.error('Error toggling task completion:', error);
             showErrorToast(
@@ -1244,8 +1245,6 @@ const TaskDetails: React.FC = () => {
                     tasksStore.setTasks(updatedTasks);
                 }
             }
-
-            showSuccessToast(t('task.statusUpdated', 'Status updated'));
 
             setTimelineRefreshKey((prev) => prev + 1);
         } catch (error) {
@@ -1345,8 +1344,6 @@ const TaskDetails: React.FC = () => {
                 }
             }
 
-            showSuccessToast(t('task.titleUpdated', 'Task title updated'));
-
             setTimelineRefreshKey((prev) => prev + 1);
         } catch (error) {
             console.error('Error updating task title:', error);
@@ -1386,8 +1383,6 @@ const TaskDetails: React.FC = () => {
                     tasksStore.setTasks(updatedTasks);
                 }
             }
-
-            showSuccessToast(t('task.contentUpdated', 'Task content updated'));
 
             setTimelineRefreshKey((prev) => prev + 1);
         } catch (error) {
@@ -1450,8 +1445,6 @@ const TaskDetails: React.FC = () => {
                 const updatedTask = await fetchTaskByUid(uid);
                 tasksStore.updateTaskInStore(updatedTask);
             }
-
-            showSuccessToast(t('task.areaUpdated', 'Area updated'));
             setTimelineRefreshKey((prev) => prev + 1);
         } catch (error) {
             console.error('Error updating area:', error);
@@ -1473,7 +1466,13 @@ const TaskDetails: React.FC = () => {
                 tasksStore.updateTaskInStore(updatedTask);
             }
 
-            showSuccessToast(t('task.areaCleared', 'Area cleared'));
+            const before = task.Area;
+            if (before) {
+                showUndoToast(
+                    t('task.areaCleared', 'Area cleared'),
+                    () => void latest.current.area(before)
+                );
+            }
             setTimelineRefreshKey((prev) => prev + 1);
         } catch (error) {
             console.error('Error clearing area:', error);
@@ -1492,7 +1491,6 @@ const TaskDetails: React.FC = () => {
                 const updatedTask = await fetchTaskByUid(uid);
                 tasksStore.updateTaskInStore(updatedTask);
             }
-            showSuccessToast(t('task.goalUpdated', 'Goal updated'));
             setTimelineRefreshKey((prev) => prev + 1);
         } catch (error) {
             console.error('Error updating goal:', error);
@@ -1511,7 +1509,13 @@ const TaskDetails: React.FC = () => {
                 const updatedTask = await fetchTaskByUid(uid);
                 tasksStore.updateTaskInStore(updatedTask);
             }
-            showSuccessToast(t('task.goalCleared', 'Goal cleared'));
+            const before = task.Goal;
+            if (before) {
+                showUndoToast(
+                    t('task.goalCleared', 'Goal cleared'),
+                    () => void latest.current.goal(before)
+                );
+            }
             setTimelineRefreshKey((prev) => prev + 1);
         } catch (error) {
             console.error('Error clearing goal:', error);
@@ -1606,8 +1610,6 @@ const TaskDetails: React.FC = () => {
                 }
             }
 
-            showSuccessToast(t('task.tagsUpdated', 'Tags updated'));
-
             setTimelineRefreshKey((prev) => prev + 1);
         } catch (error: any) {
             console.error('Error updating tags:', error);
@@ -1627,6 +1629,13 @@ const TaskDetails: React.FC = () => {
         }
     };
 
+    latest.current = {
+        project: handleProjectSelection,
+        area: handleAreaSelection,
+        goal: handleGoalSelection,
+        tags: handleTagsUpdate,
+    };
+
     const handlePriorityUpdate = async (priority: any) => {
         if (!task?.uid) return;
 
@@ -1638,7 +1647,6 @@ const TaskDetails: React.FC = () => {
             const updatedTask = await fetchTaskByUid(uid!);
             tasksStore.updateTaskInStore(updatedTask);
             setTimelineRefreshKey((prev) => prev + 1);
-            showSuccessToast(t('task.priorityUpdated', 'Priority updated'));
         } catch (error) {
             console.error('Error updating priority:', error);
             showErrorToast(
@@ -1698,9 +1706,30 @@ const TaskDetails: React.FC = () => {
                         task.habit_mode
                             ? undefined
                             : () => {
-                                  handleTagsUpdate(
-                                      toggledSomedayTags(task)
-                                  ).catch(() => undefined);
+                                  const before = (task.tags || []).map(
+                                      (tag) => tag.name
+                                  );
+                                  const parked = isSomeday(task);
+                                  handleTagsUpdate(toggledSomedayTags(task))
+                                      .then(() =>
+                                          showUndoToast(
+                                              parked
+                                                  ? t(
+                                                        'someday.movedOut',
+                                                        'Moved out of Someday'
+                                                    )
+                                                  : t(
+                                                        'someday.movedIn',
+                                                        'Moved to Someday'
+                                                    ),
+                                              () => {
+                                                  latest.current
+                                                      .tags(before)
+                                                      .catch(() => undefined);
+                                              }
+                                          )
+                                      )
+                                      .catch(() => undefined);
                               }
                     }
                     getProjectLink={getProjectLink}

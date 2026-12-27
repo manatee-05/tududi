@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Skeleton } from '../../Shared/Skeleton';
 import { useTranslation } from 'react-i18next';
 import { CalendarIcon, PlusIcon } from '@heroicons/react/24/outline';
 import { useToast } from '../../Shared/ToastContext';
@@ -153,9 +154,7 @@ const CalDAVTab: React.FC<CalDAVTabProps> = ({ isActive }) => {
             {!showForm && (
                 <>
                     {isLoading ? (
-                        <div className="flex justify-center items-center py-12">
-                            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
-                        </div>
+                        <Skeleton kind="lines" />
                     ) : calendars.length === 0 ? (
                         <div className="text-center py-12 bg-gray-50 dark:bg-gray-800 rounded-lg border-2 border-dashed border-gray-300 dark:border-gray-600">
                             <CalendarIcon className="mx-auto h-12 w-12 text-gray-400" />

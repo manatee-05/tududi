@@ -1,7 +1,7 @@
 import React, { useEffect, useId, useRef, useState } from 'react';
+import Notice, { NOTICE_ACTION } from '../Shared/Notice';
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
-import { ExclamationCircleIcon } from '@heroicons/react/24/outline';
 
 // The parts every admin page is built from.
 
@@ -159,22 +159,22 @@ export const AdminError: React.FC<{
 }> = ({ message, onRetry }) => {
     const { t } = useTranslation();
     return (
-        <div
-            role="alert"
-            className="flex flex-wrap items-center gap-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800 dark:border-red-900 dark:bg-red-900/20 dark:text-red-300"
+        <Notice
+            severity="error"
+            action={
+                onRetry && (
+                    <button
+                        type="button"
+                        className={NOTICE_ACTION}
+                        onClick={onRetry}
+                    >
+                        {t('adminArea.tryAgain', 'Try Again')}
+                    </button>
+                )
+            }
         >
-            <ExclamationCircleIcon className="h-5 w-5 shrink-0" />
-            <span className="min-w-0 flex-1">{message}</span>
-            {onRetry && (
-                <button
-                    type="button"
-                    className={BUTTON.secondary}
-                    onClick={onRetry}
-                >
-                    {t('adminArea.tryAgain', 'Try Again')}
-                </button>
-            )}
-        </div>
+            {message}
+        </Notice>
     );
 };
 

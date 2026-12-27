@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { Skeleton } from '../Shared/Skeleton';
 import { useTranslation } from 'react-i18next';
 import MarkdownRenderer from '../Shared/MarkdownRenderer';
 import {
@@ -74,11 +75,7 @@ const BlogIndexPage: React.FC<BlogPageProps> = (props) => {
             </header>
 
             <main className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                {stage === 'loading' && (
-                    <p className="text-gray-500 dark:text-gray-400">
-                        {t('common.loading', 'Loading…')}
-                    </p>
-                )}
+                {stage === 'loading' && <Skeleton kind="list" />}
                 {stage === 'unavailable' && (
                     <BlogMessage
                         title={t('blog.emptyTitle', 'Nothing Here')}

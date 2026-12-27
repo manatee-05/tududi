@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { Skeleton } from '../Shared/Skeleton';
 import { useTranslation } from 'react-i18next';
 import { MagnifyingGlassIcon } from '@heroicons/react/24/outline';
 import { MarketplaceTemplate } from '../../entities/Template';
@@ -94,11 +95,7 @@ const MarketplaceTemplates: React.FC<MarketplaceTemplatesProps> = ({
     });
 
     if (loading) {
-        return (
-            <div className="flex items-center justify-center py-16">
-                <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500" />
-            </div>
-        );
+        return <Skeleton kind="cards" />;
     }
 
     if (templates.length === 0) {

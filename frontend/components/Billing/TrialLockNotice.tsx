@@ -1,7 +1,7 @@
 import React from 'react';
+import Notice, { NOTICE_ACTION } from '../Shared/Notice';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { LockClosedIcon } from '@heroicons/react/24/outline';
 import { TrialLockedFeature, useTrialLock } from '../../hooks/useTrialStatus';
 
 interface TrialLockNoticeProps {
@@ -42,19 +42,21 @@ const TrialLockNotice: React.FC<TrialLockNoticeProps> = ({
                   );
 
     return (
-        <div
-            className={`flex items-start gap-3 rounded-lg bg-blue-50 dark:bg-blue-900/30 px-4 py-3 text-sm text-blue-900 dark:text-blue-100 ${className}`}
+        <Notice
+            severity="info"
+            className={className}
             data-testid={`trial-lock-${feature}`}
+            action={
+                <Link
+                    to={`/subscription/new?feature=${feature}`}
+                    className={NOTICE_ACTION}
+                >
+                    {t('subscription.subscribe', 'Subscribe')}
+                </Link>
+            }
         >
-            <LockClosedIcon className="h-5 w-5 flex-shrink-0 text-blue-600 dark:text-blue-300" />
-            <p className="flex-1">{message}</p>
-            <Link
-                to={`/subscription/new?feature=${feature}`}
-                className="px-3 py-1.5 rounded-md bg-blue-600 text-white text-sm font-medium hover:bg-blue-700 whitespace-nowrap"
-            >
-                {t('subscription.subscribe', 'Subscribe')}
-            </Link>
-        </div>
+            {message}
+        </Notice>
     );
 };
 

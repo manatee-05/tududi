@@ -202,7 +202,6 @@ const ProjectAIInsights = forwardRef<
                     <span className="text-sm font-semibold text-gray-700 dark:text-gray-400">
                         {t('aiAssistant.projectInsightsTitle', 'Suggestions')}
                     </span>
-                    <ArrowPathIcon className="h-3 w-3 text-gray-300 dark:text-gray-600 animate-spin ml-1" />
                 </div>
             </div>
         );
@@ -289,7 +288,7 @@ const ProjectAIInsights = forwardRef<
                 )}
 
                 {isLoading && (
-                    <div className="space-y-3 animate-pulse">
+                    <div className="space-y-3 animate-fade-in">
                         {[...Array(3)].map((_, i) => (
                             <div
                                 key={i}

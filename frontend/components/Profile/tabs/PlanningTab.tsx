@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { Skeleton } from '../../Shared/Skeleton';
 import { useTranslation } from 'react-i18next';
 import { DndContext, closestCenter, DragEndEvent } from '@dnd-kit/core';
 import {
@@ -538,11 +539,7 @@ const PlanningTab: React.FC<PlanningTabProps> = ({ isActive }) => {
         'h-4 w-4 shrink-0 rounded text-blue-600 focus:ring-blue-500';
     const resetLink =
         'text-xs font-normal text-gray-500 underline-offset-2 hover:text-gray-800 hover:underline dark:text-gray-400 dark:hover:text-gray-200';
-    const loadingText = (
-        <p className="text-sm text-gray-500 dark:text-gray-400">
-            {t('common.loading', 'Loading…')}
-        </p>
-    );
+    const loadingText = <Skeleton kind="lines" />;
 
     return (
         <div>
