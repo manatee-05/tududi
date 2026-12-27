@@ -23,6 +23,8 @@ import QuickCaptureInput from '../../Inbox/QuickCaptureInput';
 import CopyTaskLinkButton from '../CopyTaskLinkButton';
 import { openTaskPanel } from '../../../store/taskPanelStore';
 
+import { isSomeday } from '../../../utils/someday';
+
 interface TaskDetailsHeaderProps {
     task: Task;
     onTitleUpdate: (newTitle: string) => Promise<void>;
@@ -30,6 +32,7 @@ interface TaskDetailsHeaderProps {
     onPriorityUpdate: (newPriority: PriorityType) => Promise<void>;
     onDelete: () => void;
     onSkipOccurrence?: () => void;
+    onToggleSomeday?: () => void;
     getProjectLink?: (project: any) => string;
     getTagLink?: (tag: any) => string;
     activePill: string;
@@ -56,6 +59,7 @@ const TaskDetailsHeader: React.FC<TaskDetailsHeaderProps> = ({
     onPriorityUpdate,
     onDelete,
     onSkipOccurrence,
+    onToggleSomeday,
     onEdit,
     getProjectLink,
     getTagLink,
@@ -865,6 +869,29 @@ const TaskDetailsHeader: React.FC<TaskDetailsHeaderProps> = ({
                                                         'task.editDetails',
                                                         'Edit details'
                                                     )}
+                                                </button>
+                                            )}
+                                            {onToggleSomeday && (
+                                                <button
+                                                    className="w-full text-left px-3 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg"
+                                                    onClick={(e) => {
+                                                        e.preventDefault();
+                                                        e.stopPropagation();
+                                                        setActionsMenuOpen(
+                                                            false
+                                                        );
+                                                        onToggleSomeday();
+                                                    }}
+                                                >
+                                                    {isSomeday(task)
+                                                        ? t(
+                                                              'someday.moveOut',
+                                                              'Move Out of Someday'
+                                                          )
+                                                        : t(
+                                                              'someday.moveIn',
+                                                              'Move to Someday'
+                                                          )}
                                                 </button>
                                             )}
                                             {onSkipOccurrence && (

@@ -14,6 +14,7 @@ import {
     ClipboardDocumentCheckIcon,
     LightBulbIcon,
     ListBulletIcon,
+    MoonIcon,
     QueueListIcon,
     RectangleGroupIcon,
     RectangleStackIcon,
@@ -119,6 +120,14 @@ const AppLauncherModal: React.FC<AppLauncherModalProps> = ({
                 path: '/tasks?status=active',
                 title: t('sidebar.allTasks', 'All Tasks'),
                 Icon: ListBulletIcon,
+            },
+            {
+                id: 'someday',
+                group: 'links',
+                orderKey: 'someday',
+                path: '/someday',
+                title: t('sidebar.someday', 'Someday'),
+                Icon: MoonIcon,
             },
             {
                 id: 'assigned-to-me',

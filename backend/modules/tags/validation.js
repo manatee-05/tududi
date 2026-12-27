@@ -1,6 +1,7 @@
 'use strict';
 
 const { ValidationError } = require('../../shared/errors');
+const { canonicalTagName } = require('./systemTags');
 
 const INVALID_CHARS = /[#%&{}\\<>*?/$!'"@+`|=]/;
 const MAX_LENGTH = 50;
@@ -34,7 +35,7 @@ function validateTagName(name) {
         );
     }
 
-    return trimmed;
+    return canonicalTagName(trimmed);
 }
 
 module.exports = {

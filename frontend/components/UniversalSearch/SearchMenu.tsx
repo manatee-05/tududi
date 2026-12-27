@@ -10,6 +10,7 @@ import {
 import FilterBadge from './FilterBadge';
 import SearchResults from './SearchResults';
 import { useToast } from '../Shared/ToastContext';
+import { withoutBuiltInTags } from '../../utils/someday';
 import { getApiPath } from '../../config/paths';
 import { FORM } from '../../constants/formClasses';
 import { getCsrfToken } from '../../utils/csrfService';
@@ -146,7 +147,12 @@ const SearchMenu: React.FC<SearchMenuProps> = ({
                 });
                 if (response.ok) {
                     const tags = await response.json();
-                    setAvailableTags(tags);
+                    setAvailableTags(
+                        withoutBuiltInTags(tags) as Array<{
+                            id: number;
+                            name: string;
+                        }>
+                    );
                 }
             } catch (error) {
                 console.error('Error fetching tags:', error);

@@ -6,6 +6,7 @@ export const DEFAULT_LINK_ORDER = [
     'upcomingTasks',
     'calendar',
     'allTasks',
+    'someday',
     'assignedToMe',
     'everyone',
     'roadmap',

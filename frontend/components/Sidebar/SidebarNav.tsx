@@ -8,6 +8,7 @@ import {
     ListBulletIcon,
     ClockIcon,
     CalendarIcon,
+    MoonIcon,
     UserIcon,
     UsersIcon,
 } from '@heroicons/react/24/outline';
@@ -87,6 +88,12 @@ const SidebarNav: React.FC<SidebarNavProps> = ({
             query: 'status=active',
         },
         {
+            id: 'someday',
+            path: '/someday',
+            title: t('sidebar.someday', 'Someday'),
+            icon: <MoonIcon className="h-[15px] w-[15px]" />,
+        },
+        {
             id: 'assignedToMe',
             path: '/tasks?assigned_to=me&status=active',
             title: t('sidebar.assignedToMe', 'Assigned to me'),
@@ -129,6 +136,7 @@ const SidebarNav: React.FC<SidebarNavProps> = ({
             path === '/inbox' ||
             path === '/calendar' ||
             path === '/everyone' ||
+            path === '/someday' ||
             path === '/roadmap'
         ) {
             return location.pathname === path;

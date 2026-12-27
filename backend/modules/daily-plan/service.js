@@ -355,8 +355,7 @@ function parseSuggestedLimit(value) {
     return limit;
 }
 
-// The planner's left column: open tasks tagged #today plus the same lists
-// the classic Today page shows, deduplicated so a task appears in the first
+// The planner's left column: the same lists the classic Today page shows, deduplicated so a task appears in the first
 // group it belongs to, and ranked by the rules in ranking.js. The user's
 // planning settings decide which tasks count as suggested and how many are
 // shown at first; suggestedLimit raises that cap when the planner asks for
@@ -371,23 +370,13 @@ async function getCandidates(
     const scopeWhere = await scopeService.taskScopeWhere(
         scopeQuery ? await scopeService.resolveScope(scopeQuery, user.id) : null
     );
-    const [metrics, taggedToday] = await Promise.all([
-        computeTaskMetrics(user.id, timezone, null, suggestions, scopeWhere),
-        repository.findTasksTaggedToday(
-            scopeService.withScope(
-                {
-                    [Op.and]: [
-                        await permissionsService.ownershipOrPermissionWhere(
-                            'task',
-                            user.id
-                        ),
-                        await permissionsService.myWorkWhere(user.id),
-                    ],
-                },
-                scopeWhere
-            )
-        ),
-    ]);
+    const metrics = await computeTaskMetrics(
+        user.id,
+        timezone,
+        null,
+        suggestions,
+        scopeWhere
+    );
 
     // Groups follow the task's own due date, as Profile > Planning
     // describes them. The Today page lists also count a late or due-today
@@ -412,9 +401,7 @@ async function getCandidates(
         ...metrics.tasks_due_today,
     ].filter((task) => !isLate(task) && !isDueToday(task));
 
-    // Tasks tagged #today come first by default and leave the other groups.
     const groupTasks = {
-        tagged_today: taggedToday,
         overdue: [
             ...metrics.tasks_overdue.filter(isLate),
             ...metrics.tasks_due_today.filter(isLate),

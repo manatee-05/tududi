@@ -4,6 +4,7 @@ import { extractUidFromSlug } from './slugUtils';
 import { getApiPath } from '../config/paths';
 import { getCsrfToken } from './csrfService';
 import { useStore } from '../store/useStore';
+import { withoutBuiltInTags } from './someday';
 
 // Task/note/project create, update, and delete calls pass their request
 // payload here so the cached per-tag counts on the Tags page don't go stale.
@@ -26,6 +27,7 @@ export const refreshTagCountsIfTagsChanged = (payload?: {
         );
 };
 
+// The tags people manage. Someday has its own page, so it is left out.
 // A scope (area_uid / project_uid) returns only the tags used inside it.
 export const fetchTags = async (
     scope: { area_uid?: string; project_uid?: string } = {}
@@ -46,7 +48,7 @@ export const fetchTags = async (
             }
         );
         await handleAuthResponse(response, 'Failed to fetch tags.');
-        return await response.json();
+        return withoutBuiltInTags(await response.json());
     } catch (error) {
         console.error('Tags fetch error:', error);
         // Return empty array to prevent UI from breaking
