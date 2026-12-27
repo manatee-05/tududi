@@ -6,7 +6,7 @@
 image:
   # This fork's own image, built locally from this repo's Dockerfile and
   # loaded into the cluster's nodes. Nothing is pulled from a public registry:
-  #   docker build -t tududi-fork:2.1.7 .
+  #   docker build -t tududi-fork:2.2.0 .
   # then load it into the cluster, see docs/22-kubernetes.md. With a private
   # registry in your network, put its address here (registry.lan/tududi-fork).
   repository: tududi-fork

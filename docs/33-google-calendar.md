@@ -34,7 +34,7 @@ An app Google has not verified shows a warning page before the permissions, and 
 Profile → **Calendars**, or the **Calendars** button on the Calendar page.
 
 - Every calendar of the account is listed. Only the main one is used until others are ticked.
-- **Counts as busy when I plan my day** decides if its events block time in Plan my day. It is on by default.
+- **Counts as busy time** decides if its events count as busy time for API clients that plan around them. It is on by default.
 - **New events go to** picks the calendar for new events. Calendars shared for viewing only are marked and cannot be picked.
 - If a calendar is also connected by a read-only link, its events would show twice, and the page offers to remove the link.
 - When Google stops accepting the link, for example after a password change, the Calendar page and Profile show **Link again**. Events already here stay visible.

@@ -1,23 +1,20 @@
-# Daily Plan - Behavior Rules
+# Today and Work Time - Behavior Rules
 
-This document explains how the Today page, the "Plan my day" planner and calendar feeds work. For technical details see `/backend/modules/daily-plan/`, `/backend/modules/calendar-feeds/` and `/frontend/components/DailyPlan/`.
+This document explains how the Today page, work time on the calendar and calendar feeds work. For technical details see `/backend/modules/daily-plan/`, `/backend/modules/calendar-feeds/` and `/frontend/components/DailyPlan/`.
 
 ---
 
 ## Overview
 
-Today has two modes:
+Today (`/today`) is a dashboard: what is late, due, started and on the calendar. It does not ask anyone to plan the day. Deciding when to work on something happens on the calendar, for any day.
 
-1. **Planning** (`/today/plan`): a full-screen planner. Pick tasks, give each a rough length and place them in free time around your meetings.
-2. **Doing** (`/today`): only what you committed to, in order, with the current block on top.
-
-The classic Today page was removed; `/today_legacy` now redirects to `/today`. Its section lists (Overdue, Planned, Suggested, Completed) still feed the planner's candidates, see [Today Page Sections](02-today-page-sections.md). Its charts (overview counts, completions, area balance) moved to the **Overview** tab of Insights > Reports.
+The day planner that used to live at `/today/plan` was removed, with its timeline, Now card, AI draft, tips and wrap-up. Its address and `/today_legacy` redirect to `/today`. Saved plans, wrap-ups and the API behind them are still there: the calendar and the Android app use the same `daily_plan_items` for work time.
 
 ---
 
 ## Work time on the calendar (`/calendar`)
 
-A planned task with a start time is a block of work time. The week and day views of the calendar show the blocks of every day, tinted so they do not look like due dates or meetings, and the Today planner shows the same ones.
+A planned task with a start time is a block of work time. The week and day views of the calendar show the blocks of every day, tinted so they do not look like due dates or meetings, and Today lists the ones for the current day.
 
 - Clicking an empty slot opens a dialog that adds a new task there (as work time, or due at that time) or gives an existing task work time.
 - A list beside the week and day views holds the open tasks with no work time from today on. Dragging one onto the grid sets when to work on it; its due date does not change. Its estimate gives the length, or 30 minutes.
@@ -29,25 +26,23 @@ A planned task with a start time is a block of work time. The week and day views
 
 ## Today (`/today`)
 
-| State                                     | What you see                                                                                                                                                           |
-| ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| No plan, or a plan that was never started | A card with overdue, due today and inbox counts, free hours, today's meetings, **Plan your day** (or **Continue planning** for a draft) |
-| Plan started                              | The header shows done/total and time left, then the **Now** card, the agenda (tasks and meetings in time order) and a collapsed **Not planned** list                   |
+From top to bottom. A part with nothing in it is left out.
 
-- **Now card:** the block running right now; otherwise the next planned block; otherwise the first unfinished task without a time. **Mark done** completes the task. **Push to later** removes the time slot and moves the task to the end of the list.
-- **Reordering:** drag an **Anytime** task to move it among the other Anytime tasks; the new order is saved as the plan's item order. Timed tasks stay in time order.
-- **Not planned:** the tasks the Today section lists hold (overdue, due today, in progress, suggested) that are not in the plan. **Add to today** appends one without a time.
-- **Recurring tasks:** completing one moves the same task on to its next due date and reopens it. The plan still shows the day's occurrence as done (crossed out, with the next date) and counts it in `done/total`. This holds while a non-skipped completion falls on the plan's day and the task's due date is after that day, so undoing the completion makes it open again.
-- **Moving a due date:** changing a planned task's due date from the day (or earlier, or none) to a later day from the agenda takes it off the plan, with an undo toast. Changes made elsewhere leave the plan as it is.
-- **Replan** reopens the planner. Starting the day again keeps the first start time.
-- The sidebar shows `done/total` next to Today once the day is started.
+- **Figures:** overdue, due today, in progress, and items in the inbox.
+- **Habits** due today.
+- **Schedule:** the day's events and the tasks with work time, in time order. Only with the Calendar feature on. **Open Calendar** leads to where times are set and changed.
+- **For Today:** tasks picked for today without a time. **Add to Today** on a suggested task puts it here, and so does the `today` flag of the API and MCP. **Remove** takes it off, with Undo. With the Calendar feature off, tasks with work time show here too.
+- **Overdue, Due Today, In Progress:** the matching open tasks, eight at a time. The order of the lists and of the tasks in them follows Profile > Planning (see **Candidate order**). A task in the Schedule or For Today is not repeated here.
+- **Suggested:** folded by default.
+
+Other rules:
+
+- **Recurring tasks:** completing one moves the same task on to its next due date and reopens it. In the Schedule and For Today it shows as done for the day, with the next date.
+- **Moving a due date:** moving a For Today task from the day (or earlier, or none) to a later day takes it off Today, with an Undo toast. Work time stays, because it says when to work on the task and not when it is due.
 
 ---
 
-## Planner (`/today/plan`)
-
-- **Left column:** a short list, "What could you do today?": five candidates at a time in a fixed order (see **Candidate order** below), each shown as its name and one grey line. The name opens the task. **Show 5 more** adds five and keeps going: once the loaded suggestions run out it asks the server for the next twenty, until every open task that qualifies has been shown. **Browse** opens the per-group filters and the inbox. Tasks already planned leave the list. Resting the pointer on a row for a moment, or focusing it (always on touch screens), opens its 15m / 30m / 1h / 2h chips and, for overdue tasks, **Tomorrow**, **Next week** (moves the due date) and **Drop** (cancels the task). The short delay keeps rows from opening and closing while the mouse passes over them.
-- Task names on the timeline and in the list view also open the task.
+## Which tasks Today shows
 
 ### Candidate order
 
@@ -76,15 +71,15 @@ Groups follow the task's own due date. A task with no date of its own in a late 
 | `horizonDays`        | `3`                | `1`, `3`, `7`: nothing due further ahead is suggested          |
 | `maxSuggestions`     | `20`               | `10`, `20`, `50`: how many suggestions load at first           |
 
-These only filter the suggested group: overdue, due-today and in-progress tasks always show, even from an excluded project. Filters run before the limit, and the limit keeps the first suggestions in the final order. The limit is a first page, not a ceiling: the response carries `suggested_total`, and `?suggested_limit=N` (1 to 1000) raises the cap so **Show more** can page through the rest. The underlying Today suggestions list keeps its own rules (50, three days ahead, no project filter).
+These only filter the suggested group: overdue, due-today and in-progress tasks always show, even from an excluded project. Filters run before the limit, and the limit keeps the first suggestions in the final order. The limit is a first page, not a ceiling: the response carries `suggested_total`, and `?suggested_limit=N` (1 to 1000) raises the cap so a client can page through the rest. The underlying Today suggestions list keeps its own rules (50, three days ahead, no project filter).
 
 ### Day hours
 
-The timeline on the planner and on Today shows the user's day, 08:00 to 18:00 by default, set in **Profile > Planning** in 30-minute steps in the user's timezone. It still widens to whole hours around anything planned or on the calendar outside it. New tasks and AI drafts only get a time inside this range. Stored in `users.ui_settings.planning.dayHours` as `{ start, end }` minutes after local midnight; an invalid value falls back to the default.
+The user's day is 08:00 to 18:00 by default, set in **Profile > Planning** in 30-minute steps in the user's timezone. The week and day views of the calendar open at its start. Stored in `users.ui_settings.planning.dayHours` as `{ start, end }` minutes after local midnight; an invalid value falls back to the default.
 
 ## Task estimates
 
-Tasks have an optional `estimated_minutes` (5 to 720), set from the **Estimate** card on the task page or when a task is added to a plan. It is the default block length; each day's block can differ from it.
+Tasks have an optional `estimated_minutes` (5 to 720), set from the **Estimate** card on the task page or in the calendar's work time dialog. It is the default length of work time; each block can differ from it.
 
 ---
 
@@ -92,14 +87,14 @@ Tasks have an optional `estimated_minutes` (5 to 720), set from the **Estimate**
 
 Profile → **Calendars**, or the **Calendars** button on the Calendar page, connects read-only iCal feeds, such as Google Calendar's "Secret address in iCal format". Apple Calendar, Outlook and Fastmail links work too, and `webcal://` links are accepted. To add and change Google events as well, see [Google Calendar](33-google-calendar.md).
 
-- **Calendar page:** each connected calendar is a chip above the month, week and day views. Click a chip to show or hide that calendar's events; the choice is saved per calendar (`show_on_calendar`, on by default). The same switch is in Profile → Calendars. A hidden calendar is also left out of Today, Plan my day and the AI draft, so its meetings no longer block time there.
+- **Calendar page:** each connected calendar is a chip above the month, week and day views. Click a chip to show or hide that calendar's events; the choice is saved per calendar (`show_on_calendar`, on by default). The same switch is in Profile → Calendars. A hidden calendar is also left out of Today.
 
 - **Where things sit on the Calendar page:** tasks with a due time sit at that time. Tasks without one, and all day events, go in the All day row above the hours. Dropping a task on an hour sets its due time, dropping it on All day clears it, and dropping it on a day in the month view keeps the time it had. Week and day views open at the start of the day set in Profile > Planning, and events that overlap sit side by side.
 - Tasks never writes to calendars connected by link.
 - The address is a secret: it is stored encrypted (needs `TUDUDI_ENCRYPTION_KEY` or `TUDUDI_SESSION_SECRET`) and the API only returns its host.
 - The server fetches the feed through the SSRF guard (public hosts only, every redirect checked; `CALDAV_ALLOW_PRIVATE_HOSTS=true` also allows LAN hosts, never link-local or metadata addresses), with a 10 second timeout and a 50 MB limit. One-off events that ended more than 400 days ago are dropped before parsing (series and their `RANGE=THISANDFUTURE` changes are kept), so a busy work calendar stays small in memory. It caches the result for 15 minutes per process, along with the date ranges already expanded from that copy.
 - Recurring events (RRULE, RDATE, EXDATE, moved instances), time zones, all-day events and events crossing midnight are expanded in the user's timezone. Cancelled events are dropped.
-- Each event carries a `link`: its `URL`, the Google Meet link Google adds (`X-GOOGLE-CONFERENCE`), or else the first meeting link (Meet, Zoom, Teams, Webex, Whereby, Jitsi) or web link in its location or description. On Today, Plan my day and the timeline the event title opens that link in a new tab.
+- Each event carries a `link`: its `URL`, the Google Meet link Google adds (`X-GOOGLE-CONFERENCE`), or else the first meeting link (Meet, Zoom, Teams, Webex, Whereby, Jitsi) or web link in its location or description. On Today the event title opens that link in a new tab.
 - If a feed stops working, Today keeps the last good copy when one is cached, and the error shows on the Calendars tab.
 
 ---
@@ -108,7 +103,7 @@ Profile → **Calendars**, or the **Calendars** button on the Calendar page, con
 
 | Table                    | Purpose                                                                                                                 |
 | ------------------------ | ----------------------------------------------------------------------------------------------------------------------- |
-| `daily_plans`            | One row per user per local date (`plan_date`), with `started_at` set by **Start my day**                                |
+| `daily_plans`            | One row per user per local date (`plan_date`), with `started_at` from the removed planner                                |
 | `daily_plan_items`       | The tasks in a plan: `position`, `start_minute` (minutes after local midnight, null for untimed) and `duration_minutes` |
 | `daily_plans.ai_wrap_up` | The stored AI wrap-up for that day (JSON, optional)                                                                     |
 | `calendar_feeds`         | Name, color, encrypted URL, host, last fetch time and last error, and `show_on_calendar`                                |
@@ -140,36 +135,15 @@ Plans and feeds are not included in backups: plans are short-lived, and feed add
 | GET                   | `/api/calendar-feeds/events?date=`       | `{ date, events, errors }` for that day                                                                                                                                                      |
 | GET                   | `/api/calendar-feeds/events?start=&end=` | `{ start, end, events, errors }` for up to 62 days; each event carries its `date`, and a multi-day event appears once per day. Hidden calendars are included, the Calendar page filters them |
 
-`GET /api/daily-plan` and `GET /api/daily-plan/candidates` also take the Focus scope params `area_uid`, `project_uid` and `tags` (see [Focus](25-focus.md)). Candidates are then narrowed to the scope. The plan keeps every item, since `PUT /api/daily-plan/:date` and carry-over replace the whole list from what the client holds, and marks each item `in_focus: true|false` instead; Today and the planner dim the ones outside the Focus.
+`GET /api/daily-plan` and `GET /api/daily-plan/candidates` also take the Focus scope params `area_uid`, `project_uid` and `tags` (see [Focus](25-focus.md)). Candidates are then narrowed to the scope. The plan keeps every item, since `PUT /api/daily-plan/:date` and carry-over replace the whole list from what the client holds, and marks each item `in_focus: true|false` instead; Today dims the ones outside the Focus.
 
 ---
 
-## AI help
+## AI endpoints
 
-Everything in this section appears only while the **AI assistant** is switched on for the user (Profile → Features), the same switch as the Daily Brief. With it off the planner and Today look exactly as described above, and the AI endpoints return `403`.
-
-- **Planning tips** (planner and Today): worked out locally, no model call, at most three at a time.
-    - Missed blocks: offers **Move to next free slots**.
-    - Overbooking: "Planned 3h 30m, only 1h 25m free: 2h 5m over".
-    - A free gap that fits an unplanned task: offers **Place it**.
-    - No break for three hours or more.
-    - Today shows only the missed-block and gap tips.
-- **Draft with AI** (planner header):
-    - On an empty plan it drafts straight away; otherwise it offers **Fill free time** (keeps what is planned) or **Start over**.
-    - The server gives the model the candidates (up to 60), busy meetings, free gaps, the current time and the user's "About you".
-    - The server then cleans up the answer (`sanitizeDraft` in `backend/modules/daily-plan/ai.js`): only known tasks, 15-minute grid, never in the past or on top of a meeting or another block. A clash moves to the next free slot, or loses its time.
-    - The draft is applied locally, so it autosaves like any edit. **Undo** restores the previous plan. Drafted blocks show a sparkle, with the AI's reason as a tooltip.
-- **Length guesses:** when the planner opens, one request estimates up to 40 candidates without an estimate. The guess is pre-selected on the card's chips (marked with a dot) and saved as the task's estimate only when the task is added. Guesses are cached per server process for 24 hours.
-- **Day wrap-up** (Today):
-    - Offered once the last timed block has ended, or when everything is done.
-    - Returns a short summary and the unfinished tasks worth carrying over.
-    - **Add to tomorrow** appends the selected ones, untimed, to the next day's plan (`POST /api/daily-plan/:date/carry-over`).
-    - Stored in `daily_plans.ai_wrap_up`, so it is not regenerated on every visit.
-
-Each draft, estimate batch or wrap-up counts as one AI request, and one AI credit in hosted mode. See [AI Assistant](13-ai-assistant.md).
+The web app no longer calls the AI draft, length guess and wrap-up endpoints under `/api/daily-plan`. They still work for API clients, only while the **AI assistant** is on for the user, and each call counts as one AI request. See [AI Assistant](13-ai-assistant.md).
 
 ## Known limitations
 
-- Two open planners for the same day overwrite each other; the last save wins.
-- Unfinished tasks are not carried over to the next day's plan.
-- There are no MCP tools for the plan yet.
+- Two windows changing For Today at once overwrite each other; the last save wins.
+- Tasks left in For Today are not carried over to the next day.
