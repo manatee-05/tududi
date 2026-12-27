@@ -28,6 +28,7 @@ import {
 import { getApiPath } from '../config/paths';
 import { getCsrfToken } from '../utils/csrfService';
 import { isQueuedOfflineResponse } from '../utils/authUtils';
+import { isSomeday } from '../utils/someday';
 import { isTaskActive } from '../constants/taskStatus';
 import { openTaskPanel } from '../store/taskPanelStore';
 
@@ -86,6 +87,13 @@ const Tasks: React.FC = () => {
         query.get('type') === 'upcoming' || location.pathname === '/upcoming';
     const status = query.get('status');
     const tag = query.get('tag');
+    // All Tasks leaves out work parked in Someday, which has its own page.
+    // Narrower lists (upcoming, a tag, assigned to me) still show it.
+    const hidesSomeday =
+        location.pathname === '/tasks' &&
+        !tag &&
+        !query.get('type') &&
+        !query.get('assigned_to');
 
     useEffect(() => {
         if (status === 'completed') {
@@ -125,8 +133,22 @@ const Tasks: React.FC = () => {
             );
         }
 
+        // One moved to Someday from this list leaves it right away.
+        if (hidesSomeday) {
+            filteredTasks = filteredTasks.filter(
+                (task: Task) => !isTaskActive(task.status) || !isSomeday(task)
+            );
+        }
+
         return filteredTasks;
-    }, [tasks, showCompleted, status, taskSearchQuery, isUpcomingView]);
+    }, [
+        tasks,
+        showCompleted,
+        status,
+        taskSearchQuery,
+        isUpcomingView,
+        hidesSomeday,
+    ]);
 
     if (location.pathname === '/upcoming' && !query.get('type')) {
         query.set('type', 'upcoming');
@@ -205,6 +227,7 @@ const Tasks: React.FC = () => {
             const allTasksUrl = new URLSearchParams(query.toString());
             allTasksUrl.set('client_side_filtering', 'true');
             appendFocusParams(allTasksUrl, activeFocus);
+            if (hidesSomeday) allTasksUrl.set('someday', 'exclude');
 
             if (type === 'upcoming') {
                 allTasksUrl.set('type', 'upcoming');

@@ -3,6 +3,7 @@
 const { Tag, Task, Note, Project, sequelize } = require('../../models');
 const { Op } = require('sequelize');
 const BaseRepository = require('../../shared/database/BaseRepository');
+const { canonicalTagName } = require('./systemTags');
 
 class TagsRepository extends BaseRepository {
     constructor() {
@@ -92,7 +93,10 @@ class TagsRepository extends BaseRepository {
         return this.model.findOne({
             where: {
                 user_id: userId,
-                [Op.or]: [{ uid: identifier }, { name: identifier }],
+                [Op.or]: [
+                    { uid: identifier },
+                    { name: canonicalTagName(identifier) },
+                ],
             },
         });
     }
@@ -112,7 +116,7 @@ class TagsRepository extends BaseRepository {
      */
     async findByName(userId, name) {
         return this.model.findOne({
-            where: { user_id: userId, name },
+            where: { user_id: userId, name: canonicalTagName(name) },
         });
     }
 

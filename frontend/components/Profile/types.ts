@@ -40,6 +40,7 @@ export interface SidebarVisibleSections {
     inbox?: boolean;
     today?: boolean;
     allTasks?: boolean;
+    someday?: boolean;
     upcomingTasks?: boolean;
     assignedToMe?: boolean;
     everyone?: boolean;

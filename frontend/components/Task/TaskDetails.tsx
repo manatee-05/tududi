@@ -49,6 +49,7 @@ import {
     isTaskPastDue,
     getTodayDateString,
 } from '../../utils/dateUtils';
+import { toggledSomedayTags } from '../../utils/someday';
 import { isTaskDone } from '../../constants/taskStatus';
 import { isStartAfterDue } from '../../utils/dueDateTime';
 
@@ -1630,6 +1631,15 @@ const TaskDetails: React.FC = () => {
                     onDelete={handleDeleteClick}
                     onSkipOccurrence={
                         canSkipOccurrence ? handleSkipOccurrence : undefined
+                    }
+                    onToggleSomeday={
+                        task.habit_mode
+                            ? undefined
+                            : () => {
+                                  handleTagsUpdate(
+                                      toggledSomedayTags(task)
+                                  ).catch(() => undefined);
+                              }
                     }
                     getProjectLink={getProjectLink}
                     getTagLink={getTagLink}

@@ -12,6 +12,7 @@ import {
     FolderIcon,
     InboxIcon,
     ListBulletIcon,
+    MoonIcon,
     QueueListIcon,
     RectangleGroupIcon,
     RectangleStackIcon,
@@ -336,6 +337,11 @@ const SidebarLayoutEditor: React.FC<SidebarLayoutEditorProps> = ({
             id: 'allTasks',
             label: t('sidebar.allTasks', 'All Tasks'),
             Icon: ListBulletIcon,
+        },
+        {
+            id: 'someday',
+            label: t('sidebar.someday', 'Someday'),
+            Icon: MoonIcon,
         },
         {
             id: 'assignedToMe',

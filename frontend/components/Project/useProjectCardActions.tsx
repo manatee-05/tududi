@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Project, ProjectStatus } from '../../entities/Project';
 import { Area } from '../../entities/Area';
 import { deleteProject, updateProject } from '../../utils/projectsService';
+import { isSomeday, toggledSomedayTags } from '../../utils/someday';
 import { useStore } from '../../store/useStore';
 import { useToast } from '../Shared/ToastContext';
 import ConfirmDialog from '../Shared/ConfirmDialog';
@@ -14,7 +15,7 @@ import useCompleteProject, { countOpenTasks } from './useCompleteProject';
 // same cards /projects shows. `refresh` reloads that page's project list.
 const useProjectCardActions = (refresh: () => Promise<void>) => {
     const { t } = useTranslation();
-    const { showErrorToast } = useToast();
+    const { showSuccessToast, showErrorToast } = useToast();
     const areas: Area[] = useStore((state: any) => state.areasStore.areas);
     const areasLoaded = useStore((state: any) => state.areasStore.hasLoaded);
     const loadAreas = useStore((state: any) => state.areasStore.loadAreas);
@@ -90,6 +91,24 @@ const useProjectCardActions = (refresh: () => Promise<void>) => {
         }
     };
 
+    const handleToggleSomeday = async (project: Project) => {
+        if (!project.uid) return;
+        const parked = isSomeday(project);
+        try {
+            await updateProject(project.uid, {
+                tags: toggledSomedayTags(project).map((name) => ({ name })),
+            });
+            await refresh();
+            showSuccessToast(
+                parked
+                    ? t('someday.movedOut', 'Moved out of Someday')
+                    : t('someday.movedIn', 'Moved to Someday')
+            );
+        } catch {
+            showErrorToast(t('someday.moveFailed', 'Move failed. Try again.'));
+        }
+    };
+
     const cardActions = {
         activeDropdown,
         setActiveDropdown,
@@ -99,6 +118,7 @@ const useProjectCardActions = (refresh: () => Promise<void>) => {
         setIsConfirmDialogOpen: setIsDeleteOpen,
         onOpenShare: setProjectShare,
         onStatusChange: handleStatusChange,
+        onToggleSomeday: handleToggleSomeday,
     };
 
     const modals = (

@@ -18,6 +18,7 @@ import {
 } from '@heroicons/react/24/outline';
 import { Task } from '../../../entities/Task';
 import { Project } from '../../../entities/Project';
+import { isSomeday, toggledSomedayTags } from '../../../utils/someday';
 import { useToast } from '../../Shared/ToastContext';
 import ConfirmDialog from '../../Shared/ConfirmDialog';
 import { isTaskCompleted, isTaskDone } from '../../../constants/taskStatus';
@@ -108,7 +109,7 @@ const TaskRow: React.FC<TaskRowProps> = ({
     const navigate = useNavigate();
     const location = useLocation();
     const { t } = useTranslation();
-    const { showErrorToast, showUndoToast } = useToast();
+    const { showSuccessToast, showErrorToast, showUndoToast } = useToast();
 
     const [projectList, setProjectList] = useState<Project[]>(projects);
     const [isConfirmDialogOpen, setIsConfirmDialogOpen] = useState(false);
@@ -339,6 +340,20 @@ const TaskRow: React.FC<TaskRowProps> = ({
         [task, onTaskUpdate, showErrorToast, t]
     );
 
+    const handleToggleSomeday = async () => {
+        const parked = isSomeday(task);
+        try {
+            await setters.setTags(toggledSomedayTags(task));
+            showSuccessToast(
+                parked
+                    ? t('someday.movedOut', 'Moved out of Someday')
+                    : t('someday.movedIn', 'Moved to Someday')
+            );
+        } catch {
+            // setTags already said that it failed
+        }
+    };
+
     const handleDeleteClick = (e: React.MouseEvent) => {
         e.preventDefault();
         e.stopPropagation();
@@ -541,6 +556,13 @@ const TaskRow: React.FC<TaskRowProps> = ({
                     onSaveTitle={setters.setTitle}
                     onEscape={collapse}
                     onEdit={task.uid ? openTask : undefined}
+                    onToggleSomeday={
+                        task.uid &&
+                        !task.habit_mode &&
+                        !task.is_virtual_occurrence
+                            ? handleToggleSomeday
+                            : undefined
+                    }
                     onDelete={task.uid ? handleDeleteClick : undefined}
                     onActionsMenuOpenChange={setIsActionsMenuOpen}
                 />

@@ -43,6 +43,7 @@ import SortableItem from './Shared/SortableItem';
 import NewItemButton from './Shared/NewItemButton';
 import ImportWizard from './Spreadsheet/ImportWizard';
 import BlankSlate from './Shared/BlankSlate';
+import { isSomeday, toggledSomedayTags } from '../utils/someday';
 import { projectMatchesFocus, useFocus } from '../utils/focus';
 import FocusEmptyHint from './Focus/FocusEmptyHint';
 import { useCan } from '../hooks/useCan';
@@ -543,6 +544,24 @@ const Projects: React.FC = () => {
         }
     };
 
+    const handleToggleSomeday = async (project: Project) => {
+        if (!project.uid) return;
+        const parked = isSomeday(project);
+        try {
+            await updateProject(project.uid, {
+                tags: toggledSomedayTags(project).map((name) => ({ name })),
+            });
+            setProjects(await fetchProjects('all', ''));
+            showSuccessToast(
+                parked
+                    ? t('someday.movedOut', 'Moved out of Someday')
+                    : t('someday.movedIn', 'Moved to Someday')
+            );
+        } catch {
+            showErrorToast(t('someday.moveFailed', 'Move failed. Try again.'));
+        }
+    };
+
     const getCompletionPercentage = (project: Project) => {
         // Now the completion percentage comes directly from the backend
         return (project as any).completion_percentage || 0;
@@ -618,13 +637,10 @@ const Projects: React.FC = () => {
             );
         }
 
-        // Hide someday-tagged projects unless the setting shows them
+        // Hide projects parked in Someday unless the setting shows them
         if (!somedayFilter) {
             filteredProjects = filteredProjects.filter(
-                (project) =>
-                    !project.tags?.some(
-                        (tag) => tag.name.toLowerCase() === 'someday'
-                    )
+                (project) => !isSomeday(project)
             );
         }
 
@@ -719,6 +735,7 @@ const Projects: React.FC = () => {
             setIsConfirmDialogOpen={setIsConfirmDialogOpen}
             onOpenShare={(p) => setShareModal({ isOpen: true, project: p })}
             onStatusChange={handleStatusChange}
+            onToggleSomeday={handleToggleSomeday}
             onSaveAsTemplate={
                 templatesEnabled ? handleSaveAsTemplate : undefined
             }

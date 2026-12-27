@@ -70,6 +70,7 @@ import {
 import { Person } from '../../entities/Person';
 import { isAuthError, OfflineQueuedError } from '../../utils/authUtils';
 import { createTag } from '../../utils/tagsService';
+import { isSomedayName } from '../../utils/someday';
 import {
     createProject,
     deleteProject,
@@ -1400,7 +1401,9 @@ const QuickCaptureInput = React.forwardRef<
                 tag.name.toLowerCase()
             );
             const missingTags = hashtagsInText.filter(
-                (tagName) => !existingTagNames.includes(tagName.toLowerCase())
+                (tagName) =>
+                    !existingTagNames.includes(tagName.toLowerCase()) &&
+                    !isSomedayName(tagName)
             );
 
             let createdNewTag = false;

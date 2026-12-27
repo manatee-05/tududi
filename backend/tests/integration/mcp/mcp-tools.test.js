@@ -3557,10 +3557,9 @@ describe('MCP Tools Integration', () => {
 
                 expect(response.status).toBe(200);
                 const { content } = getToolContent(response);
-                // 'someday' and 'today' system tags are auto-created for every new user
-                expect(content.count).toBe(2);
-                expect(content.tags.map((t) => t.name)).toContain('someday');
-                expect(content.tags.map((t) => t.name)).toContain('today');
+                // Every new user gets the Someday system tag
+                expect(content.count).toBe(1);
+                expect(content.tags[0].name).toBe('Someday');
             });
 
             it('should return user tags', async () => {

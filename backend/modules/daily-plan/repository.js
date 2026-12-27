@@ -8,7 +8,6 @@ const {
     InboxItem,
     Project,
     RecurringCompletion,
-    Tag,
     User,
     sequelize,
 } = require('../../models');
@@ -239,41 +238,6 @@ class DailyPlanRepository {
             });
             await plan.destroy({ transaction });
             return true;
-        });
-    }
-
-    // Open top-level tasks the user tagged "today" (any case), with every
-    // tag loaded, not only the matching one.
-    async findTasksTaggedToday(visibleWhere) {
-        const tagged = await Task.findAll({
-            where: {
-                [Op.and]: [
-                    visibleWhere,
-                    {
-                        status: { [Op.notIn]: OPEN_STATUSES_EXCLUDED },
-                        parent_task_id: null,
-                        recurring_parent_id: null,
-                    },
-                ],
-            },
-            attributes: ['id'],
-            include: [
-                {
-                    model: Tag,
-                    attributes: [],
-                    through: { attributes: [] },
-                    required: true,
-                    where: sequelize.where(
-                        sequelize.fn('lower', sequelize.col('Tags.name')),
-                        'today'
-                    ),
-                },
-            ],
-        });
-        if (tagged.length === 0) return [];
-        return Task.findAll({
-            where: { id: { [Op.in]: tagged.map((task) => task.id) } },
-            include: getTaskIncludeConfigLight(),
         });
     }
 

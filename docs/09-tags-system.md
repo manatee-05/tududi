@@ -51,7 +51,7 @@ This document explains how the Tags system works in tududi from a user behavior 
 | **UID** | String | Auto | Unique identifier (immutable) |
 | **Name** | String | Yes | Tag name (unique per user) |
 | **User ID** | Integer | Auto | Owner of the tag |
-| **Tag type** | String | Auto | `user` for your own tags, `system` for the built-in `today` and `someday` |
+| **Tag type** | String | Auto | `user` for your own tags, `system` for the built-in `Someday` |
 | **Pinned** | Boolean | No | Pinned tags come first in the tag input's quick-access chips |
 | **Color** | String | No | Optional chip color |
 | **Created At** | Timestamp | Auto | Creation timestamp |
@@ -59,10 +59,17 @@ This document explains how the Tags system works in tududi from a user behavior 
 
 ### System Tags
 
-Every user gets two system tags, created on sign-up (`seedSystemTagsForUser`) and for existing accounts by migration:
+Every user gets one system tag, `Someday`, created on sign-up (`seedSystemTagsForUser`). It parks a task or project for later, and people see it as a place rather than a tag:
 
-- **`today`**: open tasks with this tag are listed in a **today** panel on the Today page (toggle "Show Tagged Today"), a way to pin a task to today without touching its status or due date.
-- **`someday`**: parks work for later. Someday-tagged tasks, and tasks in a someday-tagged project, are left out of the Kanban board; someday-tagged projects are hidden from the Projects page until its **Someday** filter is switched on (remembered in the browser). Filing an inbox item as "Someday / Maybe" creates a task with this tag.
+- The **Someday** page (`/someday`, in the sidebar after All Tasks) lists parked tasks with a due date first, then other parked tasks, parked projects, and notes that carry the tag. A task in a parked project is listed by itself only when it has a due date.
+- **Move to Someday** and **Move Out of Someday** are in the menu of every task and project. Typing `someday` as a tag, in any case, does the same.
+- It is left out of the Tags page, the sidebar tags, tag suggestions, search filters and the Focus tags. `/tag/<uid>` for it redirects to `/someday`.
+- Open parked tasks, including those in a parked project, are left out of All Tasks, the Kanban board, and the in progress, due and overdue lists on Today. Upcoming, the calendar and Assigned to me still show them.
+- Parked projects are hidden on the Projects page unless **Show Someday projects** is on.
+
+`GET /api/tags` still returns it with `tag_type: "system"`, for other clients. `GET /api/tasks` takes `someday=exclude` or `someday=only`; without it nothing is filtered. `canonicalTagName` in `backend/modules/tags/systemTags.js` turns any spelling into `Someday` wherever a tag name is saved or looked up.
+
+A second system tag, `today`, was removed by the migration `20261227100000-someday-without-today-tag.js`. Items that carried it stay, without the tag.
 
 System tags cannot be renamed (a name sent in an update is ignored) or deleted (`403 System tags cannot be deleted`); their color and pinned state can still be changed.
 
