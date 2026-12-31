@@ -8,18 +8,19 @@ const execFile = promisify(require('child_process').execFile);
 describe('API for other Manatee ID projects', () => {
     let r;
 
-    const load = async () => {
-        if (r) return;
+    const run = async () => {
         const { stdout } = await execFile(
             process.execPath,
             [path.join(__dirname, '../helpers/connectApiCheck.js')],
             { env: process.env, timeout: 90000, maxBuffer: 64 * 1024 * 1024 }
         );
         const line = stdout.split('\n').find((l) => l.startsWith('RESULT '));
-        r = JSON.parse(line.slice('RESULT '.length));
+        return JSON.parse(line.slice('RESULT '.length));
     };
 
-    beforeEach(load, 100000);
+    beforeAll(async () => {
+        r = await run();
+    }, 100000);
 
     it("answers a valid token with the user's own open tasks", () => {
         expect(r.valid.status).toBe(200);
