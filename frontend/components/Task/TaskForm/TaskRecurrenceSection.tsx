@@ -1,4 +1,6 @@
 import React, { useState } from 'react';
+import Notice from '../../Shared/Notice';
+import { Skeleton } from '../../Shared/Skeleton';
 import { RecurrenceType } from '../../../entities/Task';
 import { useTranslation } from 'react-i18next';
 import RecurrenceSelectDropdown from '../../Shared/RecurrenceSelectDropdown';
@@ -56,35 +58,35 @@ const TaskRecurrenceSection: React.FC<TaskRecurrenceSectionProps> = ({
         useState(false);
 
     const weekdays = [
-        { value: 0, label: t('weekdays.sunday', 'Sunday') },
-        { value: 1, label: t('weekdays.monday', 'Monday') },
-        { value: 2, label: t('weekdays.tuesday', 'Tuesday') },
-        { value: 3, label: t('weekdays.wednesday', 'Wednesday') },
-        { value: 4, label: t('weekdays.thursday', 'Thursday') },
-        { value: 5, label: t('weekdays.friday', 'Friday') },
-        { value: 6, label: t('weekdays.saturday', 'Saturday') },
+        { value: 0, label: t('weekdays.sunday', 'Sun') },
+        { value: 1, label: t('weekdays.monday', 'Mon') },
+        { value: 2, label: t('weekdays.tuesday', 'Tue') },
+        { value: 3, label: t('weekdays.wednesday', 'Wed') },
+        { value: 4, label: t('weekdays.thursday', 'Thu') },
+        { value: 5, label: t('weekdays.friday', 'Fri') },
+        { value: 6, label: t('weekdays.saturday', 'Sat') },
     ];
 
     const weekOfMonthOptions = [
-        { value: 1, label: t('recurrence.firstWeek', 'First') },
-        { value: 2, label: t('recurrence.secondWeek', 'Second') },
-        { value: 3, label: t('recurrence.thirdWeek', 'Third') },
-        { value: 4, label: t('recurrence.fourthWeek', 'Fourth') },
-        { value: 5, label: t('recurrence.lastWeek', 'Last') },
+        { value: 1, label: t('recurrence.firstWeek', 'First Week') },
+        { value: 2, label: t('recurrence.secondWeek', 'Second Week') },
+        { value: 3, label: t('recurrence.thirdWeek', 'Third Week') },
+        { value: 4, label: t('recurrence.fourthWeek', 'Fourth Week') },
+        { value: 5, label: t('recurrence.lastWeek', 'Last Week') },
     ];
 
     const recurrenceTypeOptions = [
-        { value: 'none', label: t('recurrence.none', 'No repeat') },
+        { value: 'none', label: t('recurrence.none', 'None') },
         { value: 'daily', label: t('recurrence.daily', 'Daily') },
         { value: 'weekly', label: t('recurrence.weekly', 'Weekly') },
         { value: 'monthly', label: t('recurrence.monthly', 'Monthly') },
         {
             value: 'monthly_weekday',
-            label: t('recurrence.monthlyWeekday', 'Monthly on weekday'),
+            label: t('recurrence.monthlyWeekday', 'Monthly on Weekday'),
         },
         {
             value: 'monthly_last_day',
-            label: t('recurrence.monthlyLastDay', 'Monthly on last day'),
+            label: t('recurrence.monthlyLastDay', 'Monthly on Last Day'),
         },
     ];
 
@@ -225,7 +227,7 @@ const TaskRecurrenceSection: React.FC<TaskRecurrenceSectionProps> = ({
             </div>
             <div>
                 <label className="block text-xs font-medium text-gray-700 dark:text-gray-300 mb-2">
-                    {t('forms.task.labels.weekday', 'Weekday')}
+                    {t('forms.task.labels.weekday', 'On day')}
                 </label>
                 <RecurrenceSelectDropdown
                     value={recurrenceWeekday ?? 1}
@@ -293,9 +295,7 @@ const TaskRecurrenceSection: React.FC<TaskRecurrenceSectionProps> = ({
                 <h3 className="text-sm font-medium text-gray-900 dark:text-gray-100 mb-4">
                     {t('forms.task.recurrenceSettings', 'Recurrence Settings')}
                 </h3>
-                <div className="text-sm text-gray-600 dark:text-gray-400">
-                    Loading parent task recurrence settings...
-                </div>
+                <Skeleton kind="lines" />
             </div>
         );
     }
@@ -308,11 +308,17 @@ const TaskRecurrenceSection: React.FC<TaskRecurrenceSectionProps> = ({
                 </h3>
                 <div className="bg-blue-50 dark:bg-blue-900/30 border border-blue-200 dark:border-blue-800 rounded-md p-3 mb-4">
                     <div className="text-sm text-blue-800 dark:text-blue-200">
-                        <strong>Recurring Task Instance</strong>
+                        <strong>
+                            {t(
+                                'recurrence.instanceTitle',
+                                'One of a Repeating Task'
+                            )}
+                        </strong>
                         <p className="mt-1">
-                            This task was generated from a recurring task. The
-                            recurrence settings shown below are inherited from
-                            the original task and cannot be edited here.
+                            {t(
+                                'recurrence.inheritedSettingsMessage',
+                                'This task comes from a repeating task, which holds the settings below.'
+                            )}
                         </p>
                         {onParentRecurrenceChange && (
                             <button
@@ -329,8 +335,14 @@ const TaskRecurrenceSection: React.FC<TaskRecurrenceSectionProps> = ({
                                 }`}
                             >
                                 {editingParentRecurrence
-                                    ? 'Cancel Edit'
-                                    : 'Edit Parent Recurrence'}
+                                    ? t(
+                                          'recurrence.cancelParentEdit',
+                                          'Stop Editing'
+                                      )
+                                    : t(
+                                          'recurrence.editParent',
+                                          'Edit the Repeating Task'
+                                      )}
                             </button>
                         )}
                     </div>
@@ -343,13 +355,12 @@ const TaskRecurrenceSection: React.FC<TaskRecurrenceSectionProps> = ({
                     }
                 >
                     {editingParentRecurrence && (
-                        <div className="mb-4 p-2 bg-yellow-50 dark:bg-yellow-900/30 border border-yellow-200 dark:border-yellow-800 rounded-md">
-                            <div className="text-xs text-yellow-800 dark:text-yellow-200">
-                                ⚠️ You are editing the parent task&apos;s
-                                recurrence settings. Changes will affect all
-                                future instances of this recurring task.
-                            </div>
-                        </div>
+                        <Notice severity="warning" className="mb-4">
+                            {t(
+                                'recurrence.editingParent',
+                                'You are changing the repeating task. This changes every later task it creates.'
+                            )}
+                        </Notice>
                     )}
                     {recurrenceType === 'none' ? (
                         renderRecurrenceTypeSelect(

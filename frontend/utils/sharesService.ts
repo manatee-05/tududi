@@ -1,3 +1,4 @@
+import { errorText } from './errorText';
 import { getApiPath } from '../config/paths';
 import { getCsrfToken } from './csrfService';
 
@@ -24,10 +25,10 @@ export async function grantShare(req: ShareGrantRequest): Promise<void> {
         body: JSON.stringify(req),
     });
     if (!res.ok) {
-        let message = 'Failed to share resource';
+        let message = "Couldn't share resource. Try again.";
         try {
             const body = await res.json();
-            if (body?.error) message = body.error;
+            if (body?.error) message = errorText(body.error);
         } catch {
             // ignore non-JSON error bodies
         }
@@ -48,7 +49,7 @@ export async function fetchShareCandidates(): Promise<ShareCandidate[]> {
         credentials: 'include',
         headers: { Accept: 'application/json' },
     });
-    if (!res.ok) throw new Error('Failed to load people');
+    if (!res.ok) throw new Error("Couldn't load people. Try again.");
     const body = await res.json();
     return body.users || [];
 }
@@ -91,10 +92,10 @@ export async function listShareDetails(
         headers: { Accept: 'application/json' },
     });
     if (!res.ok) {
-        let message = 'Failed to load shares';
+        let message = "Couldn't load shares. Try again.";
         try {
             const body = await res.json();
-            if (body?.error) message = body.error;
+            if (body?.error) message = errorText(body.error);
         } catch {
             // ignore non-JSON error bodies
         }
@@ -129,10 +130,10 @@ async function sendRevoke(body: Record<string, unknown>): Promise<void> {
         body: JSON.stringify(body),
     });
     if (!res.ok) {
-        let message = 'Failed to revoke share';
+        let message = "Couldn't revoke share. Try again.";
         try {
             const body = await res.json();
-            if (body?.error) message = body.error;
+            if (body?.error) message = errorText(body.error);
         } catch {
             // ignore non-JSON error bodies
         }
@@ -172,10 +173,10 @@ export async function leaveShare(
         body: JSON.stringify({ resource_type, resource_uid }),
     });
     if (!res.ok) {
-        let message = 'Failed to leave';
+        let message = "Couldn't leave. Try again.";
         try {
             const body = await res.json();
-            if (body?.error) message = body.error;
+            if (body?.error) message = errorText(body.error);
         } catch {
             // ignore non-JSON error bodies
         }
@@ -205,7 +206,7 @@ export async function listInvitations(): Promise<ShareInvitation[]> {
         headers: { Accept: 'application/json' },
     });
     if (!res.ok) {
-        throw new Error('Failed to load invitations');
+        throw new Error("Couldn't load invitations. Try again.");
     }
     const data = await res.json();
     return data.invitations || [];
@@ -229,11 +230,11 @@ async function answerInvitation(
     if (!res.ok) {
         let message =
             answer === 'accept'
-                ? 'Failed to accept invitation'
-                : 'Failed to decline invitation';
+                ? "Couldn't accept invitation. Try again."
+                : "Couldn't decline invitation. Try again.";
         try {
             const body = await res.json();
-            if (body?.error) message = body.error;
+            if (body?.error) message = errorText(body.error);
         } catch {
             // ignore non-JSON error bodies
         }

@@ -1,3 +1,4 @@
+import { errorText } from './errorText';
 import { getApiPath } from '../config/paths';
 import { getCsrfToken } from './csrfService';
 
@@ -15,7 +16,8 @@ export interface CalDAVCalendar {
     sync_interval_minutes: number;
     last_sync_at: string | null;
     last_sync_status: string | null;
-    conflict_resolution: 'last_write_wins' | 'local_wins' | 'remote_wins' | 'manual';
+    conflict_resolution:
+        'last_write_wins' | 'local_wins' | 'remote_wins' | 'manual';
     created_at: string;
     updated_at: string;
     stats?: {
@@ -94,7 +96,7 @@ export const fetchCalendars = async (): Promise<CalDAVCalendar[]> => {
         credentials: 'include',
     });
     if (!response.ok) {
-        throw new Error('Failed to fetch calendars');
+        throw new Error("Couldn't load calendars. Try again.");
     }
     return response.json();
 };
@@ -104,7 +106,7 @@ export const fetchCalendar = async (id: number): Promise<CalDAVCalendar> => {
         credentials: 'include',
     });
     if (!response.ok) {
-        throw new Error('Failed to fetch calendar');
+        throw new Error("Couldn't load calendar. Try again.");
     }
     return response.json();
 };
@@ -130,14 +132,21 @@ export const createCalendar = async (data: {
     });
     if (!response.ok) {
         const error = await response.json();
-        throw new Error(error.error || 'Failed to create calendar');
+        throw new Error(
+            errorText(error.error || "Couldn't create calendar. Try again.")
+        );
     }
     return response.json();
 };
 
 export const updateCalendar = async (
     id: number,
-    data: Partial<Omit<CalDAVCalendar, 'id' | 'uid' | 'user_id' | 'created_at' | 'updated_at'>>
+    data: Partial<
+        Omit<
+            CalDAVCalendar,
+            'id' | 'uid' | 'user_id' | 'created_at' | 'updated_at'
+        >
+    >
 ): Promise<CalDAVCalendar> => {
     const csrfToken = await getCsrfToken();
     const response = await fetch(getApiPath(`/caldav/calendars/${id}`), {
@@ -151,7 +160,9 @@ export const updateCalendar = async (
     });
     if (!response.ok) {
         const error = await response.json();
-        throw new Error(error.error || 'Failed to update calendar');
+        throw new Error(
+            errorText(error.error || "Couldn't update calendar. Try again.")
+        );
     }
     return response.json();
 };
@@ -166,7 +177,7 @@ export const deleteCalendar = async (id: number): Promise<void> => {
         credentials: 'include',
     });
     if (!response.ok) {
-        throw new Error('Failed to delete calendar');
+        throw new Error("Couldn't delete calendar. Try again.");
     }
 };
 
@@ -175,7 +186,7 @@ export const fetchRemoteCalendars = async (): Promise<RemoteCalendar[]> => {
         credentials: 'include',
     });
     if (!response.ok) {
-        throw new Error('Failed to fetch remote calendars');
+        throw new Error("Couldn't load remote calendars. Try again.");
     }
     return response.json();
 };
@@ -203,14 +214,20 @@ export const createRemoteCalendar = async (data: {
     });
     if (!response.ok) {
         const error = await response.json();
-        throw new Error(error.error || 'Failed to create remote calendar');
+        throw new Error(
+            errorText(
+                error.error || "Couldn't create remote calendar. Try again."
+            )
+        );
     }
     return response.json();
 };
 
 export const updateRemoteCalendar = async (
     id: number,
-    data: Partial<Omit<RemoteCalendar, 'id' | 'user_id' | 'created_at' | 'updated_at'>>
+    data: Partial<
+        Omit<RemoteCalendar, 'id' | 'user_id' | 'created_at' | 'updated_at'>
+    >
 ): Promise<RemoteCalendar> => {
     const csrfToken = await getCsrfToken();
     const response = await fetch(getApiPath(`/caldav/remote-calendars/${id}`), {
@@ -224,7 +241,11 @@ export const updateRemoteCalendar = async (
     });
     if (!response.ok) {
         const error = await response.json();
-        throw new Error(error.error || 'Failed to update remote calendar');
+        throw new Error(
+            errorText(
+                error.error || "Couldn't update remote calendar. Try again."
+            )
+        );
     }
     return response.json();
 };
@@ -239,7 +260,7 @@ export const deleteRemoteCalendar = async (id: number): Promise<void> => {
         credentials: 'include',
     });
     if (!response.ok) {
-        throw new Error('Failed to delete remote calendar');
+        throw new Error("Couldn't delete remote calendar. Try again.");
     }
 };
 
@@ -257,18 +278,21 @@ export const testConnection = async (data: {
     message: string;
 }> => {
     const csrfToken = await getCsrfToken();
-    const response = await fetch(getApiPath('/caldav/remote-calendars/test-connection'), {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json',
-            'X-CSRF-Token': csrfToken,
-        },
-        credentials: 'include',
-        body: JSON.stringify(data),
-    });
+    const response = await fetch(
+        getApiPath('/caldav/remote-calendars/test-connection'),
+        {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRF-Token': csrfToken,
+            },
+            credentials: 'include',
+            body: JSON.stringify(data),
+        }
+    );
     if (!response.ok) {
         const error = await response.json();
-        throw new Error(error.error || 'Connection test failed');
+        throw new Error(errorText(error.error || 'Connection test failed'));
     }
     return response.json();
 };
@@ -289,7 +313,7 @@ export const syncCalendar = async (
     });
     if (!response.ok) {
         const error = await response.json();
-        throw new Error(error.error || 'Sync failed');
+        throw new Error(errorText(error.error || 'Sync failed'));
     }
     return response.json();
 };
@@ -310,7 +334,7 @@ export const syncAllCalendars = async (options?: {
     });
     if (!response.ok) {
         const error = await response.json();
-        throw new Error(error.error || 'Sync failed');
+        throw new Error(errorText(error.error || 'Sync failed'));
     }
     return response.json();
 };
@@ -320,12 +344,14 @@ export const getSyncStatus = async (id: number): Promise<SyncStatus> => {
         credentials: 'include',
     });
     if (!response.ok) {
-        throw new Error('Failed to fetch sync status');
+        throw new Error("Couldn't load sync status. Try again.");
     }
     return response.json();
 };
 
-export const fetchConflicts = async (calendarId?: number): Promise<ConflictDetail[]> => {
+export const fetchConflicts = async (
+    calendarId?: number
+): Promise<ConflictDetail[]> => {
     const url = calendarId
         ? getApiPath(`/caldav/conflicts?calendarId=${calendarId}`)
         : getApiPath('/caldav/conflicts');
@@ -333,7 +359,7 @@ export const fetchConflicts = async (calendarId?: number): Promise<ConflictDetai
         credentials: 'include',
     });
     if (!response.ok) {
-        throw new Error('Failed to fetch conflicts');
+        throw new Error("Couldn't load conflicts. Try again.");
     }
     return response.json();
 };
@@ -344,18 +370,23 @@ export const resolveConflict = async (
     resolution: 'local' | 'remote'
 ): Promise<any> => {
     const csrfToken = await getCsrfToken();
-    const response = await fetch(getApiPath(`/caldav/conflicts/${taskId}/resolve`), {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json',
-            'X-CSRF-Token': csrfToken,
-        },
-        credentials: 'include',
-        body: JSON.stringify({ calendarId, resolution }),
-    });
+    const response = await fetch(
+        getApiPath(`/caldav/conflicts/${taskId}/resolve`),
+        {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRF-Token': csrfToken,
+            },
+            credentials: 'include',
+            body: JSON.stringify({ calendarId, resolution }),
+        }
+    );
     if (!response.ok) {
         const error = await response.json();
-        throw new Error(error.error || 'Failed to resolve conflict');
+        throw new Error(
+            errorText(error.error || "Couldn't resolve conflict. Try again.")
+        );
     }
     return response.json();
 };

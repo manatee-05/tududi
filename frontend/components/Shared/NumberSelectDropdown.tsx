@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { FORM } from '../../constants/formClasses';
-import { ChevronDownIcon } from '@heroicons/react/24/outline';
+import { CheckIcon, ChevronDownIcon } from '@heroicons/react/24/outline';
 
 interface NumberSelectDropdownProps {
     value: number;
@@ -127,7 +127,7 @@ const NumberSelectDropdown: React.FC<NumberSelectDropdownProps> = ({
                     <div
                         ref={menuRef}
                         data-portal-menu
-                        className="fixed z-[10050] bg-white dark:bg-gray-700 shadow-lg rounded-md border border-gray-200 dark:border-gray-600 max-h-48 overflow-y-auto number-dropdown-menu"
+                        className="fixed animate-menu-in z-[10050] bg-white dark:bg-gray-700 shadow-lg rounded-md border border-gray-200 dark:border-gray-600 max-h-48 overflow-y-auto number-dropdown-menu"
                         style={{
                             top: `${position.top}px`,
                             left: `${position.left}px`,
@@ -153,7 +153,7 @@ const NumberSelectDropdown: React.FC<NumberSelectDropdownProps> = ({
                                 <span>{option.label}</span>
                                 {option.value === value && (
                                     <span className="text-blue-600 dark:text-blue-400">
-                                        ✓
+                                        <CheckIcon className="h-4 w-4" />
                                     </span>
                                 )}
                             </button>

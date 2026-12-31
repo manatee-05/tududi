@@ -31,7 +31,7 @@ function validateTagName(name) {
 
     if (INVALID_CHARS.test(trimmed)) {
         throw new ValidationError(
-            'Tag name contains invalid characters. Please avoid: # % & { } \\ < > * ? / $ ! \' " @ + ` | ='
+            'Tag name contains invalid characters. Avoid: # % & { } \\ < > * ? / $ ! \' " @ + ` | ='
         );
     }
 

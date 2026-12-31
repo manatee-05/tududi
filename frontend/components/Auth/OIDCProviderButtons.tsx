@@ -111,7 +111,7 @@ const OIDCProviderButtons: React.FC<OIDCProviderButtonsProps> = ({
                         {mode === 'signUp'
                             ? t(
                                   'auth.sign_up_with',
-                                  'Sign up with {{provider}}',
+                                  'Sign Up with {{provider}}',
                                   {
                                       provider: provider.name,
                                   }

@@ -1,4 +1,10 @@
 import React, { useEffect, useState, useRef, useMemo } from 'react';
+import { PlusIcon } from '@heroicons/react/24/outline';
+import BlankSlate from './Shared/BlankSlate';
+import { openCapture } from '../utils/captureUi';
+import { formatDate } from '../utils/dateUtils';
+import LoadError from './Shared/LoadError';
+import { Skeleton } from './Shared/Skeleton';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import TaskList from './Task/TaskList';
@@ -430,7 +436,9 @@ const Tasks: React.FC = () => {
             showSuccessToast(taskLink);
         } catch (error) {
             console.error('Error creating task:', error);
-            setError('Error creating task.');
+            setError(
+                t('errors.createTask', "Couldn't create the task. Try again.")
+            );
             throw error;
         }
     };
@@ -475,11 +483,15 @@ const Tasks: React.FC = () => {
             } else {
                 const errorData = await response.json();
                 console.error('Failed to update task:', errorData.error);
-                setError('Failed to update task.');
+                setError(
+                    t('errors.updateTask', "Couldn't save the task. Try again.")
+                );
             }
         } catch (error) {
             console.error('Error updating task:', error);
-            setError('Error updating task.');
+            setError(
+                t('errors.updateTask', "Couldn't save the task. Try again.")
+            );
         }
     };
 
@@ -527,11 +539,18 @@ const Tasks: React.FC = () => {
             } else {
                 const errorData = await response.json();
                 console.error('Failed to delete task:', errorData.error);
-                setError('Failed to delete task.');
+                setError(
+                    t(
+                        'errors.deleteTask',
+                        "Couldn't delete the task. Try again."
+                    )
+                );
             }
         } catch (error) {
             console.error('Error deleting task:', error);
-            setError('Error deleting task.');
+            setError(
+                t('errors.deleteTask', "Couldn't delete the task. Try again.")
+            );
         }
     };
 
@@ -573,7 +592,7 @@ const Tasks: React.FC = () => {
             console.error('Error saving task order:', error);
             setTasks(prevTasks);
             showErrorToast(
-                t('tasks.reorderError', 'Failed to save task order')
+                t('tasks.reorderError', "Couldn't save task order. Try again.")
             );
         }
     };
@@ -641,14 +660,20 @@ const Tasks: React.FC = () => {
                             aria-expanded={isInfoExpanded}
                             aria-label={
                                 isInfoExpanded
-                                    ? 'Collapse info panel'
-                                    : 'Show tasks information'
+                                    ? t('tasks.hideInfo', 'Hide Info')
+                                    : t('tasks.about', 'About Tasks')
                             }
-                            title={isInfoExpanded ? 'Hide info' : 'About Tasks'}
+                            title={
+                                isInfoExpanded
+                                    ? t('tasks.hideInfo', 'Hide Info')
+                                    : t('tasks.about', 'About Tasks')
+                            }
                         >
                             <InformationCircleIcon className="h-5 w-5 text-blue-500" />
                             <span className="sr-only">
-                                {isInfoExpanded ? 'Hide info' : 'About Tasks'}
+                                {isInfoExpanded
+                                    ? t('tasks.hideInfo', 'Hide Info')
+                                    : t('tasks.about', 'About Tasks')}
                             </span>
                         </button>
                         {!isUpcomingView && (
@@ -662,20 +687,23 @@ const Tasks: React.FC = () => {
                                 aria-expanded={isSearchExpanded}
                                 aria-label={
                                     isSearchExpanded
-                                        ? 'Collapse search panel'
-                                        : 'Show search input'
+                                        ? t('actions.hideSearch', 'Hide Search')
+                                        : t('actions.search', 'Search')
                                 }
                                 title={
                                     isSearchExpanded
-                                        ? 'Hide search'
-                                        : 'Search Tasks'
+                                        ? t('actions.hideSearch', 'Hide Search')
+                                        : t('tasks.searchTasks', 'Search Tasks')
                                 }
                             >
                                 <MagnifyingGlassIcon className="h-5 w-5 text-gray-600 dark:text-gray-200" />
                                 <span className="sr-only">
                                     {isSearchExpanded
-                                        ? 'Hide search'
-                                        : 'Search Tasks'}
+                                        ? t('actions.hideSearch', 'Hide Search')
+                                        : t(
+                                              'tasks.searchTasks',
+                                              'Search Tasks'
+                                          )}
                                 </span>
                             </button>
                         )}
@@ -683,9 +711,9 @@ const Tasks: React.FC = () => {
                             options={sortOptions}
                             value={orderBy}
                             onChange={handleSortChange}
-                            ariaLabel={t('tasks.sortTasks', 'Sort tasks')}
-                            title={t('tasks.sortTasks', 'Sort tasks')}
-                            dropdownLabel={t('tasks.sortBy', 'Sort by')}
+                            ariaLabel={t('tasks.sortTasks', 'Sort Tasks')}
+                            title={t('tasks.sortTasks', 'Sort Tasks')}
+                            dropdownLabel={t('tasks.sortBy', 'Sort By')}
                             align="right"
                             footerContent={
                                 <div className="space-y-3">
@@ -942,7 +970,7 @@ const Tasks: React.FC = () => {
                                 : 'max-h-0 opacity-0 mb-0'
                         } overflow-hidden`}
                     >
-                        <div className="flex items-center bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded-md shadow-sm px-4 py-3">
+                        <div className="flex items-center bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded-md shadow-sm px-4 py-3 focus-within:border-blue-500 focus-within:ring-1 focus-within:ring-blue-500">
                             <MagnifyingGlassIcon className="h-5 w-5 text-gray-600 dark:text-gray-400 mr-2" />
                             <input
                                 type="text"
@@ -960,9 +988,9 @@ const Tasks: React.FC = () => {
                 )}
 
                 {loading ? (
-                    <p>{t('common.loading', 'Loading...')}</p>
+                    <Skeleton kind="list" />
                 ) : error ? (
-                    <p className="text-red-500">{error}</p>
+                    <LoadError>{error}</LoadError>
                 ) : (
                     <>
                         {displayTasks.length > 0 ||
@@ -1032,9 +1060,12 @@ const Tasks: React.FC = () => {
                                                                             :{' '}
                                                                         </span>
                                                                         <span className="font-medium">
-                                                                            {new Date(
-                                                                                project.due_date_at
-                                                                            ).toLocaleDateString()}
+                                                                            {formatDate(
+                                                                                new Date(
+                                                                                    project.due_date_at
+                                                                                ),
+                                                                                'medium'
+                                                                            )}
                                                                         </span>
                                                                     </div>
                                                                 </div>
@@ -1114,7 +1145,7 @@ const Tasks: React.FC = () => {
                                                     </svg>
                                                     {t(
                                                         'common.loading',
-                                                        'Loading...'
+                                                        'Loading…'
                                                     )}
                                                 </>
                                             ) : (
@@ -1152,24 +1183,25 @@ const Tasks: React.FC = () => {
                                 )}
                             </>
                         ) : (
-                            <div className="flex justify-center items-center mt-4">
-                                <div className="w-full max-w bg-black/2 dark:bg-gray-900/25 rounded-l px-10 py-24 flex flex-col items-center opacity-95">
-                                    <InformationCircleIcon className="h-20 w-20 text-gray-400 opacity-30 mb-6" />
-                                    <p className="text-2xl font-normal text-center text-gray-600 dark:text-gray-300 mb-2">
-                                        {t(
-                                            'tasks.noTasksAvailable',
-                                            'No tasks available.'
-                                        )}
-                                    </p>
-                                    <p className="text-base text-center text-gray-400 dark:text-gray-400">
-                                        {t(
-                                            'tasks.blankSlateHint',
-                                            'Start by creating a new task or changing your filters.'
-                                        )}
-                                    </p>
-                                    <FocusEmptyHint className="mt-6" />
-                                </div>
-                            </div>
+                            <BlankSlate
+                                title={t(
+                                    'tasks.noTasksAvailable',
+                                    'No Tasks Here'
+                                )}
+                                hint={t(
+                                    'tasks.blankSlateHint',
+                                    'Tasks that fit your filters show here. Add one, or change the filters.'
+                                )}
+                                actions={[
+                                    {
+                                        label: t('tasks.addTask', 'Add Task'),
+                                        icon: PlusIcon,
+                                        onClick: () => openCapture('task'),
+                                    },
+                                ]}
+                            >
+                                <FocusEmptyHint className="mt-6" />
+                            </BlankSlate>
                         )}
                     </>
                 )}

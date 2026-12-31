@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { Skeleton } from '../Shared/Skeleton';
 import { useTranslation } from 'react-i18next';
 import { MagnifyingGlassIcon } from '@heroicons/react/24/outline';
 import { MarketplaceTemplate } from '../../entities/Template';
@@ -40,7 +41,7 @@ const MarketplaceTemplates: React.FC<MarketplaceTemplatesProps> = ({
             showErrorToast(
                 t(
                     'templates.marketplace.fetchError',
-                    'Failed to load marketplace templates.'
+                    "Couldn't load marketplace templates. Try again."
                 )
             );
         } finally {
@@ -66,7 +67,7 @@ const MarketplaceTemplates: React.FC<MarketplaceTemplatesProps> = ({
                 err?.message ||
                     t(
                         'templates.marketplace.installError',
-                        'Failed to install template.'
+                        "Couldn't install template. Try again."
                     )
             );
         } finally {
@@ -94,11 +95,7 @@ const MarketplaceTemplates: React.FC<MarketplaceTemplatesProps> = ({
     });
 
     if (loading) {
-        return (
-            <div className="flex items-center justify-center py-16">
-                <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500" />
-            </div>
-        );
+        return <Skeleton kind="cards" />;
     }
 
     if (templates.length === 0) {
@@ -107,7 +104,7 @@ const MarketplaceTemplates: React.FC<MarketplaceTemplatesProps> = ({
                 <p className="text-sm">
                     {t(
                         'templates.marketplace.empty',
-                        'No templates in the marketplace.'
+                        'No templates in the marketplace. Templates shared by others show here.'
                     )}
                 </p>
             </div>
@@ -124,7 +121,7 @@ const MarketplaceTemplates: React.FC<MarketplaceTemplatesProps> = ({
                     <p className="text-sm text-gray-500 dark:text-gray-400 mt-0.5">
                         {t(
                             'templates.marketplace.subtitle',
-                            'Browse and install ready-made templates from the community'
+                            'Templates made by other people, ready to install'
                         )}
                     </p>
                 </div>
@@ -137,7 +134,7 @@ const MarketplaceTemplates: React.FC<MarketplaceTemplatesProps> = ({
                         onChange={(e) => setSearch(e.target.value)}
                         placeholder={t(
                             'templates.marketplace.search',
-                            'Search marketplace...'
+                            'Search marketplace'
                         )}
                         className="w-full pl-9 pr-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
                     />

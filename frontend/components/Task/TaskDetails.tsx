@@ -49,7 +49,7 @@ import {
     isTaskPastDue,
     getTodayDateString,
 } from '../../utils/dateUtils';
-import { toggledSomedayTags } from '../../utils/someday';
+import { isSomeday, toggledSomedayTags } from '../../utils/someday';
 import { isTaskDone } from '../../constants/taskStatus';
 import { isStartAfterDue } from '../../utils/dueDateTime';
 
@@ -61,8 +61,16 @@ const TaskDetails: React.FC = () => {
     const isNewTask = location.state?.isNew === true;
     const isNewTaskRef = useRef(isNewTask);
     const taskModifiedRef = useRef(false);
+    // Undo runs after the page has changed, so it needs the handlers as they
+    // are then.
+    const latest = useRef<{
+        project: (project: any) => Promise<void>;
+        area: (area: any) => Promise<void>;
+        goal: (goal: any) => Promise<void>;
+        tags: (tags: string[]) => Promise<void>;
+    }>(null!);
     const hasFetchedRef = useRef<string | null>(null);
-    const { showSuccessToast, showErrorToast } = useToast();
+    const { showSuccessToast, showErrorToast, showUndoToast } = useToast();
 
     // Clear navigation state so refresh/back doesn't re-trigger edit mode
     useEffect(() => {
@@ -339,14 +347,15 @@ const TaskDetails: React.FC = () => {
                     tasksStore.setTasks(updatedTasks);
                 }
             }
-
-            showSuccessToast(t('task.recurrenceUpdated', 'Recurrence updated'));
             setIsEditingRecurrence(false);
             setTimelineRefreshKey((prev) => prev + 1);
         } catch (error) {
             console.error('Error updating recurrence:', error);
             showErrorToast(
-                t('task.recurrenceUpdateError', 'Failed to update recurrence')
+                t(
+                    'task.recurrenceUpdateError',
+                    "Couldn't update recurrence. Try again."
+                )
             );
             setIsEditingRecurrence(false);
         }
@@ -400,7 +409,7 @@ const TaskDetails: React.FC = () => {
                     showErrorToast(
                         t(
                             'task.dueDateBeforeDeferError',
-                            'Due date cannot be before the defer until date'
+                            'The due date is before the defer until date. Choose a later due date.'
                         )
                     );
                     return;
@@ -419,7 +428,7 @@ const TaskDetails: React.FC = () => {
             showErrorToast(
                 t(
                     'task.startAfterDueError',
-                    'Start cannot be after the due date'
+                    'The start is after the due date. Choose an earlier start.'
                 )
             );
             return;
@@ -433,7 +442,7 @@ const TaskDetails: React.FC = () => {
                 showErrorToast(
                     t(
                         'task.dueDateInPastWarning',
-                        'Warning: You are setting a due date in the past'
+                        'This due date is in the past'
                     )
                 );
             }
@@ -457,15 +466,16 @@ const TaskDetails: React.FC = () => {
                     tasksStore.setTasks(updatedTasks);
                 }
             }
-
-            showSuccessToast(t('task.dueDateUpdated', 'Due date updated'));
             setIsEditingDueDate(false);
 
             setTimelineRefreshKey((prev) => prev + 1);
         } catch (error) {
             console.error('Error updating due date:', error);
             showErrorToast(
-                t('task.dueDateUpdateError', 'Failed to update due date')
+                t(
+                    'task.dueDateUpdateError',
+                    "Couldn't update due date. Try again."
+                )
             );
             setEditedDueDate(task.due_date || '');
             setIsEditingDueDate(false);
@@ -515,7 +525,7 @@ const TaskDetails: React.FC = () => {
             showErrorToast(
                 t(
                     'task.startAfterDueError',
-                    'Start cannot be after the due date'
+                    'The start is after the due date. Choose an earlier start.'
                 )
             );
             return;
@@ -540,14 +550,15 @@ const TaskDetails: React.FC = () => {
                     tasksStore.setTasks(updatedTasks);
                 }
             }
-
-            showSuccessToast(t('task.startDateUpdated', 'Start date updated'));
             setIsEditingStartDate(false);
             setTimelineRefreshKey((prev) => prev + 1);
         } catch (error) {
             console.error('Error updating start date:', error);
             showErrorToast(
-                t('task.startDateUpdateError', 'Failed to update start date')
+                t(
+                    'task.startDateUpdateError',
+                    "Couldn't update start date. Try again."
+                )
             );
             handleCancelStartDateEdit();
         }
@@ -585,7 +596,7 @@ const TaskDetails: React.FC = () => {
                         showErrorToast(
                             t(
                                 'task.deferAfterDueError',
-                                'Defer until date cannot be after the due date'
+                                'The defer until date is after the due date. Choose an earlier date.'
                             )
                         );
                         return;
@@ -611,10 +622,6 @@ const TaskDetails: React.FC = () => {
                     tasksStore.setTasks(updatedTasks);
                 }
             }
-
-            showSuccessToast(
-                t('task.deferUntilUpdated', 'Defer until updated')
-            );
             setIsEditingDeferUntil(false);
             setTimelineRefreshKey((prev) => prev + 1);
         } catch (error: any) {
@@ -623,7 +630,7 @@ const TaskDetails: React.FC = () => {
                 error?.message ||
                     t(
                         'task.deferUntilUpdateError',
-                        'Failed to update defer until'
+                        "Couldn't update defer until. Try again."
                     )
             );
             setEditedDeferUntil(task?.defer_until || '');
@@ -894,7 +901,10 @@ const TaskDetails: React.FC = () => {
         } catch (error) {
             console.error('Error updating subtask:', error);
             showErrorToast(
-                t('task.statusUpdateError', 'Failed to update status')
+                t(
+                    'task.statusUpdateError',
+                    "Couldn't update status. Try again."
+                )
             );
         }
     };
@@ -921,7 +931,9 @@ const TaskDetails: React.FC = () => {
             showSuccessToast(t('task.deleteSuccess', 'Task deleted'));
         } catch (error) {
             console.error('Error deleting subtask:', error);
-            showErrorToast(t('task.deleteError', 'Failed to delete task'));
+            showErrorToast(
+                t('task.deleteError', "Couldn't delete task. Try again.")
+            );
         }
     };
 
@@ -1003,7 +1015,10 @@ const TaskDetails: React.FC = () => {
         } catch (error) {
             console.error('Error updating subtasks:', error);
             showErrorToast(
-                t('task.subtasksUpdateError', 'Failed to update subtasks')
+                t(
+                    'task.subtasksUpdateError',
+                    "Couldn't update subtasks. Try again."
+                )
             );
         }
     };
@@ -1027,13 +1042,14 @@ const TaskDetails: React.FC = () => {
                 }
             }
 
-            showSuccessToast(t('task.projectUpdated', 'Project updated'));
-
             setTimelineRefreshKey((prev) => prev + 1);
         } catch (error) {
             console.error('Error updating project:', error);
             showErrorToast(
-                t('task.projectUpdateError', 'Failed to update project')
+                t(
+                    'task.projectUpdateError',
+                    "Couldn't update project. Try again."
+                )
             );
         }
     };
@@ -1057,13 +1073,22 @@ const TaskDetails: React.FC = () => {
                 }
             }
 
-            showSuccessToast(t('task.projectCleared', 'Project cleared'));
+            const before = task.Project;
+            if (before) {
+                showUndoToast(
+                    t('task.projectCleared', 'Project cleared'),
+                    () => void latest.current.project(before)
+                );
+            }
 
             setTimelineRefreshKey((prev) => prev + 1);
         } catch (error) {
             console.error('Error clearing project:', error);
             showErrorToast(
-                t('task.projectClearError', 'Failed to clear project')
+                t(
+                    'task.projectClearError',
+                    "Couldn't clear project. Try again."
+                )
             );
         }
     };
@@ -1143,11 +1168,13 @@ const TaskDetails: React.FC = () => {
 
             await refreshRecurringSetup(mergedTask);
             setTimelineRefreshKey((prev) => prev + 1);
-            showSuccessToast(t('task.statusUpdated', 'Status updated'));
         } catch (error) {
             console.error('Error toggling task completion:', error);
             showErrorToast(
-                t('task.statusUpdateError', 'Failed to update status')
+                t(
+                    'task.statusUpdateError',
+                    "Couldn't update status. Try again."
+                )
             );
         }
     };
@@ -1183,7 +1210,10 @@ const TaskDetails: React.FC = () => {
         } catch (error) {
             console.error('Error skipping occurrence:', error);
             showErrorToast(
-                t('task.skipOccurrenceError', 'Failed to skip occurrence')
+                t(
+                    'task.skipOccurrenceError',
+                    "Couldn't skip occurrence. Try again."
+                )
             );
         }
     };
@@ -1216,13 +1246,14 @@ const TaskDetails: React.FC = () => {
                 }
             }
 
-            showSuccessToast(t('task.statusUpdated', 'Status updated'));
-
             setTimelineRefreshKey((prev) => prev + 1);
         } catch (error) {
             console.error('Error updating status:', error);
             showErrorToast(
-                t('task.statusUpdateError', 'Failed to update status')
+                t(
+                    'task.statusUpdateError',
+                    "Couldn't update status. Try again."
+                )
             );
         }
     };
@@ -1243,7 +1274,9 @@ const TaskDetails: React.FC = () => {
                 navigate(location.state?.from || '/today');
             } catch (error) {
                 console.error('Error deleting task:', error);
-                showErrorToast(t('task.deleteError', 'Failed to delete task'));
+                showErrorToast(
+                    t('task.deleteError', "Couldn't delete task. Try again.")
+                );
             }
         }
         setIsConfirmDialogOpen(false);
@@ -1311,13 +1344,14 @@ const TaskDetails: React.FC = () => {
                 }
             }
 
-            showSuccessToast(t('task.titleUpdated', 'Task title updated'));
-
             setTimelineRefreshKey((prev) => prev + 1);
         } catch (error) {
             console.error('Error updating task title:', error);
             showErrorToast(
-                t('task.titleUpdateError', 'Failed to update task title')
+                t(
+                    'task.titleUpdateError',
+                    "Couldn't update task title. Try again."
+                )
             );
             throw error;
         }
@@ -1350,13 +1384,14 @@ const TaskDetails: React.FC = () => {
                 }
             }
 
-            showSuccessToast(t('task.contentUpdated', 'Task content updated'));
-
             setTimelineRefreshKey((prev) => prev + 1);
         } catch (error) {
             console.error('Error updating task content:', error);
             showErrorToast(
-                t('task.contentUpdateError', 'Failed to update task content')
+                t(
+                    'task.contentUpdateError',
+                    "Couldn't update task content. Try again."
+                )
             );
             throw error;
         }
@@ -1393,7 +1428,7 @@ const TaskDetails: React.FC = () => {
         } catch (error) {
             console.error('Error creating project:', error);
             showErrorToast(
-                t('project.createError', 'Failed to create project')
+                t('project.createError', "Couldn't create project. Try again.")
             );
             throw error;
         }
@@ -1410,12 +1445,12 @@ const TaskDetails: React.FC = () => {
                 const updatedTask = await fetchTaskByUid(uid);
                 tasksStore.updateTaskInStore(updatedTask);
             }
-
-            showSuccessToast(t('task.areaUpdated', 'Area updated'));
             setTimelineRefreshKey((prev) => prev + 1);
         } catch (error) {
             console.error('Error updating area:', error);
-            showErrorToast(t('task.areaUpdateError', 'Failed to update area'));
+            showErrorToast(
+                t('task.areaUpdateError', "Couldn't update area. Try again.")
+            );
         }
     };
 
@@ -1431,11 +1466,19 @@ const TaskDetails: React.FC = () => {
                 tasksStore.updateTaskInStore(updatedTask);
             }
 
-            showSuccessToast(t('task.areaCleared', 'Area cleared'));
+            const before = task.Area;
+            if (before) {
+                showUndoToast(
+                    t('task.areaCleared', 'Area cleared'),
+                    () => void latest.current.area(before)
+                );
+            }
             setTimelineRefreshKey((prev) => prev + 1);
         } catch (error) {
             console.error('Error clearing area:', error);
-            showErrorToast(t('task.areaClearError', 'Failed to clear area'));
+            showErrorToast(
+                t('task.areaClearError', "Couldn't clear area. Try again.")
+            );
         }
     };
 
@@ -1448,11 +1491,12 @@ const TaskDetails: React.FC = () => {
                 const updatedTask = await fetchTaskByUid(uid);
                 tasksStore.updateTaskInStore(updatedTask);
             }
-            showSuccessToast(t('task.goalUpdated', 'Goal updated'));
             setTimelineRefreshKey((prev) => prev + 1);
         } catch (error) {
             console.error('Error updating goal:', error);
-            showErrorToast(t('task.goalUpdateError', 'Failed to update goal'));
+            showErrorToast(
+                t('task.goalUpdateError', "Couldn't update goal. Try again.")
+            );
         }
     };
 
@@ -1465,11 +1509,19 @@ const TaskDetails: React.FC = () => {
                 const updatedTask = await fetchTaskByUid(uid);
                 tasksStore.updateTaskInStore(updatedTask);
             }
-            showSuccessToast(t('task.goalCleared', 'Goal cleared'));
+            const before = task.Goal;
+            if (before) {
+                showUndoToast(
+                    t('task.goalCleared', 'Goal cleared'),
+                    () => void latest.current.goal(before)
+                );
+            }
             setTimelineRefreshKey((prev) => prev + 1);
         } catch (error) {
             console.error('Error clearing goal:', error);
-            showErrorToast(t('task.goalClearError', 'Failed to clear goal'));
+            showErrorToast(
+                t('task.goalClearError', "Couldn't clear goal. Try again.")
+            );
         }
     };
 
@@ -1485,7 +1537,10 @@ const TaskDetails: React.FC = () => {
         } catch (error) {
             console.error('Error updating estimate:', error);
             showErrorToast(
-                t('task.estimateError', 'Failed to update the estimate')
+                t(
+                    'task.estimateError',
+                    "Couldn't update the estimate. Try again."
+                )
             );
         }
     };
@@ -1501,7 +1556,12 @@ const TaskDetails: React.FC = () => {
             }
         } catch (error) {
             console.error('Error assigning person:', error);
-            showErrorToast('Failed to update assignment');
+            showErrorToast(
+                t(
+                    'errors.updateAssignee',
+                    "Couldn't change the assignee. Try again."
+                )
+            );
         }
     };
 
@@ -1550,8 +1610,6 @@ const TaskDetails: React.FC = () => {
                 }
             }
 
-            showSuccessToast(t('task.tagsUpdated', 'Tags updated'));
-
             setTimelineRefreshKey((prev) => prev + 1);
         } catch (error: any) {
             console.error('Error updating tags:', error);
@@ -1561,11 +1619,21 @@ const TaskDetails: React.FC = () => {
             } else {
                 showErrorToast(
                     error?.message ||
-                        t('task.tagsUpdateError', 'Failed to update tags')
+                        t(
+                            'task.tagsUpdateError',
+                            "Couldn't update tags. Try again."
+                        )
                 );
             }
             throw error;
         }
+    };
+
+    latest.current = {
+        project: handleProjectSelection,
+        area: handleAreaSelection,
+        goal: handleGoalSelection,
+        tags: handleTagsUpdate,
     };
 
     const handlePriorityUpdate = async (priority: any) => {
@@ -1579,11 +1647,13 @@ const TaskDetails: React.FC = () => {
             const updatedTask = await fetchTaskByUid(uid!);
             tasksStore.updateTaskInStore(updatedTask);
             setTimelineRefreshKey((prev) => prev + 1);
-            showSuccessToast(t('task.priorityUpdated', 'Priority updated'));
         } catch (error) {
             console.error('Error updating priority:', error);
             showErrorToast(
-                t('task.priorityUpdateError', 'Failed to update priority')
+                t(
+                    'task.priorityUpdateError',
+                    "Couldn't update priority. Try again."
+                )
             );
             throw error;
         }
@@ -1605,7 +1675,7 @@ const TaskDetails: React.FC = () => {
                         <p className="text-lg text-gray-600 dark:text-gray-400 mb-8">
                             {t(
                                 'task.notFoundDescription',
-                                'The task you are looking for does not exist or has been deleted.'
+                                "This task doesn't exist. It may have been deleted."
                             )}
                         </p>
                         <button
@@ -1636,9 +1706,30 @@ const TaskDetails: React.FC = () => {
                         task.habit_mode
                             ? undefined
                             : () => {
-                                  handleTagsUpdate(
-                                      toggledSomedayTags(task)
-                                  ).catch(() => undefined);
+                                  const before = (task.tags || []).map(
+                                      (tag) => tag.name
+                                  );
+                                  const parked = isSomeday(task);
+                                  handleTagsUpdate(toggledSomedayTags(task))
+                                      .then(() =>
+                                          showUndoToast(
+                                              parked
+                                                  ? t(
+                                                        'someday.movedOut',
+                                                        'Moved out of Someday'
+                                                    )
+                                                  : t(
+                                                        'someday.movedIn',
+                                                        'Moved to Someday'
+                                                    ),
+                                              () => {
+                                                  latest.current
+                                                      .tags(before)
+                                                      .catch(() => undefined);
+                                              }
+                                          )
+                                      )
+                                      .catch(() => undefined);
                               }
                     }
                     getProjectLink={getProjectLink}

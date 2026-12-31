@@ -78,7 +78,7 @@ const HabitModal: React.FC<HabitModalProps> = ({ isOpen, onClose }) => {
         <EntitySidePanel
             isOpen={isOpen}
             onClose={onClose}
-            title={t('habits.newHabit', 'New habit')}
+            title={t('habits.newHabit', 'New Habit')}
             submitLabel={t('habits.create', 'Create habit')}
             submitTestId="habit-create-button"
             isSubmitting={submitting}
@@ -88,7 +88,7 @@ const HabitModal: React.FC<HabitModalProps> = ({ isOpen, onClose }) => {
             testId="habit-panel"
         >
             <SidePanelField
-                label={t('habits.name', 'Habit name')}
+                label={t('habits.name', 'Habit Name')}
                 htmlFor="habitName"
             >
                 <input

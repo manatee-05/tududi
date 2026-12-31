@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
+import { getIntlLocale } from '../../../utils/dateUtils';
 import { useTranslation } from 'react-i18next';
 import { DevicePhoneMobileIcon } from '@heroicons/react/24/outline';
 import {
@@ -153,7 +154,7 @@ const TwoFactorCard: React.FC = () => {
             {reverifyModal}
             <h4 className="text-lg font-medium text-gray-900 dark:text-white mb-2 flex items-center">
                 <DevicePhoneMobileIcon className="w-5 h-5 mr-2 text-blue-500" />
-                {t('mfa.title', 'Two-factor sign-in')}
+                {t('mfa.title', 'Two-Factor Sign-in')}
                 {status.enabled && (
                     <span className="ml-3 text-xs font-medium px-2 py-0.5 rounded-full bg-green-100 text-green-800 dark:bg-green-900/40 dark:text-green-300">
                         {t('mfa.on', 'On')}
@@ -186,7 +187,7 @@ const TwoFactorCard: React.FC = () => {
                         className={primaryButton}
                         data-testid="mfa-setup-start"
                     >
-                        {t('mfa.turnOn', 'Turn on')}
+                        {t('mfa.turnOn', 'Turn On')}
                     </button>
                 </>
             )}
@@ -243,7 +244,7 @@ const TwoFactorCard: React.FC = () => {
                             className={primaryButton}
                             data-testid="mfa-setup-confirm"
                         >
-                            {t('mfa.confirm', 'Confirm')}
+                            {t('mfa.confirm', 'Confirm Code')}
                         </button>
                         <button
                             type="button"
@@ -283,14 +284,14 @@ const TwoFactorCard: React.FC = () => {
                             }
                             className={secondaryButton}
                         >
-                            {t('mfa.copyCodes', 'Copy')}
+                            {t('mfa.copyCodes', 'Copy Codes')}
                         </button>
                         <button
                             type="button"
                             onClick={downloadCodes}
                             className={secondaryButton}
                         >
-                            {t('mfa.downloadCodes', 'Download')}
+                            {t('mfa.downloadCodes', 'Download Codes')}
                         </button>
                     </div>
 
@@ -317,7 +318,13 @@ const TwoFactorCard: React.FC = () => {
                                                               'last used {{date}}',
                                                           date: new Date(
                                                               key.last_used_at
-                                                          ).toLocaleDateString(),
+                                                          ).toLocaleDateString(
+                                                              getIntlLocale(),
+                                                              {
+                                                                  dateStyle:
+                                                                      'medium',
+                                                              }
+                                                          ),
                                                       })
                                                     : t(
                                                           'mfa.keyNeverUsed',
@@ -331,7 +338,7 @@ const TwoFactorCard: React.FC = () => {
                                             disabled={busy}
                                             className="text-red-600 hover:text-red-700 dark:text-red-400"
                                         >
-                                            {t('mfa.revoke', 'Revoke')}
+                                            {t('mfa.revoke', 'Revoke Key')}
                                         </button>
                                     </li>
                                 ))}
@@ -343,7 +350,7 @@ const TwoFactorCard: React.FC = () => {
                                     disabled={busy}
                                     className="mt-2 text-sm text-red-600 hover:text-red-700 dark:text-red-400"
                                 >
-                                    {t('mfa.revokeAll', 'Revoke all')}
+                                    {t('mfa.revokeAll', 'Revoke All')}
                                 </button>
                             )}
                         </div>
@@ -359,7 +366,7 @@ const TwoFactorCard: React.FC = () => {
                         className={primaryButton}
                         data-testid="mfa-codes-done"
                     >
-                        {t('mfa.codesSaved', 'I saved them')}
+                        {t('mfa.codesSaved', 'I Saved the Codes')}
                     </button>
                 </div>
             )}
@@ -386,7 +393,7 @@ const TwoFactorCard: React.FC = () => {
                             className={secondaryButton}
                             data-testid="mfa-new-codes"
                         >
-                            {t('mfa.newCodes', 'New recovery codes')}
+                            {t('mfa.newCodes', 'New Recovery Codes')}
                         </button>
                         <button
                             type="button"
@@ -397,7 +404,7 @@ const TwoFactorCard: React.FC = () => {
                             className="px-4 py-2 rounded bg-red-50 text-red-700 hover:bg-red-100 dark:bg-red-900/30 dark:text-red-300"
                             data-testid="mfa-disable-start"
                         >
-                            {t('mfa.turnOff', 'Turn off')}
+                            {t('mfa.turnOff', 'Turn Off')}
                         </button>
                     </div>
                 </div>
@@ -429,7 +436,7 @@ const TwoFactorCard: React.FC = () => {
                             className="px-4 py-2 rounded bg-red-600 text-white hover:bg-red-700 disabled:opacity-60"
                             data-testid="mfa-disable-confirm"
                         >
-                            {t('mfa.turnOff', 'Turn off')}
+                            {t('mfa.turnOff', 'Turn Off')}
                         </button>
                         <button
                             type="button"

@@ -1,3 +1,4 @@
+import { errorText } from './errorText';
 import { getApiPath } from '../config/paths';
 import { getCsrfToken } from './csrfService';
 
@@ -71,7 +72,7 @@ export const WEBHOOK_EVENT_GROUPS: { key: string; events: string[] }[] = [
 
 const readError = async (response: Response, fallback: string) => {
     const data = await response.json().catch(() => ({}));
-    return data.error || data.message || fallback;
+    return errorText(data.error || data.message || fallback);
 };
 
 const send = async <T>(
@@ -100,16 +101,21 @@ const send = async <T>(
 };
 
 export const listWebhooks = () =>
-    send<Webhook[]>('webhooks', 'GET', 'Could not load webhooks');
+    send<Webhook[]>('webhooks', 'GET', "Couldn't load webhooks. Try again.");
 
 export const createWebhook = (input: WebhookInput) =>
-    send<Webhook>('webhooks', 'POST', 'Could not save the webhook', input);
+    send<Webhook>(
+        'webhooks',
+        'POST',
+        "Couldn't save the webhook. Try again.",
+        input
+    );
 
 export const updateWebhook = (uid: string, input: WebhookInput) =>
     send<Webhook>(
         `webhooks/${uid}`,
         'PATCH',
-        'Could not save the webhook',
+        "Couldn't save the webhook. Try again.",
         input
     );
 
@@ -117,26 +123,26 @@ export const deleteWebhook = (uid: string) =>
     send<{ deleted: boolean }>(
         `webhooks/${uid}`,
         'DELETE',
-        'Could not delete the webhook'
+        "Couldn't delete the webhook. Try again."
     );
 
 export const rotateWebhookSecret = (uid: string) =>
     send<Webhook>(
         `webhooks/${uid}/secret`,
         'POST',
-        'Could not make a new secret'
+        "Couldn't make a new secret. Try again."
     );
 
 export const testWebhook = (uid: string) =>
     send<{ delivered: boolean; response_status: number | null }>(
         `webhooks/${uid}/test`,
         'POST',
-        'Could not send the test'
+        "Couldn't send the test. Try again."
     );
 
 export const listWebhookDeliveries = (uid: string) =>
     send<WebhookDelivery[]>(
         `webhooks/${uid}/deliveries`,
         'GET',
-        'Could not load deliveries'
+        "Couldn't load deliveries. Try again."
     );

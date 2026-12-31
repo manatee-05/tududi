@@ -97,7 +97,7 @@ describe('TaskStatusControl menu placement', () => {
         setViewport(true);
         render(<TaskStatusControl task={task} showMobileVariant={false} />);
         fireEvent.click(menuButton()!);
-        return screen.getByText('Set as done').closest('button')!
+        return screen.getByText('Set as Done').closest('button')!
             .parentElement as HTMLElement;
     };
 

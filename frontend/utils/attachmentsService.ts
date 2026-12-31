@@ -1,3 +1,4 @@
+import { errorText } from './errorText';
 import {
     Attachment,
     AttachmentType,
@@ -36,7 +37,11 @@ export async function uploadAttachment(
 
     if (!response.ok) {
         const errorData = await response.json();
-        throw new Error(errorData.error || 'Failed to upload attachment');
+        throw new Error(
+            errorText(
+                errorData.error || "Couldn't upload attachment. Try again."
+            )
+        );
     }
 
     return await response.json();
@@ -53,7 +58,11 @@ export async function fetchAttachments(taskUid: string): Promise<Attachment[]> {
 
     if (!response.ok) {
         const errorData = await response.json();
-        throw new Error(errorData.error || 'Failed to fetch attachments');
+        throw new Error(
+            errorText(
+                errorData.error || "Couldn't load attachments. Try again."
+            )
+        );
     }
 
     return await response.json();
@@ -79,7 +88,11 @@ export async function deleteAttachment(
 
     if (!response.ok) {
         const errorData = await response.json();
-        throw new Error(errorData.error || 'Failed to delete attachment');
+        throw new Error(
+            errorText(
+                errorData.error || "Couldn't delete attachment. Try again."
+            )
+        );
     }
 }
 
@@ -197,7 +210,7 @@ export type AttachmentOwnerKind = 'inbox' | 'project' | 'note';
 
 const readError = async (response: Response, fallback: string) => {
     const data = await response.json().catch(() => ({}));
-    return new Error(data.error || fallback);
+    return new Error(errorText(data.error || fallback));
 };
 
 // Inbox items, projects and notes share one set of endpoints:
@@ -213,7 +226,10 @@ export const ownerAttachmentsApi = (
                 credentials: 'include',
             });
             if (!response.ok) {
-                throw await readError(response, 'Failed to fetch attachments');
+                throw await readError(
+                    response,
+                    "Couldn't load attachments. Try again."
+                );
             }
             return response.json();
         },
@@ -227,7 +243,10 @@ export const ownerAttachmentsApi = (
                 body: formData,
             });
             if (!response.ok) {
-                throw await readError(response, 'Failed to upload attachment');
+                throw await readError(
+                    response,
+                    "Couldn't upload attachment. Try again."
+                );
             }
             return response.json();
         },
@@ -241,7 +260,10 @@ export const ownerAttachmentsApi = (
                 }
             );
             if (!response.ok) {
-                throw await readError(response, 'Failed to delete attachment');
+                throw await readError(
+                    response,
+                    "Couldn't delete attachment. Try again."
+                );
             }
         },
         downloadUrl: (attachmentUid) =>
@@ -260,7 +282,10 @@ export const ownerAttachmentsApi = (
                 }
             );
             if (!response.ok) {
-                throw await readError(response, 'Failed to rename attachment');
+                throw await readError(
+                    response,
+                    "Couldn't rename attachment. Try again."
+                );
             }
             return response.json();
         },

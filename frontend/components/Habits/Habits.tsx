@@ -1,4 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { useToast } from '../Shared/ToastContext';
+import { Skeleton } from '../Shared/Skeleton';
 import { useNavigate } from 'react-router-dom';
 import { useStore } from '../../store/useStore';
 import { Task, HabitTimeOfDay } from '../../entities/Task';
@@ -33,6 +35,7 @@ type Group = HabitTimeOfDay | 'anytime';
 
 const Habits: React.FC = () => {
     const { t } = useTranslation();
+    const { showErrorToast, showUndoToast } = useToast();
     const navigate = useNavigate();
     const { habits, isLoading, loadHabits, logCompletion } = useStore(
         (state) => state.habitsStore
@@ -78,6 +81,13 @@ const Habits: React.FC = () => {
             if (created.uid) navigate(`/habit/${created.uid}`);
         } catch (error) {
             console.error('Failed to create habit:', error);
+            showErrorToast(
+                t(
+                    'errors.changeNotSaved',
+                    "Couldn't save your change. Try again."
+                ),
+                error
+            );
         }
     };
 
@@ -90,6 +100,13 @@ const Habits: React.FC = () => {
             await logCompletion(habit.uid!, undefined, options);
         } catch (error) {
             console.error('Failed to log completion:', error);
+            showErrorToast(
+                t(
+                    'errors.changeNotSaved',
+                    "Couldn't save your change. Try again."
+                ),
+                error
+            );
         }
     };
 
@@ -98,8 +115,31 @@ const Habits: React.FC = () => {
             await setHabitArchived(habit.uid!, false);
             setArchived((prev) => prev.filter((h) => h.uid !== habit.uid));
             loadHabits();
+            showUndoToast(t('habits.restoredDone', 'Habit restored'), () => {
+                setHabitArchived(habit.uid!, true)
+                    .then(() => {
+                        setArchived((prev) => [...prev, habit]);
+                        return loadHabits();
+                    })
+                    .catch((error) =>
+                        showErrorToast(
+                            t(
+                                'errors.changeNotSaved',
+                                "Couldn't save your change. Try again."
+                            ),
+                            error
+                        )
+                    );
+            });
         } catch (error) {
             console.error('Failed to restore habit:', error);
+            showErrorToast(
+                t(
+                    'errors.changeNotSaved',
+                    "Couldn't save your change. Try again."
+                ),
+                error
+            );
         }
     };
 
@@ -151,13 +191,7 @@ const Habits: React.FC = () => {
         })[group];
 
     if (isLoading && habits.length === 0) {
-        return (
-            <div className="flex justify-center items-center h-64">
-                <div className="text-lg dark:text-white">
-                    {t('common.loading', 'Loading...')}
-                </div>
-            </div>
-        );
+        return <Skeleton kind="cards" page />;
     }
 
     const overview = [
@@ -168,7 +202,7 @@ const Habits: React.FC = () => {
             sub: t('habits.doneNowHint', 'habits with their goal met'),
         },
         {
-            label: t('habits.activeStreaks', 'Active Streaks'),
+            label: t('habits.activeStreaks', 'Active streaks'),
             value: stats.activeStreaks,
             icon: <FireIcon className="h-4 w-4" />,
             sub: t('habits.ofHabits', 'of {{count}} habits', {
@@ -176,13 +210,13 @@ const Habits: React.FC = () => {
             }),
         },
         {
-            label: t('habits.avgStrength', 'Average Strength'),
+            label: t('habits.avgStrength', 'Average strength'),
             value: `${stats.strength}%`,
             icon: <BoltIcon className="h-4 w-4" />,
             sub: t('habits.strengthHint', 'rises with repetition'),
         },
         {
-            label: t('habits.bestStreak', 'Best Streak'),
+            label: t('habits.bestStreak', 'Best streak'),
             value: stats.best?.habit_best_streak || 0,
             icon: <TrophyIcon className="h-4 w-4" />,
             sub: stats.best?.habit_best_streak ? stats.best.name : null,
@@ -224,7 +258,10 @@ const Habits: React.FC = () => {
                     </h3>
                     {archived.length === 0 ? (
                         <p className="text-sm text-gray-500 dark:text-gray-400">
-                            {t('habits.noArchived', 'No archived habits.')}
+                            {t(
+                                'habits.noArchived',
+                                'No archived habits. Archive a habit to stop tracking it and keep its history.'
+                            )}
                         </p>
                     ) : (
                         <ul
@@ -262,7 +299,7 @@ const Habits: React.FC = () => {
                                         className="flex items-center gap-1 px-2.5 py-1 text-xs rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"
                                     >
                                         <ArrowUturnLeftIcon className="h-3.5 w-3.5" />
-                                        {t('habits.restore', 'Restore')}
+                                        {t('habits.restore', 'Restore Habit')}
                                     </button>
                                 </li>
                             ))}
@@ -273,7 +310,7 @@ const Habits: React.FC = () => {
 
             {habits.length === 0 ? (
                 <BlankSlate
-                    title={t('habits.noHabitsYet', 'No habits.')}
+                    title={t('habits.noHabitsYet', 'No Habits')}
                     hint={t(
                         'habits.blankSlateHint',
                         'A habit is something you want to do regularly, like a morning walk, or something you want to quit. Check in each time to build a streak.'
@@ -282,7 +319,7 @@ const Habits: React.FC = () => {
                         {
                             label: t(
                                 'habits.blankSlateNew',
-                                'Create your first habit'
+                                'Create Your First Habit'
                             ),
                             icon: PlusIcon,
                             onClick: () => setIsCreateOpen(true),

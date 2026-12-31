@@ -30,6 +30,7 @@ import {
     getTodayDateString,
     getTomorrowDateString,
     getYesterdayDateString,
+    getIntlLocale,
 } from '../../../utils/dateUtils';
 import TaskStatusControl from '../TaskStatusControl';
 import CopyTaskLinkButton from '../CopyTaskLinkButton';
@@ -186,14 +187,14 @@ const TaskRowCollapsed: React.FC<TaskRowCollapsedProps> = ({
 
     const formatDue = (d: string) => {
         if (d === getTodayDateString())
-            return t('dateIndicators.today', 'TODAY');
+            return t('dateIndicators.today', 'today');
         if (d === getTomorrowDateString())
-            return t('dateIndicators.tomorrow', 'TOMORROW');
+            return t('dateIndicators.tomorrow', 'tomorrow');
         if (d === getYesterdayDateString())
-            return t('dateIndicators.yesterday', 'YESTERDAY');
+            return t('dateIndicators.yesterday', 'yesterday');
         const date = parseDateString(d);
         return date
-            ? date.toLocaleDateString(undefined, {
+            ? date.toLocaleDateString(getIntlLocale(), {
                   year: 'numeric',
                   month: 'short',
                   day: 'numeric',
@@ -204,7 +205,7 @@ const TaskRowCollapsed: React.FC<TaskRowCollapsedProps> = ({
     const formatDefer = (v: string): string | null => {
         const date = new Date(v);
         if (Number.isNaN(date.getTime())) return null;
-        const datePart = date.toLocaleDateString(undefined, {
+        const datePart = date.toLocaleDateString(getIntlLocale(), {
             weekday: 'short',
             month: 'short',
             day: 'numeric',
@@ -365,7 +366,7 @@ const TaskRowCollapsed: React.FC<TaskRowCollapsedProps> = ({
                             className="ml-1 flex items-center gap-0.5 h-5 px-1.5 rounded-full bg-orange-50 dark:bg-orange-900/30 text-orange-600 dark:text-orange-400 flex-shrink-0"
                             title={t(
                                 'relations.blockedTooltip',
-                                'Blocked by {{count}} open task(s)',
+                                'Blocked by {{count}} open tasks',
                                 { count: task.blocked_by_count || 1 }
                             )}
                             data-testid="task-blocked-badge"
@@ -399,8 +400,8 @@ const TaskRowCollapsed: React.FC<TaskRowCollapsedProps> = ({
                             aria-pressed={!!showSubtasks}
                             title={
                                 showSubtasks
-                                    ? t('tasks.hideSubtasks', 'Hide subtasks')
-                                    : t('tasks.showSubtasks', 'Show subtasks')
+                                    ? t('tasks.hideSubtasks', 'Hide Subtasks')
+                                    : t('tasks.showSubtasks', 'Show Subtasks')
                             }
                             className={`ml-1 flex items-center gap-0.5 h-5 px-1.5 rounded-full border transition-colors flex-shrink-0 ${
                                 showSubtasks
@@ -546,8 +547,8 @@ const TaskRowCollapsed: React.FC<TaskRowCollapsedProps> = ({
                         onClick={() => setIsActionsMenuOpen((open) => !open)}
                         aria-haspopup="menu"
                         aria-expanded={isActionsMenuOpen}
-                        aria-label={t('common.moreActions', 'More actions')}
-                        title={t('common.moreActions', 'More actions')}
+                        aria-label={t('common.moreActions', 'More Actions')}
+                        title={t('common.moreActions', 'More Actions')}
                         data-testid="task-actions-menu-button"
                         className={`p-1 rounded-md text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-opacity focus-visible:opacity-100 ${
                             isActionsMenuOpen
@@ -560,7 +561,7 @@ const TaskRowCollapsed: React.FC<TaskRowCollapsedProps> = ({
                     {isActionsMenuOpen && (
                         <div
                             role="menu"
-                            className="absolute right-0 top-full mt-1 w-52 py-1 bg-white dark:bg-gray-800 rounded-lg shadow-lg z-50 overflow-hidden"
+                            className="absolute animate-menu-in right-0 top-full mt-1 w-52 py-1 bg-white dark:bg-gray-800 rounded-lg shadow-lg z-50 overflow-hidden"
                         >
                             {onEdit && (
                                 <button
@@ -573,7 +574,7 @@ const TaskRowCollapsed: React.FC<TaskRowCollapsedProps> = ({
                                     className="flex items-center gap-2 w-full px-3 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
                                 >
                                     <PencilIcon className="h-4 w-4" />
-                                    {t('common.edit', 'Edit')}
+                                    {t('actions.editTask', 'Edit Task')}
                                 </button>
                             )}
                             {onToggleSomeday && (
@@ -610,7 +611,7 @@ const TaskRowCollapsed: React.FC<TaskRowCollapsedProps> = ({
                                     className="flex items-center gap-2 w-full px-3 py-2 text-sm text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors"
                                 >
                                     <TrashIcon className="h-4 w-4" />
-                                    {t('common.delete', 'Delete')}
+                                    {t('confirm.deleteTask', 'Delete Task')}
                                 </button>
                             )}
                         </div>

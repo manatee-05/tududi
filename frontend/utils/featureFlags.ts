@@ -19,7 +19,7 @@ export const getFeatureFlags = async (): Promise<FeatureFlags> => {
         });
 
         if (!response.ok) {
-            console.error('Failed to fetch feature flags');
+            console.error("Couldn't load feature flags. Try again.");
             return {
                 hosted: false,
                 billing: false,

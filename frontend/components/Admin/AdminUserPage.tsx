@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
+import Notice from '../Shared/Notice';
 import { useTranslation } from 'react-i18next';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeftIcon } from '@heroicons/react/24/outline';
@@ -344,16 +345,13 @@ const AdminUserPage: React.FC = () => {
             }
         >
             {suspended && (
-                <p
-                    className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800 dark:border-red-900 dark:bg-red-900/20 dark:text-red-300"
-                    data-testid="user-suspended-note"
-                >
+                <Notice severity="warning" data-testid="user-suspended-note">
                     {t(
                         'adminArea.suspend.note',
                         'Suspended on {{date}}. Sign-in, API keys and notifications are blocked.',
                         { date: formatDateTime(user.suspended_at as string) }
                     )}
-                </p>
+                </Notice>
             )}
 
             <AdminSection title={t('adminArea.user.account', 'Account')}>
@@ -440,7 +438,7 @@ const AdminUserPage: React.FC = () => {
                                 onClick={() => setAsking({ kind: 'mfa' })}
                                 data-testid={`mfa-reset-${user.id}`}
                             >
-                                {t('adminArea.user.reset', 'Reset')}
+                                {t('adminArea.user.reset', 'Reset Two-Factor')}
                             </button>
                         )}
                     </div>
@@ -512,7 +510,9 @@ const AdminUserPage: React.FC = () => {
                                           'API key, last used {{when}}',
                                           {
                                               when: formatWhen(
-                                                  key.last_used_at
+                                                  key.last_used_at,
+                                                  Date.now(),
+                                                  { inline: true }
                                               ),
                                           }
                                       )
@@ -534,7 +534,7 @@ const AdminUserPage: React.FC = () => {
                                 }
                                 data-testid={`revoke-key-${key.id}`}
                             >
-                                {t('adminArea.key.button', 'Revoke')}
+                                {t('adminArea.key.button', 'Revoke Key')}
                             </button>
                         </AdminRow>
                     ))}
@@ -560,7 +560,10 @@ const AdminUserPage: React.FC = () => {
                                         })
                                     }
                                 >
-                                    {t('adminArea.app.button', 'Disconnect')}
+                                    {t(
+                                        'adminArea.app.button',
+                                        'Disconnect App'
+                                    )}
                                 </button>
                             </AdminRow>
                         );
@@ -606,7 +609,10 @@ const AdminUserPage: React.FC = () => {
                                 onClick={() => setAsking({ kind: 'suspend' })}
                                 data-testid="user-suspend"
                             >
-                                {t('adminArea.suspend.button', 'Suspend')}
+                                {t(
+                                    'adminArea.suspend.button',
+                                    'Suspend Account'
+                                )}
                             </button>
                         </AdminRow>
                     )}
@@ -627,7 +633,7 @@ const AdminUserPage: React.FC = () => {
                                 onClick={() => setAsking({ kind: 'delete' })}
                                 data-testid="user-delete"
                             >
-                                {t('common.delete', 'Delete')}
+                                {t('actions.deleteAccount', 'Delete Account')}
                             </button>
                         </AdminRow>
                     )}

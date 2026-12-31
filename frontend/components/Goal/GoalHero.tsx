@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { TFunction } from 'i18next';
-import { format } from 'date-fns';
+import { formatDate } from '../../utils/dateUtils';
 import {
     CheckIcon,
     ChevronDownIcon,
@@ -143,7 +143,7 @@ const GoalHero: React.FC<GoalHeroProps> = ({
                                 {statusOpen && (
                                     <div
                                         role="menu"
-                                        className="absolute left-0 top-full z-30 mt-1 w-44 overflow-hidden rounded-md bg-white py-1 shadow-lg dark:bg-gray-800"
+                                        className="absolute animate-menu-in left-0 top-full z-30 mt-1 w-44 overflow-hidden rounded-md bg-white py-1 shadow-lg dark:bg-gray-800"
                                     >
                                         {GOAL_STATUSES.map((status) => (
                                             <button
@@ -186,7 +186,7 @@ const GoalHero: React.FC<GoalHeroProps> = ({
                                     <span>·</span>
                                     <span>
                                         {t('goals.targetDate', 'Target')}{' '}
-                                        {format(targetDate, 'MMM d, yyyy')}
+                                        {formatDate(targetDate, 'medium')}
                                     </span>
                                 </>
                             )}
@@ -223,7 +223,7 @@ const GoalHero: React.FC<GoalHeroProps> = ({
                             className={actionClass}
                         >
                             <ShareIcon className="h-4 w-4" />
-                            {t('projectItem.share', 'Share')}
+                            {t('actions.shareGoal', 'Share Goal')}
                         </button>
                         <button
                             type="button"
@@ -231,7 +231,7 @@ const GoalHero: React.FC<GoalHeroProps> = ({
                             className={actionClass}
                         >
                             <PencilSquareIcon className="h-4 w-4" />
-                            {t('common.edit', 'Edit')}
+                            {t('actions.editGoal', 'Edit Goal')}
                         </button>
                         <div className="relative" ref={menuRef}>
                             <button
@@ -240,14 +240,14 @@ const GoalHero: React.FC<GoalHeroProps> = ({
                                 className="rounded-lg p-2 text-gray-500 transition-colors hover:bg-white hover:text-gray-800 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-gray-200"
                                 aria-label={t(
                                     'project.moreOptions',
-                                    'More options'
+                                    'More Options'
                                 )}
                                 aria-expanded={menuOpen}
                             >
                                 <EllipsisHorizontalIcon className="h-5 w-5" />
                             </button>
                             {menuOpen && (
-                                <div className="absolute right-0 top-full z-30 mt-1 w-52 overflow-hidden rounded-md bg-white py-1 shadow-lg dark:bg-gray-800">
+                                <div className="absolute animate-menu-in right-0 top-full z-30 mt-1 w-52 overflow-hidden rounded-md bg-white py-1 shadow-lg dark:bg-gray-800">
                                     <button
                                         type="button"
                                         className="block w-full px-4 py-2 text-left text-sm text-red-500 hover:bg-gray-100 dark:text-red-400 dark:hover:bg-gray-700"
@@ -256,7 +256,7 @@ const GoalHero: React.FC<GoalHeroProps> = ({
                                             onDeleteClick();
                                         }}
                                     >
-                                        {t('common.delete', 'Delete')}
+                                        {t('confirm.deleteGoal', 'Delete Goal')}
                                     </button>
                                 </div>
                             )}

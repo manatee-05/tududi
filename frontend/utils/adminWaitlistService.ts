@@ -33,7 +33,10 @@ export const fetchWaitlist = async (
         credentials: 'include',
         headers: { Accept: 'application/json' },
     });
-    await handleAuthResponse(response, 'Failed to load the waitlist.');
+    await handleAuthResponse(
+        response,
+        "Couldn't load the waitlist. Try again."
+    );
     return response.json();
 };
 
@@ -43,7 +46,10 @@ export const downloadWaitlistCsv = async (): Promise<void> => {
     const response = await fetch(getApiPath('admin/waitlist/export'), {
         credentials: 'include',
     });
-    await handleAuthResponse(response, 'Failed to export the waitlist.');
+    await handleAuthResponse(
+        response,
+        "Couldn't export the waitlist. Try again."
+    );
     const blob = await response.blob();
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
@@ -61,5 +67,5 @@ export const deleteWaitlistEntry = async (id: number): Promise<void> => {
         credentials: 'include',
         headers: { Accept: 'application/json' },
     });
-    await handleAuthResponse(response, 'Failed to remove the entry.');
+    await handleAuthResponse(response, "Couldn't remove the entry. Try again.");
 };

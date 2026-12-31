@@ -455,7 +455,7 @@ describe('TodayPage', () => {
         expect(await screen.findByText('Stretch')).toBeInTheDocument();
         expect(screen.queryByText('Weekend run')).not.toBeInTheDocument();
         expect(screen.queryByText('No sugar')).not.toBeInTheDocument();
-        fireEvent.click(screen.getByTitle('Complete habit'));
+        fireEvent.click(screen.getByTitle('Complete Habit'));
         await waitFor(() =>
             expect(mockLogCompletion).toHaveBeenCalledWith(
                 'h1',

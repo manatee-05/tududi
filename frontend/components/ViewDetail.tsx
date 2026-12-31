@@ -5,6 +5,9 @@ import React, {
     useMemo,
     useCallback,
 } from 'react';
+import BlankSlate from './Shared/BlankSlate';
+import { useToast } from './Shared/ToastContext';
+import { Skeleton } from './Shared/Skeleton';
 import { useParams, useNavigate, Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
@@ -50,6 +53,7 @@ interface View {
 
 const ViewDetail: React.FC = () => {
     const { t } = useTranslation();
+    const { showErrorToast } = useToast();
     const { uid } = useParams<{ uid: string }>();
     const navigate = useNavigate();
     const location = useLocation();
@@ -539,6 +543,13 @@ const ViewDetail: React.FC = () => {
             }
         } catch (error) {
             console.error('Error updating task:', error);
+            showErrorToast(
+                t(
+                    'errors.changeNotSaved',
+                    "Couldn't save your change. Try again."
+                ),
+                error
+            );
         }
     };
 
@@ -561,6 +572,10 @@ const ViewDetail: React.FC = () => {
             }
         } catch (error) {
             console.error('Error deleting task:', error);
+            showErrorToast(
+                t('errors.notDeleted', "Couldn't delete it. Try again."),
+                error
+            );
         }
     };
 
@@ -603,6 +618,12 @@ const ViewDetail: React.FC = () => {
             await updateProject(project.uid, { status: newStatus });
         } catch {
             setProjects(prevProjects);
+            showErrorToast(
+                t(
+                    'errors.changeNotSaved',
+                    "Couldn't save your change. Try again."
+                )
+            );
         }
     };
 
@@ -636,6 +657,13 @@ const ViewDetail: React.FC = () => {
             }
         } catch (error) {
             console.error('Error updating view name:', error);
+            showErrorToast(
+                t(
+                    'errors.changeNotSaved',
+                    "Couldn't save your change. Try again."
+                ),
+                error
+            );
         }
     };
 
@@ -666,6 +694,13 @@ const ViewDetail: React.FC = () => {
             }
         } catch (error) {
             console.error('Error toggling pin:', error);
+            showErrorToast(
+                t(
+                    'errors.changeNotSaved',
+                    "Couldn't save your change. Try again."
+                ),
+                error
+            );
         }
     };
 
@@ -687,6 +722,10 @@ const ViewDetail: React.FC = () => {
             }
         } catch (error) {
             console.error('Error deleting view:', error);
+            showErrorToast(
+                t('errors.notDeleted', "Couldn't delete it. Try again."),
+                error
+            );
         } finally {
             setIsConfirmDialogOpen(false);
         }
@@ -701,13 +740,7 @@ const ViewDetail: React.FC = () => {
     };
 
     if (isLoading) {
-        return (
-            <div className="flex items-center justify-center h-screen bg-gray-100 dark:bg-gray-900">
-                <div className="text-xl font-semibold text-gray-700 dark:text-gray-200">
-                    Loading view...
-                </div>
-            </div>
-        );
+        return <Skeleton kind="page" />;
     }
 
     if (!view) {
@@ -737,17 +770,17 @@ const ViewDetail: React.FC = () => {
                                     </span>
                                     <span>
                                         {tasks.length}{' '}
-                                        {t('tasks.title', 'tasks')}
+                                        {t('tasks.title', 'Tasks')}
                                     </span>
                                     <span>·</span>
                                     <span>
                                         {notes.length}{' '}
-                                        {t('notes.title', 'notes')}
+                                        {t('notes.title', 'Notes')}
                                     </span>
                                     <span>·</span>
                                     <span>
                                         {projects.length}{' '}
-                                        {t('projects.title', 'projects')}
+                                        {t('projects.title', 'Projects')}
                                     </span>
                                 </div>
                                 {isEditingName ? (
@@ -890,7 +923,7 @@ const ViewDetail: React.FC = () => {
                                     className="inline-flex items-center gap-1.5 rounded-lg bg-white px-3 py-1.5 text-sm font-medium text-gray-700 shadow-sm transition-colors hover:bg-gray-50 dark:bg-gray-900 dark:text-gray-200 dark:hover:bg-gray-800"
                                 >
                                     <TrashIcon className="h-4 w-4" />
-                                    {t('common.delete', 'Delete')}
+                                    {t('confirm.deleteView', 'Delete View')}
                                 </button>
                             </div>
                         </div>
@@ -944,13 +977,13 @@ const ViewDetail: React.FC = () => {
                             : 'max-h-0 opacity-0 mb-0'
                     } overflow-hidden`}
                 >
-                    <div className="flex items-center bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded-md shadow-sm px-4 py-3">
+                    <div className="flex items-center bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded-md shadow-sm px-4 py-3 focus-within:border-blue-500 focus-within:ring-1 focus-within:ring-blue-500">
                         <MagnifyingGlassIcon className="h-5 w-5 text-gray-600 dark:text-gray-400 mr-2" />
                         <input
                             type="text"
                             placeholder={t(
                                 'tasks.searchPlaceholder',
-                                'Search tasks...'
+                                'Search tasks'
                             )}
                             value={taskSearchQuery}
                             onChange={(e) => handleSearchChange(e.target.value)}
@@ -1008,9 +1041,9 @@ const ViewDetail: React.FC = () => {
                                 options={sortOptions}
                                 value={orderBy}
                                 onChange={handleSortChange}
-                                ariaLabel={t('views.sortTasks', 'Sort tasks')}
-                                title={t('views.sortTasks', 'Sort tasks')}
-                                dropdownLabel={t('tasks.sortBy', 'Sort by')}
+                                ariaLabel={t('views.sortTasks', 'Sort Tasks')}
+                                title={t('views.sortTasks', 'Sort Tasks')}
+                                dropdownLabel={t('tasks.sortBy', 'Sort By')}
                                 footerContent={
                                     <div className="space-y-3">
                                         <div>
@@ -1244,7 +1277,7 @@ const ViewDetail: React.FC = () => {
                                                     </svg>
                                                     {t(
                                                         'common.loading',
-                                                        'Loading...'
+                                                        'Loading…'
                                                     )}
                                                 </>
                                             ) : (
@@ -1363,9 +1396,17 @@ const ViewDetail: React.FC = () => {
                                                     onClick={
                                                         () => {} // Edit functionality not implemented yet
                                                     }
-                                                    className={`text-gray-500 hover:text-blue-700 dark:hover:text-blue-300 focus:outline-none transition-opacity ${hoveredNoteId === note.uid ? 'opacity-100' : 'opacity-0'}`}
-                                                    aria-label={`Edit ${note.title}`}
-                                                    title={`Edit ${note.title}`}
+                                                    className={`text-gray-500 hover:text-blue-700 dark:hover:text-blue-300 focus:outline-none transition-opacity focus-visible:opacity-100 touch:opacity-100 ${hoveredNoteId === note.uid ? 'opacity-100' : 'opacity-0'}`}
+                                                    aria-label={t(
+                                                        'actions.editNamed',
+                                                        'Edit {{name}}',
+                                                        { name: note.title }
+                                                    )}
+                                                    title={t(
+                                                        'actions.editNamed',
+                                                        'Edit {{name}}',
+                                                        { name: note.title }
+                                                    )}
                                                 >
                                                     <PencilSquareIcon className="h-5 w-5" />
                                                 </button>
@@ -1373,9 +1414,17 @@ const ViewDetail: React.FC = () => {
                                                     onClick={
                                                         () => {} // Delete functionality not implemented yet
                                                     }
-                                                    className={`text-gray-500 hover:text-red-700 dark:hover:text-red-300 focus:outline-none transition-opacity ${hoveredNoteId === note.uid ? 'opacity-100' : 'opacity-0'}`}
-                                                    aria-label={`Delete ${note.title}`}
-                                                    title={`Delete ${note.title}`}
+                                                    className={`text-gray-500 hover:text-red-700 dark:hover:text-red-300 focus:outline-none transition-opacity focus-visible:opacity-100 touch:opacity-100 ${hoveredNoteId === note.uid ? 'opacity-100' : 'opacity-0'}`}
+                                                    aria-label={t(
+                                                        'actions.deleteNamed',
+                                                        'Delete {{name}}',
+                                                        { name: note.title }
+                                                    )}
+                                                    title={t(
+                                                        'actions.deleteNamed',
+                                                        'Delete {{name}}',
+                                                        { name: note.title }
+                                                    )}
                                                 >
                                                     <TrashIcon className="h-5 w-5" />
                                                 </button>
@@ -1434,19 +1483,29 @@ const ViewDetail: React.FC = () => {
                 {/* Empty State */}
                 {displayTasks.length === 0 &&
                     notes.length === 0 &&
-                    projects.length === 0 && (
-                        <div className="text-center py-8">
-                            <QueueListIcon className="h-16 w-16 text-gray-400 mx-auto mb-4" />
-                            <p className="text-gray-600 dark:text-gray-400 text-lg">
-                                {taskSearchQuery.trim()
-                                    ? t(
-                                          'tasks.noTasksAvailable',
-                                          'No tasks available.'
-                                      )
-                                    : 'No items found matching the view criteria'}
-                            </p>
-                        </div>
-                    )}
+                    projects.length === 0 &&
+                    (taskSearchQuery.trim() ? (
+                        <BlankSlate
+                            section
+                            title={t('tasks.noMatchTitle', 'No Tasks Found')}
+                            hint={t(
+                                'tasks.noMatchHint',
+                                'Try a different search.'
+                            )}
+                        />
+                    ) : (
+                        <BlankSlate
+                            section
+                            title={t(
+                                'views.noMatches',
+                                'Nothing Matches This View'
+                            )}
+                            hint={t(
+                                'views.noMatchesHint',
+                                'Tasks, notes and projects that fit its filters show here.'
+                            )}
+                        />
+                    ))}
 
                 {/* Confirm Delete Dialog */}
                 {isConfirmDialogOpen && (

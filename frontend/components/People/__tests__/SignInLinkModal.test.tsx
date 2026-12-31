@@ -50,7 +50,7 @@ describe('Sign-in link dialog', () => {
         renderModal();
 
         expect(screen.getByTestId('sign-in-link-modal')).toHaveTextContent(
-            'Sign-in link for Emma'
+            'Sign-in Link for Emma'
         );
         expect(screen.getByTestId('sign-in-link-modal')).toHaveTextContent(
             'works once, for 24 hours'
@@ -73,7 +73,7 @@ describe('Sign-in link dialog', () => {
             'Shown only now'
         );
         expect(screen.getByTestId('sign-in-link-create')).toHaveTextContent(
-            'Create a new link'
+            'Create a New Link'
         );
     });
 
@@ -142,7 +142,7 @@ describe('Sign-in link dialog', () => {
     it('closes from the backdrop and the button, but not from inside the dialog', () => {
         const onClose = renderModal();
 
-        fireEvent.click(screen.getByText('Sign-in link for Emma'));
+        fireEvent.click(screen.getByText('Sign-in Link for Emma'));
         expect(onClose).not.toHaveBeenCalled();
 
         fireEvent.click(screen.getByText('Close'));

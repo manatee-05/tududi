@@ -4,6 +4,7 @@ import {
     broadcastPlanLimit,
 } from './planLimits';
 import { getCsrfToken } from './csrfService';
+import { errorText } from './errorText';
 
 export const getDefaultHeaders = (): Record<string, string> => {
     return {
@@ -106,7 +107,7 @@ export const handleAuthResponse = async (
         } catch {
             // response body is not JSON, use fallback errorMessage
         }
-        const error = new Error(errorMessage);
+        const error = new Error(errorText(errorMessage));
         (error as any).details = details;
         (error as any).status = response.status;
         throw error;

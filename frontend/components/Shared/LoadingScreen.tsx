@@ -1,5 +1,5 @@
 import React from 'react';
-import i18n from 'i18next';
+import { Skeleton } from './Skeleton';
 
 interface LoadingScreenProps {
     fullScreen?: boolean;
@@ -13,15 +13,11 @@ const LoadingScreen: React.FC<LoadingScreenProps> = ({
     <div
         className={
             fullScreen
-                ? 'flex h-screen w-full items-center justify-center bg-gray-100 dark:bg-gray-900'
-                : 'flex w-full items-center justify-center py-16'
+                ? 'h-screen w-full bg-gray-100 dark:bg-gray-900'
+                : 'w-full'
         }
     >
-        <div className="text-lg text-gray-700 dark:text-gray-200">
-            {fullScreen
-                ? i18n.t('common.appLoading', 'Loading...')
-                : i18n.t('common.loading', 'Loading...')}
-        </div>
+        <Skeleton kind="page" />
     </div>
 );
 

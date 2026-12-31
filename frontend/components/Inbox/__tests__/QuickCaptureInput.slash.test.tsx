@@ -247,7 +247,7 @@ describe('QuickCaptureInput slash menu', () => {
 
         fireEvent.click(
             within(screen.getByTestId('selected-area')).getByTitle(
-                'Remove area'
+                'Remove Area'
             )
         );
 

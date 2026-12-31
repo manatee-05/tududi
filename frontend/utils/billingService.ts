@@ -8,7 +8,10 @@ export const fetchBillingStatus = async (): Promise<BillingStatus> => {
         credentials: 'include',
         headers: { Accept: 'application/json' },
     });
-    await handleAuthResponse(response, 'Failed to load billing status.');
+    await handleAuthResponse(
+        response,
+        "Couldn't load billing status. Try again."
+    );
     return response.json();
 };
 
@@ -34,7 +37,7 @@ export const fetchBillingCatalog = async (): Promise<BillingCatalog> => {
         credentials: 'include',
         headers: { Accept: 'application/json' },
     });
-    await handleAuthResponse(response, 'Failed to load plans.');
+    await handleAuthResponse(response, "Couldn't load plans. Try again.");
     return response.json();
 };
 
@@ -50,7 +53,7 @@ export const startCheckout = async (
         headers: await getPostHeadersWithCsrf(),
         body: JSON.stringify({ interval, plan }),
     });
-    await handleAuthResponse(response, 'Failed to start checkout.');
+    await handleAuthResponse(response, "Couldn't start checkout. Try again.");
     return response.json();
 };
 
@@ -77,7 +80,7 @@ export const changePlan = async (plan: string): Promise<BillingStatus> => {
         headers: await getPostHeadersWithCsrf(),
         body: JSON.stringify({ plan }),
     });
-    await handleAuthResponse(response, 'Failed to change the plan.');
+    await handleAuthResponse(response, "Couldn't change the plan. Try again.");
     return response.json();
 };
 
@@ -87,7 +90,10 @@ export const openPortal = async (): Promise<string> => {
         credentials: 'include',
         headers: await getPostHeadersWithCsrf(),
     });
-    await handleAuthResponse(response, 'Failed to open the billing portal.');
+    await handleAuthResponse(
+        response,
+        "Couldn't open the billing portal. Try again."
+    );
     const data = await response.json();
     return data.url as string;
 };
@@ -101,7 +107,10 @@ export const syncCheckout = async (
         headers: await getPostHeadersWithCsrf(),
         body: JSON.stringify(sessionId ? { session_id: sessionId } : {}),
     });
-    await handleAuthResponse(response, 'Failed to refresh billing status.');
+    await handleAuthResponse(
+        response,
+        "Couldn't refresh billing status. Try again."
+    );
     return response.json();
 };
 

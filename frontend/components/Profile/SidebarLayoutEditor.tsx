@@ -42,6 +42,7 @@ import { CSS } from '@dnd-kit/utilities';
 import PushPinIcon from '../Shared/Icons/PushPinIcon';
 import { useStore } from '../../store/useStore';
 import type { SidebarVisibleSections } from './types';
+import { groupSections, type SidebarGroupId } from '../../utils/sidebarLayout';
 
 export type SidebarOrderGroup = 'links' | 'sections';
 type IconType = React.ComponentType<{ className?: string }>;
@@ -137,7 +138,7 @@ const PreviewRow = React.forwardRef<
                         checked ? '' : 'opacity-40'
                     } ${
                         isSection
-                            ? 'text-[12px] font-semibold text-gray-400 dark:text-gray-500'
+                            ? 'text-[13.5px] text-gray-700 dark:text-gray-300'
                             : 'text-[13.5px] text-gray-700 dark:text-gray-300'
                     }`}
                 >
@@ -415,6 +416,14 @@ const SidebarLayoutEditor: React.FC<SidebarLayoutEditorProps> = ({
         },
     ];
 
+    // Sections move within their group.
+    const groups = groupSections(sectionOrder);
+    const groupLabels: Record<SidebarGroupId, string> = {
+        organize: t('sidebar.groups.organize', 'Organize'),
+        track: t('sidebar.groups.track', 'Track'),
+        favorites: t('sidebar.bookmarks', 'Favorites'),
+    };
+
     const fixedRows: Row[] = [
         {
             id: 'templates',
@@ -447,16 +456,32 @@ const SidebarLayoutEditor: React.FC<SidebarLayoutEditorProps> = ({
                 onReorder={(order) => onReorder('links', order)}
             />
 
-            <div className="mt-5">
-                <SortableGroup
-                    variant="section"
-                    rows={sectionRows}
-                    order={sectionOrder}
-                    visibleSections={visibleSections}
-                    onToggleSection={onToggleSection}
-                    onReorder={(order) => onReorder('sections', order)}
-                />
-            </div>
+            {groups.map((group) => (
+                <div key={group.id} className="mt-5">
+                    <p className="px-2 pb-1 text-xs font-medium text-gray-500 dark:text-gray-400">
+                        {groupLabels[group.id]}
+                    </p>
+                    <SortableGroup
+                        variant="section"
+                        rows={sectionRows.filter((row) =>
+                            (group.sections as string[]).includes(row.id)
+                        )}
+                        order={group.sections}
+                        visibleSections={visibleSections}
+                        onToggleSection={onToggleSection}
+                        onReorder={(order) =>
+                            onReorder(
+                                'sections',
+                                groups.flatMap((other) =>
+                                    other.id === group.id
+                                        ? order
+                                        : other.sections
+                                )
+                            )
+                        }
+                    />
+                </div>
+            ))}
 
             <div className="mt-5">
                 {fixedRows.map((row) => (

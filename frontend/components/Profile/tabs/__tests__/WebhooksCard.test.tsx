@@ -78,7 +78,9 @@ describe('WebhooksCard', () => {
         fireEvent.click(
             screen.getByRole('checkbox', { name: /task completed/i })
         );
-        fireEvent.click(screen.getByRole('button', { name: /^save$/i }));
+        fireEvent.click(
+            screen.getByRole('button', { name: /^save webhook$/i })
+        );
 
         await waitFor(() =>
             expect(mockCreate).toHaveBeenCalledWith({
@@ -119,7 +121,9 @@ describe('WebhooksCard', () => {
             screen.getByRole('textbox', { name: /webhook address/i }),
             { target: { value: 'https://n8n.example.com/webhook/x' } }
         );
-        fireEvent.click(screen.getByRole('button', { name: /^save$/i }));
+        fireEvent.click(
+            screen.getByRole('button', { name: /^save webhook$/i })
+        );
 
         await waitFor(() => expect(mockCreate).toHaveBeenCalled());
         expect(outerSubmit).not.toHaveBeenCalled();
@@ -130,7 +134,9 @@ describe('WebhooksCard', () => {
         mockDelete.mockResolvedValue({ deleted: true });
 
         renderCard();
-        const del = await screen.findByRole('button', { name: /^delete$/i });
+        const del = await screen.findByRole('button', {
+            name: /^delete webhook$/i,
+        });
         fireEvent.click(del);
         expect(mockDelete).not.toHaveBeenCalled();
         fireEvent.click(screen.getByRole('button', { name: /delete it\?/i }));
@@ -148,7 +154,9 @@ describe('WebhooksCard', () => {
         );
 
         renderCard();
-        fireEvent.click(await screen.findByRole('button', { name: /^test$/i }));
+        fireEvent.click(
+            await screen.findByRole('button', { name: /^send test$/i })
+        );
 
         expect(await screen.findByRole('status')).toHaveTextContent('HTTP 401');
     });

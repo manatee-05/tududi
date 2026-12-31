@@ -151,7 +151,9 @@ describe('Work time on the calendar', () => {
             target: { value: 'Lab report' },
         });
         await act(async () => {
-            fireEvent.click(screen.getByRole('button', { name: 'Add' }));
+            fireEvent.click(
+                screen.getByRole('button', { name: 'Add to Calendar' })
+            );
         });
         const sent = (createTask as jest.Mock).mock.calls[0][0];
         expect(sent.name).toBe('Lab report');
@@ -169,7 +171,9 @@ describe('Work time on the calendar', () => {
         });
         fireEvent.click(screen.getByLabelText('It is due'));
         await act(async () => {
-            fireEvent.click(screen.getByRole('button', { name: 'Add' }));
+            fireEvent.click(
+                screen.getByRole('button', { name: 'Add to Calendar' })
+            );
         });
         expect(createTask).toHaveBeenCalledWith(
             expect.objectContaining({ due_date: today, due_time: '13:00' })
@@ -182,7 +186,9 @@ describe('Work time on the calendar', () => {
             view.onEventClick(view.events.find((e: any) => e.type === 'work'))
         );
         await act(async () => {
-            fireEvent.click(screen.getByRole('button', { name: 'Remove' }));
+            fireEvent.click(
+                screen.getByRole('button', { name: 'Remove Work Time' })
+            );
         });
         expect(removeWorkTime).toHaveBeenCalledWith(today, 'essay');
     });

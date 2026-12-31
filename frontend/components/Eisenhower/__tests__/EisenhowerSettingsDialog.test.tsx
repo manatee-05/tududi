@@ -6,9 +6,12 @@ import { DEFAULT_EISENHOWER } from '../../../utils/eisenhower';
 
 jest.mock('react-i18next', () => ({
     useTranslation: () => ({
-        t: (_key: string, fallback: any) =>
+        t: (_key: string, fallback: any, options: any = {}) =>
             typeof fallback === 'string'
-                ? fallback
+                ? fallback.replace(
+                      /{{(\w+)}}/g,
+                      (_m: string, name: string) => options[name]
+                  )
                 : (fallback?.defaultValue ?? _key).replace(
                       /{{(\w+)}}/g,
                       (_m: string, name: string) => fallback[name]
@@ -67,7 +70,7 @@ describe('EisenhowerSettingsDialog', () => {
 
     it('refuses a rule that no task could match', async () => {
         const onSave = setup();
-        await userEvent.click(screen.getByLabelText('Remove tag urgent'));
+        await userEvent.click(screen.getByLabelText('Remove urgent'));
         await userEvent.click(saveButton());
 
         expect(

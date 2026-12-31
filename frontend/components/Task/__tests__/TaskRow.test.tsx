@@ -278,11 +278,11 @@ describe('TaskRow', () => {
         const preview = screen.getByTestId('task-row-note-preview');
         expect(preview).toHaveTextContent('Gate B, seat 12');
         expect(
-            screen.queryByPlaceholderText('Add a note...')
+            screen.queryByPlaceholderText('Add a note')
         ).not.toBeInTheDocument();
 
         fireEvent.click(preview);
-        expect(screen.getByPlaceholderText('Add a note...')).toHaveValue(
+        expect(screen.getByPlaceholderText('Add a note')).toHaveValue(
             'Gate B, seat 12'
         );
     });
@@ -305,7 +305,7 @@ describe('TaskRow', () => {
             '- [x] milk'
         );
         expect(
-            screen.queryByPlaceholderText('Add a note...')
+            screen.queryByPlaceholderText('Add a note')
         ).not.toBeInTheDocument();
     });
 
@@ -333,14 +333,14 @@ describe('TaskRow', () => {
         renderRow(task);
 
         expect(screen.getByTitle('{{count}} comments')).toBeInTheDocument();
-        expect(screen.getByTitle('Show subtasks')).toBeInTheDocument();
+        expect(screen.getByTitle('Show Subtasks')).toBeInTheDocument();
 
         fireEvent.click(screen.getByText('Buy tickets'));
 
         expect(
             screen.queryByTitle('{{count}} comments')
         ).not.toBeInTheDocument();
-        expect(screen.queryByTitle('Show subtasks')).not.toBeInTheDocument();
+        expect(screen.queryByTitle('Show Subtasks')).not.toBeInTheDocument();
     });
 
     it('collapses on Escape', () => {
@@ -446,7 +446,9 @@ describe('TaskRow', () => {
         it('opens the side panel from Edit without expanding the row', () => {
             renderRow(baseTask());
             fireEvent.click(screen.getByTestId('task-actions-menu-button'));
-            fireEvent.click(screen.getByRole('menuitem', { name: 'Edit' }));
+            fireEvent.click(
+                screen.getByRole('menuitem', { name: 'Edit Task' })
+            );
             expect(useTaskPanel.getState().uid).toBe('task-1');
             expect(navigateMock).not.toHaveBeenCalled();
             expect(
@@ -458,7 +460,9 @@ describe('TaskRow', () => {
             const onTaskDelete = jest.fn();
             renderRow(baseTask(), { onTaskDelete });
             fireEvent.click(screen.getByTestId('task-actions-menu-button'));
-            fireEvent.click(screen.getByRole('menuitem', { name: 'Delete' }));
+            fireEvent.click(
+                screen.getByRole('menuitem', { name: 'Delete Task' })
+            );
             expect(onTaskDelete).not.toHaveBeenCalled();
             fireEvent.click(screen.getByTestId('confirm-dialog-confirm'));
             expect(onTaskDelete).toHaveBeenCalledWith('task-1');
@@ -696,7 +700,7 @@ describe('TaskRow', () => {
         renderRow(parent);
         expect(screen.getByTestId('task-blocked-badge')).toBeInTheDocument();
 
-        fireEvent.click(screen.getByTitle('Show subtasks'));
+        fireEvent.click(screen.getByTitle('Show Subtasks'));
         const donePicks = await screen.findAllByLabelText('pick done');
         fireEvent.click(donePicks[donePicks.length - 1]);
 
@@ -761,7 +765,7 @@ describe('TaskRow', () => {
                 status: 'in_progress',
             });
             renderRow(baseTask({ subtasks: [subtask] }));
-            fireEvent.click(screen.getByTitle('Show subtasks'));
+            fireEvent.click(screen.getByTitle('Show Subtasks'));
             const picks = await screen.findAllByLabelText('pick in_progress');
             fireEvent.click(picks[picks.length - 1]);
             await waitFor(() =>

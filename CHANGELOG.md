@@ -14,8 +14,27 @@ Notable changes to tududi. Versions match the git tags and the
 - The version number in the sidebar and on the About page. Admins find it under
   Admin, System.
 
+### Changed
+
+- All English texts, emails and notifications follow the Manatee Labs copy
+  rules: short, no exclamation marks, Title Case on buttons and titles, and
+  errors that say what to do next. The other languages were cleaned the same
+  way where the rules apply to them.
+- Pages load as skeletons instead of spinners, and problems that last, such as
+  being offline, show as a notice in the page.
+- An action that cannot be saved now always says so. About 50 of them failed
+  in silence before.
+- Archiving, unpinning, completing a project, moving to Someday and taking
+  something off a list can be undone from the message that confirms it.
+- Empty pages say what goes there and offer the button that adds it.
+- Areas, tags, goals and people show their color as a dot instead of a stripe,
+  and tasks show their priority only as a badge.
+- Profile Settings is called Account.
+
 ### Added
 
+- On phones a bar at the bottom holds Today, Calendar, Browse and Account, with
+  the button that adds things in the middle. Browse is the sidebar as a page.
 - The Eisenhower matrix has an Edit Categories button: rename the four
   categories, pick their colors, and choose which tags, due dates and
   priorities make a task urgent or important. See
@@ -40,6 +59,10 @@ Notable changes to tududi. Versions match the git tags and the
 
 ### Changed
 
+- The sidebar floats beside the page, its items sit in labelled groups that stay
+  open, and your account is at its bottom left. Collapsed, it shows icons and
+  opens while the pointer is on it. Notes and tasks start with it collapsed;
+  your own choice is remembered.
 - On a phone the Eisenhower categories stack in one column.
 - Toasts sit at the top centre, stay longer for errors, wait while the pointer
   is on them and stack up to three.
@@ -55,6 +78,18 @@ Notable changes to tududi. Versions match the git tags and the
   Set `OIDC_REQUIRE_VERIFIED_EMAIL=true` (or
   `OIDC_PROVIDER_<n>_REQUIRE_VERIFIED_EMAIL`) to require it; this replaces
   `OIDC_TRUST_UNVERIFIED_EMAIL`, which is no longer read.
+
+### Fixed
+
+- Project owners see the tasks and notes other people add to their projects in
+  every list, search, export, CalDAV and MCP, not only on the project page.
+  Today, Upcoming, metrics and plan suggestions still show only your own work
+  (#1968).
+- Someone you shared a project or goal with loses access to a task or note once
+  it moves out, and cannot refile your items somewhere only they can reach.
+- A recurring task includes the occurrence on its end date.
+- Buttons on an attachment no longer close the task.
+- New accounts start in the time zone of the browser they signed up with.
 
 ## 1.6.0
 

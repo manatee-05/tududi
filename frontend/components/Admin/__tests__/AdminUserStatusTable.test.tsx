@@ -176,7 +176,7 @@ it('sums the items each user created and opens the breakdown on click', async ()
 
     const button = await screen.findByRole('button', { name: /12 items/ });
     expect(screen.getByTestId('admin-user-items-1')).toHaveTextContent(
-        'Nothing yet'
+        'Nothing'
     );
     expect(screen.queryByTestId('admin-user-usage-2')).toBeNull();
 

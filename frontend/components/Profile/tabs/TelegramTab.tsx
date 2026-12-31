@@ -1,4 +1,5 @@
 import React, { ChangeEvent } from 'react';
+import Notice from '../../Shared/Notice';
 import { useTranslation } from 'react-i18next';
 import {
     InformationCircleIcon,
@@ -65,7 +66,7 @@ const TelegramTab: React.FC<TelegramTabProps> = ({
                         <p>
                             {t(
                                 'profile.telegramDescription',
-                                'Connect your tududi account to a Telegram bot to add items to your inbox via Telegram messages.'
+                                'Connect your Tasks account to a Telegram bot to add items to your inbox via Telegram messages.'
                             )}
                         </p>
                     </div>
@@ -155,18 +156,16 @@ const TelegramTab: React.FC<TelegramTabProps> = ({
                     </div>
 
                     {profile?.telegram_chat_id && (
-                        <div className="p-2 bg-green-50 dark:bg-green-900 border border-green-200 dark:border-green-800 rounded text-green-800 dark:text-green-200">
-                            <p className="text-sm">
-                                {t(
-                                    'profile.telegramConnected',
-                                    'Telegram is connected. Messages you send to your bot go to your inbox.'
-                                )}
-                            </p>
-                        </div>
+                        <Notice severity="info">
+                            {t(
+                                'profile.telegramConnected',
+                                'Telegram is connected. Messages you send to your bot go to your inbox.'
+                            )}
+                        </Notice>
                     )}
 
                     {(telegramBotInfo || profile?.telegram_bot_token) && (
-                        <div className="p-2 bg-blue-50 dark:bg-blue-900 border border-blue-200 dark:border-blue-800 rounded text-blue-800 dark:text-blue-200">
+                        <div className="text-gray-700 dark:text-gray-300">
                             <p className="font-medium mb-2">
                                 {t('profile.botConfigured', 'Bot connected')}
                             </p>
@@ -272,7 +271,7 @@ const TelegramTab: React.FC<TelegramTabProps> = ({
                         }`}
                     >
                         {telegramSetupStatus === 'loading'
-                            ? t('profile.settingUp', 'Setting up...')
+                            ? t('profile.settingUp', 'Setting up…')
                             : t('profile.setupTelegram', 'Setup Telegram')}
                     </button>
 
@@ -311,7 +310,7 @@ const TelegramTab: React.FC<TelegramTabProps> = ({
                             <span className="text-sm font-medium">
                                 {t(
                                     'profile.telegramSetupFailed',
-                                    'Setup failed. Check your token.'
+                                    "Couldn't set up Telegram bot. Try again."
                                 )}
                             </span>
                         </div>
@@ -333,17 +332,14 @@ const TelegramTab: React.FC<TelegramTabProps> = ({
                     <p>
                         {t(
                             'profile.taskSummaryDescription',
-                            'Receive regular summaries of your tasks via Telegram. This feature requires your Telegram integration to be set up.'
+                            'Get regular summaries of your tasks on Telegram. Connect Telegram first.'
                         )}
                     </p>
                 </div>
 
                 <div className="mb-4 flex items-center justify-between">
                     <label className="text-sm font-medium text-gray-700 dark:text-gray-300">
-                        {t(
-                            'profile.enableTaskSummary',
-                            'Enable Task Summaries'
-                        )}
+                        {t('profile.enableTaskSummary', 'Task Summaries')}
                     </label>
                     <div
                         className={`relative inline-block w-12 h-6 transition-colors duration-200 ease-in-out rounded-full cursor-pointer ${
@@ -365,7 +361,7 @@ const TelegramTab: React.FC<TelegramTabProps> = ({
 
                 <div className="mb-4">
                     <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                        {t('profile.summaryFrequency', 'Summary Frequency')}
+                        {t('profile.summaryFrequency', 'Summary frequency')}
                     </label>
                     <div className="flex flex-wrap gap-2">
                         {['1h', '2h', '4h', '8h', '12h', 'daily', 'weekly'].map(
@@ -392,7 +388,7 @@ const TelegramTab: React.FC<TelegramTabProps> = ({
                     <p className="mt-2 text-xs text-gray-500 dark:text-gray-400">
                         {t(
                             'profile.frequencyHelp',
-                            'Choose how often you want to receive task summaries.'
+                            'Choose how often you want to receive task summaries'
                         )}
                     </p>
                 </div>

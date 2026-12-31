@@ -319,7 +319,7 @@ const MarkdownEditor: React.FC<MarkdownEditorProps> = ({
                 showErrorToast(
                     t(
                         'notes.linkedNoteCreateFailed',
-                        'Could not create the note.'
+                        "Couldn't create the note. Try again."
                     )
                 );
             }
@@ -390,7 +390,7 @@ const MarkdownEditor: React.FC<MarkdownEditorProps> = ({
                         ? `${file.name}: ${error.message}`
                         : t(
                               'notes.fileUploadError',
-                              'Could not upload {{name}}',
+                              "Couldn't upload {{name}}. Try again.",
                               {
                                   name: file.name,
                               }

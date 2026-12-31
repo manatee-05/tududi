@@ -39,7 +39,7 @@ const CaptureDestinations: React.FC<CaptureDestinationsProps> = ({
                 data-testid="capture-destinations-locked"
             >
                 <span className="text-[13px] text-gray-500 dark:text-gray-400 whitespace-nowrap">
-                    {t('capture.addTo', 'Add to')}
+                    {t('capture.addTo', 'Add To')}
                 </span>
                 {chips.map((label) => (
                     <span
@@ -62,11 +62,11 @@ const CaptureDestinations: React.FC<CaptureDestinationsProps> = ({
     return (
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5 min-w-0">
             <span className="text-[13px] text-gray-500 dark:text-gray-400 whitespace-nowrap">
-                {t('capture.addTo', 'Add to')}
+                {t('capture.addTo', 'Add To')}
             </span>
             <div
                 role="radiogroup"
-                aria-label={t('capture.addTo', 'Add to')}
+                aria-label={t('capture.addTo', 'Add To')}
                 className="inline-flex flex-wrap max-w-full rounded-lg bg-gray-100 dark:bg-black/30 p-0.5 gap-0.5"
             >
                 {CAPTURE_TARGETS.map((target) => {

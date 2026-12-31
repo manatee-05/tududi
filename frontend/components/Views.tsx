@@ -1,4 +1,6 @@
 import React, { useState, useEffect } from 'react';
+import { useToast } from './Shared/ToastContext';
+import { Skeleton } from './Shared/Skeleton';
 import { useTranslation } from 'react-i18next';
 import { MagnifyingGlassIcon, XMarkIcon } from '@heroicons/react/24/outline';
 import ConfirmDialog from './Shared/ConfirmDialog';
@@ -11,6 +13,7 @@ import { TASK_SHEET_CLASS } from './Task/taskSheet';
 
 const Views: React.FC = () => {
     const { t } = useTranslation();
+    const { showErrorToast } = useToast();
     const [views, setViews] = useState<View[]>([]);
     const [isLoading, setIsLoading] = useState(true);
     const [searchQuery, setSearchQuery] = useState('');
@@ -61,6 +64,10 @@ const Views: React.FC = () => {
             }
         } catch (error) {
             console.error('Error deleting view:', error);
+            showErrorToast(
+                t('errors.notDeleted', "Couldn't delete it. Try again."),
+                error
+            );
         } finally {
             setIsConfirmDialogOpen(false);
             setViewToDelete(null);
@@ -84,6 +91,13 @@ const Views: React.FC = () => {
             }
         } catch (error) {
             console.error('Error toggling pin:', error);
+            showErrorToast(
+                t(
+                    'errors.changeNotSaved',
+                    "Couldn't save your change. Try again."
+                ),
+                error
+            );
         }
     };
 
@@ -109,13 +123,7 @@ const Views: React.FC = () => {
         (view.extras?.length ?? 0);
 
     if (isLoading) {
-        return (
-            <div className="flex items-center justify-center h-screen bg-gray-100 dark:bg-gray-900">
-                <div className="text-xl font-semibold text-gray-700 dark:text-gray-200">
-                    {t('views.loading')}
-                </div>
-            </div>
-        );
+        return <Skeleton kind="cards" page />;
     }
 
     return (
@@ -138,8 +146,11 @@ const Views: React.FC = () => {
                             aria-expanded={isSearchExpanded}
                             title={
                                 isSearchExpanded
-                                    ? t('common.hideSearch', 'Hide search')
-                                    : t('common.search', 'Search views')
+                                    ? t(
+                                          'common.hideSearch',
+                                          'Collapse Search Panel'
+                                      )
+                                    : t('common.search', 'Search')
                             }
                         >
                             <MagnifyingGlassIcon className="h-5 w-5 text-gray-600 dark:text-gray-200" />
@@ -160,7 +171,7 @@ const Views: React.FC = () => {
                             : 'max-h-0 opacity-0 mb-0'
                     } overflow-hidden`}
                 >
-                    <div className="flex items-center bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded-md shadow-sm px-4 py-3">
+                    <div className="flex items-center bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded-md shadow-sm px-4 py-3 focus-within:border-blue-500 focus-within:ring-1 focus-within:ring-blue-500">
                         <MagnifyingGlassIcon className="h-5 w-5 text-gray-600 dark:text-gray-400 mr-2" />
                         <input
                             type="text"
@@ -176,7 +187,7 @@ const Views: React.FC = () => {
                 {filteredViews.length === 0 ? (
                     views.length === 0 ? (
                         <BlankSlate
-                            title={t('views.noViewsYet', 'No saved views.')}
+                            title={t('views.noViewsYet', 'No Saved Views')}
                             hint={t(
                                 'views.blankSlateHint',
                                 'A view is a saved search, like high priority tasks due this week or notes tagged ideas. Search, set your filters and choose Save as view. Pin a view to keep it in the sidebar.'
@@ -185,7 +196,7 @@ const Views: React.FC = () => {
                                 {
                                     label: t(
                                         'views.blankSlateNew',
-                                        'Search to create a view'
+                                        'Search to Create a View'
                                     ),
                                     icon: MagnifyingGlassIcon,
                                     onClick: openUniversalSearch,
@@ -194,7 +205,7 @@ const Views: React.FC = () => {
                         />
                     ) : (
                         <BlankSlate
-                            title={t('views.noViewsMatch', 'No views found')}
+                            title={t('views.noViewsMatch', 'No Views Found')}
                             hint={t(
                                 'views.blankSlateFilteredHint',
                                 'Try a different search.'
@@ -203,7 +214,7 @@ const Views: React.FC = () => {
                                 {
                                     label: t(
                                         'views.blankSlateClearSearch',
-                                        'Clear search'
+                                        'Clear Search'
                                     ),
                                     icon: XMarkIcon,
                                     onClick: () => setSearchQuery(''),

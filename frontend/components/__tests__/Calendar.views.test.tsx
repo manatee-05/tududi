@@ -103,13 +103,13 @@ describe('Calendar view event durations', () => {
                 events={[
                     event(
                         'a',
-                        'First',
+                        'First Week',
                         new Date(2026, 8, 24, 9, 0),
                         new Date(2026, 8, 24, 10, 0)
                     ),
                     event(
                         'b',
-                        'Second',
+                        'Second Week',
                         new Date(2026, 8, 24, 11, 0),
                         new Date(2026, 8, 24, 12, 0)
                     ),

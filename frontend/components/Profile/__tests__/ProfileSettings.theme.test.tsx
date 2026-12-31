@@ -136,7 +136,9 @@ describe('ProfileSettings theme', () => {
         localStorage.setItem('isDarkMode', 'true');
         render(page(true, 'appearance'));
 
-        fireEvent.click(await screen.findByRole('button', { name: 'Light' }));
+        fireEvent.click(
+            await screen.findByRole('button', { name: 'Light Mode' })
+        );
         await save();
 
         expect(setAppearance.mock.calls).toEqual([['light']]);

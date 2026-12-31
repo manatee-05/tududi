@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { Skeleton } from '../Shared/Skeleton';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import {
@@ -54,8 +55,8 @@ const TemplateEditModal: React.FC<{
         <Dialog
             title={
                 template?.uid
-                    ? t('templates.editTemplate', 'Edit template')
-                    : t('templates.newTemplate', 'New template')
+                    ? t('templates.editTemplate', 'Edit Template')
+                    : t('templates.newTemplate', 'New Template')
             }
             onClose={onClose}
             size="sm"
@@ -65,7 +66,9 @@ const TemplateEditModal: React.FC<{
                     <Button variant="secondary" onClick={onClose}>
                         {t('common.cancel', 'Cancel')}
                     </Button>
-                    <Button type="submit">{t('common.save', 'Save')}</Button>
+                    <Button type="submit">
+                        {t('common.save', 'Save Changes')}
+                    </Button>
                 </>
             }
         >
@@ -128,7 +131,6 @@ const Templates: React.FC = () => {
     const [cloneTarget, setCloneTarget] = useState<Template | null>(null);
     const [previewTarget, setPreviewTarget] = useState<Template | null>(null);
     const [deleteTarget, setDeleteTarget] = useState<Template | null>(null);
-    const [loadingPreview, setLoadingPreview] = useState(false);
 
     useEffect(() => {
         loadTemplates();
@@ -141,7 +143,7 @@ const Templates: React.FC = () => {
             setTemplates(results);
         } catch {
             showErrorToast(
-                t('templates.fetchError', 'Failed to load templates.')
+                t('templates.fetchError', "Couldn't load templates. Try again.")
             );
         } finally {
             setLoading(false);
@@ -156,7 +158,10 @@ const Templates: React.FC = () => {
             loadTemplates();
         } catch {
             showErrorToast(
-                t('templates.createError', 'Failed to create template.')
+                t(
+                    'templates.createError',
+                    "Couldn't create template. Try again."
+                )
             );
         }
     };
@@ -170,7 +175,10 @@ const Templates: React.FC = () => {
             loadTemplates();
         } catch {
             showErrorToast(
-                t('templates.updateError', 'Failed to update template.')
+                t(
+                    'templates.updateError',
+                    "Couldn't update template. Try again."
+                )
             );
         }
     };
@@ -184,7 +192,10 @@ const Templates: React.FC = () => {
             loadTemplates();
         } catch {
             showErrorToast(
-                t('templates.deleteError', 'Failed to delete template.')
+                t(
+                    'templates.deleteError',
+                    "Couldn't delete template. Try again."
+                )
             );
         }
     };
@@ -214,7 +225,7 @@ const Templates: React.FC = () => {
             showErrorToast(
                 t(
                     'templates.cloneError',
-                    'Failed to create project from template.'
+                    "Couldn't create project from template. Try again."
                 )
             );
         }
@@ -222,16 +233,16 @@ const Templates: React.FC = () => {
 
     const handlePreview = async (template: Template) => {
         if (!template.uid) return;
-        setLoadingPreview(true);
         try {
             const full = await fetchTemplate(template.uid);
             setPreviewTarget(full);
         } catch {
             showErrorToast(
-                t('templates.previewError', 'Failed to load template preview.')
+                t(
+                    'templates.previewError',
+                    "Couldn't load template preview. Try again."
+                )
             );
-        } finally {
-            setLoadingPreview(false);
         }
     };
 
@@ -262,7 +273,7 @@ const Templates: React.FC = () => {
                                     ),
                                     label: t(
                                         'templates.myTemplates',
-                                        'My Templates'
+                                        'Your Templates'
                                     ),
                                 },
                                 {
@@ -295,14 +306,12 @@ const Templates: React.FC = () => {
                     <div>
                         {activeTab === 'my' &&
                             (loading ? (
-                                <div className="flex items-center justify-center py-16">
-                                    <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500" />
-                                </div>
+                                <Skeleton kind="cards" />
                             ) : templates.length === 0 ? (
                                 <BlankSlate
                                     title={t(
                                         'templates.noTemplatesYet',
-                                        'No templates.'
+                                        'No Templates'
                                     )}
                                     hint={t(
                                         'templates.blankSlateHint',
@@ -312,7 +321,7 @@ const Templates: React.FC = () => {
                                         {
                                             label: t(
                                                 'templates.createFirst',
-                                                'Create your first template'
+                                                'Create Your First Template'
                                             ),
                                             icon: PlusIcon,
                                             onClick: () =>
@@ -321,7 +330,7 @@ const Templates: React.FC = () => {
                                         {
                                             label: t(
                                                 'templates.browseMarketplace',
-                                                'Browse the marketplace'
+                                                'Browse the Marketplace'
                                             ),
                                             icon: ShoppingBagIcon,
                                             onClick: () =>
@@ -330,7 +339,7 @@ const Templates: React.FC = () => {
                                         {
                                             label: t(
                                                 'templates.fromProject',
-                                                'Save a project as a template'
+                                                'Save a Project as a Template'
                                             ),
                                             icon: FolderIcon,
                                             to: '/projects',
@@ -392,12 +401,6 @@ const Templates: React.FC = () => {
                         setPreviewTarget(null);
                     }}
                 />
-            )}
-
-            {loadingPreview && (
-                <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-30 z-50">
-                    <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-white" />
-                </div>
             )}
 
             {deleteTarget && (

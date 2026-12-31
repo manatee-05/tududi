@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { TFunction } from 'i18next';
-import { format } from 'date-fns';
+import { formatDate } from '../../../utils/dateUtils';
 import { Task } from '../../../entities/Task';
 import { Project } from '../../../entities/Project';
 import {
@@ -159,7 +159,10 @@ const ProjectTimeline: React.FC<ProjectTimelineProps> = ({
         if (day === first || date.getDate() === 1) {
             months.push({
                 x: x(day),
-                label: format(date, day === first ? 'MMM yyyy' : 'MMM'),
+                label: formatDate(
+                    date,
+                    day === first ? 'monthYearShort' : 'month'
+                ),
             });
         }
         const weekday = weekdayOf(day);
@@ -173,7 +176,7 @@ const ProjectTimeline: React.FC<ProjectTimelineProps> = ({
         } else if (zoom === 'weeks' && weekday === 1) {
             ticks.push({
                 x: x(day),
-                label: format(date, 'd MMM'),
+                label: formatDate(date, 'dayMonth'),
                 strong: false,
             });
         }
@@ -270,7 +273,7 @@ const ProjectTimeline: React.FC<ProjectTimelineProps> = ({
     const formatDay = (day: number | null, time?: string | null) =>
         day === null
             ? ''
-            : `${format(dateOf(day), 'MMM d')}${time ? ` ${formatClock(time)}` : ''}`;
+            : `${formatDate(dateOf(day), 'dayMonth')}${time ? ` ${formatClock(time)}` : ''}`;
 
     const describe = (item: TimelineItem) => {
         const task = item.task;
@@ -447,7 +450,10 @@ const ProjectTimeline: React.FC<ProjectTimelineProps> = ({
                             className="px-3 text-sm italic text-gray-500 dark:text-gray-400"
                             style={{ height: ROW_HEIGHT }}
                         >
-                            {t('projectTimeline.empty', 'No tasks with dates')}
+                            {t(
+                                'projectTimeline.empty',
+                                'No tasks with dates. Give a task a start or due date to see it here.'
+                            )}
                         </div>
                     )}
                 </div>
@@ -573,7 +579,7 @@ const ProjectTimeline: React.FC<ProjectTimelineProps> = ({
                                         style={{ left: x(projectStart) }}
                                         title={t(
                                             'projectTimeline.projectStart',
-                                            'Project start'
+                                            'Project Start'
                                         )}
                                     />
                                 )}
@@ -585,7 +591,7 @@ const ProjectTimeline: React.FC<ProjectTimelineProps> = ({
                                         style={{ left: x(projectDue + 1) }}
                                         title={t(
                                             'projectTimeline.projectDue',
-                                            'Project due'
+                                            'Project Due'
                                         )}
                                     />
                                 )}
@@ -796,7 +802,7 @@ const ProjectTimeline: React.FC<ProjectTimelineProps> = ({
                 {undated.length > 0 && (
                     <section className="min-w-0 flex-1 rounded-xl bg-white p-4 shadow-sm dark:bg-gray-900">
                         <h3 className="mb-2 text-sm font-semibold text-gray-900 dark:text-gray-100">
-                            {t('projectTimeline.noDates', 'No dates')} ·{' '}
+                            {t('projectTimeline.noDates', 'No Dates')} ·{' '}
                             {undated.length}{' '}
                             <span className="font-normal text-gray-500 dark:text-gray-400">
                                 {t(

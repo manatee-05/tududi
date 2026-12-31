@@ -3,12 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { ClockIcon } from '@heroicons/react/24/outline';
 import TaskDeferUntilSection from '../TaskForm/TaskDeferUntilSection';
 import { Task } from '../../../entities/Task';
-import {
-    formatDateByCountry,
-    formatDateTimeByCountry,
-    getUserTimezone,
-} from '../../../utils/dateUtils';
-import { getCountryFromTimezone } from '../../../utils/localeUtils';
+import { formatDate } from '../../../utils/dateUtils';
 
 interface TaskDeferUntilCardProps {
     task: Task;
@@ -35,9 +30,6 @@ const TaskDeferUntilCard: React.FC<TaskDeferUntilCardProps> = ({
         const date = new Date(deferUntil);
         if (Number.isNaN(date.getTime())) return null;
 
-        const timezone = getUserTimezone();
-        const country = getCountryFromTimezone(timezone);
-
         // A value stored as UTC midnight came from a CalDAV DATE-only field.
         // Display it without a time component to avoid spurious offset noise
         // (e.g. UTC+2 would otherwise show "02:00").
@@ -51,7 +43,7 @@ const TaskDeferUntilCard: React.FC<TaskDeferUntilCardProps> = ({
         let relativeText = '';
 
         if (isDateOnly) {
-            formattedDateTime = formatDateByCountry(date, country);
+            formattedDateTime = formatDate(date, 'medium');
 
             const today = new Date();
             today.setHours(0, 0, 0, 0);
@@ -77,7 +69,7 @@ const TaskDeferUntilCard: React.FC<TaskDeferUntilCardProps> = ({
                 });
             }
         } else {
-            formattedDateTime = formatDateTimeByCountry(date, country);
+            formattedDateTime = formatDate(date, 'mediumTime');
 
             const now = new Date();
             const diffMs = date.getTime() - now.getTime();
@@ -141,7 +133,7 @@ const TaskDeferUntilCard: React.FC<TaskDeferUntilCardProps> = ({
                                 onClick={onSave}
                                 className="px-4 py-2 text-sm bg-green-600 dark:bg-green-500 text-white rounded hover:bg-green-700 dark:hover:bg-green-600 transition-colors"
                             >
-                                {t('common.save', 'Save')}
+                                {t('common.save', 'Save Changes')}
                             </button>
                             <button
                                 onClick={onCancel}
@@ -178,7 +170,7 @@ const TaskDeferUntilCard: React.FC<TaskDeferUntilCardProps> = ({
                             })()
                         ) : (
                             <span className="text-sm text-gray-500 dark:text-gray-400 italic">
-                                {t('task.noDeferUntil', 'No defer until')}
+                                {t('task.noDeferUntil', 'No Defer Until')}
                             </span>
                         )}
                     </button>

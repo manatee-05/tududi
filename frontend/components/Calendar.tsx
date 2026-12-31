@@ -51,7 +51,6 @@ import {
     endOfMonth,
     subDays,
 } from 'date-fns';
-import { el, enUS, es, ja, uk, de } from 'date-fns/locale';
 import CalendarMonthView from './Calendar/CalendarMonthView';
 import CalendarWeekView from './Calendar/CalendarWeekView';
 import CalendarDayView from './Calendar/CalendarDayView';
@@ -71,7 +70,7 @@ import { useWorkTime } from './Calendar/useWorkTime';
 import { CalendarEvent, minuteToTime } from './Calendar/calendarLayout';
 import { getApiPath } from '../config/paths';
 import { Link, useNavigate } from 'react-router-dom';
-import { parseDateString } from '../utils/dateUtils';
+import { parseDateString, formatDate } from '../utils/dateUtils';
 import { getStatusString, TaskStatusString } from '../constants/taskStatus';
 import {
     TASK_PANEL_DELETED_EVENT,
@@ -81,23 +80,6 @@ import {
 import { WorkBlock } from '../utils/workTimeService';
 import { FORM } from '../constants/formClasses';
 import { formatClock } from '../utils/timeFormat';
-
-const getLocale = (language: string) => {
-    switch (language) {
-        case 'el':
-            return el;
-        case 'es':
-            return es;
-        case 'jp':
-            return ja;
-        case 'ua':
-            return uk;
-        case 'de':
-            return de;
-        default:
-            return enUS;
-    }
-};
 
 const HOUR_MS = 60 * 60 * 1000;
 
@@ -215,7 +197,7 @@ const CalendarChip: React.FC<{
 };
 
 const Calendar: React.FC = () => {
-    const { t, i18n } = useTranslation();
+    const { t } = useTranslation();
     const navigate = useNavigate();
     const { showErrorToast } = useToast();
     const [currentDate, setCurrentDate] = useState(new Date());
@@ -255,8 +237,6 @@ const Calendar: React.FC = () => {
         event: CalendarRangeEvent;
         times: EventTimes;
     } | null>(null);
-
-    const locale = getLocale(i18n.language);
 
     // A Focus already narrows the whole app, so the area menu steps aside.
     const focus = useFocus();
@@ -323,7 +303,10 @@ const Calendar: React.FC = () => {
             .then(setFeeds)
             .catch(() =>
                 showErrorToast(
-                    t('profile.calendars.loadError', 'Could not load calendars')
+                    t(
+                        'profile.calendars.loadError',
+                        "Couldn't load calendars. Try again."
+                    )
                 )
             )
             .finally(() => setFeedsLoading(false));
@@ -433,7 +416,7 @@ const Calendar: React.FC = () => {
             showErrorToast(
                 t(
                     'profile.calendars.toggleError',
-                    'Could not update that calendar'
+                    "Couldn't update that calendar. Try again."
                 )
             );
         }
@@ -457,7 +440,7 @@ const Calendar: React.FC = () => {
             showErrorToast(
                 t(
                     'profile.calendars.toggleError',
-                    'Could not update that calendar'
+                    "Couldn't update that calendar. Try again."
                 )
             );
         }
@@ -467,7 +450,10 @@ const Calendar: React.FC = () => {
         showErrorToast(
             error instanceof Error
                 ? error.message
-                : t('google.error', 'Could not reach Google Calendar.')
+                : t(
+                      'google.error',
+                      "Couldn't reach Google Calendar. Try again."
+                  )
         );
         reloadEvents();
     };
@@ -720,7 +706,9 @@ const Calendar: React.FC = () => {
             }
             return true;
         } catch {
-            showErrorToast(t('calendar.createError', 'Could not add the task'));
+            showErrorToast(
+                t('calendar.createError', "Couldn't add the task. Try again.")
+            );
             return false;
         }
     };
@@ -735,7 +723,10 @@ const Calendar: React.FC = () => {
             await toggleTaskCompletion(task.uid, task);
         } catch {
             showErrorToast(
-                t('calendar.completeError', 'Could not complete the task')
+                t(
+                    'calendar.completeError',
+                    "Couldn't complete the task. Try again."
+                )
             );
         }
         await loadTasks();
@@ -846,6 +837,13 @@ const Calendar: React.FC = () => {
         } catch (error) {
             console.error('Error updating task:', error);
             await loadTasks();
+            showErrorToast(
+                t(
+                    'errors.changeNotSaved',
+                    "Couldn't save your change. Try again."
+                ),
+                error
+            );
         }
     };
 
@@ -875,7 +873,7 @@ const Calendar: React.FC = () => {
                             {t('sidebar.calendar')}
                         </h2>
                         <span className="text-sm text-gray-400 dark:text-gray-500">
-                            {format(currentDate, 'MMMM yyyy', { locale })}
+                            {formatDate(currentDate, 'monthYear')}
                         </span>
                     </div>
 
@@ -984,11 +982,11 @@ const Calendar: React.FC = () => {
                             {showUnscheduled
                                 ? t(
                                       'calendar.hideUnscheduled',
-                                      'Hide task list'
+                                      'Hide Task List'
                                   )
                                 : t(
                                       'calendar.showUnscheduled',
-                                      'Show task list'
+                                      'Show Task List'
                                   )}
                         </button>
                     )}
@@ -1003,7 +1001,7 @@ const Calendar: React.FC = () => {
                                 onClick={() => setIsManagerOpen(true)}
                                 className="font-medium underline"
                             >
-                                {t('google.relink', 'Link again')}
+                                {t('google.relink', 'Link Again')}
                             </button>
                         </span>
                     )}
@@ -1011,7 +1009,7 @@ const Calendar: React.FC = () => {
                         <span className="text-xs text-amber-600 dark:text-amber-400">
                             {t(
                                 'calendar.feedError',
-                                'Could not load: {{names}}',
+                                "Couldn't load {{names}}. Check the calendar's address.",
                                 { names: failedFeedNames.join(', ') }
                             )}
                         </span>
@@ -1020,15 +1018,15 @@ const Calendar: React.FC = () => {
 
                 {/* Loading indicator */}
                 {isLoadingTasks && (
-                    <div className="text-center py-3 px-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg border border-blue-100 dark:border-blue-800 mb-3">
-                        <span className="text-sm text-blue-600 dark:text-blue-400">
-                            {t('calendar.loadingTasks')}
-                        </span>
-                    </div>
+                    <span role="status" className="sr-only">
+                        {t('calendar.loadingTasks', 'Loading tasks…')}
+                    </span>
                 )}
 
                 {/* Calendar view */}
-                <div className="flex flex-1 gap-4 overflow-hidden min-h-0">
+                <div
+                    className={`flex flex-1 gap-4 overflow-hidden min-h-0 transition-opacity ${isLoadingTasks ? 'opacity-60' : ''}`}
+                >
                     <div className="h-full min-w-0 flex-1">
                         {view === 'month' && (
                             <CalendarMonthView
@@ -1064,7 +1062,6 @@ const Calendar: React.FC = () => {
                             <CalendarAgendaView
                                 currentDate={currentDate}
                                 events={calendarEvents}
-                                locale={locale}
                                 onEventClick={handleEventClick}
                                 onDateClick={handleDateClick}
                                 onComplete={completeTask}
@@ -1084,7 +1081,6 @@ const Calendar: React.FC = () => {
                     <AddToCalendarDialog
                         day={slot.day}
                         minute={slot.minute}
-                        locale={locale}
                         projects={projects}
                         unscheduled={unscheduled}
                         onCreate={handleCreateTask}
@@ -1113,7 +1109,6 @@ const Calendar: React.FC = () => {
                     ) : (
                         <EventDetailsDialog
                             event={openEvent}
-                            locale={locale}
                             onClose={() => setOpenEvent(null)}
                         />
                     ))}
@@ -1140,7 +1135,6 @@ const Calendar: React.FC = () => {
                 {openBlock && (
                     <WorkTimeDialog
                         block={openBlock}
-                        locale={locale}
                         onSave={(minute, duration) =>
                             place({
                                 taskUid: openBlock.task_uid,
@@ -1282,24 +1276,23 @@ const TaskEventModal: React.FC<TaskEventModalProps> = ({
     onClose,
     onEditTask,
 }) => {
-    const { t, i18n } = useTranslation();
-    const locale = getLocale(i18n.language);
+    const { t } = useTranslation();
 
     if (!isOpen) return null;
 
     const priorityConfig = {
         high: {
-            label: t('calendar.high', 'High'),
+            label: t('calendar.high', 'high'),
             className:
                 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-300',
         },
         medium: {
-            label: t('calendar.medium', 'Medium'),
+            label: t('calendar.medium', 'medium'),
             className:
                 'bg-orange-100 text-orange-700 dark:bg-orange-900/30 dark:text-orange-300',
         },
         low: {
-            label: t('calendar.low', 'Low'),
+            label: t('calendar.low', 'low'),
             className:
                 'bg-gray-100 text-gray-600 dark:bg-gray-700 dark:text-gray-400',
         },
@@ -1314,7 +1307,7 @@ const TaskEventModal: React.FC<TaskEventModalProps> = ({
         { label: string; className: string }
     > = {
         not_started: {
-            label: t('task.status.notStarted', 'Not started'),
+            label: t('task.status.notStarted', 'Not Started'),
             className: blueBadge,
         },
         planned: {
@@ -1322,7 +1315,7 @@ const TaskEventModal: React.FC<TaskEventModalProps> = ({
             className: blueBadge,
         },
         in_progress: {
-            label: t('task.status.inProgress', 'In progress'),
+            label: t('task.status.inProgress', 'In Progress'),
             className: blueBadge,
         },
         waiting: {
@@ -1404,10 +1397,9 @@ const TaskEventModal: React.FC<TaskEventModalProps> = ({
                             <div className="flex items-center gap-2.5 text-sm text-gray-600 dark:text-gray-300">
                                 <CalendarDaysIcon className="w-4 h-4 text-gray-400 dark:text-gray-500 shrink-0" />
                                 <span>
-                                    {format(
+                                    {formatDate(
                                         parseDateString(task.due_date) as Date,
-                                        'PPP',
-                                        { locale }
+                                        'medium'
                                     )}
                                     {task.due_time &&
                                         `, ${formatClock(task.due_time)}`}
@@ -1418,9 +1410,10 @@ const TaskEventModal: React.FC<TaskEventModalProps> = ({
                             <div className="flex items-center gap-2.5 text-sm text-gray-600 dark:text-gray-300">
                                 <ClockIcon className="w-4 h-4 text-gray-400 dark:text-gray-500 shrink-0" />
                                 <span>
-                                    {format(new Date(task.defer_until), 'PPP', {
-                                        locale,
-                                    })}
+                                    {formatDate(
+                                        new Date(task.defer_until),
+                                        'medium'
+                                    )}
                                 </span>
                             </div>
                         )}
@@ -1460,13 +1453,13 @@ const TaskEventModal: React.FC<TaskEventModalProps> = ({
                         className="inline-flex items-center gap-1.5 text-xs text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 transition-colors"
                     >
                         <ArrowTopRightOnSquareIcon className="w-3.5 h-3.5" />
-                        {t('calendar.goToTasks', 'All tasks')}
+                        {t('calendar.goToTasks', 'Go to Tasks')}
                     </Link>
                     <button
                         onClick={onEditTask}
                         className="px-4 py-1.5 text-sm font-medium bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors"
                     >
-                        {t('calendar.editTask', 'Open task')}
+                        {t('calendar.editTask', 'Open Task')}
                     </button>
                 </div>
             </div>

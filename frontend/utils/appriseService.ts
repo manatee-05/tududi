@@ -1,3 +1,4 @@
+import { errorText } from './errorText';
 import { getApiPath } from '../config/paths';
 import { getCsrfToken } from './csrfService';
 
@@ -19,7 +20,7 @@ export interface AppriseConfigInput {
 
 const readError = async (response: Response, fallback: string) => {
     const data = await response.json().catch(() => ({}));
-    return data.error || data.message || fallback;
+    return errorText(data.error || data.message || fallback);
 };
 
 export async function getAppriseConfig(): Promise<AppriseConfig> {
@@ -28,7 +29,10 @@ export async function getAppriseConfig(): Promise<AppriseConfig> {
     });
     if (!response.ok) {
         throw new Error(
-            await readError(response, 'Could not load Apprise settings')
+            await readError(
+                response,
+                "Couldn't load Apprise settings. Try again."
+            )
         );
     }
     return response.json();
@@ -48,7 +52,10 @@ export async function saveAppriseConfig(
     });
     if (!response.ok) {
         throw new Error(
-            await readError(response, 'Could not save Apprise settings')
+            await readError(
+                response,
+                "Couldn't save Apprise settings. Try again."
+            )
         );
     }
     return response.json();
@@ -62,7 +69,10 @@ export async function removeAppriseConfig(): Promise<AppriseConfig> {
     });
     if (!response.ok) {
         throw new Error(
-            await readError(response, 'Could not remove Apprise settings')
+            await readError(
+                response,
+                "Couldn't remove Apprise settings. Try again."
+            )
         );
     }
     return response.json();

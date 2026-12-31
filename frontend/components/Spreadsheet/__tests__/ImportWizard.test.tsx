@@ -142,12 +142,12 @@ describe('ImportWizard', () => {
         });
 
         expect(
-            await screen.findByText('Match the columns')
+            await screen.findByText('Match the Columns')
         ).toBeInTheDocument();
         expect(screen.getByText('Contractor')).toBeInTheDocument();
         expect(screen.getByLabelText('Contractor')).toHaveValue('note_append');
 
-        fireEvent.click(screen.getByText('Check the rows'));
+        fireEvent.click(screen.getByText('Check the Rows'));
         await waitFor(() => expect(previewImport).toHaveBeenCalled());
         const options = (previewImport as jest.Mock).mock.calls[0][1];
         expect(options.target).toMatchObject({
@@ -160,7 +160,7 @@ describe('ImportWizard', () => {
         // The mocked t falls back to the issue code.
         expect(screen.getByText('unknown_status')).toBeInTheDocument();
 
-        fireEvent.click(screen.getByText('Import 1 rows'));
+        fireEvent.click(screen.getByText('Import 1 Rows'));
         expect(await screen.findByText('Imported 1 tasks')).toBeInTheDocument();
         expect(onImported).toHaveBeenCalled();
         expect(container).toBeDefined();

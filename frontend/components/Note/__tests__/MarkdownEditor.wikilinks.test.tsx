@@ -90,7 +90,7 @@ describe('MarkdownEditor linked notes', () => {
         ).toBeInTheDocument();
 
         await act(async () => {
-            fireEvent.mouseDown(screen.getByText('Create note'));
+            fireEvent.mouseDown(screen.getByText('Create Note'));
         });
 
         expect(createNote).toHaveBeenCalledWith({
@@ -146,11 +146,11 @@ describe('MarkdownEditor linked notes', () => {
 
         typeText(view, '[[Packing list]]');
         await act(async () => {
-            fireEvent.mouseDown(screen.getByText('Create note'));
+            fireEvent.mouseDown(screen.getByText('Create Note'));
         });
 
         expect(showErrorToast).toHaveBeenCalledWith(
-            'Could not create the note.'
+            "Couldn't create the note. Try again."
         );
     });
 });

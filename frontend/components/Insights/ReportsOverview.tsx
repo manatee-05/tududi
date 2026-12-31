@@ -72,13 +72,18 @@ const StatTile: React.FC<StatTileProps> = ({
 );
 
 const TrendTip: React.FC<{ up: boolean; text: string }> = ({ up, text }) => (
-    <div className="relative group/tip">
+    <div
+        className="relative group/tip rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+        tabIndex={0}
+        role="img"
+        aria-label={text}
+    >
         {up ? (
             <ArrowUpIcon className="h-3 w-3 text-gray-500 dark:text-gray-400" />
         ) : (
             <ArrowDownIcon className="h-3 w-3 text-gray-500 dark:text-gray-400" />
         )}
-        <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2 py-1 text-xs text-white bg-gray-900 dark:bg-gray-700 rounded opacity-0 group-hover/tip:opacity-100 transition-opacity pointer-events-none whitespace-nowrap z-10">
+        <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2 py-1 text-xs text-white bg-gray-900 dark:bg-gray-700 rounded opacity-0 group-hover/tip:opacity-100 group-focus/tip:opacity-100 transition-opacity pointer-events-none whitespace-nowrap z-10">
             {text}
         </div>
     </div>
@@ -148,7 +153,7 @@ const ReportsOverview: React.FC = () => {
                         />
                         <StatTile
                             value={completedToday}
-                            label={t('tasks.completedToday', 'Completed Today')}
+                            label={t('tasks.completedToday', 'Completed')}
                         >
                             {trend.direction === 'up' && (
                                 <TrendTip

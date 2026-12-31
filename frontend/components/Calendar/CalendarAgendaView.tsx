@@ -1,6 +1,6 @@
 import React from 'react';
 import { addDays, format, isSameDay, isToday } from 'date-fns';
-import type { Locale } from 'date-fns';
+import { formatDate } from '../../utils/dateUtils';
 import { useTranslation } from 'react-i18next';
 import { PlusIcon } from '@heroicons/react/24/outline';
 import { SURFACE } from '../../constants/colorPalette';
@@ -12,7 +12,6 @@ export const AGENDA_DAYS = 14;
 interface CalendarAgendaViewProps {
     currentDate: Date;
     events: CalendarEvent[];
-    locale: Locale;
     onEventClick: (event: CalendarEvent) => void;
     onDateClick: (day: Date) => void;
     onComplete: (event: CalendarEvent) => void;
@@ -27,7 +26,6 @@ const byTime = (a: CalendarEvent, b: CalendarEvent) =>
 const CalendarAgendaView: React.FC<CalendarAgendaViewProps> = ({
     currentDate,
     events,
-    locale,
     onEventClick,
     onDateClick,
     onComplete,
@@ -44,7 +42,7 @@ const CalendarAgendaView: React.FC<CalendarAgendaViewProps> = ({
         .filter(({ day, items }) => items.length > 0 || isToday(day));
 
     const dayLabel = (day: Date) => {
-        const date = format(day, 'EEEE, MMMM d', { locale });
+        const date = formatDate(day, 'weekdayLong');
         if (isToday(day)) return `${t('calendar.today', 'Today')}, ${date}`;
         if (isSameDay(day, addDays(new Date(), 1))) {
             return `${t('calendar.tomorrow', 'Tomorrow')}, ${date}`;

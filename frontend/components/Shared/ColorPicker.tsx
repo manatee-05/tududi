@@ -1,4 +1,5 @@
 import React from 'react';
+import { XMarkIcon } from '@heroicons/react/24/outline';
 import { useTranslation } from 'react-i18next';
 import { PALETTE, resolveColor } from '../../constants/colorPalette';
 
@@ -33,7 +34,7 @@ const ColorPicker: React.FC<ColorPickerProps> = ({
         <div
             role="radiogroup"
             aria-label={t('colors.label', 'Color')}
-            className="flex flex-wrap gap-2"
+            className="flex flex-wrap gap-2 p-1"
         >
             {options.map((color) => {
                 const isSelected = selected === color.value.toLowerCase();
@@ -63,7 +64,7 @@ const ColorPicker: React.FC<ColorPickerProps> = ({
                     >
                         {!color.value && (
                             <span className="flex items-center justify-center w-full h-full rounded-full bg-gray-100 dark:bg-gray-800 text-gray-400 dark:text-gray-500 text-xs">
-                                ✕
+                                <XMarkIcon className="h-3.5 w-3.5" />
                             </span>
                         )}
                     </button>

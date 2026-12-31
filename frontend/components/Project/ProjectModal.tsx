@@ -154,7 +154,7 @@ const ProjectModal: React.FC<ProjectModalProps> = ({
         const trimmedName = formData.name.trim();
         if (!trimmedName) {
             setError(
-                t('errors.projectNameRequired', 'Project name is required')
+                t('errors.projectNameRequired', 'Project name is required.')
             );
             return;
         }
@@ -169,7 +169,7 @@ const ProjectModal: React.FC<ProjectModalProps> = ({
             setError(
                 t(
                     'task.startAfterDueError',
-                    'Start cannot be after the due date'
+                    'The start is after the due date. Choose an earlier start.'
                 )
             );
             return;
@@ -200,11 +200,20 @@ const ProjectModal: React.FC<ProjectModalProps> = ({
                 tags: tags.map((name) => ({ name })),
             });
 
-            showSuccessToast(project ? 'Project updated' : 'Project created');
+            showSuccessToast(
+                project
+                    ? t('project.updated', 'Project updated')
+                    : t('project.created', 'Project created')
+            );
             onClose();
         } catch (err) {
             console.error('Error saving project:', err);
-            setError(t('errors.projectSaveFailed', 'Failed to save project'));
+            setError(
+                t(
+                    'errors.projectSaveFailed',
+                    "Couldn't save project. Try again."
+                )
+            );
         } finally {
             setIsSaving(false);
         }
@@ -270,7 +279,7 @@ const ProjectModal: React.FC<ProjectModalProps> = ({
                 onClose={onClose}
                 title={
                     project?.id
-                        ? formData.name || t('project.name', 'Project name')
+                        ? formData.name || t('project.name', 'Project Name')
                         : t('modals.createProject', 'Create Project')
                 }
                 submitLabel={

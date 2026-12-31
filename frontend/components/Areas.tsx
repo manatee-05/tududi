@@ -1,4 +1,5 @@
 import React, { useEffect, useState, useRef } from 'react';
+import ColorDot from './Shared/ColorDot';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { DndContext, closestCenter, DragEndEvent } from '@dnd-kit/core';
@@ -100,6 +101,12 @@ const Areas: React.FC = () => {
             return localStorage.getItem('areasSortOrder') || 'name:asc';
         } catch {
             return 'name:asc';
+            showErrorToast(
+                t(
+                    'errors.changeNotSaved',
+                    "Couldn't save your change. Try again."
+                )
+            );
         }
     });
     const sensors = useSortableSensors();
@@ -193,6 +200,13 @@ const Areas: React.FC = () => {
         } catch (error) {
             console.error('Error saving area:', error);
             useStore.getState().areasStore.setError(true);
+            showErrorToast(
+                t(
+                    'errors.changeNotSaved',
+                    "Couldn't save your change. Try again."
+                ),
+                error
+            );
         } finally {
             useStore.getState().areasStore.setLoading(false);
         }
@@ -220,6 +234,13 @@ const Areas: React.FC = () => {
         } catch (error) {
             console.error('Error creating area:', error);
             useStore.getState().areasStore.setError(true);
+            showErrorToast(
+                t(
+                    'errors.changeNotSaved',
+                    "Couldn't save your change. Try again."
+                ),
+                error
+            );
         }
     };
 
@@ -266,6 +287,10 @@ const Areas: React.FC = () => {
         } catch (error) {
             console.error('Error deleting area:', error);
             useStore.getState().areasStore.setError(true);
+            showErrorToast(
+                t('errors.notDeleted', "Couldn't delete it. Try again."),
+                error
+            );
         } finally {
             useStore.getState().areasStore.setLoading(false);
         }
@@ -281,15 +306,15 @@ const Areas: React.FC = () => {
     );
 
     const sortOptions: SortOption[] = [
-        { value: 'name:asc', label: t('areas.sort.nameAsc', 'Name A to Z') },
+        { value: 'name:asc', label: t('areas.sort.nameAsc', 'Name a to Z') },
         { value: 'name:desc', label: t('areas.sort.nameDesc', 'Name Z to A') },
         {
             value: 'projects:desc',
-            label: t('areas.sort.projects', 'Most projects'),
+            label: t('areas.sort.projects', 'Most Projects'),
         },
-        { value: 'goals:desc', label: t('areas.sort.goals', 'Most goals') },
-        { value: 'tasks:desc', label: t('areas.sort.tasks', 'Most tasks') },
-        { value: 'custom:asc', label: t('areas.sort.custom', 'Custom order') },
+        { value: 'goals:desc', label: t('areas.sort.goals', 'Most Goals') },
+        { value: 'tasks:desc', label: t('areas.sort.tasks', 'Most Tasks') },
+        { value: 'custom:asc', label: t('areas.sort.custom', 'Custom Order') },
     ];
 
     const isCustomOrder = orderBy.startsWith('custom:');
@@ -332,7 +357,7 @@ const Areas: React.FC = () => {
             useStore.getState().areasStore.setAreas(prevAreas);
             setOrderBy(prevOrderBy);
             showErrorToast(
-                t('areas.reorderError', 'Failed to save area order')
+                t('areas.reorderError', "Couldn't save area order. Try again.")
             );
         }
     };
@@ -354,7 +379,7 @@ const Areas: React.FC = () => {
 
                 {areas.length === 0 ? (
                     <BlankSlate
-                        title={t('areas.noAreasYet', 'No areas.')}
+                        title={t('areas.noAreasYet', 'No Areas')}
                         hint={t(
                             'areas.blankSlateHint',
                             'Areas are the parts of your life you keep up over time, like Work, Health or Home. Put your projects and goals in them to see each part in one place.'
@@ -365,7 +390,7 @@ const Areas: React.FC = () => {
                                       {
                                           label: t(
                                               'areas.blankSlateNew',
-                                              'Create your first area'
+                                              'Create Your First Area'
                                           ),
                                           icon: PlusIcon,
                                           onClick: handleNewArea,
@@ -375,7 +400,7 @@ const Areas: React.FC = () => {
                             {
                                 label: t(
                                     'areas.blankSlateProjects',
-                                    'Go to projects'
+                                    'Go to Projects'
                                 ),
                                 icon: FolderIcon,
                                 to: '/projects',
@@ -406,11 +431,11 @@ const Areas: React.FC = () => {
                                 options={sortOptions}
                                 value={orderBy}
                                 onChange={setOrderBy}
-                                ariaLabel={t('areas.sort.label', 'Sort areas')}
-                                title={t('areas.sort.label', 'Sort areas')}
+                                ariaLabel={t('areas.sort.label', 'Sort Areas')}
+                                title={t('areas.sort.label', 'Sort Areas')}
                                 dropdownLabel={t(
                                     'areas.sort.label',
-                                    'Sort areas'
+                                    'Sort Areas'
                                 )}
                                 align="right"
                             />
@@ -443,22 +468,23 @@ const Areas: React.FC = () => {
                                             testIdPrefix="sortable-area"
                                         >
                                             <div
-                                                className={`relative flex items-center gap-4 -ml-1.5 py-2.5 pl-[2.375rem] pr-2 border-l-4 border-transparent group ${
+                                                className={`relative flex items-center gap-4 py-2.5 pl-9 pr-2 group ${
                                                     dropdownOpen === area.uid
                                                         ? 'z-50'
                                                         : ''
                                                 }`}
-                                                style={{
-                                                    borderLeftColor:
-                                                        area.color || undefined,
-                                                }}
                                             >
                                                 <Link
                                                     to={areaPath(area)}
                                                     className="flex-1 min-w-0"
                                                 >
-                                                    <h3 className="text-[15px] font-normal tracking-tight text-gray-900 dark:text-gray-100 truncate">
-                                                        {area.name}
+                                                    <h3 className="flex min-w-0 items-center gap-2 text-[15px] font-normal tracking-tight text-gray-900 dark:text-gray-100">
+                                                        <ColorDot
+                                                            color={area.color}
+                                                        />
+                                                        <span className="truncate">
+                                                            {area.name}
+                                                        </span>
                                                     </h3>
                                                     {area.description && (
                                                         <p className="text-xs text-gray-500 dark:text-gray-400 truncate mt-0.5">
@@ -518,7 +544,7 @@ const Areas: React.FC = () => {
 
                                                     {dropdownOpen ===
                                                         area.uid && (
-                                                        <div className="absolute right-0 top-full mt-1 w-28 bg-white dark:bg-gray-700 shadow-lg rounded-md z-[60]">
+                                                        <div className="absolute animate-menu-in right-0 top-full mt-1 w-28 bg-white dark:bg-gray-700 shadow-lg rounded-md z-[60]">
                                                             <button
                                                                 onClick={(
                                                                     e
@@ -537,7 +563,7 @@ const Areas: React.FC = () => {
                                                             >
                                                                 {t(
                                                                     'areas.edit',
-                                                                    'Edit'
+                                                                    'Edit Area'
                                                                 )}
                                                             </button>
                                                             <button
@@ -558,7 +584,7 @@ const Areas: React.FC = () => {
                                                             >
                                                                 {t(
                                                                     'areas.delete',
-                                                                    'Delete'
+                                                                    'Delete Area'
                                                                 )}
                                                             </button>
                                                         </div>
@@ -594,6 +620,13 @@ const Areas: React.FC = () => {
                                     error
                                 );
                                 useStore.getState().areasStore.setError(true);
+                                showErrorToast(
+                                    t(
+                                        'errors.notDeleted',
+                                        "Couldn't delete it. Try again."
+                                    ),
+                                    error
+                                );
                             }
                         }}
                         area={selectedArea}

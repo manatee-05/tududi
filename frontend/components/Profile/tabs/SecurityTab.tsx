@@ -5,7 +5,6 @@ import {
     UserIcon,
     EyeIcon,
     EyeSlashIcon,
-    InformationCircleIcon,
     TrashIcon,
 } from '@heroicons/react/24/outline';
 import type { ProfileFormData } from '../types';
@@ -56,7 +55,13 @@ const SecurityTab: React.FC<SecurityTabProps> = ({
             );
             window.location.href = '/login';
         } catch (err: any) {
-            setDeleteError(err.message || 'Failed to delete account');
+            setDeleteError(
+                err.message ||
+                    t(
+                        'errors.deleteAccount',
+                        "Couldn't delete account. Try again."
+                    )
+            );
             setDeleting(false);
         }
     };
@@ -78,20 +83,17 @@ const SecurityTab: React.FC<SecurityTabProps> = ({
                         : t('profile.setPassword', 'Set Password')}
                 </h4>
 
-                <div className="mb-4 p-3 bg-blue-50 dark:bg-blue-900 border border-blue-200 dark:border-blue-800 rounded text-blue-800 dark:text-blue-200">
-                    <p className="text-sm">
-                        <InformationCircleIcon className="w-4 h-4 inline mr-1" />
-                        {hasPassword
-                            ? t(
-                                  'profile.passwordChangeOptional',
-                                  'Leave password fields empty to update other settings without changing your password.'
-                              )
-                            : t(
-                                  'profile.setPasswordInfo',
-                                  'You have not set a password. With one, you can sign in directly and use CalDAV.'
-                              )}
-                    </p>
-                </div>
+                <p className="mb-4 text-sm text-gray-600 dark:text-gray-300">
+                    {hasPassword
+                        ? t(
+                              'profile.passwordChangeOptional',
+                              'Leave password fields empty to update other settings without changing your password.'
+                          )
+                        : t(
+                              'profile.setPasswordInfo',
+                              'You have no password. Set one to sign in directly and use CalDAV.'
+                          )}
+                </p>
 
                 <div className="space-y-4">
                     {hasPassword && (
@@ -210,12 +212,12 @@ const SecurityTab: React.FC<SecurityTabProps> = ({
             <div className="mt-6 p-4 border border-red-200 dark:border-red-800 rounded-lg">
                 <h4 className="text-lg font-medium text-red-700 dark:text-red-400 mb-2 flex items-center">
                     <TrashIcon className="w-5 h-5 mr-2" />
-                    {t('profile.deleteAccount', 'Delete account')}
+                    {t('profile.deleteAccount', 'Delete Account')}
                 </h4>
                 <p className="text-sm text-gray-600 dark:text-gray-400 mb-4">
                     {t(
                         'profile.deleteAccountInfo',
-                        'This permanently removes your account and everything in it: tasks, projects, notes, attachments, backups, and integrations. It cannot be undone.'
+                        "This deletes your account and everything in it: tasks, projects, notes, attachments, backups and integrations. This can't be undone."
                     )}
                 </p>
                 {!confirmingDelete ? (
@@ -225,7 +227,7 @@ const SecurityTab: React.FC<SecurityTabProps> = ({
                         className="px-4 py-2 rounded border border-red-300 text-red-700 hover:bg-red-50 dark:border-red-700 dark:text-red-400 dark:hover:bg-red-900/30"
                         data-testid="delete-account-start"
                     >
-                        {t('profile.deleteAccount', 'Delete account')}
+                        {t('profile.deleteAccount', 'Delete Account')}
                     </button>
                 ) : (
                     <div className="space-y-3">
@@ -264,10 +266,10 @@ const SecurityTab: React.FC<SecurityTabProps> = ({
                                 data-testid="delete-account-confirm"
                             >
                                 {deleting
-                                    ? t('common.deleting', 'Deleting...')
+                                    ? t('common.deleting', 'Deleting…')
                                     : t(
                                           'profile.deleteAccountConfirm',
-                                          'Permanently delete my account'
+                                          'Permanently Delete Your Account'
                                       )}
                             </button>
                             <button

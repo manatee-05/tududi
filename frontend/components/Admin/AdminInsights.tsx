@@ -79,7 +79,7 @@ const AdminInsights: React.FC<{ insights: Insight[] }> = ({ insights }) => {
             data-testid="admin-insights"
         >
             <h2 className="text-sm font-medium text-gray-900 dark:text-gray-100 mb-3">
-                {t('admin.insights.title', 'What stands out')}
+                {t('admin.insights.title', 'What Stands Out')}
             </h2>
             <ul className="space-y-2">
                 {known.map((insight) => {

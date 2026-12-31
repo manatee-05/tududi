@@ -107,7 +107,7 @@ const AreaDropdown: React.FC<AreaDropdownProps> = ({
                             </span>
                         </span>
                     ) : (
-                        <span>{t('common.none', 'No Area')}</span>
+                        <span>{t('common.none', 'None')}</span>
                     )}
                 </span>
                 <ChevronDownIcon className="w-5 h-5 text-gray-500 dark:text-gray-300" />
@@ -118,7 +118,7 @@ const AreaDropdown: React.FC<AreaDropdownProps> = ({
                     <div
                         ref={menuRef}
                         data-portal-menu
-                        className="fixed z-[10050] bg-white dark:bg-gray-700 shadow-lg rounded-md border border-gray-200 dark:border-gray-600 max-h-48 overflow-y-auto"
+                        className="fixed animate-menu-in z-[10050] bg-white dark:bg-gray-700 shadow-lg rounded-md border border-gray-200 dark:border-gray-600 max-h-48 overflow-y-auto"
                         style={{
                             top: `${position.top}px`,
                             left: `${position.left}px`,
@@ -132,7 +132,7 @@ const AreaDropdown: React.FC<AreaDropdownProps> = ({
                         >
                             <span className="flex items-center space-x-2">
                                 <Squares2X2Icon className="w-4 h-4 text-gray-400" />
-                                <span>{t('common.none', 'No Area')}</span>
+                                <span>{t('common.none', 'None')}</span>
                             </span>
                         </button>
 

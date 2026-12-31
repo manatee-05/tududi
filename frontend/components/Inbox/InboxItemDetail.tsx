@@ -58,7 +58,6 @@ const InboxItemDetail: React.FC<InboxItemDetailProps> = ({
         tagsStore: { tags },
     } = useStore();
     const [showConfirmDialog, setShowConfirmDialog] = useState(false);
-    const [loading, setLoading] = useState(false);
     const [isEditing, setIsEditing] = useState(false);
     // The edit box opens with the cleaned title (tokens like #tag, ~area,
     // dates and @person removed). Null until the analysis returns. The
@@ -281,9 +280,13 @@ const InboxItemDetail: React.FC<InboxItemDetailProps> = ({
                                 void removeTokenFromText(raw);
                             }}
                             className="ml-0.5 opacity-50 hover:opacity-100 transition-opacity"
-                            aria-label={`Remove tag ${tagName}`}
+                            aria-label={t(
+                                'actions.removeNamed',
+                                'Remove {{name}}',
+                                { name: tagName }
+                            )}
                         >
-                            ×
+                            <XMarkIcon className="h-3.5 w-3.5" />
                         </button>
                     </span>
                 );
@@ -303,9 +306,13 @@ const InboxItemDetail: React.FC<InboxItemDetailProps> = ({
                                 void removeTokenFromText(raw);
                             }}
                             className="ml-0.5 opacity-50 hover:opacity-100 transition-opacity"
-                            aria-label={`Remove person ${personName}`}
+                            aria-label={t(
+                                'actions.removeNamed',
+                                'Remove {{name}}',
+                                { name: personName }
+                            )}
                         >
-                            ×
+                            <XMarkIcon className="h-3.5 w-3.5" />
                         </button>
                     </span>
                 );
@@ -325,9 +332,13 @@ const InboxItemDetail: React.FC<InboxItemDetailProps> = ({
                                 void removeTokenFromText(raw);
                             }}
                             className="ml-0.5 opacity-50 hover:opacity-100 transition-opacity"
-                            aria-label={`Remove area ${areaName}`}
+                            aria-label={t(
+                                'actions.removeNamed',
+                                'Remove {{name}}',
+                                { name: areaName }
+                            )}
                         >
-                            ×
+                            <XMarkIcon className="h-3.5 w-3.5" />
                         </button>
                     </span>
                 );
@@ -347,9 +358,13 @@ const InboxItemDetail: React.FC<InboxItemDetailProps> = ({
                                 void removeTokenFromText(raw);
                             }}
                             className="ml-0.5 opacity-50 hover:opacity-100 transition-opacity"
-                            aria-label={`Remove project ${projectName}`}
+                            aria-label={t(
+                                'actions.removeNamed',
+                                'Remove {{name}}',
+                                { name: projectName }
+                            )}
                         >
-                            ×
+                            <XMarkIcon className="h-3.5 w-3.5" />
                         </button>
                     </span>
                 );
@@ -503,7 +518,6 @@ const InboxItemDetail: React.FC<InboxItemDetailProps> = ({
             const { isUrl: detectUrl, extractUrlTitle } =
                 await import('../../utils/urlService');
             if (detectUrl(sourceText.trim())) {
-                setLoading(true);
                 try {
                     const result = (await Promise.race([
                         extractUrlTitle(sourceText.trim()),
@@ -517,12 +531,10 @@ const InboxItemDetail: React.FC<InboxItemDetailProps> = ({
                     }
                 } catch {
                     isBookmark = true;
-                } finally {
-                    setLoading(false);
                 }
             }
         } catch {
-            setLoading(false);
+            // The text itself is the title then
         }
 
         const payload = buildConversionPayload(
@@ -579,9 +591,6 @@ const InboxItemDetail: React.FC<InboxItemDetailProps> = ({
             )}
             <div className="mt-2 flex items-center justify-between gap-2 flex-wrap h-5">
                 <div className="flex items-center gap-3.5">
-                    {loading && (
-                        <div className="h-3.5 w-3.5 border-2 border-gray-300 border-t-blue-500 rounded-full animate-spin" />
-                    )}
                     <span className="text-[12px] text-gray-400 dark:text-gray-500">
                         {t('inbox.saveAs', 'Save as')}
                     </span>
@@ -612,7 +621,7 @@ const InboxItemDetail: React.FC<InboxItemDetailProps> = ({
                     onClick={handleDelete}
                     className="text-[12px] text-red-500 dark:text-red-400 hover:underline transition-colors focus:outline-none"
                 >
-                    {t('common.delete', 'Delete')}
+                    {t('confirm.deleteItem', 'Delete Item')}
                 </button>
             </div>
         </>
@@ -690,7 +699,7 @@ const InboxItemDetail: React.FC<InboxItemDetailProps> = ({
                             handleDelete();
                         }}
                         className="flex-shrink-0 mt-0.5 flex items-center justify-center w-5 h-5 rounded text-gray-300 dark:text-gray-600 hover:text-red-400 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 touch:opacity-100 transition-all"
-                        aria-label={t('common.delete', 'Delete')}
+                        aria-label={t('confirm.deleteItem', 'Delete Item')}
                     >
                         <XMarkIcon className="h-3.5 w-3.5" />
                     </button>

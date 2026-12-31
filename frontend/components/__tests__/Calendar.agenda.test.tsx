@@ -1,7 +1,6 @@
 import React from 'react';
 import { fireEvent, render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
-import { enUS } from 'date-fns/locale';
 import CalendarAgendaView from '../Calendar/CalendarAgendaView';
 import { CalendarEvent } from '../Calendar/calendarLayout';
 
@@ -52,7 +51,6 @@ describe('CalendarAgendaView', () => {
             <CalendarAgendaView
                 currentDate={at(7)}
                 events={events}
-                locale={enUS}
                 onEventClick={jest.fn()}
                 onDateClick={jest.fn()}
                 onComplete={onComplete}

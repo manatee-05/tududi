@@ -4,10 +4,29 @@ import { MemoryRouter } from 'react-router-dom';
 import Someday from '../Someday';
 import { useStore } from '../../store/useStore';
 
+jest.mock('react-i18next', () => ({
+    ...jest.requireActual('react-i18next'),
+    useTranslation: () => ({
+        t: (key: string, fallback?: any, vars?: any) =>
+            Object.entries(vars || {}).reduce(
+                (out, [name, value]) =>
+                    out.replace(`{{${name}}}`, String(value)),
+                typeof fallback === 'string' ? fallback : key
+            ),
+        i18n: { language: 'en' },
+    }),
+}));
+
 const mockFetchProjects = jest.fn();
 jest.mock('../../utils/projectsService', () => ({
     ...jest.requireActual('../../utils/projectsService'),
     fetchProjects: (...args: unknown[]) => mockFetchProjects(...args),
+}));
+jest.mock('react-i18next', () => ({
+    useTranslation: () => ({
+        t: (_key: string, fallback: string, options: any = {}) =>
+            fallback.replace(/{{(\w+)}}/g, (_m, name) => options[name]),
+    }),
 }));
 jest.mock('../Shared/ToastContext', () => ({
     useToast: () => ({
@@ -106,7 +125,7 @@ describe('Someday page', () => {
         respond([]);
         renderPage();
         expect(
-            await screen.findByText('Nothing parked in Someday')
+            await screen.findByText('Nothing Parked in Someday')
         ).toBeInTheDocument();
     });
 

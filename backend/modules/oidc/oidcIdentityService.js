@@ -55,7 +55,7 @@ async function unlinkIdentity(identityId, userId) {
 
     if (!hasPassword && otherIdentities === 0) {
         throw new Error(
-            'Cannot unlink the last authentication method. Please set a password first or link another provider.'
+            'Cannot unlink the last authentication method. Set a password first or link another provider.'
         );
     }
 

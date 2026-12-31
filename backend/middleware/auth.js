@@ -170,7 +170,7 @@ const requireAuth = async (req, res, next) => {
                     );
                     return unauthorized(
                         res,
-                        'No account found for this identity. Please log in via OIDC first.',
+                        'No account found for this identity. Sign in with single sign-on first.',
                         req
                     );
                 }
@@ -185,7 +185,7 @@ const requireAuth = async (req, res, next) => {
             if (!identity?.User) {
                 return unauthorized(
                     res,
-                    'No account found for this identity. Please log in via OIDC first.',
+                    'No account found for this identity. Sign in with single sign-on first.',
                     req
                 );
             }

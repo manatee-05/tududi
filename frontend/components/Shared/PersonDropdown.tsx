@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { createPortal } from 'react-dom';
 import { ChevronDownIcon, XMarkIcon } from '@heroicons/react/24/outline';
 import { FORM } from '../../constants/formClasses';
@@ -43,6 +44,7 @@ const PersonDropdown: React.FC<PersonDropdownProps> = ({
     placeholder = 'Unassigned',
     renderTrigger,
 }) => {
+    const { t } = useTranslation();
     const [isOpen, setIsOpen] = useState(false);
     const [position, setPosition] = useState({ top: 0, left: 0, width: 0 });
     const dropdownRef = useRef<HTMLDivElement>(null);
@@ -143,7 +145,10 @@ const PersonDropdown: React.FC<PersonDropdownProps> = ({
                                     }
                                 }}
                                 className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 cursor-pointer"
-                                aria-label="Clear assignment"
+                                aria-label={t(
+                                    'people.clearAssignment',
+                                    'Clear Assignee'
+                                )}
                             >
                                 <XMarkIcon className="w-4 h-4" />
                             </span>
@@ -158,7 +163,7 @@ const PersonDropdown: React.FC<PersonDropdownProps> = ({
                     <div
                         ref={menuRef}
                         data-portal-menu
-                        className="fixed z-[10050] whitespace-nowrap bg-white dark:bg-gray-700 shadow-lg rounded-md border border-gray-200 dark:border-gray-600 max-h-60 overflow-y-auto"
+                        className="fixed animate-menu-in z-[10050] whitespace-nowrap bg-white dark:bg-gray-700 shadow-lg rounded-md border border-gray-200 dark:border-gray-600 max-h-60 overflow-y-auto"
                         style={{
                             top: `${position.top}px`,
                             left: `${position.left}px`,
@@ -195,7 +200,10 @@ const PersonDropdown: React.FC<PersonDropdownProps> = ({
                         ))}
                         {activePeople.length === 0 && (
                             <div className="px-4 py-2 text-sm text-gray-400 dark:text-gray-500">
-                                No people yet
+                                {t(
+                                    'people.noneToChoose',
+                                    'No people. Add them on the People page.'
+                                )}
                             </div>
                         )}
                     </div>,

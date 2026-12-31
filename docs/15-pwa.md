@@ -166,7 +166,7 @@ When a new version of `sw.js` is deployed:
 
 ## Push Notifications
 
-Tududi sends notifications to phones and desktops with the standard Web Push protocol (VAPID), so one implementation covers every platform. Each user turns push on per device in **Profile → Notifications**, then picks which notification types use the **Push** column.
+Tududi sends notifications to phones and desktops with the standard Web Push protocol (VAPID), so one implementation covers every platform. Each user turns push on per device in **Account → Notifications**, then picks which notification types use the **Push** column.
 
 ### Platform support
 
@@ -229,7 +229,7 @@ The service worker caches API responses and queues mutations across page navigat
 - `handleApiGet` detects 401 responses from live fetches and calls `clearUserData()`, which deletes `tududi-api-v1` and purges the mutation queue.
 - A 403 is a normal "no access" answer for one resource (restricted projects, the no-access page), not a sign-out. It leaves the cache and queue alone and deletes only the cached copy of that request, so a resource the user lost access to is not served offline.
 - `App.tsx` calls `notifySwClearCache()` when `/api/current_user` returns 401.
-- `Navbar.tsx` calls `notifySwClearCache()` in `handleLogout()` before navigating to `/login`.
+- `utils/signOut.ts` calls `notifySwClearCache()` before navigating to `/login`.
 - The SW handles the `CLEAR_CACHE` postMessage by deleting the API cache and clearing IndexedDB.
 
 **Risk 2 — Queued mutations replayed under wrong session:** User A queues mutations, logs out, User B logs in. Background Sync fires and could replay User A's operations authenticated as User B.
@@ -245,7 +245,7 @@ The service worker caches API responses and queues mutations across page navigat
 
 ```typescript
 notifySwSession(userId)   // Called after login in App.tsx
-notifySwClearCache()      // Called on logout (Navbar.tsx) and on 401 (App.tsx)
+notifySwClearCache()      // Called on logout (utils/signOut.ts) and on 401 (App.tsx)
 ```
 
 Both functions handle the case where the SW has not yet taken control of the page (falls back to `navigator.serviceWorker.ready`).

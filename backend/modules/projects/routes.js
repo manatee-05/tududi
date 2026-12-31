@@ -38,7 +38,7 @@ const upload = multer({
     limits: {
         fileSize: config.fileUploadLimitMB * 1024 * 1024,
     },
-    fileFilter: imageFileFilter('Only image files are allowed!'),
+    fileFilter: imageFileFilter('Only image files are allowed.'),
 });
 
 // All routes require authentication (handled by app.js middleware)

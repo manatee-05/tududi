@@ -58,7 +58,7 @@ function requireCaptcha(req, res, next) {
             : null);
     if (!token) {
         return res.status(400).json({
-            error: 'Please complete the verification and try again.',
+            error: 'Complete the verification and try again.',
             code: 'CAPTCHA_FAILED',
         });
     }
@@ -66,7 +66,7 @@ function requireCaptcha(req, res, next) {
         .then((ok) => {
             if (ok) return next();
             res.status(400).json({
-                error: 'Please complete the verification and try again.',
+                error: 'Complete the verification and try again.',
                 code: 'CAPTCHA_FAILED',
             });
         })

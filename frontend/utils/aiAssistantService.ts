@@ -53,7 +53,7 @@ export const updateAiProviderSettings = async (
     });
     await handleAuthResponse(
         response,
-        'Failed to update AI provider settings.'
+        "Couldn't update AI provider settings. Try again."
     );
     return response.json();
 };
@@ -96,7 +96,10 @@ export const fetchDailyBrief = async (): Promise<DailyBrief> => {
         credentials: 'include',
         headers: await getPostHeadersWithCsrf(),
     });
-    await handleAuthResponse(response, 'Failed to generate daily brief.');
+    await handleAuthResponse(
+        response,
+        "Couldn't generate daily brief. Try again."
+    );
     return response.json();
 };
 
@@ -140,7 +143,10 @@ export const fetchTaskInsights = async (
         headers: await getPostHeadersWithCsrf(),
         body: JSON.stringify(payload),
     });
-    await handleAuthResponse(response, 'Failed to generate task insights.');
+    await handleAuthResponse(
+        response,
+        "Couldn't generate task insights. Try again."
+    );
     return response.json();
 };
 
@@ -202,7 +208,10 @@ export const fetchProjectInsights = async (
         headers: await getPostHeadersWithCsrf(),
         body: JSON.stringify(payload),
     });
-    await handleAuthResponse(response, 'Failed to generate project insights.');
+    await handleAuthResponse(
+        response,
+        "Couldn't generate project insights. Try again."
+    );
     return response.json();
 };
 

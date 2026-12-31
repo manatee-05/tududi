@@ -284,7 +284,7 @@ describe('QuickCaptureInput files', () => {
 
         expect(createInboxItemWithStore).toHaveBeenCalledWith('Receipt');
         expect(showErrorToast).toHaveBeenCalledWith(
-            expect.stringMatching(/could not be attached: Pasted image/)
+            expect.stringMatching(/couldn't be attached: Pasted image/)
         );
         expect(screen.getByTestId('capture-status')).toHaveTextContent(
             'Saved "Receipt" to Inbox.'
@@ -308,7 +308,7 @@ describe('QuickCaptureInput files', () => {
 
         const add = screen.getByTestId('capture-add');
         expect(add).toBeDisabled();
-        expect(add).toHaveTextContent('Uploading...');
+        expect(add).toHaveTextContent('Uploading…');
         expect(screen.getByTestId('capture-add-spinner')).toBeInTheDocument();
 
         await act(async () => {

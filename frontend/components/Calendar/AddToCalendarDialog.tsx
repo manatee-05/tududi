@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { format } from 'date-fns';
+import { formatDate } from '../../utils/dateUtils';
 import { Link } from 'react-router-dom';
 import { Project } from '../../entities/Project';
 import { CalendarTask } from '../../utils/workTimeService';
@@ -20,8 +21,6 @@ import EventScopeDialog from './EventScopeDialog';
 import { shiftTime } from './googleEvents';
 import { minuteToTime, taskDetails, timeToMinute } from './calendarLayout';
 
-type Locale = NonNullable<Parameters<typeof format>[2]>['locale'];
-
 export interface NewCalendarTask {
     name: string;
     projectUid: string | null;
@@ -34,7 +33,6 @@ interface AddToCalendarDialogProps {
     day: Date;
     // Null when a whole day was clicked, in the month view.
     minute: number | null;
-    locale: Locale;
     projects: Project[];
     unscheduled: CalendarTask[];
     onCreate: (task: NewCalendarTask) => Promise<boolean>;
@@ -58,7 +56,6 @@ const MAX_MATCHES = 50;
 const AddToCalendarDialog: React.FC<AddToCalendarDialogProps> = ({
     day,
     minute,
-    locale,
     projects,
     unscheduled,
     onCreate,
@@ -176,7 +173,7 @@ const AddToCalendarDialog: React.FC<AddToCalendarDialogProps> = ({
     return (
         <>
             <Dialog
-                title={format(day, 'PPPP', { locale })}
+                title={formatDate(day, 'long')}
                 onClose={onClose}
                 size="md"
                 showClose
@@ -192,7 +189,7 @@ const AddToCalendarDialog: React.FC<AddToCalendarDialogProps> = ({
                             {t('common.cancel', 'Cancel')}
                         </Button>
                         <Button type="submit" disabled={!ready || busy}>
-                            {t('calendar.add', 'Add')}
+                            {t('calendar.add', 'Add to Calendar')}
                         </Button>
                     </>
                 }
@@ -209,7 +206,7 @@ const AddToCalendarDialog: React.FC<AddToCalendarDialogProps> = ({
                             onClick={() => setTab('new')}
                             className={choice(tab === 'new')}
                         >
-                            {t('calendar.newTask', 'New task')}
+                            {t('calendar.newTask', 'New Task')}
                         </button>
                         <button
                             type="button"
@@ -218,7 +215,7 @@ const AddToCalendarDialog: React.FC<AddToCalendarDialogProps> = ({
                             onClick={() => setTab('existing')}
                             className={choice(tab === 'existing')}
                         >
-                            {t('calendar.existingTask', 'Existing task')}
+                            {t('calendar.existingTask', 'Existing Task')}
                         </button>
                         {google.configured && (
                             <button
@@ -257,7 +254,7 @@ const AddToCalendarDialog: React.FC<AddToCalendarDialogProps> = ({
                             >
                                 {t(
                                     'google.openSettings',
-                                    'Open calendar settings'
+                                    'Open Calendar Settings'
                                 )}
                             </Link>
                         </p>
@@ -452,7 +449,7 @@ const AddToCalendarDialog: React.FC<AddToCalendarDialogProps> = ({
                     {isWork && tab !== 'event' && (
                         <div>
                             <span className={`${FORM.label} mb-1.5`}>
-                                {t('dailyPlan.duration', 'How long')}
+                                {t('dailyPlan.duration', 'How Long')}
                             </span>
                             <DurationChips
                                 value={duration}

@@ -1,4 +1,5 @@
 import React from 'react';
+import { Skeleton } from '../../Shared/Skeleton';
 import { useTranslation } from 'react-i18next';
 import {
     ClipboardDocumentListIcon,
@@ -128,10 +129,10 @@ const ApiKeysTab: React.FC<ApiKeysTabProps> = ({
                         }`}
                     >
                         {isCreatingApiKey
-                            ? t('common.saving', 'Saving...')
+                            ? t('common.saving', 'Saving…')
                             : t(
                                   'profile.apiKeys.generateButton',
-                                  'Generate key'
+                                  'Generate Key'
                               )}
                     </button>
                 </div>
@@ -155,22 +156,21 @@ const ApiKeysTab: React.FC<ApiKeysTabProps> = ({
                             className="inline-flex items-center justify-center px-4 py-2 rounded-md bg-green-600 text-white hover:bg-green-500"
                         >
                             <ClipboardDocumentListIcon className="w-5 h-5 mr-2" />
-                            {t('profile.apiKeys.copyButton', 'Copy key')}
+                            {t('profile.apiKeys.copyButton', 'Copy Key')}
                         </button>
                     </div>
                 </div>
             )}
 
             <div className="mt-6">
-                {apiKeysLoading && (
-                    <p className="text-sm text-gray-600 dark:text-gray-300">
-                        {t('profile.apiKeys.loading', 'Loading API keys...')}
-                    </p>
-                )}
+                {apiKeysLoading && <Skeleton kind="lines" />}
 
                 {!apiKeysLoading && apiKeys.length === 0 && (
                     <p className="text-sm text-gray-600 dark:text-gray-300">
-                        {t('profile.apiKeys.empty', 'No API keys.')}
+                        {t(
+                            'profile.apiKeys.empty',
+                            'No API keys. Create one above to connect a script or an app.'
+                        )}
                     </p>
                 )}
 
@@ -292,7 +292,7 @@ const ApiKeysTab: React.FC<ApiKeysTabProps> = ({
                                                               )
                                                             : t(
                                                                   'profile.apiKeys.revokeButton',
-                                                                  'Revoke'
+                                                                  'Revoke Key'
                                                               )}
                                                     </button>
                                                     <button
@@ -316,7 +316,7 @@ const ApiKeysTab: React.FC<ApiKeysTabProps> = ({
                                                         }`}
                                                         aria-label={t(
                                                             'profile.apiKeys.deleteAria',
-                                                            'Delete API key'
+                                                            'Delete API Key'
                                                         )}
                                                     >
                                                         <TrashIcon className="w-4 h-4" />

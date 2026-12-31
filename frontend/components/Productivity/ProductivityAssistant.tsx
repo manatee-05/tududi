@@ -298,19 +298,19 @@ const ProductivityAssistant: React.FC<ProductivityAssistantProps> = ({
     if (tasks.length === 0 && projects.length === 0) {
         return (
             <BlankSlate
-                title={t('productivity.nothingYet', 'Nothing to review.')}
+                title={t('productivity.nothingYet', 'Nothing to Review')}
                 hint={t(
                     'productivity.blankSlateHint',
                     'The assistant looks over your tasks and projects for things that need attention, like vague tasks, stale work or stuck projects. Add some tasks and check back.'
                 )}
                 actions={[
                     {
-                        label: t('productivity.goToTasks', 'Go to tasks'),
+                        label: t('productivity.goToTasks', 'Go to Tasks'),
                         icon: CheckCircleIcon,
                         to: '/tasks',
                     },
                     {
-                        label: t('productivity.goToProjects', 'Go to projects'),
+                        label: t('productivity.goToProjects', 'Go to Projects'),
                         icon: FolderIcon,
                         to: '/projects',
                     },
@@ -322,7 +322,7 @@ const ProductivityAssistant: React.FC<ProductivityAssistantProps> = ({
     if (totalIssues === 0) {
         return (
             <BlankSlate
-                title={t('productivity.noIssues', 'No issues found')}
+                title={t('productivity.noIssues', 'No Issues Found')}
                 hint={t(
                     'productivity.allClearHint',
                     'No vague tasks, stale work or stuck projects right now.'
@@ -334,7 +334,7 @@ const ProductivityAssistant: React.FC<ProductivityAssistantProps> = ({
                         to: '/calendar',
                     },
                     {
-                        label: t('productivity.goToTasks', 'Go to tasks'),
+                        label: t('productivity.goToTasks', 'Go to Tasks'),
                         icon: CheckCircleIcon,
                         to: '/tasks',
                     },
@@ -376,7 +376,7 @@ const ProductivityAssistant: React.FC<ProductivityAssistantProps> = ({
                                     onClick={() => handleItemClick(item)}
                                     className="text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 hover:underline text-left"
                                 >
-                                    • {item.name}
+                                    {item.name}
                                 </button>
                             </div>
                         ))}
@@ -386,10 +386,10 @@ const ProductivityAssistant: React.FC<ProductivityAssistantProps> = ({
                                 className="text-sm text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300 underline cursor-pointer"
                             >
                                 {expandedInsights.has(index)
-                                    ? t('common.showLess', 'Show less')
+                                    ? t('common.showLess', 'Show Less')
                                     : t(
                                           'productivity.andMore',
-                                          '... and {{count}} more',
+                                          'and {{count}} more',
                                           { count: insight.items.length - 3 }
                                       )}
                             </button>
@@ -400,7 +400,7 @@ const ProductivityAssistant: React.FC<ProductivityAssistantProps> = ({
             <p className="text-xs text-gray-400 dark:text-gray-500 pt-2">
                 {t(
                     'productivity.suggestion',
-                    'Click on any item above to open it and make improvements.'
+                    'Open an item above to change it.'
                 )}
             </p>
         </div>

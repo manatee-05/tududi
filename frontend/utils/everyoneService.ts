@@ -42,7 +42,10 @@ export const fetchEveryone = async (): Promise<EveryoneResponse> => {
         credentials: 'include',
         headers: { Accept: 'application/json' },
     });
-    await handleAuthResponse(response, 'Failed to load the dashboard.');
+    await handleAuthResponse(
+        response,
+        "Couldn't load the dashboard. Try again."
+    );
     return response.json();
 };
 
@@ -85,6 +88,9 @@ export const fetchEveryoneTimeline = async (
             headers: { Accept: 'application/json' },
         }
     );
-    await handleAuthResponse(response, 'Failed to load the timeline.');
+    await handleAuthResponse(
+        response,
+        "Couldn't load the timeline. Try again."
+    );
     return response.json();
 };

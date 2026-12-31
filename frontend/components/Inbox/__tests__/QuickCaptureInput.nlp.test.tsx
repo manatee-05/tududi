@@ -7,11 +7,7 @@ import { Task } from '../../../entities/Task';
 jest.mock('react-i18next', () => ({
     initReactI18next: { type: '3rdParty', init: jest.fn() },
     useTranslation: () => ({
-        t: (
-            key: string,
-            fallback?: string,
-            values?: Record<string, string>
-        ) =>
+        t: (key: string, fallback?: string, values?: Record<string, string>) =>
             (fallback || key).replace(
                 /\{\{(\w+)\}\}/g,
                 (_, name) => values?.[name] ?? ''
@@ -167,7 +163,7 @@ describe('QuickCaptureInput dates and @people', () => {
         expect(screen.getByTestId('selected-due-date')).toBeInTheDocument();
 
         await act(async () => {
-            fireEvent.click(screen.getByTitle('Keep as text'));
+            fireEvent.click(screen.getByTitle('Keep as Text'));
         });
         await act(async () => {
             jest.advanceTimersByTime(300);

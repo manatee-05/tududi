@@ -71,7 +71,10 @@ const TaskRecurringHistory: React.FC<TaskRecurringHistoryProps> = ({
     const title = t('task.recurringHistory', 'History');
     const failedMessage = failed && (
         <p className="text-sm text-red-600 dark:text-red-400">
-            {t('task.recurringHistoryFailed', 'Could not load the history.')}
+            {t(
+                'task.recurringHistoryFailed',
+                "Couldn't load the history. Try again."
+            )}
         </p>
     );
 
@@ -109,7 +112,10 @@ const TaskRecurringHistory: React.FC<TaskRecurringHistoryProps> = ({
                             </span>
                             <span className="text-gray-500 dark:text-gray-400">
                                 {occurrence.skipped
-                                    ? t('task.occurrenceSkipped', 'Skipped')
+                                    ? t(
+                                          'task.occurrenceSkipped',
+                                          'Occurrence skipped'
+                                      )
                                     : t(
                                           'task.occurrenceCompletedOn',
                                           'Completed {{date}}',
@@ -134,7 +140,7 @@ const TaskRecurringHistory: React.FC<TaskRecurringHistoryProps> = ({
                         disabled={loadingMore}
                         className="text-sm text-blue-600 hover:underline disabled:opacity-50 dark:text-blue-400"
                     >
-                        {t('task.recurringHistoryMore', 'Show more')}
+                        {t('task.recurringHistoryMore', 'Show More')}
                     </button>
                 )}
             </SidePanelSection>

@@ -106,7 +106,7 @@ const SelectMenu: React.FC<SelectMenuProps> = ({
                 <ul
                     role="listbox"
                     aria-labelledby={id}
-                    className="absolute z-20 mt-1 w-full max-h-60 overflow-auto rounded-lg bg-white dark:bg-gray-700 shadow-lg py-1"
+                    className="absolute animate-menu-in z-20 mt-1 w-full max-h-60 overflow-auto rounded-lg bg-white dark:bg-gray-700 shadow-lg py-1"
                 >
                     {options.map((option, index) => {
                         const isSelected = option.value === value;

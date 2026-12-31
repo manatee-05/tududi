@@ -66,7 +66,8 @@ export async function deleteApiKey(id: number): Promise<void> {
     });
     if (!response.ok) {
         const errorBody = await response.json().catch(() => null);
-        const message = errorBody?.error || 'Failed to delete API key';
+        const message =
+            errorBody?.error || "Couldn't delete API key. Try again.";
         throw new Error(message);
     }
 }

@@ -83,7 +83,7 @@ const GeneralTab: React.FC<GeneralTabProps> = ({
         <div>
             <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-6 flex items-center">
                 <UserIcon className="w-6 h-6 mr-3 text-blue-500" />
-                {t('profile.accountSettings', 'Account & Preferences')}
+                {t('profile.accountSettings', 'Profile & Preferences')}
             </h3>
 
             <div className="mb-8 flex flex-col items-center">
@@ -91,7 +91,7 @@ const GeneralTab: React.FC<GeneralTabProps> = ({
                     {avatarUrl ? (
                         <img
                             src={avatarUrl}
-                            alt={t('profile.avatar', 'Avatar')}
+                            alt={t('profile.avatar', 'Profile Photo')}
                             className="w-32 h-32 rounded-full object-cover border-4 border-blue-500"
                         />
                     ) : (

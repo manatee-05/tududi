@@ -3,20 +3,20 @@
 .markdown-content pre code,
 .markdown-content pre code.hljs,
 .hljs {
-  background: #f6f7f8 !important;
-  color: #1f2328 !important;
-  display: block;
-  overflow-x: auto;
-  padding: 1.25rem !important;
-  border-radius: 0.5rem;
-  font-size: 0.875rem !important;
-  line-height: 1.5;
+    background: #f6f7f8 !important;
+    color: #1f2328 !important;
+    display: block;
+    overflow-x: auto;
+    padding: 1.25rem !important;
+    border-radius: 0.5rem;
+    font-size: 0.875rem !important;
+    line-height: 1.5;
 }
 
 .hljs-comment,
 .hljs-quote {
-  color: rgb(var(--gray-400)) !important;
-  font-style: italic;
+    color: rgb(var(--gray-400)) !important;
+    font-style: italic;
 }
 
 .hljs-keyword,
@@ -27,7 +27,7 @@
 .hljs-section,
 .hljs-name,
 .hljs-strong {
-  font-weight: 600;
+    font-weight: 600;
 }
 
 .hljs-string,
@@ -44,29 +44,29 @@
 .hljs-selector-attr,
 .hljs-selector-pseudo,
 .hljs-link {
-  color: rgb(var(--gray-500)) !important;
+    color: rgb(var(--gray-500)) !important;
 }
 
 .hljs-deletion {
-  color: rgb(var(--gray-400));
-  text-decoration: line-through;
+    color: rgb(var(--gray-400));
+    text-decoration: line-through;
 }
 
 .hljs-emphasis {
-  font-style: italic;
+    font-style: italic;
 }
 
 .dark .hljs,
 .dark .markdown-content pre code,
 .dark .markdown-content pre code.hljs {
-  background: #16181d !important;
-  color: #e6e8eb !important;
+    background: #16181d !important;
+    color: #e6e8eb !important;
 }
 
 .dark .hljs-comment,
 .dark .hljs-quote,
 .dark .hljs-deletion {
-  color: rgb(var(--gray-500)) !important;
+    color: rgb(var(--gray-500)) !important;
 }
 
 .dark .hljs-string,
@@ -83,162 +83,164 @@
 .dark .hljs-selector-attr,
 .dark .hljs-selector-pseudo,
 .dark .hljs-link {
-  color: #adb5bd !important;
+    color: #adb5bd !important;
 }
 
 /* Custom markdown styles */
 .markdown-content {
-  line-height: 1.6;
-  overflow-x: auto;
+    line-height: 1.6;
+    overflow-x: auto;
 }
 
 .markdown-content p:last-child {
-  margin-bottom: 0;
+    margin-bottom: 0;
 }
 
 .markdown-content pre {
-  border-radius: 0.5rem;
-  font-size: 0.875rem;
-  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    box-shadow:
+        0 1px 3px 0 rgba(0, 0, 0, 0.1),
+        0 1px 2px 0 rgba(0, 0, 0, 0.06);
 }
 
 .markdown-content pre code {
-  background: transparent !important;
-  padding: 1.25rem !important;
-  border-radius: 0.5rem !important;
-  font-size: 0.875rem !important;
+    background: transparent !important;
+    padding: 1.25rem !important;
+    border-radius: 0.5rem !important;
+    font-size: 0.875rem !important;
 }
 
 .markdown-content code {
-  font-size: 0.875rem;
+    font-size: 0.875rem;
 }
 
 /* Force padding only on code elements, not pre */
 .markdown-content pre > code {
-  padding: 1.25rem !important;
-  margin: 0 !important;
+    padding: 1.25rem !important;
+    margin: 0 !important;
 }
 
 /* Pre elements should not have padding */
 .markdown-content pre {
-  background: transparent !important;
-  padding: 0 !important;
-  margin: 1rem 0 !important;
+    background: transparent !important;
+    padding: 0 !important;
+    margin: 1rem 0 !important;
 }
 
 .markdown-content table {
-  border-collapse: collapse;
-  border-spacing: 0;
-  width: 100%;
-  max-width: 100%;
+    border-collapse: collapse;
+    border-spacing: 0;
+    width: 100%;
+    max-width: 100%;
 }
 
 .markdown-content .markdown-table-wrapper {
-  border-radius: 0.5rem;
-  border: 1px solid rgba(15, 23, 42, 0.1);
-  overflow: hidden;
-  overflow-x: auto;
-  box-shadow: 0 4px 10px -8px rgba(15, 23, 42, 0.2);
-  background: #ffffff;
-  margin-bottom: 1rem;
+    border-radius: 0.5rem;
+    border: 1px solid rgba(15, 23, 42, 0.1);
+    overflow: hidden;
+    overflow-x: auto;
+    box-shadow: 0 4px 10px -8px rgba(15, 23, 42, 0.2);
+    background: #ffffff;
+    margin-bottom: 1rem;
 }
 
 .dark .markdown-content .markdown-table-wrapper {
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 6px 16px -10px rgba(0, 0, 0, 0.7);
-  background: rgba(17, 24, 39, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 6px 16px -10px rgba(0, 0, 0, 0.7);
+    background: rgba(17, 24, 39, 0.9);
 }
 
 .markdown-content .markdown-table-wrapper .markdown-table {
-  border-radius: 0;
-  background: transparent;
+    border-radius: 0;
+    background: transparent;
 }
 
 .markdown-content .markdown-table thead th {
-  background: rgba(243, 244, 246, 0.95);
-  color: rgb(var(--gray-900));
-  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+    background: rgba(243, 244, 246, 0.95);
+    color: rgb(var(--gray-900));
+    border-bottom: 1px solid rgba(15, 23, 42, 0.08);
 }
 
 .dark .markdown-content .markdown-table thead th {
-  background: rgba(31, 41, 55, 0.85);
-  color: rgb(var(--gray-50));
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(31, 41, 55, 0.85);
+    color: rgb(var(--gray-50));
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .markdown-content .markdown-table tbody tr:nth-child(odd) td {
-  background-color: rgba(249, 250, 251, 0.4);
+    background-color: rgba(249, 250, 251, 0.4);
 }
 
 .dark .markdown-content .markdown-table tbody tr:nth-child(odd) td {
-  background-color: rgba(15, 23, 42, 0.5);
+    background-color: rgba(15, 23, 42, 0.5);
 }
 
 .markdown-content .markdown-table th,
 .markdown-content .markdown-table td {
-  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+    border-bottom: 1px solid rgba(15, 23, 42, 0.08);
 }
 
 .markdown-content .markdown-table tr:last-child td {
-  border-bottom: none;
+    border-bottom: none;
 }
 
 .markdown-content .markdown-table td + td,
 .markdown-content .markdown-table th + th {
-  border-left: 1px solid rgba(15, 23, 42, 0.06);
+    border-left: 1px solid rgba(15, 23, 42, 0.06);
 }
 
 .dark .markdown-content .markdown-table th,
 .dark .markdown-content .markdown-table td {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .dark .markdown-content .markdown-table td + td,
 .dark .markdown-content .markdown-table th + th {
-  border-left: 1px solid rgba(255, 255, 255, 0.06);
+    border-left: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 .markdown-content blockquote {
-  border-radius: 0.25rem;
-  background-color: rgba(243, 244, 246, 0.5);
+    border-radius: 0.25rem;
+    background-color: rgba(243, 244, 246, 0.5);
 }
 
 .dark .markdown-content blockquote {
-  background-color: rgba(31, 41, 55, 0.5);
+    background-color: rgba(31, 41, 55, 0.5);
 }
 
 /* Task list styles */
-.markdown-content ul li:has(input[type="checkbox"]) {
-  list-style: none;
-  margin-left: 0;
+.markdown-content ul li:has(input[type='checkbox']) {
+    list-style: none;
+    margin-left: 0;
 }
 
-.markdown-content input[type="checkbox"] {
-  margin-right: 0.5rem;
-  vertical-align: middle;
+.markdown-content input[type='checkbox'] {
+    margin-right: 0.5rem;
+    vertical-align: middle;
 }
 
 /* Fix loose lists - remove paragraph margins inside list items */
 .markdown-content li > p {
-  margin-bottom: 0;
+    margin-bottom: 0;
 }
 
 /* Add spacing between list items that contain paragraphs (loose lists) */
 .markdown-content li:has(> p) + li {
-  margin-top: 0.5rem;
+    margin-top: 0.5rem;
 }
 
 /* Nested task lists - add indentation with padding */
 .markdown-content ul ul {
-  padding-left: 1.5rem;
+    padding-left: 1.5rem;
 }
 
 .markdown-content ul ul ul {
-  padding-left: 1.5rem;
+    padding-left: 1.5rem;
 }
 
 .markdown-content ul ul ul ul {
-  padding-left: 1.5rem;
+    padding-left: 1.5rem;
 }
 
 /* Improved spacing for nested lists */
@@ -246,31 +248,30 @@
 .markdown-content ol ol,
 .markdown-content ul ol,
 .markdown-content ol ul {
-  margin-top: 0.25rem;
-  margin-bottom: 0.25rem;
+    margin-top: 0.25rem;
+    margin-bottom: 0.25rem;
 }
 
 /* Enhanced pre/code block styling */
 .markdown-content pre {
-  position: relative;
-  border: none;
-  margin: 1rem 0;
+    position: relative;
+    border: none;
+    margin: 1rem 0;
 }
 
 .dark .markdown-content pre {
-  border: none;
+    border: none;
 }
 
-
 @media (max-width: 768px) {
-  .markdown-content table {
-    font-size: 0.875rem;
-  }
+    .markdown-content table {
+        font-size: 0.875rem;
+    }
 
-  .markdown-content th,
-  .markdown-content td {
-    padding: 0.5rem;
-  }
+    .markdown-content th,
+    .markdown-content td {
+        padding: 0.5rem;
+    }
 }
 
 /* =====================================================
@@ -279,59 +280,59 @@
 
 /* Transparent background so parent container controls bg color */
 .cm-editor-wrapper .cm-editor {
-  background-color: transparent !important;
+    background-color: transparent !important;
 }
 
 /* Remove default CodeMirror focus outline (we handle focus styling via parent) */
 .cm-editor-wrapper .cm-editor.cm-focused {
-  outline: none !important;
+    outline: none !important;
 }
 
 /* Ensure the editor grows with content, never clips */
 .cm-editor-wrapper .cm-scroller {
-  overflow: visible !important;
+    overflow: visible !important;
 }
 
 /* Text color inherits from parent in light mode */
 .cm-editor-wrapper .cm-content {
-  color: inherit;
+    color: inherit;
 }
 
 /* Dark mode: light text unless the note sets its own color */
 .dark .cm-editor-wrapper .cm-content {
-  color: rgb(var(--gray-200)); /* gray-200 */
+    color: rgb(var(--gray-200)); /* gray-200 */
 }
 
 /* Selection highlight */
 .cm-editor-wrapper .cm-selectionBackground {
-  background-color: rgba(59, 130, 246, 0.2) !important;
+    background-color: rgba(59, 130, 246, 0.2) !important;
 }
 .cm-editor-wrapper .cm-focused .cm-selectionBackground {
-  background-color: rgba(59, 130, 246, 0.3) !important;
+    background-color: rgba(59, 130, 246, 0.3) !important;
 }
 
 /* Cursor */
 .cm-editor-wrapper .cm-cursor,
 .cm-editor-wrapper .cm-dropCursor {
-  border-left-color: rgb(var(--gray-500));
+    border-left-color: rgb(var(--gray-500));
 }
 .dark .cm-editor-wrapper .cm-cursor,
 .dark .cm-editor-wrapper .cm-dropCursor {
-  border-left-color: rgb(var(--gray-400));
+    border-left-color: rgb(var(--gray-400));
 }
 
 /* Heading sizes in syntax-highlighted markdown editing */
 .cm-editor-wrapper .cm-line .tok-heading1 {
-  font-size: 1.5em;
-  font-weight: 700;
+    font-size: 1.5em;
+    font-weight: 700;
 }
 .cm-editor-wrapper .cm-line .tok-heading2 {
-  font-size: 1.25em;
-  font-weight: 600;
+    font-size: 1.25em;
+    font-weight: 600;
 }
 .cm-editor-wrapper .cm-line .tok-heading3 {
-  font-size: 1.1em;
-  font-weight: 600;
+    font-size: 1.1em;
+    font-weight: 600;
 }
 
 /* =====================================================
@@ -339,8 +340,8 @@
    ===================================================== */
 
 .callout {
-  border-radius: 0.5rem;
-  border-left-width: 4px;
-  padding: 0.75rem 1rem;
-  margin: 1rem 0;
+    border-radius: 0.5rem;
+    border-left-width: 4px;
+    padding: 0.75rem 1rem;
+    margin: 1rem 0;
 }

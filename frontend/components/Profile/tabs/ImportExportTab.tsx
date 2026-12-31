@@ -85,13 +85,13 @@ const ImportExportTab: React.FC<ImportExportTabProps> = ({ isActive }) => {
         <div className="mb-8">
             <h3 className="mb-6 flex items-center text-xl font-semibold text-gray-900 dark:text-white">
                 <TableCellsIcon className="mr-3 h-6 w-6 text-green-600" />
-                {t('spreadsheet.tab.title', 'Import & export')}
+                {t('spreadsheet.tab.title', 'Import & Export')}
             </h3>
 
             <div className="space-y-8">
                 <section className="rounded-xl bg-gray-50 p-4 dark:bg-gray-900/40">
                     <h4 className="mb-1 font-semibold text-gray-900 dark:text-white">
-                        {t('spreadsheet.tab.importTitle', 'Import tasks')}
+                        {t('spreadsheet.tab.importTitle', 'Import Tasks')}
                     </h4>
                     <p className="mb-3 text-sm text-gray-600 dark:text-gray-300">
                         {t(
@@ -107,7 +107,7 @@ const ImportExportTab: React.FC<ImportExportTabProps> = ({ isActive }) => {
                         >
                             {t(
                                 'spreadsheet.tab.importButton',
-                                'Import from a spreadsheet'
+                                'Import from a Spreadsheet'
                             )}
                         </button>
                         <button
@@ -121,7 +121,7 @@ const ImportExportTab: React.FC<ImportExportTabProps> = ({ isActive }) => {
                         >
                             {t(
                                 'spreadsheet.tab.template',
-                                'Download the template'
+                                'Download the Template'
                             )}
                         </button>
                     </div>
@@ -129,7 +129,7 @@ const ImportExportTab: React.FC<ImportExportTabProps> = ({ isActive }) => {
 
                 <section className="rounded-xl bg-gray-50 p-4 dark:bg-gray-900/40">
                     <h4 className="mb-1 font-semibold text-gray-900 dark:text-white">
-                        {t('spreadsheet.tab.exportTitle', 'Export tasks')}
+                        {t('spreadsheet.tab.exportTitle', 'Export Tasks')}
                     </h4>
                     <p className="mb-3 text-sm text-gray-600 dark:text-gray-300">
                         {t(
@@ -176,7 +176,7 @@ const ImportExportTab: React.FC<ImportExportTabProps> = ({ isActive }) => {
                 {history.length > 0 && (
                     <section>
                         <h4 className="mb-2 font-semibold text-gray-900 dark:text-white">
-                            {t('spreadsheet.tab.recentTitle', 'Recent imports')}
+                            {t('spreadsheet.tab.recentTitle', 'Recent Imports')}
                         </h4>
                         <ul className="divide-y divide-gray-100 overflow-hidden rounded-xl bg-gray-50 dark:divide-gray-800 dark:bg-gray-900/40">
                             {history.map((item) => (
@@ -213,7 +213,7 @@ const ImportExportTab: React.FC<ImportExportTabProps> = ({ isActive }) => {
                                             >
                                                 {t(
                                                     'spreadsheet.import.undo',
-                                                    'Undo import'
+                                                    'Undo Import'
                                                 )}
                                             </button>
                                         )

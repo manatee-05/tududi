@@ -71,7 +71,7 @@ describe('OAuthConsent', () => {
         renderPage(true);
 
         expect(
-            await screen.findByText('Claude wants to use your Tasks account')
+            await screen.findByText('Claude Wants to Use Your Tasks Account')
         ).toBeInTheDocument();
         expect(
             screen.getByText('You will be sent back to claude.ai')
@@ -85,7 +85,9 @@ describe('OAuthConsent', () => {
         });
         renderPage(true);
 
-        fireEvent.click(await screen.findByRole('button', { name: 'Allow' }));
+        fireEvent.click(
+            await screen.findByRole('button', { name: 'Allow Access' })
+        );
 
         await waitFor(() =>
             expect(mocked.followRedirect).toHaveBeenCalledWith(

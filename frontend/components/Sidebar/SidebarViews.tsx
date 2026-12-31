@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
+import { useToast } from '../Shared/ToastContext';
 import { Location } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { QueueListIcon, ChevronRightIcon } from '@heroicons/react/24/outline';
+import { QueueListIcon } from '@heroicons/react/24/outline';
 import { StarIcon as StarIconSolid } from '@heroicons/react/24/solid';
 import {
     DndContext,
@@ -23,6 +24,12 @@ import { CSS } from '@dnd-kit/utilities';
 import { getApiPath } from '../../config/paths';
 import { getCsrfToken } from '../../utils/csrfService';
 import { useSidebarSectionExpanded } from '../../hooks/useSidebarSectionExpanded';
+import SidebarSection, {
+    ROW_ACTIVE,
+    ROW_CLASS,
+    ROW_IDLE,
+    SidebarList,
+} from './SidebarSection';
 
 interface View {
     id: number;
@@ -77,9 +84,10 @@ const SortableViewItem: React.FC<SortableViewItemProps> = ({
         <li
             ref={setNodeRef}
             style={style}
-            className={`group flex justify-between items-center rounded-[8px] pl-[30px] pr-[10px] py-[4px] max-sm:min-h-[44px] text-[13.5px] max-sm:text-[16px] cursor-pointer text-gray-500 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 ${
-                isActive ? 'bg-gray-100 dark:bg-gray-700' : ''
+            className={`group ${ROW_CLASS} justify-between pl-10 pr-2 cursor-pointer ${
+                isActive ? ROW_ACTIVE : ROW_IDLE
             } ${isDragging ? 'opacity-50' : ''}`}
+            aria-current={isActive ? 'page' : undefined}
             onClick={handleClick}
             {...listeners}
             {...attributes}
@@ -102,6 +110,7 @@ const SidebarViews: React.FC<SidebarViewsProps> = ({
     location,
 }) => {
     const { t } = useTranslation();
+    const { showErrorToast, showUndoToast } = useToast();
     const [isExpanded, setIsExpanded] = useSidebarSectionExpanded('views');
     const [pinnedViews, setPinnedViews] = useState<View[]>([]);
     const [sidebarSettings, setSidebarSettings] = useState<{
@@ -176,8 +185,12 @@ const SidebarViews: React.FC<SidebarViewsProps> = ({
         }
     };
 
-    const togglePin = async (view: View, e: React.MouseEvent) => {
+    const togglePin = (view: View, e: React.MouseEvent) => {
         e.stopPropagation();
+        void setPinned(view, !view.is_pinned);
+    };
+
+    const setPinned = async (view: View, pinned: boolean) => {
         try {
             const response = await fetch(getApiPath(`views/${view.uid}`), {
                 method: 'PATCH',
@@ -187,15 +200,29 @@ const SidebarViews: React.FC<SidebarViewsProps> = ({
                 },
                 credentials: 'include',
                 body: JSON.stringify({
-                    is_pinned: !view.is_pinned,
+                    is_pinned: pinned,
                 }),
             });
 
-            if (response.ok) {
-                fetchPinnedViews();
+            if (!response.ok) throw new Error('Could not save the pin');
+            fetchPinnedViews();
+            if (!pinned) {
+                showUndoToast(
+                    t('sidebar.unpinned', '"{{name}}" unpinned', {
+                        name: view.name,
+                    }),
+                    () => void setPinned(view, true)
+                );
             }
         } catch (error) {
             console.error('Error toggling pin:', error);
+            showErrorToast(
+                t(
+                    'errors.changeNotSaved',
+                    "Couldn't save your change. Try again."
+                ),
+                error
+            );
         }
     };
 
@@ -229,6 +256,13 @@ const SidebarViews: React.FC<SidebarViewsProps> = ({
                 console.error('Error saving view order:', error);
                 // Revert on error
                 fetchUserSettings();
+                showErrorToast(
+                    t(
+                        'errors.changeNotSaved',
+                        "Couldn't save your change. Try again."
+                    ),
+                    error
+                );
             }
         }
     };
@@ -264,101 +298,50 @@ const SidebarViews: React.FC<SidebarViewsProps> = ({
     };
 
     return (
-        <ul className="flex flex-col">
-            <li
-                className="flex justify-between items-center px-[10px] py-[4px] max-sm:min-h-[44px] rounded-md cursor-pointer"
-                onClick={() => {
-                    if (orderedViews.length > 0) setIsExpanded((v) => !v);
-                }}
-            >
-                <span
-                    className={`flex items-center gap-[6px] text-[12px] max-sm:text-[13px] font-semibold cursor-pointer hover:text-black dark:hover:text-white ${
-                        isActiveView('/views')
-                            ? 'text-black dark:text-white'
-                            : 'text-gray-400 dark:text-gray-500'
-                    }`}
-                    onClick={(e) => {
-                        e.stopPropagation();
-                        handleNavClick(
-                            '/views',
-                            t('sidebar.views'),
-                            <QueueListIcon className="h-5 w-5 mr-2" />
-                        );
-                    }}
+        <SidebarSection
+            label={t('sidebar.views')}
+            Icon={QueueListIcon}
+            active={isActiveView('/views')}
+            onOpen={() =>
+                handleNavClick(
+                    '/views',
+                    t('sidebar.views'),
+                    <QueueListIcon className="h-5 w-5 mr-2" />
+                )
+            }
+            canExpand={orderedViews.length > 0}
+            expanded={isExpanded}
+            onToggle={() => setIsExpanded((v) => !v)}
+        >
+            <SidebarList>
+                <DndContext
+                    sensors={sensors}
+                    collisionDetection={closestCenter}
+                    onDragEnd={handleDragEnd}
                 >
-                    <QueueListIcon className="h-[14px] w-[14px]" />
-                    {t('sidebar.views')}
-                </span>
-                {orderedViews.length > 0 && (
-                    <div className="flex items-center gap-1">
-                        <span className="h-3.5 w-3.5" aria-hidden="true" />
-                        <button
-                            onClick={(e) => {
-                                e.stopPropagation();
-                                setIsExpanded((v) => !v);
-                            }}
-                            aria-expanded={isExpanded}
-                            className="p-2 -m-2 text-gray-400 dark:text-gray-500 hover:text-black dark:hover:text-white focus:outline-none"
-                            aria-label={
-                                isExpanded
-                                    ? t(
-                                          'sidebar.collapseViews',
-                                          'Collapse views list'
-                                      )
-                                    : t(
-                                          'sidebar.expandViews',
-                                          'Expand views list'
-                                      )
-                            }
-                        >
-                            <ChevronRightIcon
-                                className="h-3 w-3 transition-transform duration-150"
-                                style={{
-                                    transform: isExpanded
-                                        ? 'rotate(90deg)'
-                                        : 'none',
-                                }}
+                    <SortableContext
+                        items={orderedViews.map((v) => v.uid)}
+                        strategy={verticalListSortingStrategy}
+                    >
+                        {orderedViews.map((view) => (
+                            <SortableViewItem
+                                key={view.uid}
+                                view={view}
+                                isActive={isActiveView(`/views/${view.uid}`)}
+                                onNavigate={() =>
+                                    handleNavClick(
+                                        `/views/${view.uid}`,
+                                        view.name,
+                                        <QueueListIcon className="h-5 w-5 mr-2" />
+                                    )
+                                }
+                                onTogglePin={(e) => togglePin(view, e)}
                             />
-                        </button>
-                    </div>
-                )}
-            </li>
-
-            {isExpanded && (
-                <li className="p-0 list-none">
-                    <div className="max-h-[168px] max-sm:max-h-[336px] overflow-y-auto flex flex-col gap-0.5 mb-1.5">
-                        <DndContext
-                            sensors={sensors}
-                            collisionDetection={closestCenter}
-                            onDragEnd={handleDragEnd}
-                        >
-                            <SortableContext
-                                items={orderedViews.map((v) => v.uid)}
-                                strategy={verticalListSortingStrategy}
-                            >
-                                {orderedViews.map((view) => (
-                                    <SortableViewItem
-                                        key={view.uid}
-                                        view={view}
-                                        isActive={isActiveView(
-                                            `/views/${view.uid}`
-                                        )}
-                                        onNavigate={() =>
-                                            handleNavClick(
-                                                `/views/${view.uid}`,
-                                                view.name,
-                                                <QueueListIcon className="h-5 w-5 mr-2" />
-                                            )
-                                        }
-                                        onTogglePin={(e) => togglePin(view, e)}
-                                    />
-                                ))}
-                            </SortableContext>
-                        </DndContext>
-                    </div>
-                </li>
-            )}
-        </ul>
+                        ))}
+                    </SortableContext>
+                </DndContext>
+            </SidebarList>
+        </SidebarSection>
     );
 };
 

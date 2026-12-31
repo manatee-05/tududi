@@ -1,11 +1,10 @@
 import React, { useCallback, useEffect, useState } from 'react';
+import { getIntlLocale } from '../../../utils/dateUtils';
+import Notice from '../../Shared/Notice';
+import { Skeleton } from '../../Shared/Skeleton';
 import { useTranslation } from 'react-i18next';
 import { useLocation, useNavigate } from 'react-router-dom';
-import {
-    CreditCardIcon,
-    CheckIcon,
-    ExclamationTriangleIcon,
-} from '@heroicons/react/24/outline';
+import { CreditCardIcon, CheckIcon } from '@heroicons/react/24/outline';
 import type { BillingStatus, BillingCatalog } from '../../../entities/Billing';
 import {
     fetchBillingStatus,
@@ -55,7 +54,10 @@ const BillingTab: React.FC<BillingTabProps> = ({ isActive }) => {
             setCatalog(c);
             if (!c.intervals.year) setInterval('month');
         } catch (err: any) {
-            showErrorToast(err.message || 'Failed to load billing');
+            showErrorToast(
+                err.message ||
+                    t('errors.loadBilling', "Couldn't load billing. Try again.")
+            );
         } finally {
             setLoading(false);
         }
@@ -104,7 +106,13 @@ const BillingTab: React.FC<BillingTabProps> = ({ isActive }) => {
         try {
             await goToCheckout(chosen, planKey, () => setBusy(null));
         } catch (err: any) {
-            showErrorToast(err.message || 'Checkout failed');
+            showErrorToast(
+                err.message ||
+                    t(
+                        'billing.checkoutFailed',
+                        "Couldn't start the checkout. Try again."
+                    )
+            );
             setBusy(null);
         }
     };
@@ -117,7 +125,13 @@ const BillingTab: React.FC<BillingTabProps> = ({ isActive }) => {
                 t('billing.planChanged', 'Your plan was changed.')
             );
         } catch (err: any) {
-            showErrorToast(err.message || 'Could not change the plan');
+            showErrorToast(
+                err.message ||
+                    t(
+                        'errors.changePlan',
+                        "Couldn't change the plan. Try again."
+                    )
+            );
         } finally {
             setBusy(null);
         }
@@ -129,13 +143,23 @@ const BillingTab: React.FC<BillingTabProps> = ({ isActive }) => {
             const url = await openPortal();
             window.location.assign(url);
         } catch (err: any) {
-            showErrorToast(err.message || 'Could not open the portal');
+            showErrorToast(
+                err.message ||
+                    t(
+                        'errors.openPortal',
+                        "Couldn't open the portal. Try again."
+                    )
+            );
             setBusy(null);
         }
     };
 
     const formatDate = (value?: string | null) =>
-        value ? new Date(value).toLocaleDateString() : '';
+        value
+            ? new Date(value).toLocaleDateString(getIntlLocale(), {
+                  dateStyle: 'medium',
+              })
+            : '';
 
     const proPlan = catalog?.plans.find((p) => p.key === 'pro');
     const isPro = isPaidPlan(status?.plan);
@@ -157,32 +181,25 @@ const BillingTab: React.FC<BillingTabProps> = ({ isActive }) => {
             </h3>
 
             {loading && !status ? (
-                <div className="text-sm text-gray-500">
-                    {t('common.loading', 'Loading...')}
-                </div>
+                <Skeleton kind="lines" />
             ) : status ? (
                 <div className="space-y-6">
                     {status.subscription?.status === 'past_due' && (
-                        <div className="p-4 rounded-lg border border-amber-300 bg-amber-50 dark:bg-amber-900/20 dark:border-amber-700 text-amber-800 dark:text-amber-200 flex items-start">
-                            <ExclamationTriangleIcon className="w-5 h-5 mr-2 flex-shrink-0" />
-                            <div className="text-sm">
-                                {t(
-                                    'billing.pastDue',
-                                    'Your last payment did not go through. Update your card to keep your plan.'
-                                )}
-                                {status.grace_until && (
-                                    <span className="ml-1">
-                                        {t('billing.graceUntil', {
-                                            defaultValue:
-                                                'Pro stays active until {{date}}.',
-                                            date: formatDate(
-                                                status.grace_until
-                                            ),
-                                        })}
-                                    </span>
-                                )}
-                            </div>
-                        </div>
+                        <Notice severity="error">
+                            {t(
+                                'billing.pastDue',
+                                'Your last payment did not go through. Update your card to keep your plan.'
+                            )}
+                            {status.grace_until && (
+                                <span className="ml-1">
+                                    {t('billing.graceUntil', {
+                                        defaultValue:
+                                            'Pro stays active until {{date}}.',
+                                        date: formatDate(status.grace_until),
+                                    })}
+                                </span>
+                            )}
+                        </Notice>
                     )}
 
                     <div className="p-4 bg-gray-50 dark:bg-gray-900 rounded-lg">
@@ -289,7 +306,7 @@ const BillingTab: React.FC<BillingTabProps> = ({ isActive }) => {
                                         className="mr-2 px-2 py-2 rounded text-sm bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 disabled:opacity-60"
                                         aria-label={t(
                                             'billing.changePlan',
-                                            'Change plan'
+                                            'Change Plan'
                                         )}
                                         data-testid="billing-change-plan"
                                     >
@@ -326,7 +343,7 @@ const BillingTab: React.FC<BillingTabProps> = ({ isActive }) => {
                                     >
                                         {t(
                                             'billing.manageSubscription',
-                                            'Manage subscription'
+                                            'Manage Subscription'
                                         )}
                                     </button>
                                 )}
@@ -448,7 +465,7 @@ const BillingTab: React.FC<BillingTabProps> = ({ isActive }) => {
                                                 className="px-2 py-1.5 rounded text-sm bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100"
                                                 aria-label={t(
                                                     'billing.teamSize',
-                                                    'Team size'
+                                                    'Team Size'
                                                 )}
                                                 data-testid="billing-team-size"
                                             >
@@ -573,10 +590,10 @@ const BillingTab: React.FC<BillingTabProps> = ({ isActive }) => {
                                     data-testid="billing-upgrade"
                                 >
                                     {busy === interval
-                                        ? t('common.loading', 'Loading...')
+                                        ? t('common.loading', 'Loading…')
                                         : t(
                                               'billing.upgradeNow',
-                                              'Upgrade now'
+                                              'Upgrade Now'
                                           )}
                                 </button>
                                 <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">

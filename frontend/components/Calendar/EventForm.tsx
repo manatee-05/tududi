@@ -259,7 +259,7 @@ const EventForm: React.FC<EventFormProps> = ({
                 {repeat?.frequency === 'weekly' && (
                     <div
                         role="group"
-                        aria-label={t('event.onDays', 'On these days')}
+                        aria-label={t('event.onDays', 'On These Days')}
                         className="mt-2 flex flex-wrap gap-1.5"
                     >
                         {WEEKDAYS.map((day, index) => {

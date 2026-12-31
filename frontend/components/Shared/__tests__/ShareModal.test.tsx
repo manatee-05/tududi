@@ -105,7 +105,7 @@ describe('ShareModal', () => {
             fireEvent.change(screen.getByLabelText('Invite by email'), {
                 target: { value: ' Friend@Example.com ' },
             });
-            fireEvent.click(screen.getByText('Share'));
+            fireEvent.click(screen.getByText('Send Invitation'));
 
             await waitFor(() =>
                 expect(grantShare).toHaveBeenCalledWith({
@@ -127,10 +127,12 @@ describe('ShareModal', () => {
             fireEvent.change(screen.getByLabelText('Invite by email'), {
                 target: { value: 'me@example.com' },
             });
-            fireEvent.click(screen.getByText('Share'));
+            fireEvent.click(screen.getByText('Send Invitation'));
 
             expect(
-                await screen.findByText('You already have full access to this')
+                await screen.findByText(
+                    'You already have full access to this project'
+                )
             ).toBeInTheDocument();
             expect(grantShare).not.toHaveBeenCalled();
         });
@@ -157,13 +159,13 @@ describe('ShareModal', () => {
             expect(
                 screen.queryByLabelText('Invite by email')
             ).not.toBeInTheDocument();
-            expect(screen.getByText('Share')).toBeDisabled();
+            expect(screen.getByText('Send Invitation')).toBeDisabled();
         });
 
         it('shares with the picked member by id', async () => {
             renderModal();
             await choose('Share with', 'Leo');
-            fireEvent.click(screen.getByText('Share'));
+            fireEvent.click(screen.getByText('Send Invitation'));
 
             await waitFor(() =>
                 expect(grantShare).toHaveBeenCalledWith({
@@ -194,7 +196,7 @@ describe('ShareModal', () => {
             });
             renderModal();
             await waitFor(() =>
-                expect(screen.getByText('Revoke')).toBeVisible()
+                expect(screen.getByText('Remove Access')).toBeVisible()
             );
             await openMenu('Share with');
 
@@ -202,7 +204,7 @@ describe('ShareModal', () => {
             expect(emma).toHaveAttribute('aria-disabled', 'true');
             expect(emma).toHaveTextContent('already has access');
             fireEvent.click(emma);
-            expect(screen.getByText('Share')).toBeDisabled();
+            expect(screen.getByText('Send Invitation')).toBeDisabled();
             expect(
                 screen.getByRole('option', { name: 'Leo' })
             ).not.toHaveAttribute('aria-disabled');
@@ -210,11 +212,11 @@ describe('ShareModal', () => {
 
         it('still invites someone else by email', async () => {
             renderModal();
-            await choose('Share with', 'Someone else, by email');
+            await choose('Share with', 'Someone Else, by Email');
             fireEvent.change(screen.getByLabelText('Invite by email'), {
                 target: { value: 'friend@example.com' },
             });
-            fireEvent.click(screen.getByText('Share'));
+            fireEvent.click(screen.getByText('Send Invitation'));
 
             await waitFor(() =>
                 expect(grantShare).toHaveBeenCalledWith({
@@ -267,8 +269,8 @@ describe('ShareModal', () => {
             await openGroupTab();
 
             await choose('Share with a group', 'Work (5)');
-            await choose('Permission', 'Read & write');
-            fireEvent.click(screen.getByText('Share'));
+            await choose('Permission', 'Read & Write');
+            fireEvent.click(screen.getByText('Send Invitation'));
 
             await waitFor(() =>
                 expect(grantShare).toHaveBeenCalledWith({
@@ -288,9 +290,9 @@ describe('ShareModal', () => {
         it('cannot submit until a group is chosen', async () => {
             await openGroupTab();
 
-            expect(screen.getByText('Share')).toBeDisabled();
+            expect(screen.getByText('Send Invitation')).toBeDisabled();
             await choose('Share with a group', 'Family (3)');
-            expect(screen.getByText('Share')).toBeEnabled();
+            expect(screen.getByText('Send Invitation')).toBeEnabled();
         });
 
         it('disables groups the resource is already shared with', async () => {
@@ -325,7 +327,7 @@ describe('ShareModal', () => {
             await openGroupTab();
 
             await choose('Share with a group', 'Family (3)');
-            fireEvent.click(screen.getByText('Share'));
+            fireEvent.click(screen.getByText('Send Invitation'));
 
             expect(
                 await screen.findByText('Group not found')
@@ -367,7 +369,7 @@ describe('ShareModal', () => {
 
             const list = await screen.findByTestId('share-group-list');
             expect(list).toHaveTextContent('Family');
-            expect(list).toHaveTextContent('Read & write');
+            expect(list).toHaveTextContent('Read & Write');
             expect(list).toHaveTextContent('1 accepted, 2 pending');
         });
 
@@ -448,7 +450,7 @@ describe('ShareModal', () => {
         });
         renderModal();
 
-        fireEvent.click(await screen.findByText('Revoke'));
+        fireEvent.click(await screen.findByText('Remove Access'));
 
         await waitFor(() =>
             expect(revokeShare).toHaveBeenCalledWith('project', 'res-1', 7)

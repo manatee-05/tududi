@@ -54,7 +54,13 @@ const AdminFeedbackPage: React.FC = () => {
             setTotal(data.total);
             setOpenCount(data.open);
         } catch (err: any) {
-            showErrorToast(err.message || 'Failed to load feedback');
+            showErrorToast(
+                err.message ||
+                    t(
+                        'errors.loadFeedback',
+                        "Couldn't load feedback. Try again."
+                    )
+            );
         } finally {
             setLoading(false);
         }
@@ -71,7 +77,10 @@ const AdminFeedbackPage: React.FC = () => {
         } catch (err: any) {
             showErrorToast(
                 err.message ||
-                    t('admin.feedback.updateFailed', 'Failed to update')
+                    t(
+                        'admin.feedback.updateFailed',
+                        "Couldn't update. Try again."
+                    )
             );
         }
     };
@@ -85,7 +94,10 @@ const AdminFeedbackPage: React.FC = () => {
         } catch (err: any) {
             showErrorToast(
                 err.message ||
-                    t('admin.feedback.deleteFailed', 'Failed to delete')
+                    t(
+                        'admin.feedback.deleteFailed',
+                        "Couldn't delete. Try again."
+                    )
             );
         } finally {
             setEntryToDelete(null);
@@ -229,11 +241,11 @@ const AdminFeedbackPage: React.FC = () => {
                                             {resolved
                                                 ? t(
                                                       'adminArea.feedback.reopen',
-                                                      'Reopen'
+                                                      'Reopen Feedback'
                                                   )
                                                 : t(
                                                       'adminArea.feedback.resolve',
-                                                      'Resolve'
+                                                      'Resolve Feedback'
                                                   )}
                                         </button>
                                         <button
@@ -244,7 +256,10 @@ const AdminFeedbackPage: React.FC = () => {
                                             className={BUTTON.quietDanger}
                                             data-testid="admin-feedback-delete"
                                         >
-                                            {t('common.delete', 'Delete')}
+                                            {t(
+                                                'actions.deleteFeedback',
+                                                'Delete Feedback'
+                                            )}
                                         </button>
                                     </div>
                                 </li>

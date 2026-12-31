@@ -1,4 +1,5 @@
 import React from 'react';
+import { getIntlLocale } from '../../utils/dateUtils';
 import {
     TrashIcon,
     ArrowDownTrayIcon,
@@ -72,6 +73,7 @@ const AttachmentCard: React.FC<AttachmentCardProps> = ({
                     <div className="flex space-x-2">
                         {canPreview && (
                             <button
+                                type="button"
                                 onClick={(e) => {
                                     e.stopPropagation();
                                     onPreview(attachment);
@@ -83,6 +85,7 @@ const AttachmentCard: React.FC<AttachmentCardProps> = ({
                             </button>
                         )}
                         <button
+                            type="button"
                             onClick={(e) => {
                                 e.stopPropagation();
                                 onDownload(attachment);
@@ -93,12 +96,13 @@ const AttachmentCard: React.FC<AttachmentCardProps> = ({
                             <ArrowDownTrayIcon className="h-5 w-5 text-gray-700 dark:text-gray-300" />
                         </button>
                         <button
+                            type="button"
                             onClick={(e) => {
                                 e.stopPropagation();
                                 onDelete(attachment);
                             }}
                             className="p-2 bg-white dark:bg-gray-800 rounded-full shadow-lg hover:bg-red-100 dark:hover:bg-red-900 transition-colors"
-                            title={t('common.delete')}
+                            title={t('confirm.deleteFile', 'Delete File')}
                         >
                             <TrashIcon className="h-5 w-5 text-red-600 dark:text-red-400" />
                         </button>
@@ -122,7 +126,10 @@ const AttachmentCard: React.FC<AttachmentCardProps> = ({
 
                 {/* Date */}
                 <p className="text-xs text-gray-400 dark:text-gray-500 mt-2">
-                    {new Date(attachment.created_at).toLocaleDateString()}
+                    {new Date(attachment.created_at).toLocaleDateString(
+                        getIntlLocale(),
+                        { dateStyle: 'medium' }
+                    )}
                 </p>
             </div>
         </div>

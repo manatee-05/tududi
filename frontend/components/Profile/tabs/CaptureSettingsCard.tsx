@@ -30,7 +30,7 @@ const CaptureSettingsCard: React.FC = () => {
             data-testid="capture-settings"
         >
             <h4 className="text-sm font-semibold text-gray-900 dark:text-white">
-                {t('capture.settings.title', 'Adding items')}
+                {t('capture.settings.title', 'Adding Items')}
             </h4>
             <p className="text-xs text-gray-500 dark:text-gray-400 mt-1 mb-4">
                 {t(

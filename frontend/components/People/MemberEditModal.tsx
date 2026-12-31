@@ -44,7 +44,7 @@ const MemberEditModal: React.FC<MemberEditModalProps> = ({
             return;
         }
         if (email.trim() && !isValidEmail(email.trim())) {
-            setError(t('errors.invalidEmail', 'Invalid email address'));
+            setError(t('errors.invalidEmail', 'Enter a valid email address.'));
             return;
         }
         if (person.linked_user_id == null) return;
@@ -62,7 +62,10 @@ const MemberEditModal: React.FC<MemberEditModalProps> = ({
             setError(
                 err instanceof Error
                     ? err.message
-                    : t('members.failedToUpdate', 'Failed to update member')
+                    : t(
+                          'members.failedToUpdate',
+                          "Couldn't update member. Try again."
+                      )
             );
         } finally {
             setSubmitting(false);
@@ -73,8 +76,8 @@ const MemberEditModal: React.FC<MemberEditModalProps> = ({
         <EntitySidePanel
             isOpen
             onClose={onClose}
-            title={t('members.editTitle', 'Edit member')}
-            submitLabel={t('common.save', 'Save')}
+            title={t('members.editTitle', 'Edit Member')}
+            submitLabel={t('common.save', 'Save Changes')}
             submitTestId="member-edit-submit"
             isSubmitting={submitting}
             isDirty={isDirty}

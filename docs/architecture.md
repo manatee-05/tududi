@@ -165,7 +165,7 @@ graph TD
 - Token prefix: `tt_` + 64 hex characters
 - Stored as bcrypt hash in database
 - Optional expiration and abilities (JSON)
-- Generated via web UI: Profile > API Tokens
+- Generated via web UI: Account > API Tokens
 
 **Flow:**
 ```

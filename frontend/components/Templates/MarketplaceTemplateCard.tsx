@@ -40,11 +40,6 @@ const MarketplaceTemplateCard: React.FC<MarketplaceTemplateCardProps> = ({
 
     return (
         <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl overflow-hidden flex flex-col hover:shadow-lg hover:border-gray-300 dark:hover:border-gray-600 transition-all duration-200">
-            <div
-                className={`h-1.5 w-full ${ACCENT.bg}`}
-                style={accentVars(accent)}
-            />
-
             <div className="p-4 flex flex-col gap-2.5 flex-1">
                 <div className="flex items-start justify-between gap-2">
                     <h3 className="text-sm font-semibold text-gray-900 dark:text-white leading-snug">
@@ -78,7 +73,10 @@ const MarketplaceTemplateCard: React.FC<MarketplaceTemplateCardProps> = ({
                     {taskCount > 0 && (
                         <span className="flex items-center gap-1">
                             <ClipboardDocumentListIcon className="h-3.5 w-3.5" />
-                            {taskCount} {t('templates.tasks', 'tasks')}
+                            {taskCount}{' '}
+                            {t('templates.tasks', 'tasks', {
+                                count: taskCount,
+                            })}
                         </span>
                     )}
                     {template.clone_count !== undefined &&
@@ -97,7 +95,7 @@ const MarketplaceTemplateCard: React.FC<MarketplaceTemplateCardProps> = ({
                         className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700/60 rounded-md transition-colors"
                     >
                         <EyeIcon className="h-3.5 w-3.5" />
-                        {t('templates.marketplace.preview', 'Preview')}
+                        {t('templates.marketplace.preview', 'Preview Template')}
                     </button>
                     <button
                         onClick={() => onInstall(template)}
@@ -108,9 +106,12 @@ const MarketplaceTemplateCard: React.FC<MarketplaceTemplateCardProps> = ({
                         {installing
                             ? t(
                                   'templates.marketplace.installing',
-                                  'Installing...'
+                                  'Installing…'
                               )
-                            : t('templates.marketplace.install', 'Install')}
+                            : t(
+                                  'templates.marketplace.install',
+                                  'Install Template'
+                              )}
                     </button>
                 </div>
             </div>

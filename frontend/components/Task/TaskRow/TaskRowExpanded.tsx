@@ -370,7 +370,7 @@ const TaskRowExpanded: React.FC<TaskRowExpandedProps> = ({
                         autoFocus
                         placeholder={t(
                             'forms.task.notePlaceholder',
-                            'Add a note...'
+                            'Add a note'
                         )}
                         className="mt-2 w-full resize-y rounded-md border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 px-2 py-1.5 text-sm text-gray-800 dark:text-gray-200 focus:outline-none focus:ring-0"
                     />
@@ -387,7 +387,7 @@ const TaskRowExpanded: React.FC<TaskRowExpandedProps> = ({
                                 }
                                 placeholder={t(
                                     'forms.task.projectSearchPlaceholder',
-                                    'Search projects...'
+                                    'Search or create a project'
                                 )}
                                 className="flex-1 rounded-md border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 px-2 py-1 text-sm focus:border-blue-500 focus:outline-none focus:ring-0"
                             />
@@ -401,7 +401,7 @@ const TaskRowExpanded: React.FC<TaskRowExpandedProps> = ({
                                     className="inline-flex items-center gap-1 text-xs text-gray-500 hover:text-red-600"
                                 >
                                     <XMarkIcon className="h-3.5 w-3.5" />
-                                    {t('common.clear', 'Clear')}
+                                    {t('actions.clearDate', 'Clear Date')}
                                 </button>
                             )}
                         </div>
@@ -458,7 +458,7 @@ const TaskRowExpanded: React.FC<TaskRowExpandedProps> = ({
                                     className="inline-flex items-center gap-1 text-xs text-gray-500 hover:text-red-600"
                                 >
                                     <XMarkIcon className="h-3.5 w-3.5" />
-                                    {t('common.clear', 'Clear')}
+                                    {t('actions.clearDate', 'Clear Date')}
                                 </button>
                             </div>
                         )}
@@ -505,7 +505,7 @@ const TaskRowExpanded: React.FC<TaskRowExpandedProps> = ({
                             }}
                             placeholder={t(
                                 'subtasks.placeholder',
-                                'Add a subtask...'
+                                'Add a subtask'
                             )}
                             className="w-full bg-transparent text-sm text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-0"
                         />

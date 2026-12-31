@@ -76,21 +76,21 @@ const CalendarForm: React.FC<CalendarFormProps> = ({
         if (!formData.username.trim()) {
             newErrors.username = t(
                 'profile.caldavWizard.credentialsRequired',
-                'Username is required'
+                'Username and password are required'
             );
         }
 
         if (!formData.password.trim()) {
             newErrors.password = t(
                 'profile.caldavWizard.credentialsRequired',
-                'Password is required'
+                'Username and password are required'
             );
         }
 
         if (!testResult?.success) {
             newErrors.connection = t(
                 'profile.caldavWizard.testRequired',
-                'You must test the connection before saving'
+                'You must test the connection before proceeding'
             );
         }
 
@@ -133,10 +133,7 @@ const CalendarForm: React.FC<CalendarFormProps> = ({
 
             if (result.success && result.supportsCalDAV) {
                 showSuccessToast(
-                    t(
-                        'profile.caldavWizard.connectionSuccess',
-                        'Connection successful'
-                    )
+                    t('profile.caldavWizard.connectionSuccess', 'Connected')
                 );
             } else {
                 showErrorToast(result.message);
@@ -146,7 +143,7 @@ const CalendarForm: React.FC<CalendarFormProps> = ({
                 err.message ||
                 t(
                     'profile.caldavWizard.connectionFailed',
-                    'Failed to connect to server'
+                    "Couldn't connect to server. Try again."
                 );
             setTestResult({ success: false, message });
             showErrorToast(message);
@@ -204,7 +201,7 @@ const CalendarForm: React.FC<CalendarFormProps> = ({
                 err.message ||
                     t(
                         'profile.caldavWizard.setupFailed',
-                        'Failed to create calendar'
+                        "Couldn't create calendar. Try again."
                     )
             );
         } finally {
@@ -482,7 +479,7 @@ const CalendarForm: React.FC<CalendarFormProps> = ({
                         }`}
                     >
                         {isTesting
-                            ? t('profile.caldavWizard.testing', 'Testing...')
+                            ? t('profile.caldavWizard.testing', 'Testing…')
                             : t(
                                   'profile.caldavWizard.testConnection',
                                   'Test Connection'
@@ -552,13 +549,13 @@ const CalendarForm: React.FC<CalendarFormProps> = ({
                         <option value="pull_only">
                             {t(
                                 'profile.caldavWizard.pullOnly',
-                                'Pull only (from server to Tududi)'
+                                'Pull only (from server to Tasks)'
                             )}
                         </option>
                         <option value="push_only">
                             {t(
                                 'profile.caldavWizard.pushOnly',
-                                'Push only (from Tududi to server)'
+                                'Push only (from Tasks to server)'
                             )}
                         </option>
                     </select>
@@ -656,7 +653,7 @@ const CalendarForm: React.FC<CalendarFormProps> = ({
                         <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
                             {t(
                                 'profile.editCalendar.enableSync',
-                                'Enable synchronization'
+                                'Synchronize this calendar'
                             )}
                         </span>
                     </label>
@@ -683,7 +680,7 @@ const CalendarForm: React.FC<CalendarFormProps> = ({
                     }`}
                 >
                     {isSubmitting
-                        ? t('common.creating', 'Creating...')
+                        ? t('common.creating', 'Creating…')
                         : t('common.createCalendar', 'Create Calendar')}
                 </button>
             </div>

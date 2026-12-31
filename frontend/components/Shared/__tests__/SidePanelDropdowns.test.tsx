@@ -17,7 +17,7 @@ describe('dropdowns inside the entity side panel', () => {
             />
         );
 
-        fireEvent.click(screen.getByRole('button', { name: /No Area/ }));
+        fireEvent.click(screen.getByRole('button', { name: /None/ }));
 
         const menu = document.querySelector('[data-portal-menu]');
         expect(menu).not.toBeNull();
@@ -37,7 +37,7 @@ describe('dropdowns inside the entity side panel', () => {
         expect(screen.getByTestId('area-dropdown-inherited')).toHaveTextContent(
             'Health'
         );
-        expect(screen.queryByText('No Area')).toBeNull();
+        expect(screen.queryByText('None')).toBeNull();
     });
 
     it('GoalDropdown menu opens above the side panel layer', () => {

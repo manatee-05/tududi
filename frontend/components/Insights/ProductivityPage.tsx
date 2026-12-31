@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { Skeleton } from '../Shared/Skeleton';
 import { useTranslation } from 'react-i18next';
 import { useStore } from '../../store/useStore';
 import { fetchProjects } from '../../utils/projectsService';
@@ -37,9 +38,7 @@ const ProductivityPage: React.FC = () => {
                     </span>
                 </div>
                 {tasksLoading ? (
-                    <div className="flex items-center justify-center py-16">
-                        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500" />
-                    </div>
+                    <Skeleton kind="cards" />
                 ) : (
                     <ProductivityAssistant tasks={tasks} projects={projects} />
                 )}

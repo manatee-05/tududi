@@ -383,7 +383,7 @@ class BillingService {
                 level: 'warning',
                 title: 'Payment failed',
                 message:
-                    'Your last payment did not go through. Update your payment method under Profile > Billing to keep your plan.',
+                    'Your last payment did not go through. Update your payment method under Account > Plan & Billing to keep your plan.',
                 data: { section: 'billing' },
             });
         } catch (error) {

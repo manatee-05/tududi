@@ -65,7 +65,10 @@ export const fetchWeeklyReview = async (): Promise<WeeklyReview> => {
         credentials: 'include',
         headers: getDefaultHeaders(),
     });
-    await handleAuthResponse(response, 'Failed to load the weekly review.');
+    await handleAuthResponse(
+        response,
+        "Couldn't load the weekly review. Try again."
+    );
     return response.json();
 };
 
@@ -75,5 +78,8 @@ export const finishWeeklyReview = async (): Promise<void> => {
         credentials: 'include',
         headers: await getPostHeadersWithCsrf(),
     });
-    await handleAuthResponse(response, 'Failed to save the weekly review.');
+    await handleAuthResponse(
+        response,
+        "Couldn't save the weekly review. Try again."
+    );
 };

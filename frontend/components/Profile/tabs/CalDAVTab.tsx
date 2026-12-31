@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Skeleton } from '../../Shared/Skeleton';
 import { useTranslation } from 'react-i18next';
 import { CalendarIcon, PlusIcon } from '@heroicons/react/24/outline';
 import { useToast } from '../../Shared/ToastContext';
@@ -38,7 +39,10 @@ const CalDAVTab: React.FC<CalDAVTabProps> = ({ isActive }) => {
             setCalendars(data);
         } catch {
             showErrorToast(
-                t('profile.caldav.loadError', 'Failed to load CalDAV calendars')
+                t(
+                    'profile.caldav.loadError',
+                    "Couldn't load CalDAV calendars. Try again."
+                )
             );
         } finally {
             setIsLoading(false);
@@ -59,7 +63,10 @@ const CalDAVTab: React.FC<CalDAVTabProps> = ({ isActive }) => {
             await loadCalendars();
         } catch {
             showErrorToast(
-                t('profile.caldav.syncError', 'Failed to sync calendar')
+                t(
+                    'profile.caldav.syncError',
+                    'Sync failed. Check the calendar settings and try again.'
+                )
             );
         } finally {
             setSyncingId(null);
@@ -79,7 +86,10 @@ const CalDAVTab: React.FC<CalDAVTabProps> = ({ isActive }) => {
             setCalendarToDelete(null);
         } catch {
             showErrorToast(
-                t('profile.caldav.deleteError', 'Failed to delete calendar')
+                t(
+                    'profile.caldav.deleteError',
+                    "Couldn't delete calendar. Try again."
+                )
             );
         } finally {
             setDeletingId(null);
@@ -112,7 +122,7 @@ const CalDAVTab: React.FC<CalDAVTabProps> = ({ isActive }) => {
             <p className="text-sm text-gray-600 dark:text-gray-300 mb-6">
                 {t(
                     'profile.caldav.description',
-                    'Sync your tasks with external CalDAV servers like Nextcloud, iCloud, or Radicale. Configure calendars, manage sync intervals, and resolve conflicts.'
+                    'Sync your tasks with a CalDAV server such as Nextcloud, iCloud or Radicale.'
                 )}
             </p>
 
@@ -144,22 +154,20 @@ const CalDAVTab: React.FC<CalDAVTabProps> = ({ isActive }) => {
             {!showForm && (
                 <>
                     {isLoading ? (
-                        <div className="flex justify-center items-center py-12">
-                            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
-                        </div>
+                        <Skeleton kind="lines" />
                     ) : calendars.length === 0 ? (
                         <div className="text-center py-12 bg-gray-50 dark:bg-gray-800 rounded-lg border-2 border-dashed border-gray-300 dark:border-gray-600">
                             <CalendarIcon className="mx-auto h-12 w-12 text-gray-400" />
                             <h3 className="mt-2 text-sm font-medium text-gray-900 dark:text-white">
                                 {t(
                                     'profile.caldav.noCalendars',
-                                    'No calendars'
+                                    'No Calendars'
                                 )}
                             </h3>
                             <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
                                 {t(
                                     'profile.caldav.noCalendarsDescription',
-                                    'Get started by creating a new CalDAV calendar.'
+                                    'Add a CalDAV calendar to sync your tasks.'
                                 )}
                             </p>
                             <div className="mt-6">

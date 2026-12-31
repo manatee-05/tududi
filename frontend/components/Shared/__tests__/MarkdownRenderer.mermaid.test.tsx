@@ -5,6 +5,13 @@ import MarkdownRenderer from '../MarkdownRenderer';
 
 // The mock turns every fenced block in the content into a hast-shaped <pre>
 // node and hands it to the renderer's `pre` override, as react-markdown does.
+jest.mock('../../Shared/ToastContext', () => ({
+    useToast: () => ({
+        showSuccessToast: jest.fn(),
+        showErrorToast: jest.fn(),
+        showUndoToast: jest.fn(),
+    }),
+}));
 jest.mock('react-markdown', () => {
     return function ReactMarkdown({ children, components }: any) {
         const blocks = [
@@ -62,21 +69,21 @@ describe('MarkdownRenderer - Mermaid diagrams', () => {
         expect(screen.getByTestId('mermaid-diagram')).toHaveTextContent(
             'graph TD A --> B'
         );
-        expect(screen.queryByLabelText('Copy code')).toBeNull();
+        expect(screen.queryByLabelText('Copy Code')).toBeNull();
     });
 
     it('keeps other fenced blocks as copyable code blocks', () => {
         render(<MarkdownRenderer content={'```js\nconst a = 1;\n```'} />);
 
         expect(screen.queryByTestId('mermaid-diagram')).toBeNull();
-        expect(screen.getByLabelText('Copy code')).toBeInTheDocument();
+        expect(screen.getByLabelText('Copy Code')).toBeInTheDocument();
     });
 
     it('keeps fences without a language as code blocks', () => {
         render(<MarkdownRenderer content={'```\nplain\n```'} />);
 
         expect(screen.queryByTestId('mermaid-diagram')).toBeNull();
-        expect(screen.getByLabelText('Copy code')).toBeInTheDocument();
+        expect(screen.getByLabelText('Copy Code')).toBeInTheDocument();
     });
 
     it('shows a placeholder instead of a diagram in summary mode', () => {
@@ -84,7 +91,7 @@ describe('MarkdownRenderer - Mermaid diagrams', () => {
 
         expect(screen.queryByTestId('mermaid-diagram')).toBeNull();
         expect(
-            screen.getByText('[Diagram hidden in preview]')
+            screen.getByText('Diagram, open the note to see it')
         ).toBeInTheDocument();
     });
 });

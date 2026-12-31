@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import Notice, { NOTICE_ACTION } from '../Shared/Notice';
 import { useTranslation } from 'react-i18next';
 import { FORM } from '../../constants/formClasses';
 import { deleteCalendarFeed } from '../../utils/calendarFeedsService';
@@ -57,7 +58,10 @@ const GoogleCalendars: React.FC<GoogleCalendarsProps> = ({
             showErrorToast(
                 err instanceof Error
                     ? err.message
-                    : t('google.error', 'Could not reach Google Calendar.')
+                    : t(
+                          'google.error',
+                          "Couldn't reach Google Calendar. Try again."
+                      )
             );
         } finally {
             setBusy(false);
@@ -130,26 +134,31 @@ const GoogleCalendars: React.FC<GoogleCalendarsProps> = ({
                         disabled={busy}
                         onClick={() => setConfirmUnlink(true)}
                     >
-                        {t('google.unlink', 'Unlink')}
+                        {t('google.unlink', 'Unlink Google')}
                     </Button>
                 </div>
             )}
 
             {account?.needs_relink && (
-                <div
-                    role="alert"
-                    className="mt-2 flex flex-wrap items-center justify-between gap-3 rounded-lg bg-amber-50 px-4 py-3 text-sm text-amber-900 dark:bg-amber-900/30 dark:text-amber-100"
+                <Notice
+                    severity="warning"
+                    className="mt-2"
+                    action={
+                        <button
+                            type="button"
+                            className={NOTICE_ACTION}
+                            onClick={() => void link()}
+                            disabled={busy}
+                        >
+                            {t('google.relink', 'Link Again')}
+                        </button>
+                    }
                 >
-                    <span>
-                        {t(
-                            'google.relinkHelp',
-                            'Google stopped accepting this link. Events here may be out of date.'
-                        )}
-                    </span>
-                    <Button onClick={() => void link()} disabled={busy}>
-                        {t('google.relink', 'Link again')}
-                    </Button>
-                </div>
+                    {t(
+                        'google.relinkHelp',
+                        'Google stopped accepting this link. Events here may be out of date.'
+                    )}
+                </Notice>
             )}
 
             {linked && (
@@ -211,7 +220,7 @@ const GoogleCalendars: React.FC<GoogleCalendarsProps> = ({
                                             <p className="text-red-600 dark:text-red-400">
                                                 {t(
                                                     'google.syncError',
-                                                    'Last update failed: {{message}}',
+                                                    'Last update failed: {{message}}. It runs again in a few minutes.',
                                                     {
                                                         message:
                                                             calendar.last_error,
@@ -237,7 +246,7 @@ const GoogleCalendars: React.FC<GoogleCalendarsProps> = ({
                                                 >
                                                     {t(
                                                         'google.removeDuplicate',
-                                                        'Remove the link'
+                                                        'Remove the Link'
                                                     )}
                                                 </button>
                                             </p>

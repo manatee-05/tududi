@@ -2,7 +2,7 @@
 
 Checked against contract version 0.4.0 of `manatee-05/manatee-labs-standards` on 2026-12-27. This covers the web app. The Android app lives in its own repository and needs its own file.
 
-Statuses: **meets**, **partly**, **doesn't**, **n.a.** (not applicable). A MUST that is not met needs either work or a waiver from the owner. No waivers have been granted yet.
+Statuses: **meets**, **partly**, **doesn't**, **n.a.** (not applicable). A MUST that is not met needs either work or a waiver from the owner. Waivers are listed at the end.
 
 The brand stays the product's own: the Tasks mark, the blue accent, Outfit and Inter, and light and dark surfaces.
 
@@ -10,14 +10,14 @@ The brand stays the product's own: the Tasks mark, the blue accent, Outfit and I
 
 | Rule | Status | Where | Notes |
 | --- | --- | --- | --- |
-| QUAL-1 | partly | whole app | Shared pieces and Today are done. Older pages have not been reviewed one by one. |
-| QUAL-2 | partly | `public/locales/en` | English copy was cleaned of banned words. The other 25 languages were not reviewed. |
-| QUAL-3 | partly | whole app | An audit of the design tells exists. Its fixes are not all made. |
-| QUAL-4 | partly | `styles/tailwind.css`, `Shared/Skeleton.tsx` | Endless pulses removed. Today loads with skeletons. About 24 files still use a spinner, some of them for page content. |
-| QUAL-5 | partly | `tailwind.config.js` | The motion tokens are the defaults, and reduced motion is respected everywhere. Not every state change is animated. |
-| QUAL-6 | partly | whole app | Today has loading, empty and error states. Other pages vary. |
+| QUAL-1 | meets | whole app | Every page was opened and reviewed on 2026-12-27 in light mode, and nearly all of them also in dark mode and at phone width. |
+| QUAL-2 | meets | `public/locales`, `backend/emails/locales` | All English copy was rewritten, and `utils/__tests__/copyRules.test.ts` checks it. The 25 other languages were cleaned of dashes used as joiners, emoji and exclamation marks. Russian, Ukrainian and Bulgarian keep the dash that stands for "is", which their grammar asks for. |
+| QUAL-3 | meets | whole app | No gradients as decoration, glow, glass on panels or colored edge stripes. An area, tag, goal or person shows its color as a dot (`Shared/ColorDot.tsx`), and the color is the one people picked. |
+| QUAL-4 | meets | `Shared/Skeleton.tsx`, `Shared/BlankSlate.tsx` | Content loads as skeletons and spinners are only in buttons. Empty pages say what goes there and offer the action that adds it. Actions that appear on hover also appear on keyboard focus and on touch screens. |
+| QUAL-5 | meets | `tailwind.config.js` | Transitions use the 150, 250 and 350 ms tokens. Dialogs, menus, toasts and notices animate in. Reduced motion is respected everywhere. |
+| QUAL-6 | meets | `styles/tailwind.css`, `Shared/LoadError.tsx`, `Shared/OfflineNotice.tsx` | Loading, empty, error and offline states are shared pieces. Every control shows keyboard focus. |
 | QUAL-7 | meets | app screens | No made-up figures or quotes. |
-| QUAL-8 | doesn't | | A person has to run the tell test before a release. |
+| QUAL-8 | waiting | | The rule asks for a person. The owner runs the tell test on this version before it ships. |
 
 ## Platforms
 
@@ -30,28 +30,28 @@ The brand stays the product's own: the Tasks mark, the blue accent, Outfit and I
 | Rule | Status | Where | Notes |
 | --- | --- | --- | --- |
 | NAV-1 | meets | `Sidebar/`, `Sidebar/SidebarRail.tsx` | Items have icons and labels. In the rail the label is a tooltip and the accessible name. |
-| NAV-2 | doesn't | `Layout.tsx`, `Navbar.tsx` | A sidebar and a top bar show together, and phones have no bottom bar. |
+| NAV-2 | meets | `Sidebar.tsx`, `PhoneBar.tsx`, `Navbar.tsx` | A sidebar from 600px, a bottom bar below it. The slim bar over the page holds search and tools, no destinations. |
 | NAV-2a | meets | `Sidebar/` | More than five destinations, so a sidebar. |
-| NAV-3 | doesn't | `Layout.tsx` | The sidebar does not float. |
-| NAV-4 | doesn't | `Sidebar/` | The active pill does not glide. |
-| NAV-5 | doesn't | `Navbar.tsx` | Account is at the top right, though the app has a sidebar. |
+| NAV-3 | meets | `Sidebar.tsx`, `PhoneBar.tsx`, `Navbar.tsx` | 6px from the edges, 12px corners. |
+| NAV-4 | meets | `Sidebar/ActivePill.tsx` | Glides in the sidebar, the rail and the phone bar. Instant with reduced motion. |
+| NAV-5 | meets | `Sidebar/SidebarFooter.tsx`, `Account/` | Bottom left, above the button that collapses the sidebar. The last tab on phones. |
 | NAV-6 | meets | `Shared/SignOutDialog.tsx` | Sign Out is in the account menu and always asks. |
-| NAV-7, NAV-7a | partly | `Layout.tsx`, `Sidebar/SidebarRail.tsx` | The sidebar collapses to a rail and the content moves with it. Pages do not declare a mode, the choice is not remembered per page type, and the rail does not peek open. |
-| NAV-8, NAV-8b | doesn't | | No phone bottom bar. |
-| NAV-8a | n.a. | | Optional. |
+| NAV-7, NAV-7a | meets | `utils/navMode.ts`, `Sidebar.tsx` | Notes and tasks start as a rail, everything else open. The choice is kept per kind of page and per person, in the browser, so a second device starts from the default. The content moves for the peek too. |
+| NAV-8, NAV-8b | meets | `PhoneBar.tsx` | Today, Calendar, Browse and Account, with the button that adds things in the middle. Upcoming takes Calendar's place when the calendar is off. |
+| NAV-8a | meets | `PhoneBar.tsx` | Adding is the one action people use all day. |
 | NAV-9 | n.a. | `backend/modules/landing` | The landing pages are the original project's hosted service and are not used here. |
-| NAV-10 | partly | | The Android app's tabs have not been compared with the web. |
+| NAV-10 | partly | | The Android app has Tasks, Calendar, Projects, Inbox and Notes as tabs, and no Account tab. |
 | NAV-11 | n.a. | | Android only. |
 
 ## Feedback
 
 | Rule | Status | Where | Notes |
 | --- | --- | --- | --- |
-| FEED-1 | partly | `Shared/ToastContext.tsx` | Results are toasts. Page notices have not been reviewed. |
+| FEED-1 | meets | `Shared/ToastContext.tsx`, `Shared/Notice.tsx` | Results are toasts. Lasting states, such as offline, a payment problem or a page that did not load, are notices in the page. |
 | FEED-2 to FEED-5 | meets | `Shared/ToastContext.tsx` | Top centre, dark surface, 4, 6 and 8 seconds, up to three. |
-| FEED-6 | partly | | Undo is offered where the server can reverse the action. |
-| FEED-7 | meets | `Shared/ToastContext.tsx` | Status and alert roles. |
-| FEED-8 | partly | `public/locales/en` | Many older errors still say what failed without saying what to do. |
+| FEED-6 | meets | `Shared/ToastContext.tsx` | Archiving, unpinning, completing a project, moving to Someday and taking something off a list offer Undo. Deleting is final in this app, so it asks first instead. |
+| FEED-7 | meets | `Shared/ToastContext.tsx`, `Shared/Notice.tsx` | Status and alert roles on toasts and notices. |
+| FEED-8 | meets | `utils/errorText.ts`, `public/locales/en` | Errors say what happened and what to do. Errors from the server get a next step when they lack one. |
 
 ## Confirmations
 
@@ -108,13 +108,13 @@ The brand stays the product's own: the Tasks mark, the blue accent, Outfit and I
 
 | Rule | Status | Where | Notes |
 | --- | --- | --- | --- |
-| COPY-1 | partly | `public/locales/en` | |
-| COPY-2 | partly | `public/locales/en` | Title Case in the navigation, confirmations and Today. Other buttons still use sentence case. |
-| COPY-3 | partly | `public/locales/en` | Done for confirmations. |
-| COPY-4 | partly | `public/locales/en` | See FEED-8. |
-| COPY-5 | meets | `public/locales/en` | English only. |
-| COPY-6 | partly | | A 12 or 24 hour setting exists beside the locale's default. |
-| COPY-7 | partly | `public/locales/en` | Sign Out is used in the app. |
+| COPY-1 | meets | `public/locales/en`, `backend/emails/locales/en` | |
+| COPY-2 | meets | `public/locales/en` | |
+| COPY-3 | meets | `public/locales/en` | Cancel, Close, Back, Next and Done stand alone, as they do in the standard's own patterns. |
+| COPY-4 | meets | `public/locales/en` | See FEED-8. |
+| COPY-5 | meets | `public/locales/en` | Checked by `copyRules.test.ts`. |
+| COPY-6 | meets | `utils/dateUtils.ts`, `utils/timeAgo.ts` | Dates and times use the platform formatter in the person's language. The clock follows the device unless the person picks 12 or 24 hours. |
+| COPY-7 | meets | `public/locales/en` | |
 | COPY-8 | meets | | |
 
 ## Versions
@@ -122,9 +122,15 @@ The brand stays the product's own: the Tasks mark, the blue accent, Outfit and I
 | Rule | Status | Where | Notes |
 | --- | --- | --- | --- |
 | VER-1 | meets | `package.json` | Continues the original project's numbers. |
-| VER-2, VER-3 | meets | `package.json` | 2.1.7 became 2.2.0 with this work. A later release of the original project may use the same number. |
+| VER-2, VER-3 | meets | `package.json` | 2.1.7 became 2.2.0, then 2.3.0 with this work. A later release of the original project may use the same number. |
 
 ## Suggested additions to the standards
 
 - Where a version may be shown. The contract covers numbering only. The owner's decision for this app: people do not see it in the navigation, and admins find it in the admin area.
 - What a sidebar product does with search, notifications and quick capture, which now sit in the top bar.
+
+## Waivers
+
+| Pattern | Granted | What is allowed |
+| --- | --- | --- |
+| Sidebar groups never fold (`patterns/navigation`) | By the owner, 2026-12-27 | Projects, Areas, Notes, Tags, People, Boards, Reports and Views unfold their own items inside the sidebar. The groups themselves (Organize, Track, Favorites) are always open. |

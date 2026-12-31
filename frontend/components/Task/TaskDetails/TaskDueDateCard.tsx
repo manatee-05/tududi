@@ -6,12 +6,7 @@ import {
 } from '@heroicons/react/24/outline';
 import TaskDueDateSection from '../TaskForm/TaskDueDateSection';
 import { Task } from '../../../entities/Task';
-import {
-    parseDateString,
-    formatDateByCountry,
-    getUserTimezone,
-} from '../../../utils/dateUtils';
-import { getCountryFromTimezone } from '../../../utils/localeUtils';
+import { parseDateString, formatDate } from '../../../utils/dateUtils';
 import { formatClock } from '../../../utils/timeFormat';
 
 interface TaskDueDateCardProps {
@@ -43,10 +38,7 @@ const TaskDueDateCard: React.FC<TaskDueDateCardProps> = ({
         const date = parseDateString(dueDate);
         if (!date) return null;
 
-        // Format date based on user's timezone-derived country
-        const timezone = getUserTimezone();
-        const country = getCountryFromTimezone(timezone);
-        const formattedDate = formatDateByCountry(date, country);
+        const formattedDate = formatDate(date, 'medium');
 
         const today = new Date();
         today.setHours(0, 0, 0, 0);
@@ -120,7 +112,7 @@ const TaskDueDateCard: React.FC<TaskDueDateCardProps> = ({
                                 onClick={onSave}
                                 className="px-4 py-2 text-sm bg-green-600 dark:bg-green-500 text-white rounded hover:bg-green-700 dark:hover:bg-green-600 transition-colors"
                             >
-                                {t('common.save', 'Save')}
+                                {t('common.save', 'Save Changes')}
                             </button>
                             <button
                                 onClick={onCancel}
@@ -195,7 +187,7 @@ const TaskDueDateCard: React.FC<TaskDueDateCardProps> = ({
                             })()
                         ) : (
                             <span className="text-sm text-gray-500 dark:text-gray-400 italic">
-                                {t('task.noDueDate', 'No due date')}
+                                {t('task.noDueDate', 'No Due Date')}
                             </span>
                         )}
                     </button>

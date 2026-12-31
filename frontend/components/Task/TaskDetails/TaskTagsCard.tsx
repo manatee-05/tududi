@@ -82,7 +82,7 @@ const TaskTagsCard: React.FC<TaskTagsCardProps> = ({
                                 onClick={handleSave}
                                 className="px-4 py-2 text-sm bg-green-600 dark:bg-green-500 text-white rounded hover:bg-green-700 dark:hover:bg-green-600 transition-colors"
                             >
-                                {t('common.save', 'Save')}
+                                {t('common.save', 'Save Changes')}
                             </button>
                             <button
                                 onClick={handleCancel}
@@ -118,7 +118,7 @@ const TaskTagsCard: React.FC<TaskTagsCardProps> = ({
                                     to={getTagLink ? getTagLink(tag) : '#'}
                                     onClick={(e) => e.stopPropagation()}
                                     className="p-1.5 rounded-full text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 hover:bg-blue-50 dark:hover:bg-blue-900/30 transition-colors flex-shrink-0"
-                                    title={t('tag.viewTag', 'Go to tag')}
+                                    title={t('tag.viewTag', 'Go to Tag')}
                                 >
                                     <ArrowRightIcon className="h-4 w-4" />
                                 </Link>

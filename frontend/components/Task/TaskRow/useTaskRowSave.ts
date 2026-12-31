@@ -87,20 +87,20 @@ export const useTaskRowSave = (
             await save(
                 changes as Partial<Task>,
                 'task.titleUpdateError',
-                'Failed to update task'
+                "Couldn't update task. Try again."
             );
         },
         setNote: (note) =>
             save(
                 { note: note.trim() },
                 'task.contentUpdateError',
-                'Failed to update note'
+                "Couldn't update note. Try again."
             ),
         setPriority: (priority) =>
             save(
                 { priority },
                 'task.priorityUpdateError',
-                'Failed to update priority'
+                "Couldn't update priority. Try again."
             ),
         setDue: (date, time) =>
             save(
@@ -109,7 +109,7 @@ export const useTaskRowSave = (
                     due_time: date ? time || null : null,
                 },
                 'task.dueDateUpdateError',
-                'Failed to update due date'
+                "Couldn't update due date. Try again."
             ),
         setStart: async (date, time) => {
             if (
@@ -123,7 +123,7 @@ export const useTaskRowSave = (
                 showErrorToast(
                     t(
                         'task.startAfterDueError',
-                        'Start cannot be after the due date'
+                        'The start is after the due date. Choose an earlier start.'
                     )
                 );
                 return;
@@ -134,38 +134,38 @@ export const useTaskRowSave = (
                     start_time: date ? time || null : null,
                 },
                 'task.startDateUpdateError',
-                'Failed to update start date'
+                "Couldn't update start date. Try again."
             );
         },
         setDeferUntil: (deferUntil) =>
             save(
                 { defer_until: deferUntil || null },
                 'task.deferUntilUpdateError',
-                'Failed to update defer date'
+                "Couldn't update defer date. Try again."
             ),
         setProject: (projectId) =>
             save(
                 { project_id: projectId },
                 'task.projectUpdateError',
-                'Failed to update project'
+                "Couldn't update project. Try again."
             ),
         setTags: (tagNames) =>
             save(
                 { tags: tagNames.map((name) => ({ name })) as Task['tags'] },
                 'task.tagsUpdateError',
-                'Failed to update tags'
+                "Couldn't update tags. Try again."
             ),
         setAssignee: (personUid) =>
             save(
                 { assigned_to: personUid },
                 'task.assigneeUpdateError',
-                'Failed to update assignee'
+                "Couldn't update assignee. Try again."
             ),
         setRecurrence: (payload) =>
             save(
                 payload,
                 'task.recurrenceUpdateError',
-                'Failed to update recurrence'
+                "Couldn't update recurrence. Try again."
             ),
     };
 };

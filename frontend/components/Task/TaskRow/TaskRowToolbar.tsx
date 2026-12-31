@@ -156,7 +156,7 @@ const TaskRowToolbar: React.FC<TaskRowToolbarProps> = ({
                         onClick={onClick}
                         open={isOpen}
                         active={!!task.due_date}
-                        label={t('forms.task.labels.dueDate', 'Due date')}
+                        label={t('forms.task.labels.dueDate', 'Due Date')}
                         badge={displayValue}
                         icon={<CalendarIcon className="h-4 w-4" />}
                     />
@@ -172,7 +172,7 @@ const TaskRowToolbar: React.FC<TaskRowToolbarProps> = ({
                         onClick={onClick}
                         open={isOpen}
                         active={!!task.defer_until}
-                        label={t('forms.task.labels.deferUntil', 'Defer until')}
+                        label={t('forms.task.labels.deferUntil', 'Defer Until')}
                         badge={displayValue}
                         icon={<ClockIcon className="h-4 w-4" />}
                     />
@@ -218,7 +218,7 @@ const TaskRowToolbar: React.FC<TaskRowToolbarProps> = ({
                         onClick={onClick}
                         open={isOpen}
                         active={!!assignedPerson}
-                        label={t('tasks.assignedTo', 'Assigned to')}
+                        label={t('tasks.assignedTo', 'Assigned To')}
                         badge={(person || assignedPerson)?.name}
                         icon={
                             assignedPerson?.color ? (
@@ -302,8 +302,8 @@ const TaskRowToolbar: React.FC<TaskRowToolbarProps> = ({
                     e.stopPropagation();
                     onOpenPanel();
                 }}
-                title={t('tasks.openPanel', 'Open in side panel')}
-                aria-label={t('tasks.openPanel', 'Open in side panel')}
+                title={t('tasks.openPanel', 'Open in Side Panel')}
+                aria-label={t('tasks.openPanel', 'Open in Side Panel')}
                 data-testid="task-row-open-panel"
                 className="inline-flex items-center h-8 px-1.5 rounded-md text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
             >
@@ -314,7 +314,7 @@ const TaskRowToolbar: React.FC<TaskRowToolbarProps> = ({
             <ToolbarButton
                 onClick={onDelete}
                 tone="danger"
-                label={t('common.delete', 'Delete')}
+                label={t('confirm.deleteTask', 'Delete Task')}
                 icon={<TrashIcon className="h-4 w-4" />}
             />
         </div>

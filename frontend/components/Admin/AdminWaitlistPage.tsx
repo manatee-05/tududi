@@ -1,4 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
+import { getIntlLocale } from '../../utils/dateUtils';
+import { Skeleton } from '../Shared/Skeleton';
 import { useTranslation } from 'react-i18next';
 import {
     EnvelopeIcon,
@@ -57,7 +59,13 @@ const AdminWaitlistPage: React.FC = () => {
             setEntries(data.subscribers);
             setTotal(data.total);
         } catch (err: any) {
-            showErrorToast(err.message || 'Failed to load the waitlist');
+            showErrorToast(
+                err.message ||
+                    t(
+                        'errors.loadWaitlist',
+                        "Couldn't load the waitlist. Try again."
+                    )
+            );
         } finally {
             setLoading(false);
         }
@@ -72,7 +80,13 @@ const AdminWaitlistPage: React.FC = () => {
         try {
             await downloadWaitlistCsv();
         } catch (err: any) {
-            showErrorToast(err.message || 'Failed to export the waitlist');
+            showErrorToast(
+                err.message ||
+                    t(
+                        'errors.exportWaitlist',
+                        "Couldn't export the waitlist. Try again."
+                    )
+            );
         } finally {
             setExporting(false);
         }
@@ -90,7 +104,10 @@ const AdminWaitlistPage: React.FC = () => {
         } catch (err: any) {
             showErrorToast(
                 err.message ||
-                    t('admin.waitlist.removeFailed', 'Failed to remove entry')
+                    t(
+                        'admin.waitlist.removeFailed',
+                        "Couldn't remove entry. Try again."
+                    )
             );
         } finally {
             setEntryToDelete(null);
@@ -211,7 +228,7 @@ const AdminWaitlistPage: React.FC = () => {
                                     className="px-4 py-3 text-gray-500"
                                     colSpan={7}
                                 >
-                                    {t('common.loading', 'Loading...')}
+                                    <Skeleton kind="lines" rows={4} />
                                 </td>
                             </tr>
                         ) : entries.length === 0 ? (
@@ -228,7 +245,7 @@ const AdminWaitlistPage: React.FC = () => {
                                           )
                                         : t(
                                               'admin.waitlist.empty',
-                                              'Nobody has signed up yet'
+                                              'Nobody has signed up'
                                           )}
                                 </td>
                             </tr>
@@ -251,7 +268,10 @@ const AdminWaitlistPage: React.FC = () => {
                                     <td className="px-4 py-2 text-gray-500 dark:text-gray-400">
                                         {new Date(
                                             entry.created_at
-                                        ).toLocaleString()}
+                                        ).toLocaleString(getIntlLocale(), {
+                                            dateStyle: 'medium',
+                                            timeStyle: 'short',
+                                        })}
                                     </td>
                                     <td className="px-4 py-2 text-gray-500 dark:text-gray-400 font-mono text-xs">
                                         {entry.ip_address || '-'}
@@ -263,7 +283,10 @@ const AdminWaitlistPage: React.FC = () => {
                                                 setEntryToDelete(entry)
                                             }
                                             className="text-red-600 hover:text-red-900 dark:text-red-400 dark:hover:text-red-300"
-                                            title={t('common.delete', 'Delete')}
+                                            title={t(
+                                                'actions.removeFromWaitlist',
+                                                'Remove from Waitlist'
+                                            )}
                                             data-testid="admin-waitlist-delete"
                                         >
                                             <TrashIcon className="h-5 w-5" />

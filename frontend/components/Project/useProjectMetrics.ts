@@ -415,9 +415,9 @@ export const useProjectMetrics = (
                 }) as string;
             }
             if (diffDays === 0)
-                return t('dateIndicators.today', 'Today') as string;
+                return t('dateIndicators.today', 'today') as string;
             if (diffDays === 1)
-                return t('dateIndicators.tomorrow', 'Tomorrow') as string;
+                return t('dateIndicators.tomorrow', 'tomorrow') as string;
             if (diffDays <= 7)
                 return t('tasks.dueInDays', {
                     defaultValue: 'Due in {{days}}d',

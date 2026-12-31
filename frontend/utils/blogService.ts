@@ -1,3 +1,4 @@
+import { errorText } from './errorText';
 import { getApiPath } from '../config/paths';
 import { fetchWithCsrf } from './csrfService';
 
@@ -53,10 +54,9 @@ export interface BlogStatus {
 
 // The blog's name and tagline, and the name for the browser tab.
 // The server repeats the tagline and full name in modules/blog/hostSwitch.js.
-export const BLOG_TITLE = 'Small things, sorted.';
-export const BLOG_TAGLINE =
-    'Ideas and stories for running a busy home, or a busy team, with less in your head.';
-export const BLOG_NAME = 'Small things, sorted.';
+export const BLOG_TITLE = 'Blog';
+export const BLOG_TAGLINE = 'Notes published from Tasks.';
+export const BLOG_NAME = 'Blog';
 
 // null means there is nothing to show: no front page note is picked, it is
 // not shared, or the post is not on the blog.
@@ -65,7 +65,7 @@ const readPublic = async <T>(path: string): Promise<T | null> => {
         headers: { Accept: 'application/json' },
     });
     if (response.status === 404) return null;
-    if (!response.ok) throw new Error('Could not load the blog.');
+    if (!response.ok) throw new Error("Couldn't load the blog. Try again.");
     return response.json();
 };
 
@@ -77,10 +77,10 @@ export const fetchBlogPost = (slug: string): Promise<BlogPost | null> =>
 
 const readStatus = async (response: Response): Promise<BlogStatus> => {
     if (response.ok) return response.json();
-    let message = 'Could not save the blog settings.';
+    let message = "Couldn't save the blog settings. Try again.";
     try {
         const body = await response.json();
-        message = body.error || body.message || message;
+        message = errorText(body.error || body.message || message);
     } catch {
         // keep the fallback message
     }

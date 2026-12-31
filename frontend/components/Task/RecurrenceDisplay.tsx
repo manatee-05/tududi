@@ -1,4 +1,5 @@
 import React, { useEffect, useState, useMemo } from 'react';
+import { getIntlLocale } from '../../utils/dateUtils';
 import { useTranslation } from 'react-i18next';
 import { RecurrenceType } from '../../entities/Task';
 import { getFirstDayOfWeek } from '../../utils/profileService';
@@ -94,32 +95,26 @@ const RecurrenceDisplay: React.FC<RecurrenceDisplayProps> = ({
         switch (recurrenceType) {
             case 'daily':
                 return recurrenceInterval > 1
-                    ? t(
-                          'recurrence.everyNDays',
-                          `Every ${recurrenceInterval} days`,
-                          { count: recurrenceInterval }
-                      )
+                    ? t('recurrence.everyNDays', 'Every {{count}} days', {
+                          count: recurrenceInterval,
+                      })
                     : t('recurrence.daily', 'Daily');
             case 'weekly':
                 return recurrenceInterval > 1
-                    ? t(
-                          'recurrence.everyNWeeks',
-                          `Every ${recurrenceInterval} weeks`,
-                          { count: recurrenceInterval }
-                      )
+                    ? t('recurrence.everyNWeeks', 'Every {{count}} weeks', {
+                          count: recurrenceInterval,
+                      })
                     : t('recurrence.weekly', 'Weekly');
             case 'monthly':
                 return recurrenceInterval > 1
-                    ? t(
-                          'recurrence.everyNMonths',
-                          `Every ${recurrenceInterval} months`,
-                          { count: recurrenceInterval }
-                      )
+                    ? t('recurrence.everyNMonths', 'Every {{count}} months', {
+                          count: recurrenceInterval,
+                      })
                     : t('recurrence.monthly', 'Monthly');
             case 'monthly_weekday':
-                return t('recurrence.monthlyWeekday', 'Monthly on weekday');
+                return t('recurrence.monthlyWeekday', 'Monthly on Weekday');
             case 'monthly_last_day':
-                return t('recurrence.monthlyLastDay', 'Monthly on last day');
+                return t('recurrence.monthlyLastDay', 'Monthly on Last Day');
             default:
                 return t('recurrence.recurring', 'Recurring');
         }
@@ -127,8 +122,13 @@ const RecurrenceDisplay: React.FC<RecurrenceDisplayProps> = ({
 
     const formatEndDate = (dateString: string) => {
         try {
+            // The end date is a day stored as midnight UTC, so read it in UTC:
+            // west of UTC the local date is the day before.
             const date = new Date(dateString);
-            return date.toLocaleDateString();
+            return date.toLocaleDateString(getIntlLocale(), {
+                dateStyle: 'medium',
+                timeZone: 'UTC',
+            });
         } catch {
             return dateString;
         }

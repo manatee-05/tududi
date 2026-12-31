@@ -41,8 +41,6 @@ describe('refreshTagCountsIfTagsChanged', () => {
         refreshTags.mockRejectedValue(new Error('network error'));
         jest.spyOn(console, 'error').mockImplementation(() => {});
 
-        expect(() =>
-            refreshTagCountsIfTagsChanged({ tags: [] })
-        ).not.toThrow();
+        expect(() => refreshTagCountsIfTagsChanged({ tags: [] })).not.toThrow();
     });
 });

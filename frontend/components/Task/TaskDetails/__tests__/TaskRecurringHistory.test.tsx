@@ -72,7 +72,7 @@ describe('TaskRecurringHistory', () => {
         expect(screen.getByText('Mar 1, 2030')).toBeInTheDocument();
         expect(screen.getByText('Completed Mar 4, 2030')).toBeInTheDocument();
         expect(screen.getByText('Mar 8, 2030')).toBeInTheDocument();
-        expect(screen.getByText('Skipped')).toBeInTheDocument();
+        expect(screen.getByText('Occurrence skipped')).toBeInTheDocument();
     });
 
     it('renders nothing when there is no history', async () => {
@@ -100,12 +100,12 @@ describe('TaskRecurringHistory', () => {
 
         render(<TaskRecurringHistory taskUid="t-1" />);
 
-        fireEvent.click(await screen.findByText('Show more'));
+        fireEvent.click(await screen.findByText('Show More'));
 
         expect(await screen.findByText('Feb 22, 2030')).toBeInTheDocument();
         expect(screen.getByText('Mar 1, 2030')).toBeInTheDocument();
         expect(fetchMock).toHaveBeenLastCalledWith('t-1', 1);
-        expect(screen.queryByText('Show more')).not.toBeInTheDocument();
+        expect(screen.queryByText('Show More')).not.toBeInTheDocument();
     });
 
     it('loads again when an occurrence is completed', async () => {
@@ -129,7 +129,7 @@ describe('TaskRecurringHistory', () => {
         render(<TaskRecurringHistory taskUid="t-1" />);
 
         expect(
-            await screen.findByText('Could not load the history.')
+            await screen.findByText("Couldn't load the history. Try again.")
         ).toBeInTheDocument();
     });
 });

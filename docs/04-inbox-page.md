@@ -40,7 +40,7 @@ The **Inbox** is tududi's quick capture system - a temporary holding area where 
 
 ### The Add box (Inbox, Task, Note, Project)
 
-One box is used everywhere you add something. It is the input at the top of the Inbox page, a popover under the blue **Add** button in the navbar (wide screens), and a sheet opened by the round **Add** button at the bottom of the screen (phones and tablets, hidden on the Inbox page and while editing a task or note). `Alt+Shift+T` and the sidebar's New > Task open it on **Task**. Every other entry point opens it on **Inbox**.
+One box is used everywhere you add something. It is the input at the top of the Inbox page, a popover under the lightning button in the top bar (from 600px wide), and a sheet opened by the round **Add** button in the middle of the bottom bar on phones. `Alt+Shift+T` and **+** > Task at the top of the sidebar open it on **Task**. Every other entry point opens it on **Inbox**.
 
 **Add to.** A row of choices next to the Add button decides what the text becomes: Inbox, Task, Note or Project. Nothing is guessed. The selected choice is what gets created, and the box always starts on Inbox when it opens.
 
@@ -61,7 +61,7 @@ Dates, `@person` and `~area` are read from the first line only, so a date mentio
 
 When an Inbox item with files becomes a task, project or note, its files move there (for a note, into its text). Deleting an Inbox item deletes its files. Inbox files are visible only to their owner.
 
-**Enter.** On a computer keyboard Enter adds and Shift+Enter starts a new line. On a touch device Return starts a new line and the Add button adds, with a Line break button available if Return is set to add. Ctrl or Cmd + Enter always adds. Both defaults can be changed under Profile > Keyboard Shortcuts > Adding items, along with One item per line. These settings are kept on the device.
+**Enter.** On a computer keyboard Enter adds and Shift+Enter starts a new line. On a touch device Return starts a new line and the Add button adds, with a Line break button available if Return is set to add. Ctrl or Cmd + Enter always adds. Both defaults can be changed under Account > Keyboard Shortcuts > Adding items, along with One item per line. These settings are kept on the device.
 
 **Confirmation and Undo.** There is no toast. One quiet line under the box says what was saved ("Saved "Call Sam" to Inbox.") with an Undo link, and it stays until you type again. Undo deletes what was just created. After a single task, an Open link next to Undo opens it in the task side panel to set its due date, project and the rest. While the box is empty, the same line points to the `/` menu for project, area, date and tags. Closing the popover or sheet keeps any half-typed text, and focus returns to where it was.
 
@@ -182,7 +182,7 @@ Write a date in plain English and it becomes the task's due date:
 
 **Other languages:**
 
-Dates are also read in your interface language (Profile → Language) when it is German, Spanish, French, Italian, Dutch, Portuguese, Swedish, Finnish, Russian, Ukrainian, Japanese, Chinese or Vietnamese. English keeps working in every language.
+Dates are also read in your interface language (Account → Language) when it is German, Spanish, French, Italian, Dutch, Portuguese, Swedish, Finnish, Russian, Ukrainian, Japanese, Chinese or Vietnamese. English keeps working in every language.
 
 - German: `Arzt anrufen morgen`, `Tisch buchen nächsten Freitag`, `Nachfassen in 3 Tagen`, `Pass verlängern am 20. November`, and the short forms `20.11.` and `20.11.2026`.
 - In German `bis`, `bis zum`, `fällig`, `spätestens` and `vor` are removed with the date, the way `by`, `due` and `until` are in English. In the other languages only the date itself is removed.
@@ -554,7 +554,7 @@ While editing, you see action buttons:
 |----------|--------|
 | `r` | Refresh inbox items |
 | Focus in input | Type to add item |
-| `Enter` | Add (Shift+Enter for a new line; changeable in Profile > Keyboard Shortcuts) |
+| `Enter` | Add (Shift+Enter for a new line; changeable in Account > Keyboard Shortcuts) |
 | `Alt+Shift+T` | Open the Add box on Task (anywhere in the app) |
 
 ### In quick capture composer

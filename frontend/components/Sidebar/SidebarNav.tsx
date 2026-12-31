@@ -15,6 +15,7 @@ import {
 import { useStore } from '../../store/useStore';
 import { loadInboxItemsToStore } from '../../utils/inboxService';
 import { SidebarLinkId, sortByOrder } from '../../utils/sidebarLayout';
+import { ROW_ACTIVE, ROW_CLASS, ROW_IDLE } from './SidebarSection';
 
 interface SidebarNavProps {
     handleNavClick: (path: string, title: string, icon: JSX.Element) => void;
@@ -57,58 +58,60 @@ const SidebarNav: React.FC<SidebarNavProps> = ({
             id: 'inbox',
             path: '/inbox',
             title: t('sidebar.inbox', 'Inbox'),
-            icon: <InboxIcon className="h-[15px] w-[15px]" />,
+            icon: <InboxIcon className="h-[18px] w-[18px] shrink-0" />,
         },
         {
             id: 'today',
             path: '/today',
             title: t('sidebar.today', 'Today'),
-            icon: <CalendarDaysIcon className="h-[15px] w-[15px]" />,
+            icon: <CalendarDaysIcon className="h-[18px] w-[18px] shrink-0" />,
             query: 'type=today',
         },
         {
             id: 'upcomingTasks',
             path: '/upcoming?status=active',
             title: t('sidebar.upcoming', 'Upcoming'),
-            icon: <ClockIcon className="h-[15px] w-[15px]" />,
+            icon: <ClockIcon className="h-[18px] w-[18px] shrink-0" />,
         },
         {
             id: 'calendar',
             path: '/calendar',
             title: t('sidebar.calendar', 'Calendar'),
-            icon: <CalendarIcon className="h-[15px] w-[15px]" />,
+            icon: <CalendarIcon className="h-[18px] w-[18px] shrink-0" />,
         },
         {
             id: 'allTasks',
             path: '/tasks?status=active',
             title: t('sidebar.allTasks', 'All Tasks'),
-            icon: <ListBulletIcon className="h-[15px] w-[15px]" />,
+            icon: <ListBulletIcon className="h-[18px] w-[18px] shrink-0" />,
             query: 'status=active',
         },
         {
             id: 'someday',
             path: '/someday',
             title: t('sidebar.someday', 'Someday'),
-            icon: <MoonIcon className="h-[15px] w-[15px]" />,
+            icon: <MoonIcon className="h-[18px] w-[18px] shrink-0" />,
         },
         {
             id: 'assignedToMe',
             path: '/tasks?assigned_to=me&status=active',
             title: t('sidebar.assignedToMe', 'Assigned to Me'),
-            icon: <UserIcon className="h-[15px] w-[15px]" />,
+            icon: <UserIcon className="h-[18px] w-[18px] shrink-0" />,
             query: 'assigned_to=me',
         },
         {
             id: 'everyone',
             path: '/everyone',
             title: t('sidebar.everyone', 'Everyone'),
-            icon: <UsersIcon className="h-[15px] w-[15px]" />,
+            icon: <UsersIcon className="h-[18px] w-[18px] shrink-0" />,
         },
         {
             id: 'roadmap',
             path: '/roadmap',
             title: t('sidebar.roadmap', 'Roadmap'),
-            icon: <Bars3BottomLeftIcon className="h-[15px] w-[15px]" />,
+            icon: (
+                <Bars3BottomLeftIcon className="h-[18px] w-[18px] shrink-0" />
+            ),
         },
     ];
 
@@ -120,11 +123,6 @@ const SidebarNav: React.FC<SidebarNavProps> = ({
         }),
         linkOrder
     );
-
-    const activeClass =
-        'bg-blue-50 dark:bg-gray-700 text-gray-900 dark:text-gray-100 font-semibold hover:bg-blue-100 dark:hover:bg-gray-700';
-    const inactiveClass =
-        'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700';
 
     const isActiveLink = (path: string, query?: string): boolean => {
         if (path === '/today') {
@@ -155,65 +153,64 @@ const SidebarNav: React.FC<SidebarNavProps> = ({
         return isQueryMatch;
     };
 
-    const isActive = (path: string, query?: string) =>
-        isActiveLink(path, query) ? activeClass : inactiveClass;
-
-    if (compact) {
-        return (
-            <ul className="flex flex-col items-center gap-1">
-                {navLinks.map((link) => (
-                    <li key={link.path}>
+    return (
+        <ul
+            className={
+                compact
+                    ? 'flex flex-col items-center rounded-item bg-gray-100 dark:bg-white/5'
+                    : 'flex flex-col'
+            }
+        >
+            {navLinks.map((link) => {
+                const active = isActiveLink(link.path, link.query);
+                const count = link.path === '/inbox' ? inboxItemsCount : 0;
+                return (
+                    <li key={link.path} className="w-full">
                         <button
+                            type="button"
                             onClick={() =>
                                 handleNavClick(link.path, link.title, link.icon)
                             }
-                            title={link.title}
-                            aria-label={link.title}
-                            data-testid={`sidebar-rail-${link.id}`}
-                            className={`relative flex items-center justify-center h-9 w-9 rounded-[8px] transition-colors duration-150 ${isActive(link.path, link.query)}`}
+                            aria-current={active ? 'page' : undefined}
+                            title={compact ? link.title : undefined}
+                            aria-label={compact ? link.title : undefined}
+                            data-testid={
+                                compact
+                                    ? `sidebar-rail-${link.id}`
+                                    : `sidebar-nav-${link.path.replace(/^\//, '').replace(/\?.*$/, '')}`
+                            }
+                            className={`${ROW_CLASS} ${
+                                compact
+                                    ? 'w-[38px] justify-center'
+                                    : 'w-full gap-[11px] px-[11px]'
+                            } ${active ? ROW_ACTIVE : ROW_IDLE}`}
                         >
                             <span
-                                className={`[&>svg]:h-[18px] [&>svg]:w-[18px] ${isActiveLink(link.path, link.query) ? 'text-blue-600 dark:text-blue-400' : 'text-gray-500 dark:text-gray-400'}`}
+                                className={
+                                    active
+                                        ? 'text-blue-600 dark:text-blue-400'
+                                        : 'text-gray-500 dark:text-gray-400'
+                                }
                             >
                                 {link.icon}
                             </span>
-                            {link.path === '/inbox' && inboxItemsCount > 0 && (
-                                <span className="absolute top-1 right-1 h-1.5 w-1.5 rounded-full bg-blue-500" />
+                            {!compact && (
+                                <span className="flex-1 truncate text-left">
+                                    {link.title}
+                                </span>
                             )}
+                            {count > 0 &&
+                                (compact ? (
+                                    <span className="absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full bg-blue-500" />
+                                ) : (
+                                    <span className="text-xs font-normal tabular-nums text-gray-400 dark:text-gray-500">
+                                        {count > 99 ? '99+' : count}
+                                    </span>
+                                ))}
                         </button>
                     </li>
-                ))}
-            </ul>
-        );
-    }
-
-    return (
-        <ul className="flex flex-col gap-px">
-            {navLinks.map((link) => (
-                <li key={link.path}>
-                    <button
-                        onClick={() =>
-                            handleNavClick(link.path, link.title, link.icon)
-                        }
-                        data-testid={`sidebar-nav-${link.path.replace(/^\//, '').replace(/\?.*$/, '')}`}
-                        className={`w-full flex items-center gap-[5px] max-sm:gap-3 px-[10px] py-[4px] max-sm:min-h-[44px] rounded-[8px] transition-colors duration-150 ${isActive(link.path, link.query)}`}
-                    >
-                        <span
-                            className={`flex-shrink-0 max-sm:[&>svg]:h-5 max-sm:[&>svg]:w-5 ${isActiveLink(link.path, link.query) ? 'text-blue-600 dark:text-blue-400' : 'text-gray-400 dark:text-gray-500'}`}
-                        >
-                            {link.icon}
-                        </span>
-                        <span className="flex-1 text-left text-[13.5px] max-sm:text-[16px]">
-                            {link.title}
-                        </span>
-                        {link.path === '/inbox' && inboxItemsCount > 0 && (
-                            <span className="text-[12px] text-gray-400 dark:text-gray-500">
-                                {inboxItemsCount > 99 ? '99+' : inboxItemsCount}
-                            </span>
-                        )}
-                    </button>
-                </li>
-            ))}
+                );
+            })}
         </ul>
     );
 };

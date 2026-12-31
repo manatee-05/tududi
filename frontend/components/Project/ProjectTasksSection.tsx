@@ -1,4 +1,6 @@
 import React from 'react';
+import BlankSlate from '../Shared/BlankSlate';
+import { PlusIcon } from '@heroicons/react/24/outline';
 import { Project } from '../../entities/Project';
 import { Task } from '../../entities/Task';
 import TaskList from '../Task/TaskList';
@@ -13,6 +15,7 @@ interface ProjectTasksSectionProps {
     allProjects: Project[];
     showCompleted: boolean;
     taskSearchQuery: string;
+    onAddTask: () => void;
     onTaskReorder?: (orderedUids: string[]) => void;
     t: TFunction;
 }
@@ -26,6 +29,7 @@ const ProjectTasksSection: React.FC<ProjectTasksSectionProps> = ({
     allProjects,
     showCompleted,
     taskSearchQuery,
+    onAddTask,
     onTaskReorder,
     t,
 }) => {
@@ -48,19 +52,52 @@ const ProjectTasksSection: React.FC<ProjectTasksSectionProps> = ({
                     </div>
                 ) : (
                     <div className="transition-all duration-300 ease-in-out opacity-100 transform translate-y-0">
-                        <p className="text-gray-500 dark:text-gray-400">
-                            {taskSearchQuery.trim()
-                                ? t(
-                                      'tasks.noTasksAvailable',
-                                      'No tasks available.'
-                                  )
-                                : showCompleted
-                                  ? t(
-                                        'project.noCompletedTasks',
-                                        'No completed tasks.'
-                                    )
-                                  : t('project.noTasks', 'No tasks.')}
-                        </p>
+                        {taskSearchQuery.trim() ? (
+                            <BlankSlate
+                                section
+                                title={t(
+                                    'tasks.noMatchTitle',
+                                    'No Tasks Found'
+                                )}
+                                hint={t(
+                                    'tasks.noMatchHint',
+                                    'Try a different search.'
+                                )}
+                            />
+                        ) : (
+                            <BlankSlate
+                                section
+                                title={
+                                    showCompleted
+                                        ? t(
+                                              'project.noCompletedTasks',
+                                              'No Finished Tasks'
+                                          )
+                                        : t(
+                                              'project.noTasks',
+                                              'No Tasks in This Project'
+                                          )
+                                }
+                                hint={
+                                    showCompleted
+                                        ? t(
+                                              'project.noCompletedTasksHint',
+                                              'Tasks you finish in this project show here.'
+                                          )
+                                        : t(
+                                              'project.noTasksHint',
+                                              'Add the next step. Tasks you finish count toward its progress.'
+                                          )
+                                }
+                                actions={[
+                                    {
+                                        label: t('tasks.addTask', 'Add Task'),
+                                        icon: PlusIcon,
+                                        onClick: onAddTask,
+                                    },
+                                ]}
+                            />
+                        )}
                     </div>
                 )}
             </div>

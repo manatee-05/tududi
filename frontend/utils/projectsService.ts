@@ -20,7 +20,7 @@ export const fetchProjects = async (
         headers: { Accept: 'application/json' },
     });
 
-    await handleAuthResponse(response, 'Failed to fetch projects.');
+    await handleAuthResponse(response, "Couldn't load projects. Try again.");
 
     const data = await response.json();
     return data.projects || data;
@@ -43,7 +43,7 @@ export const fetchGroupedProjects = async (
         headers: { Accept: 'application/json' },
     });
 
-    await handleAuthResponse(response, 'Failed to fetch projects.');
+    await handleAuthResponse(response, "Couldn't load projects. Try again.");
 
     const data = await response.json();
     return data;
@@ -55,7 +55,10 @@ export const fetchProjectById = async (projectId: string): Promise<Project> => {
         headers: { Accept: 'application/json' },
     });
 
-    await handleAuthResponse(response, 'Failed to fetch project details.');
+    await handleAuthResponse(
+        response,
+        "Couldn't load project details. Try again."
+    );
     return await response.json();
 };
 
@@ -74,7 +77,7 @@ export const createProject = async (
         body: JSON.stringify(projectData),
     });
 
-    await handleAuthResponse(response, 'Failed to create project.');
+    await handleAuthResponse(response, "Couldn't create project. Try again.");
     const created = await response.json();
     refreshTagCountsIfTagsChanged(projectData);
     return created;
@@ -96,7 +99,7 @@ export const updateProject = async (
         body: JSON.stringify(projectData),
     });
 
-    await handleAuthResponse(response, 'Failed to update project.');
+    await handleAuthResponse(response, "Couldn't update project. Try again.");
     const updated = await response.json();
     refreshTagCountsIfTagsChanged(projectData);
     return updated;
@@ -120,7 +123,7 @@ export const completeProject = async (
         body: JSON.stringify({ complete_open_tasks: completeOpenTasks }),
     });
 
-    await handleAuthResponse(response, 'Failed to complete project.');
+    await handleAuthResponse(response, "Couldn't complete project. Try again.");
     return response.json();
 };
 
@@ -137,7 +140,10 @@ export const reorderProjects = async (projectUids: string[]): Promise<void> => {
         body: JSON.stringify({ project_uids: projectUids }),
     });
 
-    await handleAuthResponse(response, 'Failed to save project order.');
+    await handleAuthResponse(
+        response,
+        "Couldn't save project order. Try again."
+    );
 };
 
 export const deleteProject = async (projectUid: string): Promise<void> => {
@@ -167,7 +173,7 @@ export const deleteProject = async (projectUid: string): Promise<void> => {
         );
     }
 
-    await handleAuthResponse(response, 'Failed to delete project.');
+    await handleAuthResponse(response, "Couldn't delete project. Try again.");
     refreshTagCountsIfTagsChanged();
 };
 
@@ -179,6 +185,6 @@ export const fetchProjectBySlug = async (uidSlug: string): Promise<Project> => {
         },
     });
 
-    await handleAuthResponse(response, 'Failed to fetch project.');
+    await handleAuthResponse(response, "Couldn't load project. Try again.");
     return await response.json();
 };

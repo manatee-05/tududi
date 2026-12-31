@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { Skeleton } from '../Shared/Skeleton';
 import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -152,7 +153,7 @@ const NoteSidePanel: React.FC<NoteSidePanelProps> = ({
                 } ${photo ? 'bg-cover bg-center [--note-tint:rgb(255_255_255/0.75)] dark:[--note-tint:rgb(var(--gray-900)/0.75)]' : ''}`}
                 style={panelStyle}
                 role="dialog"
-                aria-label={draft.title || t('notes.untitled', 'Untitled')}
+                aria-label={draft.title || t('notes.untitled', 'Untitled Note')}
             >
                 {photo && (
                     <PhotoCredit
@@ -207,9 +208,7 @@ const NoteSidePanel: React.FC<NoteSidePanelProps> = ({
                         }
                     />
                 ) : (
-                    <p className="p-6 text-sm text-gray-400">
-                        {t('common.loading', 'Loading...')}
-                    </p>
+                    <Skeleton kind="lines" />
                 )}
             </aside>
 

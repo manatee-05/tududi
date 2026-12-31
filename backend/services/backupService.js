@@ -100,7 +100,7 @@ function checkVersionCompatibility(backupVersion) {
     if (comparison > 0) {
         return {
             compatible: false,
-            message: `Cannot restore backup from newer version ${backupVersion} to current version ${currentVersion}. Please upgrade your application first.`,
+            message: `Cannot restore backup from newer version ${backupVersion} to current version ${currentVersion}. Upgrade your application first.`,
         };
     }
 

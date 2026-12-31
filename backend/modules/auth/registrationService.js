@@ -4,6 +4,7 @@ const { getConfig } = require('../../config/config');
 const { logError, logInfo } = require('../../services/logService');
 const { normalizeLanguage } = require('../../emails');
 const { deliver } = require('../../services/emailDeliveryService');
+const { isValidTimezone } = require('../../utils/timezone-utils');
 const {
     canonicalEmail,
     domainOf,
@@ -48,9 +49,9 @@ const getTokenExpirationDate = () => {
 };
 
 const DISPOSABLE_EMAIL_MESSAGE =
-    'Please sign up with a permanent email address. Temporary or disposable addresses are not accepted.';
+    'Sign up with a permanent email address. Temporary or disposable addresses are not accepted.';
 const UNDELIVERABLE_EMAIL_MESSAGE =
-    'This email address cannot receive mail. Please check it and try again.';
+    'This email address cannot receive mail. Check it and try again.';
 
 // Returns why the address cannot be used for a new account, or null. A
 // malformed address passes here and is reported by createUnverifiedUser.
@@ -92,7 +93,7 @@ const createUnverifiedUser = async (
     email,
     password,
     transaction = null,
-    { language } = {}
+    { language, timezone } = {}
 ) => {
     if (!validateEmail(email)) {
         throw new Error('Invalid email format');
@@ -122,6 +123,10 @@ const createUnverifiedUser = async (
             email_verification_token_expires_at: tokenExpiresAt,
             notification_preferences: getDefaultNotificationPreferences(),
             language: normalizeLanguage(language),
+            // The browser's zone from the sign-up form, so "today" and due
+            // dates are the person's own from the start. Anything else is
+            // the column's default, UTC.
+            ...(isValidTimezone(timezone) ? { timezone } : {}),
         },
         { transaction }
     );

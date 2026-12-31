@@ -136,14 +136,14 @@ const AdminFunnel: React.FC<{ funnel: Funnel }> = ({ funnel }) => {
                     {funnel.trials
                         ? t(
                               'admin.funnel.title',
-                              'Trial funnel, last {{days}} days',
+                              'Trial Funnel, Last {{days}} Days',
                               {
                                   days,
                               }
                           )
                         : t(
                               'admin.funnel.titleNoTrial',
-                              'Signup funnel, last {{days}} days',
+                              'Signup Funnel, Last {{days}} Days',
                               { days }
                           )}
                 </h2>

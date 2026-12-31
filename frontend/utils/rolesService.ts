@@ -7,10 +7,10 @@ export const fetchRoles = async (): Promise<RolesOverview> => {
         credentials: 'include',
         headers: { Accept: 'application/json' },
     });
-    await handleAuthResponse(response, 'Failed to load roles.');
+    await handleAuthResponse(response, "Couldn't load roles. Try again.");
     const data = await response.json();
     if (!data || !Array.isArray(data.roles)) {
-        throw new Error('Failed to load roles.');
+        throw new Error("Couldn't load roles. Try again.");
     }
     return data;
 };

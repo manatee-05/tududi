@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { getIntlLocale } from '../../utils/dateUtils';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { CheckIcon } from '@heroicons/react/24/outline';
@@ -44,7 +45,10 @@ const SubscriptionRequired: React.FC = () => {
             if (!c.intervals.year) setIntervalChoice('month');
             return s;
         } catch (err: any) {
-            setError(err.message || 'Could not load the plans');
+            setError(
+                err.message ||
+                    t('errors.loadPlans', "Couldn't load the plans. Try again.")
+            );
             return null;
         }
     };
@@ -84,7 +88,13 @@ const SubscriptionRequired: React.FC = () => {
         try {
             await goToCheckout(interval, planKey, () => setBusy(false));
         } catch (err: any) {
-            setError(err.message || 'Could not start the checkout');
+            setError(
+                err.message ||
+                    t(
+                        'errors.startCheckout',
+                        "Couldn't start the checkout. Try again."
+                    )
+            );
             setBusy(false);
         }
     };
@@ -122,7 +132,11 @@ const SubscriptionRequired: React.FC = () => {
     const onTrial = status?.reason === 'trial';
     const readOnly = !!status?.read_only;
     const formatDate = (value?: string | null) =>
-        value ? new Date(value).toLocaleDateString() : '';
+        value
+            ? new Date(value).toLocaleDateString(getIntlLocale(), {
+                  dateStyle: 'medium',
+              })
+            : '';
 
     // What the trial left out, when the visitor was sent here by trying it.
     const lockedFeature = new URLSearchParams(window.location.search).get(
@@ -159,18 +173,18 @@ const SubscriptionRequired: React.FC = () => {
     const intro = readOnly
         ? t('subscription.readOnlyUntil', {
               defaultValue:
-                  'Your data is read-only until {{date}}, then the account is deleted. Subscribe to keep using tududi Cloud.',
+                  'Your data is read-only until {{date}}, then the account is deleted. Subscribe to keep using Tasks.',
               date: formatDate(status?.read_only_until),
           })
         : onTrial
           ? t('subscription.trialIncludes', {
                 defaultValue:
-                    'Your trial ends on {{date}}. The AI assistant, public notes and adding members unlock when you subscribe.',
+                    'Your trial ends on {{date}}. The AI assistant, public notes and adding members start when you subscribe.',
                 date: formatDate(status?.trial_ends_at),
             })
           : t(
                 'subscription.chooseToContinue',
-                'Choose a plan to continue using tududi Cloud.'
+                'Choose a plan to continue using Tasks.'
             );
     const perks = [
         t('subscription.perkUnlimited', 'Unlimited tasks, projects and notes'),
@@ -187,10 +201,7 @@ const SubscriptionRequired: React.FC = () => {
                     {t('subscription.title', 'Subscription')}
                 </h1>
                 <p className="text-gray-600 dark:text-gray-400 mb-8">
-                    {t(
-                        'subscription.chooseForCloud',
-                        'Choose a plan for tududi Cloud'
-                    )}
+                    {t('subscription.chooseForCloud', 'Choose a plan')}
                 </p>
 
                 <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-8">
@@ -371,15 +382,15 @@ const SubscriptionRequired: React.FC = () => {
                                 data-testid="subscription-subscribe"
                             >
                                 {busy
-                                    ? t('common.loading', 'Loading...')
+                                    ? t('common.loading', 'Loading…')
                                     : interval === 'month'
                                       ? t(
                                             'subscription.subscribeMonthly',
-                                            'Subscribe monthly'
+                                            'Subscribe Monthly'
                                         )
                                       : t(
                                             'subscription.subscribeYearly',
-                                            'Subscribe yearly'
+                                            'Subscribe Yearly'
                                         )}
                             </button>
 
@@ -413,7 +424,7 @@ const SubscriptionRequired: React.FC = () => {
                         className="text-blue-500 hover:text-blue-600"
                         data-testid="subscription-profile"
                     >
-                        {t('subscription.exportData', 'Export your data')}
+                        {t('subscription.exportData', 'Export Your Data')}
                     </button>
                     <button
                         type="button"
@@ -421,7 +432,7 @@ const SubscriptionRequired: React.FC = () => {
                         className="text-gray-500 hover:text-gray-600 dark:text-gray-400"
                         data-testid="subscription-signout"
                     >
-                        {t('navigation.logout', 'Logout')}
+                        {t('navigation.logout', 'Sign Out')}
                     </button>
                 </div>
             </div>

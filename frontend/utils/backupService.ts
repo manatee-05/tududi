@@ -100,7 +100,7 @@ export const createBackup = async (): Promise<SavedBackup> => {
         },
     });
 
-    await handleAuthResponse(response, 'Failed to create backup.');
+    await handleAuthResponse(response, "Couldn't create backup. Try again.");
     const result = await response.json();
     return result.backup;
 };
@@ -117,7 +117,7 @@ export const listSavedBackups = async (): Promise<SavedBackup[]> => {
         },
     });
 
-    await handleAuthResponse(response, 'Failed to list backups.');
+    await handleAuthResponse(response, "Couldn't list backups. Try again.");
     const result: BackupListResult = await response.json();
     return result.backups;
 };
@@ -134,7 +134,7 @@ export const downloadSavedBackup = async (backupUid: string): Promise<void> => {
         },
     });
 
-    await handleAuthResponse(response, 'Failed to download backup.');
+    await handleAuthResponse(response, "Couldn't download backup. Try again.");
 
     // Get the blob (compressed file)
     const blob = await response.blob();
@@ -179,7 +179,7 @@ export const restoreSavedBackup = async (
         body: JSON.stringify({ merge }),
     });
 
-    await handleAuthResponse(response, 'Failed to restore backup.');
+    await handleAuthResponse(response, "Couldn't restore backup. Try again.");
     return await response.json();
 };
 
@@ -196,7 +196,7 @@ export const deleteSavedBackup = async (backupUid: string): Promise<void> => {
         },
     });
 
-    await handleAuthResponse(response, 'Failed to delete backup.');
+    await handleAuthResponse(response, "Couldn't delete backup. Try again.");
 };
 
 /**
@@ -219,7 +219,7 @@ export const importBackup = async (
         body: formData,
     });
 
-    await handleAuthResponse(response, 'Failed to import backup.');
+    await handleAuthResponse(response, "Couldn't import backup. Try again.");
     return await response.json();
 };
 

@@ -26,6 +26,9 @@ export const applyStarter = async (payload: {
         headers: await getPostHeadersWithCsrf(),
         body: JSON.stringify(payload),
     });
-    await handleAuthResponse(response, 'Failed to finish the welcome page.');
+    await handleAuthResponse(
+        response,
+        "Couldn't finish the welcome page. Try again."
+    );
     return response.json();
 };

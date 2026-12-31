@@ -26,7 +26,7 @@ const controller = {
             const pending = mfaSession.getPendingLogin(req.session);
             if (!pending) {
                 return res.status(401).json({
-                    error: 'Sign-in timed out. Please sign in again.',
+                    error: 'Sign-in timed out. Sign in again.',
                     mfa_expired: true,
                 });
             }

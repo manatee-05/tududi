@@ -45,7 +45,10 @@ const FeedbackModal: React.FC<FeedbackModalProps> = ({
         } catch (err: any) {
             showErrorToast(
                 err.message ||
-                    t('feedback.failed', 'Could not send your feedback')
+                    t(
+                        'feedback.failed',
+                        "Couldn't send your feedback. Try again."
+                    )
             );
         } finally {
             setSending(false);
@@ -54,7 +57,7 @@ const FeedbackModal: React.FC<FeedbackModalProps> = ({
 
     return (
         <Dialog
-            title={t('feedback.title', 'Send feedback')}
+            title={t('feedback.title', 'Send Feedback')}
             description={t(
                 'feedback.contextNote',
                 'The page you are on and the app version are sent with your message.'
@@ -79,8 +82,8 @@ const FeedbackModal: React.FC<FeedbackModalProps> = ({
                         data-testid="feedback-submit"
                     >
                         {sending
-                            ? t('feedback.sending', 'Sending...')
-                            : t('feedback.send', 'Send')}
+                            ? t('feedback.sending', 'Sending…')
+                            : t('feedback.send', 'Send Feedback')}
                     </Button>
                 </>
             }

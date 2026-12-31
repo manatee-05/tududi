@@ -5,8 +5,8 @@ Deploys this fork of tududi ("Tasks") on Kubernetes: a Deployment, a Service, a 
 The chart runs this fork's own image, which you build from the repository and load into the cluster. Nothing is pulled from a public registry:
 
 ```bash
-docker build -t tududi-fork:2.2.0 .
-kind load docker-image tududi-fork:2.2.0      # or minikube image load, k3s ctr images import
+docker build -t tududi-fork:2.3.0 .
+kind load docker-image tududi-fork:2.3.0      # or minikube image load, k3s ctr images import
 ```
 
 Then install:

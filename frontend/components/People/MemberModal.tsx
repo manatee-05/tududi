@@ -84,7 +84,7 @@ const MemberModal: React.FC<MemberModalProps> = ({
     const handleSubmit = async () => {
         setError(null);
         if (hasEmail && !isValidEmail(email.trim())) {
-            setError(t('errors.invalidEmail', 'Invalid email address'));
+            setError(t('errors.invalidEmail', 'Enter a valid email address.'));
             return;
         }
         if (!hasEmail && !name.trim() && !surname.trim()) {
@@ -116,7 +116,10 @@ const MemberModal: React.FC<MemberModalProps> = ({
             setError(
                 err instanceof Error
                     ? err.message
-                    : t('members.failedToAdd', 'Failed to add member')
+                    : t(
+                          'members.failedToAdd',
+                          "Couldn't add member. Try again."
+                      )
             );
         } finally {
             setSubmitting(false);
@@ -131,12 +134,12 @@ const MemberModal: React.FC<MemberModalProps> = ({
                 person
                     ? t(
                           'members.giveAccountTitle',
-                          'Give {{name}} an account',
+                          'Give {{name}} an Account',
                           {
                               name: person.name,
                           }
                       )
-                    : t('members.addTitle', 'Add member')
+                    : t('members.addTitle', 'Add Member')
             }
             submitLabel={
                 person
@@ -214,7 +217,7 @@ const MemberModal: React.FC<MemberModalProps> = ({
                           )
                         : t(
                               'members.noEmailHint',
-                              'Without an email this member cannot sign in yet, but can still be in groups and be assigned tasks. You can add one later.'
+                              'Without an email this member has no password, but can still be in groups and be assigned tasks. You can give them a sign-in link or add an email later.'
                           )}
                 </p>
             </SidePanelField>
@@ -241,7 +244,7 @@ const MemberModal: React.FC<MemberModalProps> = ({
                             data-testid="member-generate-password"
                             className="whitespace-nowrap rounded-md bg-gray-100 px-3 py-2 text-sm text-gray-700 transition-colors hover:bg-gray-200 dark:bg-gray-900 dark:text-gray-200 dark:hover:bg-gray-700"
                         >
-                            {t('members.generate', 'Generate')}
+                            {t('members.generate', 'Generate Password')}
                         </button>
                     </div>
                 </SidePanelField>

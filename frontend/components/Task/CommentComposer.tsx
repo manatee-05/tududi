@@ -281,7 +281,7 @@ const CommentComposer: React.FC<CommentComposerProps> = ({
         placeholder.className = 'italic text-gray-400 dark:text-gray-500';
         placeholder.textContent = t(
             'comments.uploadingImage',
-            'Uploading image...'
+            'Uploading image…'
         );
         const lineBreak = document.createElement('br');
         insertNodesAtCaret(root, [placeholder, lineBreak]);
@@ -301,7 +301,10 @@ const CommentComposer: React.FC<CommentComposerProps> = ({
             placeholder.remove();
             lineBreak.remove();
             showErrorToast(
-                t('comments.imageUploadFailed', 'Could not upload image')
+                t(
+                    'comments.imageUploadFailed',
+                    "Couldn't upload image. Try again."
+                )
             );
         } finally {
             setUploading((count) => count - 1);
@@ -360,7 +363,7 @@ const CommentComposer: React.FC<CommentComposerProps> = ({
         } catch (err) {
             console.error('Error posting comment:', err);
             showErrorToast(
-                t('comments.failedToPost', 'Failed to post comment')
+                t('comments.failedToPost', "Couldn't post comment. Try again.")
             );
         } finally {
             setSubmitting(false);
@@ -375,7 +378,7 @@ const CommentComposer: React.FC<CommentComposerProps> = ({
                         {placeholder ??
                             t(
                                 'comments.placeholder',
-                                'Write a comment... use @ to mention someone'
+                                'Write a comment. Type @ to mention someone'
                             )}
                     </span>
                 )}
@@ -385,7 +388,9 @@ const CommentComposer: React.FC<CommentComposerProps> = ({
                     suppressContentEditableWarning
                     role="textbox"
                     aria-multiline="true"
-                    aria-label={submitLabel ?? t('comments.submit', 'Comment')}
+                    aria-label={
+                        submitLabel ?? t('comments.submit', 'Post Comment')
+                    }
                     onInput={handleEditorInput}
                     onClick={handleMentionClick}
                     onPaste={handlePaste}
@@ -482,7 +487,7 @@ const CommentComposer: React.FC<CommentComposerProps> = ({
                     disabled={!hasContent || submitting || uploading > 0}
                     className="px-4 py-2 text-xs font-medium rounded-lg bg-blue-500 dark:bg-blue-600 text-white disabled:opacity-50 disabled:cursor-not-allowed hover:bg-blue-600 dark:hover:bg-blue-700 transition-colors"
                 >
-                    {submitLabel ?? t('comments.submit', 'Comment')}
+                    {submitLabel ?? t('comments.submit', 'Post Comment')}
                 </button>
             </div>
         </div>

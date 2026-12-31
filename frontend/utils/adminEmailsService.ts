@@ -54,7 +54,7 @@ export const fetchUserEmails = async (
         credentials: 'include',
         headers: { Accept: 'application/json' },
     });
-    await handleAuthResponse(response, 'Failed to load emails.');
+    await handleAuthResponse(response, "Couldn't load emails. Try again.");
     return response.json();
 };
 
@@ -66,7 +66,7 @@ export const previewUserEmail = async (
         getApiPath(`admin/users/${userId}/emails/${key}/preview`),
         { credentials: 'include', headers: { Accept: 'application/json' } }
     );
-    await handleAuthResponse(response, 'Failed to build the email.');
+    await handleAuthResponse(response, "Couldn't build the email. Try again.");
     return response.json();
 };
 
@@ -82,6 +82,6 @@ export const sendUserEmail = async (
             headers: await getPostHeadersWithCsrf(),
         }
     );
-    await handleAuthResponse(response, 'Failed to send the email.');
+    await handleAuthResponse(response, "Couldn't send the email. Try again.");
     return response.json();
 };

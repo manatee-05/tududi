@@ -1,4 +1,6 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
+import LoadError from './Shared/LoadError';
+import { Skeleton } from './Shared/Skeleton';
 import {
     Bars3Icon,
     ChevronUpDownIcon,
@@ -145,7 +147,7 @@ const cacheListFilters = (filters: ProjectsListFilters) => {
 const Projects: React.FC = () => {
     const { t } = useTranslation();
     const focus = useFocus();
-    const { showErrorToast, showSuccessToast } = useToast();
+    const { showErrorToast, showSuccessToast, showUndoToast } = useToast();
     const {
         areas,
         setAreas,
@@ -243,7 +245,7 @@ const Projects: React.FC = () => {
             showErrorToast(
                 t(
                     'projects.listSettings.saveError',
-                    'Failed to save projects settings'
+                    "Couldn't save projects settings. Try again."
                 )
             );
         });
@@ -465,7 +467,7 @@ const Projects: React.FC = () => {
             showErrorToast(
                 t(
                     'projects.saveAsTemplateError',
-                    'Failed to save project as template.'
+                    "Couldn't save project as template. Try again."
                 )
             );
         } finally {
@@ -494,7 +496,10 @@ const Projects: React.FC = () => {
                 typeof error?.message === 'string' &&
                 /403|Forbidden|permission/i.test(error.message)
                     ? t('errors.permissionDenied', 'Permission denied')
-                    : t('projects.deleteError', 'Failed to delete project');
+                    : t(
+                          'projects.deleteError',
+                          "Couldn't delete project. Try again."
+                      );
             showErrorToast(msg);
         } finally {
             setIsConfirmDialogOpen(false);
@@ -538,7 +543,7 @@ const Projects: React.FC = () => {
             showErrorToast(
                 t(
                     'errors.projectStatusUpdateFailed',
-                    'Failed to update project status'
+                    "Couldn't update project status. Try again."
                 )
             );
         }
@@ -546,19 +551,30 @@ const Projects: React.FC = () => {
 
     const handleToggleSomeday = async (project: Project) => {
         if (!project.uid) return;
+        const uid = project.uid;
         const parked = isSomeday(project);
-        try {
-            await updateProject(project.uid, {
-                tags: toggledSomedayTags(project).map((name) => ({ name })),
-            });
-            setProjects(await fetchProjects('all', ''));
-            showSuccessToast(
+        const before = (project.tags || []).map((tag) => tag.name);
+        const setTagNames = async (names: string[]) => {
+            try {
+                await updateProject(uid, {
+                    tags: names.map((name) => ({ name })),
+                });
+                setProjects(await fetchProjects('all', ''));
+                return true;
+            } catch {
+                showErrorToast(
+                    t('someday.moveFailed', 'Move failed. Try again.')
+                );
+                return false;
+            }
+        };
+        if (await setTagNames(toggledSomedayTags(project))) {
+            showUndoToast(
                 parked
                     ? t('someday.movedOut', 'Moved out of Someday')
-                    : t('someday.movedIn', 'Moved to Someday')
+                    : t('someday.movedIn', 'Moved to Someday'),
+                () => void setTagNames(before)
             );
-        } catch {
-            showErrorToast(t('someday.moveFailed', 'Move failed. Try again.'));
         }
     };
 
@@ -718,7 +734,10 @@ const Projects: React.FC = () => {
             setProjects(prevProjects);
             setOrderBy(prevOrderBy);
             showErrorToast(
-                t('projects.reorderError', 'Failed to save project order')
+                t(
+                    'projects.reorderError',
+                    "Couldn't save project order. Try again."
+                )
             );
         }
     };
@@ -789,21 +808,13 @@ const Projects: React.FC = () => {
         ) : null;
 
     if (isLoading) {
-        return (
-            <div className="flex items-center justify-center h-screen bg-gray-100 dark:bg-gray-900">
-                <div className="text-xl font-semibold text-gray-700 dark:text-gray-200">
-                    {t('projects.loading')}
-                </div>
-            </div>
-        );
+        return <Skeleton kind="cards" page />;
     }
 
     if (isError) {
         return (
-            <div className="flex items-center justify-center h-screen bg-gray-100 dark:bg-gray-900">
-                <div className="text-red-500 text-lg">
-                    {t('projects.error')}
-                </div>
+            <div className="mx-auto w-full max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
+                <LoadError>{t('projects.error')}</LoadError>
             </div>
         );
     }
@@ -871,9 +882,9 @@ const Projects: React.FC = () => {
                             options={sortOptions}
                             value={orderBy}
                             onChange={handleSortChange}
-                            ariaLabel={t('tasks.sortBy', 'Sort by')}
-                            title={t('tasks.sortBy', 'Sort by')}
-                            dropdownLabel={t('tasks.sortBy', 'Sort by')}
+                            ariaLabel={t('tasks.sortBy', 'Sort By')}
+                            title={t('tasks.sortBy', 'Sort By')}
+                            dropdownLabel={t('tasks.sortBy', 'Sort By')}
                             align="right"
                         />
                         <ProjectsListSettings
@@ -885,7 +896,7 @@ const Projects: React.FC = () => {
                             aria-label={t('projects.history', 'History')}
                             title={t(
                                 'projects.historyHint',
-                                'Completed projects, newest first'
+                                'Completed Projects, Newest First'
                             )}
                             className="flex items-center gap-1.5 p-1.5 sm:px-3 sm:py-2 rounded-lg bg-white dark:bg-gray-700 hover:bg-gray-50 dark:hover:bg-gray-600 shadow-sm text-sm font-medium text-gray-700 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors"
                             data-testid="projects-history-link"
@@ -923,7 +934,7 @@ const Projects: React.FC = () => {
                                 onClick={() => setIsImportOpen(true)}
                                 aria-label={t(
                                     'spreadsheet.menu.importShort',
-                                    'Import'
+                                    'Import Tasks'
                                 )}
                                 title={t(
                                     'spreadsheet.menu.importHint',
@@ -936,7 +947,7 @@ const Projects: React.FC = () => {
                                 <span className="hidden sm:inline">
                                     {t(
                                         'spreadsheet.menu.importShort',
-                                        'Import'
+                                        'Import Tasks'
                                     )}
                                 </span>
                             </button>
@@ -1009,7 +1020,7 @@ const Projects: React.FC = () => {
                 {displayProjects.length === 0 ? (
                     projects.length === 0 ? (
                         <BlankSlate
-                            title={t('projects.noProjectsYet', 'No projects.')}
+                            title={t('projects.noProjectsYet', 'No Projects')}
                             hint={t(
                                 'projects.blankSlateHint',
                                 'A project groups the tasks and notes that lead to one outcome, like planning a trip or launching a website. Keep them tidy by grouping them into areas like Work or Home.'
@@ -1020,7 +1031,7 @@ const Projects: React.FC = () => {
                                           {
                                               label: t(
                                                   'projects.blankSlateNew',
-                                                  'Create your first project'
+                                                  'Create Your First Project'
                                               ),
                                               icon: PlusIcon,
                                               onClick: handleNewProject,
@@ -1032,7 +1043,7 @@ const Projects: React.FC = () => {
                                           {
                                               label: t(
                                                   'projects.blankSlateTemplate',
-                                                  'Start from a template'
+                                                  'Start from a Template'
                                               ),
                                               icon: RectangleStackIcon,
                                               to: '/templates',
@@ -1042,7 +1053,7 @@ const Projects: React.FC = () => {
                                 {
                                     label: t(
                                         'projects.blankSlateAreas',
-                                        'Set up areas'
+                                        'Set Up Areas'
                                     ),
                                     icon: Squares2X2Icon,
                                     to: '/areas',
@@ -1054,7 +1065,7 @@ const Projects: React.FC = () => {
                             <BlankSlate
                                 title={t(
                                     'projects.noProjectsFound',
-                                    'No projects found'
+                                    'No Projects Found'
                                 )}
                                 hint={t(
                                     'projects.blankSlateFilteredHint',
@@ -1064,7 +1075,7 @@ const Projects: React.FC = () => {
                                     {
                                         label: t(
                                             'projects.blankSlateShowAll',
-                                            'Show all projects'
+                                            'Show All Projects'
                                         ),
                                         icon: FunnelIcon,
                                         onClick: handleShowAllProjects,
@@ -1155,6 +1166,13 @@ const Projects: React.FC = () => {
                             });
                         } catch (error) {
                             console.error('Error deleting project:', error);
+                            showErrorToast(
+                                t(
+                                    'errors.notDeleted',
+                                    "Couldn't delete it. Try again."
+                                ),
+                                error
+                            );
                         }
                     }}
                     project={modalState.projectToEdit || undefined}

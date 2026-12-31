@@ -36,7 +36,7 @@ const FocusEmptyHint: React.FC<{ className?: string }> = ({
                 onClick={() => void applyFocus(null).catch(() => undefined)}
                 className="font-medium underline-offset-2 hover:underline"
             >
-                {t('focus.clearFocus', 'Clear focus')}
+                {t('focus.clearFocus', 'Clear Focus')}
             </button>
         </div>
     );

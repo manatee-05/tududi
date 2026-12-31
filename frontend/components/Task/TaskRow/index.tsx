@@ -46,25 +46,6 @@ import {
     TaskPanelDeletedDetail,
 } from '../../../store/taskPanelStore';
 
-const getPriorityBorderClassName = (
-    priority?: Task['priority'] | number
-): string => {
-    let p = priority;
-    if (typeof p === 'number') {
-        p = (['low', 'medium', 'high'] as const)[p] || undefined;
-    }
-    switch (p) {
-        case 'high':
-            return 'border-l-[3px] border-l-red-500';
-        case 'medium':
-            return 'border-l-[3px] border-l-yellow-400';
-        case 'low':
-            return 'border-l-[3px] border-l-blue-400';
-        default:
-            return 'border-l-[3px] border-l-transparent';
-    }
-};
-
 export interface TaskRowProps {
     task: Task;
     onTaskUpdate: (task: Task) => Promise<void>;
@@ -77,7 +58,6 @@ export interface TaskRowProps {
     onToggleToday?: (taskId: number, task?: Task) => Promise<void>;
     isUpcomingView?: boolean;
     showCompletedTasks?: boolean;
-    isInCompletedSection?: boolean;
     hideStatusControl?: boolean;
     isKanbanView?: boolean;
     showSuggestionChips?: boolean;
@@ -99,7 +79,6 @@ const TaskRow: React.FC<TaskRowProps> = ({
     hideAreaName = false,
     isUpcomingView = false,
     showCompletedTasks = false,
-    isInCompletedSection = false,
     hideStatusControl = false,
     compact = false,
     showSuggestionChips = false,
@@ -109,7 +88,7 @@ const TaskRow: React.FC<TaskRowProps> = ({
     const navigate = useNavigate();
     const location = useLocation();
     const { t } = useTranslation();
-    const { showSuccessToast, showErrorToast, showUndoToast } = useToast();
+    const { showErrorToast, showUndoToast } = useToast();
 
     const [projectList, setProjectList] = useState<Project[]>(projects);
     const [isConfirmDialogOpen, setIsConfirmDialogOpen] = useState(false);
@@ -333,7 +312,10 @@ const TaskRow: React.FC<TaskRowProps> = ({
             } catch (error) {
                 console.error('Failed to add subtask:', error);
                 showErrorToast(
-                    t('task.subtasksUpdateError', 'Failed to add subtask')
+                    t(
+                        'task.subtasksUpdateError',
+                        "Couldn't update subtasks. Try again."
+                    )
                 );
             }
         },
@@ -342,12 +324,16 @@ const TaskRow: React.FC<TaskRowProps> = ({
 
     const handleToggleSomeday = async () => {
         const parked = isSomeday(task);
+        const before = (task.tags || []).map((tag) => tag.name);
         try {
             await setters.setTags(toggledSomedayTags(task));
-            showSuccessToast(
+            showUndoToast(
                 parked
                     ? t('someday.movedOut', 'Moved out of Someday')
-                    : t('someday.movedIn', 'Moved to Someday')
+                    : t('someday.movedIn', 'Moved to Someday'),
+                () => {
+                    setters.setTags(before).catch(() => undefined);
+                }
             );
         } catch {
             // setTags already said that it failed
@@ -391,7 +377,10 @@ const TaskRow: React.FC<TaskRowProps> = ({
         } catch (error) {
             console.error('Task status update failed:', error);
             showErrorToast(
-                t('task.statusUpdateError', 'Failed to update status')
+                t(
+                    'task.statusUpdateError',
+                    "Couldn't update status. Try again."
+                )
             );
         }
     };
@@ -432,13 +421,9 @@ const TaskRow: React.FC<TaskRowProps> = ({
 
             if (isCompletingTask) {
                 showUndoToast(
-                    <>
-                        Task{' '}
-                        <span className="font-semibold">
-                            &apos;{task.name}&apos;
-                        </span>{' '}
-                        completed.
-                    </>,
+                    t('task.completedNamed', 'Completed "{{name}}"', {
+                        name: task.name,
+                    }),
                     async () => {
                         try {
                             // eslint-disable-next-line @typescript-eslint/no-unused-vars
@@ -458,7 +443,12 @@ const TaskRow: React.FC<TaskRowProps> = ({
                                 });
                             }
                         } catch {
-                            showErrorToast('Failed to undo task completion.');
+                            showErrorToast(
+                                t(
+                                    'errors.undoCompletion',
+                                    "Couldn't reopen the task. Try again."
+                                )
+                            );
                         }
                     }
                 );
@@ -485,12 +475,26 @@ const TaskRow: React.FC<TaskRowProps> = ({
                             error
                         );
                         window.location.reload();
+                        showErrorToast(
+                            t(
+                                'errors.changeNotSaved',
+                                "Couldn't save your change. Try again."
+                            ),
+                            error
+                        );
                     }
                 }, 200);
             }
         } catch (error) {
             console.error('Error toggling task completion:', error);
             setIsAnimatingOut(false);
+            showErrorToast(
+                t(
+                    'errors.changeNotSaved',
+                    "Couldn't save your change. Try again."
+                ),
+                error
+            );
         }
     };
 
@@ -501,11 +505,6 @@ const TaskRow: React.FC<TaskRowProps> = ({
     }
 
     void isTaskOverdueInTodayPlan;
-
-    const priorityBorderClass =
-        isInCompletedSection || isTaskCompleted(task.status)
-            ? 'border-l-[3px] border-l-green-500'
-            : getPriorityBorderClassName(task.priority);
 
     const hasInitialSubtasks = !!(task.subtasks && task.subtasks.length > 0);
     const shouldShowSubtasksIcon =
@@ -526,7 +525,7 @@ const TaskRow: React.FC<TaskRowProps> = ({
             }`}
         >
             <div
-                className={`rounded-lg shadow-sm bg-white dark:bg-gray-900 relative overflow-visible transition-colors duration-200 ease-in-out hover:ring-1 hover:ring-gray-200 dark:hover:ring-gray-700 [.task-sheet_&]:rounded-[10px] [.task-sheet_&]:bg-transparent [.task-sheet_&]:shadow-none [.task-sheet_&]:border-l-0 [.task-sheet_&]:ring-0 [.task-sheet_&]:hover:ring-0 dark:[.task-sheet_&]:bg-transparent ${priorityBorderClass} ${
+                className={`rounded-lg shadow-sm bg-white dark:bg-gray-900 relative overflow-visible transition-colors duration-200 ease-in-out hover:ring-1 hover:ring-gray-200 dark:hover:ring-gray-700 [.task-sheet_&]:rounded-[10px] [.task-sheet_&]:bg-transparent [.task-sheet_&]:shadow-none [.task-sheet_&]:ring-0 [.task-sheet_&]:hover:ring-0 dark:[.task-sheet_&]:bg-transparent ${
                     isExpanded
                         ? 'ring-1 ring-blue-400/70 dark:ring-blue-600/70'
                         : ''
@@ -640,7 +639,7 @@ const TaskRow: React.FC<TaskRowProps> = ({
                     <div className="mt-1 ml-4 space-y-1 relative z-0">
                         {loadingSubtasks ? (
                             <div className="text-sm text-gray-500 dark:text-gray-400 px-3 py-2">
-                                {t('loading.subtasks', 'Loading subtasks...')}
+                                {t('loading.subtasks', 'Loading subtasks…')}
                             </div>
                         ) : (
                             subtasks.map((subtask) => (
@@ -676,12 +675,19 @@ const TaskRow: React.FC<TaskRowProps> = ({
                                                     )
                                                 )
                                             )
-                                            .catch((err) =>
+                                            .catch((err) => {
                                                 console.error(
                                                     'Error deleting subtask:',
                                                     err
-                                                )
-                                            );
+                                                );
+                                                showErrorToast(
+                                                    t(
+                                                        'errors.notDeleted',
+                                                        "Couldn't delete it. Try again."
+                                                    ),
+                                                    err
+                                                );
+                                            });
                                     }}
                                     projects={projects}
                                     hideProjectName
@@ -703,7 +709,7 @@ const TaskRow: React.FC<TaskRowProps> = ({
                     )}
                     message={t(
                         'relations.completeBlockedMessage',
-                        'It is still blocked by {{count}} open tasks.',
+                        'It is still blocked by {{count}} open task.',
                         { count: displayTask.blocked_by_count || 1 }
                     )}
                     confirmButtonText={t(

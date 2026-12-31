@@ -349,7 +349,7 @@ const TaskAIInsights = forwardRef<TaskAIInsightsHandle, TaskAIInsightsProps>(
                                 >
                                     {t(
                                         'aiAssistant.generateAnyway',
-                                        'Continue anyway'
+                                        'Continue Anyway'
                                     )}
                                 </button>
                             </div>
@@ -357,7 +357,7 @@ const TaskAIInsights = forwardRef<TaskAIInsightsHandle, TaskAIInsightsProps>(
                     )}
 
                     {isLoading && (
-                        <div className="space-y-3 animate-pulse">
+                        <div className="space-y-3 animate-fade-in">
                             {[...Array(3)].map((_, i) => (
                                 <div
                                     key={i}
@@ -381,7 +381,7 @@ const TaskAIInsights = forwardRef<TaskAIInsightsHandle, TaskAIInsightsProps>(
                                     icon={LightBulbIcon}
                                     label={t(
                                         'aiAssistant.taskInsight',
-                                        'About this task'
+                                        'About This Task'
                                     )}
                                     text={insights.insight}
                                     colorClass="bg-gray-50 dark:bg-gray-800/60 border-gray-200 dark:border-gray-700 text-blue-500 dark:text-blue-400 [&_p:last-child]:text-gray-800 [&_p:last-child]:dark:text-gray-200"
@@ -392,7 +392,7 @@ const TaskAIInsights = forwardRef<TaskAIInsightsHandle, TaskAIInsightsProps>(
                                     icon={ArrowRightIcon}
                                     label={t(
                                         'aiAssistant.taskNextStep',
-                                        'Next step'
+                                        'Next Step'
                                     )}
                                     text={insights.next_step}
                                     colorClass="bg-blue-50 dark:bg-blue-900/20 border-blue-100 dark:border-blue-800/40 text-blue-500 dark:text-blue-400 [&_p:last-child]:text-blue-900 [&_p:last-child]:dark:text-blue-100"

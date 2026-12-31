@@ -147,7 +147,7 @@ describe('emails', () => {
             'href="https://example.com/reset?a=1&amp;b=2"'
         );
         expect(email.text).toContain('expires in 1 minute.');
-        expect(email.text).toMatch(/Best regards,\nThe Tasks Team$/);
+        expect(email.text).toMatch(/\nTasks$/);
     });
 
     it('says what the trial includes only when there is one', () => {

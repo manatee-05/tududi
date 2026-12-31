@@ -172,7 +172,7 @@ to an account, so it cannot be used to discover who has signed up - Declining re
     - **First day of week:** 0 (Sunday) to 6 (Saturday)
     - **Time format:** `12`, `24`, or null to follow the region of the device. It changes how times are shown; the API and exports always use 24-hour `HH:mm`.
 
-18. **Feature toggles (Profile > Features & Add-ons):**
+18. **Feature toggles (Account > Features & Add-ons):**
     - Habits, Eisenhower Matrix, Kanban Board, Calendar and Templates
     - Pomodoro timer
 
@@ -292,7 +292,7 @@ to an account, so it cannot be used to discover who has signed up - Declining re
 31. **OAuth connections for MCP apps:**
     - Apps such as claude.ai and ChatGPT register themselves and send the user to a consent page (`/oauth/consent`)
     - Allowing it creates a connection whose `tto_` access token only opens `/api/mcp`
-    - Listed and disconnected under Profile → MCP; see [MCP Integration](14-mcp-integration.md#connect-with-oauth-claudeai-chatgpt-claude-apps)
+    - Listed and disconnected under Account → MCP; see [MCP Integration](14-mcp-integration.md#connect-with-oauth-claudeai-chatgpt-claude-apps)
 
 ---
 
@@ -383,7 +383,7 @@ to an account, so it cannot be used to discover who has signed up - Declining re
     - Other users' contact cards that were linked to the account keep
       their data but lose the link
 
-33a. **Users can delete their own account** (`DELETE /api/profile`, Profile > Security)
+33a. **Users can delete their own account** (`DELETE /api/profile`, Account > Security)
     - Requires the current password, or the typed email address for accounts
       that have no password (SSO)
     - Runs the same erasure as admin deletion and ends the session
@@ -423,12 +423,12 @@ to an account, so it cannot be used to discover who has signed up - Declining re
     - Order is stored in `sidebar_settings.pinnedViewsOrder` array
 
     **Sidebar sections and the "All entities" launcher:**
-    - Profile > Sidebar shows a preview of the sidebar with a switch on every item: the top links (Inbox, Today, Upcoming, Calendar, All Tasks, Assigned to me, Everyone), the sections (Favorites, Projects, Areas, Goals, Notes, Tags, People, Habits, Views, Boards, Insights) and the Templates link, plus the Access link for admins
+    - Account > Sidebar shows a preview of the sidebar with a switch on every item: the top links (Inbox, Today, Upcoming, Calendar, All Tasks, Assigned to me, Everyone), the sections (Favorites, Projects, Areas, Goals, Notes, Tags, People, Habits, Views, Boards, Insights) and the Templates link, plus the Access link for admins
     - The links and the sections can each be reordered by dragging their handle (or with the keyboard: focus the handle, press Space, use the arrow keys, press Space again). Templates and Access stay at the bottom and cannot be moved
     - Switches and the order are applied when **Save Changes** is clicked, and take effect in the real sidebar straight away
     - The order is stored in `sidebar_settings.linkOrder` and `sidebar_settings.sectionOrder` (arrays of item ids). Ids the saved order does not know about are shown after the ones it does, so a newly added item never disappears
     - Visibility is stored in `sidebar_settings.visibleSections`; a missing key means the default: shown, except the items `resolveVisibleSections` turns off (see [People, Members & Roles](19-people-and-roles.md))
-    - The grid button in the sidebar footer (right of **+**) opens a launcher with every page as an icon tile, including sections hidden from the sidebar
+    - **All Pages** in the account menu (bottom left of the sidebar, or the Account tab on phones) opens a launcher with every page as an icon tile, including sections hidden from the sidebar
     - The launcher splits the tiles into the same three parts as the sidebar (the top links, the sections, then Templates and Access), separated by space only, and each part follows your saved sidebar order
     - The sidebar can be dragged wider or narrower by its right edge, from 90% to 110% of the default width (double-click the edge to reset; the arrow keys, Home and End also work when it is focused)
     - The width is saved to the profile when the drag ends, as `sidebar_settings.widthPercent` (a number from 90 to 110, default 100)

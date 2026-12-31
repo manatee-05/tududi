@@ -1,4 +1,6 @@
 import React, { useEffect, useState } from 'react';
+import BlankSlate from '../Shared/BlankSlate';
+import { Skeleton } from '../Shared/Skeleton';
 import { useSearchParams } from 'react-router-dom';
 import { CakeIcon, PlusIcon } from '@heroicons/react/24/outline';
 import PersonModal from './PersonModal';
@@ -106,7 +108,9 @@ const PeopleList: React.FC = () => {
             const all = await fetchPeople({ archived: false } as any);
             setPeople(all);
         } catch {
-            showErrorToast('Failed to load people');
+            showErrorToast(
+                t('errors.loadPeople', "Couldn't load people. Try again.")
+            );
         } finally {
             setIsLoading(false);
         }
@@ -124,7 +128,7 @@ const PeopleList: React.FC = () => {
                     p.uid === editingPerson.uid ? result.person : p
                 )
             );
-            showSuccessToast('Person updated');
+            showSuccessToast(t('people.updated', 'Person updated'));
         } else {
             const result = await createPerson(data as any);
             setPeople((prev) =>
@@ -132,7 +136,7 @@ const PeopleList: React.FC = () => {
                     a.name.localeCompare(b.name)
                 )
             );
-            showSuccessToast('Person created');
+            showSuccessToast(t('people.created', 'Person created'));
         }
     };
 
@@ -203,7 +207,7 @@ const PeopleList: React.FC = () => {
                                     className="h-4 w-4"
                                     aria-hidden="true"
                                 />
-                                {t('googleContacts.button', 'Google birthdays')}
+                                {t('googleContacts.button', 'Google Birthdays')}
                             </Button>
                         )}
                         {canInvite && (
@@ -213,7 +217,7 @@ const PeopleList: React.FC = () => {
                                 className="flex items-center gap-1.5 px-4 py-2 border border-blue-600 text-blue-600 dark:text-blue-400 dark:border-blue-400 text-sm rounded-md hover:bg-blue-50 dark:hover:bg-gray-800 transition-colors"
                             >
                                 <PlusIcon className="w-4 h-4" />
-                                {t('people.addMember', 'Add member')}
+                                {t('people.addMember', 'Add Member')}
                             </button>
                         )}
                         {canCreatePeople && (
@@ -223,7 +227,7 @@ const PeopleList: React.FC = () => {
                                 className="flex items-center gap-1.5 px-4 py-2 bg-blue-600 text-white text-sm rounded-md hover:bg-blue-700 transition-colors"
                             >
                                 <PlusIcon className="w-4 h-4" />
-                                {t('people.newContact', 'New contact')}
+                                {t('people.newContact', 'New Contact')}
                             </button>
                         )}
                     </div>
@@ -272,24 +276,22 @@ const PeopleList: React.FC = () => {
                 </div>
 
                 {isLoading ? (
-                    <div className="text-center py-12 text-gray-400 dark:text-gray-500">
-                        {t('common.loading', 'Loading...')}
-                    </div>
+                    <Skeleton kind="list" />
                 ) : displayPeople.length === 0 ? (
-                    <div className="text-center py-16">
-                        <p className="text-gray-500 dark:text-gray-400 text-sm">
-                            {t(
-                                'people.empty',
-                                'No people. Add family, colleagues or friends.'
-                            )}
-                        </p>
-                        <button
-                            onClick={openCreate}
-                            className="mt-4 text-blue-600 dark:text-blue-400 text-sm hover:underline"
-                        >
-                            {t('people.addFirst', 'Add your first person')}
-                        </button>
-                    </div>
+                    <BlankSlate
+                        title={t('people.empty', 'No People')}
+                        hint={t(
+                            'people.emptyHint',
+                            'Add family, colleagues or friends, then assign them tasks and see their birthdays on the calendar.'
+                        )}
+                        actions={[
+                            {
+                                label: t('people.newContact', 'New Contact'),
+                                icon: PlusIcon,
+                                onClick: openCreate,
+                            },
+                        ]}
+                    />
                 ) : (
                     <div className="space-y-8">
                         {sortedGroupKeys.map((letter) => (

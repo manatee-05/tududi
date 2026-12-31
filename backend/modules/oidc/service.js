@@ -125,7 +125,7 @@ async function handleCallback(providerSlug, callbackParams, bindingToken) {
 
     if (!stateManager.bindingMatches(stateData.bindingHash, bindingToken)) {
         throw new OidcUserError(
-            'Sign-in session mismatch. Please start again from the login page.'
+            'Sign-in session mismatch. Start again from the login page.'
         );
     }
 

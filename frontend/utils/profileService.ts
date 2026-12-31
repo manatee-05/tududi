@@ -1,3 +1,4 @@
+import { errorText } from './errorText';
 import { handleAuthResponse, getPostHeadersWithCsrf } from './authUtils';
 import { getApiPath } from '../config/paths';
 import type { EisenhowerSettings } from './eisenhower';
@@ -88,7 +89,10 @@ export const fetchProfile = async (): Promise<Profile> => {
                     Accept: 'application/json',
                 },
             });
-            await handleAuthResponse(response, 'Failed to fetch profile data.');
+            await handleAuthResponse(
+                response,
+                "Couldn't load profile data. Try again."
+            );
             const profile = await response.json();
             profileCache = profile;
             profileCacheExpiry = Date.now() + PROFILE_CACHE_TTL_MS;
@@ -110,7 +114,7 @@ export const updateProfile = async (
         headers: await getPostHeadersWithCsrf(),
         body: JSON.stringify(profileData),
     });
-    await handleAuthResponse(response, 'Failed to update profile.');
+    await handleAuthResponse(response, "Couldn't update profile. Try again.");
     const updatedProfile = await response.json();
 
     profileCache = updatedProfile;
@@ -128,7 +132,10 @@ export const updateUiSettings = async (
         headers: await getPostHeadersWithCsrf(),
         body: JSON.stringify(settings),
     });
-    await handleAuthResponse(response, 'Failed to update UI settings.');
+    await handleAuthResponse(
+        response,
+        "Couldn't update UI settings. Try again."
+    );
     const result = await response.json();
     invalidateProfileCache();
     return result;
@@ -151,7 +158,10 @@ export const fetchSchedulerStatus = async (): Promise<SchedulerStatus> => {
             Accept: 'application/json',
         },
     });
-    await handleAuthResponse(response, 'Failed to fetch scheduler status.');
+    await handleAuthResponse(
+        response,
+        "Couldn't load scheduler status. Try again."
+    );
     return await response.json();
 };
 
@@ -161,7 +171,10 @@ export const sendTaskSummaryNow = async (): Promise<any> => {
         credentials: 'include',
         headers: await getPostHeadersWithCsrf(),
     });
-    await handleAuthResponse(response, 'Failed to send task summary.');
+    await handleAuthResponse(
+        response,
+        "Couldn't send task summary. Try again."
+    );
     return await response.json();
 };
 
@@ -172,7 +185,10 @@ export const fetchTelegramPollingStatus = async (): Promise<any> => {
             Accept: 'application/json',
         },
     });
-    await handleAuthResponse(response, 'Failed to fetch polling status.');
+    await handleAuthResponse(
+        response,
+        "Couldn't load polling status. Try again."
+    );
     return await response.json();
 };
 
@@ -189,7 +205,7 @@ export const setupTelegram = async (
             chat_id: chatId,
         }),
     });
-    await handleAuthResponse(response, 'Failed to setup telegram.');
+    await handleAuthResponse(response, "Couldn't setup telegram. Try again.");
     return await response.json();
 };
 
@@ -199,7 +215,10 @@ export const startTelegramPolling = async (): Promise<any> => {
         credentials: 'include',
         headers: await getPostHeadersWithCsrf(),
     });
-    await handleAuthResponse(response, 'Failed to start telegram polling.');
+    await handleAuthResponse(
+        response,
+        "Couldn't start telegram polling. Try again."
+    );
     return await response.json();
 };
 
@@ -209,7 +228,10 @@ export const stopTelegramPolling = async (): Promise<any> => {
         credentials: 'include',
         headers: await getPostHeadersWithCsrf(),
     });
-    await handleAuthResponse(response, 'Failed to stop telegram polling.');
+    await handleAuthResponse(
+        response,
+        "Couldn't stop telegram polling. Try again."
+    );
     return await response.json();
 };
 
@@ -223,7 +245,10 @@ export const testTelegram = async (
         headers: await getPostHeadersWithCsrf(),
         body: JSON.stringify({ text: message }),
     });
-    await handleAuthResponse(response, 'Failed to send test message.');
+    await handleAuthResponse(
+        response,
+        "Couldn't send test message. Try again."
+    );
     return await response.json();
 };
 
@@ -233,7 +258,10 @@ export const toggleTaskSummary = async (): Promise<any> => {
         credentials: 'include',
         headers: await getPostHeadersWithCsrf(),
     });
-    await handleAuthResponse(response, 'Failed to toggle task summary.');
+    await handleAuthResponse(
+        response,
+        "Couldn't toggle task summary. Try again."
+    );
     return await response.json();
 };
 
@@ -248,7 +276,7 @@ export const updateTaskSummaryFrequency = async (
     });
     await handleAuthResponse(
         response,
-        'Failed to update task summary frequency.'
+        "Couldn't update task summary frequency. Try again."
     );
     return await response.json();
 };
@@ -346,10 +374,10 @@ export const deleteAccount = async (payload: {
         body: JSON.stringify(payload),
     });
     if (!response.ok) {
-        let message = 'Failed to delete account';
+        let message = "Couldn't delete account. Try again.";
         try {
             const body = await response.json();
-            if (body?.error) message = body.error;
+            if (body?.error) message = errorText(body.error);
         } catch {
             // ignore non-JSON error bodies
         }

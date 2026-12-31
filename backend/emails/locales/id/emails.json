@@ -6,8 +6,8 @@
         "trialUntil": "Uji coba gratis Anda berlaku hingga {{date}}."
     },
     "verification": {
-        "subject": "Selamat datang di Tasks - Verifikasi email Anda",
-        "welcome": "Selamat datang di Tasks!",
+        "subject": "Selamat datang di Tasks: Verifikasi email Anda",
+        "welcome": "Selamat datang di Tasks.",
         "opening": "Terima kasih telah mendaftar. Untuk menyelesaikan pendaftaran dan mulai menggunakan Tasks, verifikasi alamat email Anda dengan mengklik tautan di bawah ini:",
         "button": "Verifikasi Alamat Email",
         "expires_other": "Tautan verifikasi ini akan kedaluwarsa dalam {{count}} jam.",
@@ -42,16 +42,16 @@
     "trialReminder": {
         "subjectTomorrow": "Uji coba Tasks Anda berakhir besok",
         "subjectDays_other": "Uji coba Tasks Anda berakhir dalam {{count}} hari",
-        "endsTomorrow": "Uji coba tududi Cloud Anda berakhir besok, pada {{date}}.",
-        "endsInDays_other": "Uji coba tududi Cloud Anda berakhir dalam {{count}} hari, pada {{date}}.",
+        "endsTomorrow": "Uji coba Tasks Anda berakhir besok, pada {{date}}.",
+        "endsInDays_other": "Uji coba Tasks Anda berakhir dalam {{count}} hari, pada {{date}}.",
         "afterReadOnly_other": "Setelah itu akun Anda menjadi hanya-baca selama {{count}} hari, sehingga Anda masih bisa mengekspor data, lalu akun akan dihapus.",
         "afterFree": "Setelah itu akun Anda pindah ke paket gratis.",
-        "keep": "Untuk terus menggunakan tududi Cloud seperti sekarang, termasuk Asisten AI dan anggota, berlanggananlah:",
+        "keep": "Untuk terus menggunakan Tasks seperti sekarang, termasuk Asisten AI dan anggota, berlanggananlah:",
         "button": "Berlangganan"
     },
     "deletionWarning": {
         "subject": "Akun Tasks Anda akan dihapus pada {{date}}",
-        "ended": "Uji coba tududi Cloud Anda telah berakhir, dan sejak itu akun Anda dalam mode hanya-baca.",
+        "ended": "Uji coba Tasks Anda telah berakhir, dan sejak itu akun Anda dalam mode hanya-baca.",
         "deleteOn": "Pada {{date}}, akun beserta seluruh isinya akan dihapus.",
         "keep": "Untuk mempertahankannya, berlanggananlah:",
         "button": "Pertahankan akun saya",

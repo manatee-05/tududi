@@ -1,27 +1,27 @@
 {
     "common": {
         "greeting": "Hi,",
-        "signoff": "Best regards,\nThe Tasks Team",
-        "copyLink": "Or copy and paste this link into your browser:",
+        "signoff": "Tasks",
+        "copyLink": "If the button does not work, open this link:",
         "trialUntil": "Your free trial runs until {{date}}."
     },
     "verification": {
-        "subject": "Welcome to Tasks - Verify your email",
-        "welcome": "Welcome to Tasks!",
-        "opening": "Thank you for registering. To complete your registration and start using Tasks, please verify your email address by clicking the link below:",
+        "subject": "Verify your email for Tasks",
+        "welcome": "Verify your email",
+        "opening": "Open this link to verify your email address and start using Tasks:",
         "button": "Verify Email Address",
-        "expires_one": "This verification link will expire in {{count}} hour.",
-        "expires_other": "This verification link will expire in {{count}} hours.",
+        "expires_one": "The link expires in {{count}} hour.",
+        "expires_other": "The link expires in {{count}} hours.",
         "trial_one": "Verifying also starts your free {{count}}-day trial, no card needed. It includes the AI assistant with a smaller allowance and one member you can add, such as a partner or a teammate. Public note links open once you subscribe.",
         "trial_other": "Verifying also starts your free {{count}}-day trial, no card needed. It includes the AI assistant with a smaller allowance and one member you can add, such as a partner or a teammate. Public note links open once you subscribe.",
-        "benefitsIntro": "After verification, you'll be able to:",
+        "benefitsIntro": "In Tasks you can:",
         "benefits": [
-            "Create and organize tasks with ease",
-            "Manage projects and areas",
-            "Set up recurring tasks",
-            "Track your productivity"
+            "Sort tasks into areas and projects",
+            "Set due dates, reminders and repeating tasks",
+            "Put work time on your calendar next to your events",
+            "Keep notes and track habits"
         ],
-        "ignore": "If you didn't create an account with Tasks, you can safely ignore this email."
+        "ignore": "If you did not create a Tasks account, ignore this email."
     },
     "verificationReminder": {
         "subject": "Reminder: verify your email to start using Tasks",
@@ -31,7 +31,7 @@
         "subject": "Reset your Tasks password",
         "intro": "Someone asked to reset the password for your Tasks account.",
         "action": "Open this link to choose a new password:",
-        "button": "Choose a new password",
+        "button": "Choose a New Password",
         "expires_one": "The link expires in {{count}} minute. If you did not ask for a reset, ignore this email; your password stays as it is.",
         "expires_other": "The link expires in {{count}} minutes. If you did not ask for a reset, ignore this email; your password stays as it is."
     },
@@ -39,7 +39,7 @@
         "subject": "You have been added to a Tasks workspace",
         "intro": "You have been added to a Tasks workspace.",
         "action": "Choose a password to activate your account and sign in:",
-        "button": "Set your password",
+        "button": "Set Your Password",
         "expires_one": "The link expires in {{count}} hour. If you were not expecting this, you can ignore this email.",
         "expires_other": "The link expires in {{count}} hours. If you were not expecting this, you can ignore this email."
     },
@@ -47,41 +47,41 @@
         "subjectTomorrow": "Your Tasks trial ends tomorrow",
         "subjectDays_one": "Your Tasks trial ends in {{count}} day",
         "subjectDays_other": "Your Tasks trial ends in {{count}} days",
-        "endsTomorrow": "Your tududi Cloud trial ends tomorrow, on {{date}}.",
-        "endsInDays_one": "Your tududi Cloud trial ends in {{count}} day, on {{date}}.",
-        "endsInDays_other": "Your tududi Cloud trial ends in {{count}} days, on {{date}}.",
+        "endsTomorrow": "Your Tasks trial ends tomorrow, on {{date}}.",
+        "endsInDays_one": "Your Tasks trial ends in {{count}} day, on {{date}}.",
+        "endsInDays_other": "Your Tasks trial ends in {{count}} days, on {{date}}.",
         "afterReadOnly_one": "After that your account turns read-only for {{count}} day, so you can still export your data, and is then deleted.",
         "afterReadOnly_other": "After that your account turns read-only for {{count}} days, so you can still export your data, and is then deleted.",
         "afterFree": "After that your account moves to the free plan.",
-        "keep": "To keep using tududi Cloud as it is now, AI assistant and members included, subscribe:",
+        "keep": "To keep using Tasks as it is now, AI assistant and members included, subscribe:",
         "button": "Subscribe"
     },
     "deletionWarning": {
         "subject": "Your Tasks account will be deleted on {{date}}",
-        "ended": "Your tududi Cloud trial has ended, and your account has been read-only since then.",
+        "ended": "Your Tasks trial has ended, and your account has been read-only since then.",
         "deleteOn": "On {{date}} the account and everything in it will be deleted.",
         "keep": "To keep it, subscribe:",
-        "button": "Keep my account",
+        "button": "Keep Your Account",
         "export": "To take your data with you instead, export it from the Backup page:",
-        "final": "If you do nothing, the account is deleted on {{date}} and this is the last email you will get from us about it."
+        "final": "If you do nothing, the account is deleted on {{date}} and this is the last email about it."
     },
     "emptyAccount": {
         "subject": "Your Tasks account is still empty",
-        "intro": "You have had a Tasks account for a couple of days, but nothing is in it yet. Most people start with one of these, and each takes less than a minute:",
+        "intro": "You have had a Tasks account for a couple of days, and nothing is in it. Most people start with one of these:",
         "ideas": [
             "Write down whatever is on your mind in the Inbox, and sort it out later.",
-            "Open Plan, pick three things for today, and leave the rest.",
+            "Open Today, pick three things, and leave the rest.",
             "Make a project for something you keep putting off, and add its first step."
         ],
-        "button": "Open my Inbox",
-        "outro": "This is the only email like this we will send."
+        "button": "Open Your Inbox",
+        "outro": "This email is sent once."
     },
     "comeBack": {
         "subject": "Your tasks are where you left them",
-        "intro": "You have not been in Tasks for a while. Everything you added is still there, just as you left it.",
-        "tip": "If the list got too long, start small: open Plan, pick three things for today, and leave the rest for later.",
-        "button": "Plan today",
-        "outro": "We will not send another one of these until you have been back."
+        "intro": "You have not been in Tasks for a while. Everything you added is still there.",
+        "tip": "If the list got too long, open Today, pick three things, and leave the rest for later.",
+        "button": "Open Today",
+        "outro": "The next one comes only after you have been back."
     },
     "securityNotice": {
         "mfaEnabled": {
@@ -104,7 +104,7 @@
             "subject": "New recovery codes were made",
             "body": "New recovery codes were made for your Tasks account. The old ones no longer work."
         },
-        "button": "Open security settings",
+        "button": "Open Security Settings",
         "notYou": "If this was not you, change your password now and tell your administrator."
     }
 }

@@ -13,7 +13,7 @@ async function requireSuperadminMfa(req, res, next) {
         if (!userId || !(await isAdmin(userId))) return next();
         if (await mfaService.isEnabled(userId)) return next();
         return res.status(403).json({
-            error: 'Turn on two-factor sign-in in Profile > Security to use the admin panel.',
+            error: 'Turn on two-factor sign-in in Account > Security to use the admin panel.',
             mfa_setup_required: true,
         });
     } catch (error) {

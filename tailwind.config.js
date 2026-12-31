@@ -50,8 +50,8 @@ module.exports = {
                 sm: ['max(0.875rem, 14px)', { lineHeight: '1.4rem' }],
             },
             spacing: {
-                sidebar: 'var(--sidebar-width, 22rem)',
-                rail: '3.5rem',
+                sidebar: 'var(--sidebar-width, 240px)',
+                rail: '56px',
             },
             // Shape, breakpoint and motion values shared by every Manatee Labs
             // product (tokens/shared.json in the standards repository).
@@ -96,6 +96,10 @@ module.exports = {
                     '0%': { transform: 'translateY(100%)' },
                     '100%': { transform: 'translateY(0)' },
                 },
+                'notice-in': {
+                    '0%': { opacity: '0', gridTemplateRows: '0fr' },
+                    '100%': { opacity: '1', gridTemplateRows: '1fr' },
+                },
                 'scale-in': {
                     '0%': { transform: 'scale(0.8)', opacity: '0.5' },
                     '100%': { transform: 'scale(1)', opacity: '1' },
@@ -103,6 +107,10 @@ module.exports = {
                 'fade-in': {
                     '0%': { opacity: '0' },
                     '100%': { opacity: '1' },
+                },
+                'menu-in': {
+                    '0%': { opacity: '0', transform: 'translateY(-4px)' },
+                    '100%': { opacity: '1', transform: 'translateY(0)' },
                 },
                 'inbox-row-in': {
                     '0%': { opacity: '0', transform: 'translateY(-5px)' },
@@ -119,10 +127,12 @@ module.exports = {
             animation: {
                 'scale-in': `scale-in 250ms ${EASE_STANDARD}`,
                 'fade-in': `fade-in 150ms ${EASE_STANDARD}`,
+                'menu-in': `menu-in 150ms ${EASE_STANDARD}`,
                 'inbox-row-in': `inbox-row-in 250ms ${EASE_STANDARD}`,
                 'inbox-detach': `inbox-detach 250ms ${EASE_STANDARD}`,
                 'toast-in': `toast-in 250ms ${EASE_STANDARD}`,
                 'toast-out': `toast-out 150ms ${EASE_EXIT} forwards`,
+                'notice-in': `notice-in 250ms ${EASE_STANDARD}`,
                 'dialog-in': `dialog-in 250ms ${EASE_STANDARD}`,
                 'sheet-in': `sheet-in 350ms ${EASE_STANDARD}`,
             },

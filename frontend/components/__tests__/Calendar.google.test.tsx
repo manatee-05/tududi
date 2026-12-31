@@ -189,7 +189,7 @@ describe('Google events on the calendar', () => {
         fireEvent.click(
             screen.getByLabelText('Have Google email the guests about this')
         );
-        await press('Save');
+        await press('Save Changes');
         expect((updateGoogleEvent as jest.Mock).mock.calls[0].slice(2)).toEqual(
             ['all', true]
         );
@@ -198,11 +198,13 @@ describe('Google events on the calendar', () => {
     it('sends only what changed in the form', async () => {
         await open([event()]);
         await act(async () => view.onEventClick(block()));
-        expect(screen.getByRole('button', { name: 'Save' })).toBeDisabled();
+        expect(
+            screen.getByRole('button', { name: 'Save Changes' })
+        ).toBeDisabled();
         fireEvent.change(screen.getByLabelText('Location'), {
             target: { value: '12 Hill Road' },
         });
-        await press('Save');
+        await press('Save Changes');
         expect((updateGoogleEvent as jest.Mock).mock.calls[0][1]).toEqual({
             location: '12 Hill Road',
         });
@@ -211,10 +213,12 @@ describe('Google events on the calendar', () => {
     it('asks before it deletes', async () => {
         await open([event()]);
         await act(async () => view.onEventClick(block()));
-        await press('Delete');
+        await press('Delete Event');
         expect(deleteGoogleEvent).not.toHaveBeenCalled();
         await act(async () => {
-            const buttons = screen.getAllByRole('button', { name: 'Delete' });
+            const buttons = screen.getAllByRole('button', {
+                name: 'Delete Event',
+            });
             fireEvent.click(buttons[buttons.length - 1]);
         });
         expect(deleteGoogleEvent).toHaveBeenCalledWith(
@@ -238,7 +242,9 @@ describe('Google events on the calendar', () => {
         await open([event({ can_edit: false, location: 'Room 4' })]);
         await act(async () => view.onEventClick(block()));
         expect(screen.getByText('Room 4')).toBeInTheDocument();
-        expect(screen.queryByRole('button', { name: 'Save' })).toBeNull();
+        expect(
+            screen.queryByRole('button', { name: 'Save Changes' })
+        ).toBeNull();
         await act(async () => view.onEventDrop(block().id, new Date(), 9, 0));
         expect(updateGoogleEvent).not.toHaveBeenCalled();
     });
@@ -253,7 +259,7 @@ describe('Google events on the calendar', () => {
         fireEvent.change(screen.getByLabelText('Repeats'), {
             target: { value: 'daily' },
         });
-        await press('Add');
+        await press('Add to Calendar');
         expect(createGoogleEvent).toHaveBeenCalledWith(
             expect.objectContaining({
                 calendar_uid: 'main',
@@ -271,7 +277,7 @@ describe('Google events on the calendar', () => {
         act(() => view.onTimeSlotClick(new Date(), 13));
         fireEvent.click(screen.getByRole('tab', { name: 'Event' }));
         expect(
-            screen.getByRole('link', { name: 'Open calendar settings' })
+            screen.getByRole('link', { name: 'Open Calendar Settings' })
         ).toHaveAttribute('href', '/profile?section=calendars');
         expect(syncGoogle).not.toHaveBeenCalled();
     });

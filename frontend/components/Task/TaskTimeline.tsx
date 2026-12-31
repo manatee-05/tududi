@@ -1,4 +1,7 @@
 import React, { useEffect, useState } from 'react';
+import { timeAgo } from '../../utils/timeAgo';
+import LoadError from '../Shared/LoadError';
+import { Skeleton } from '../Shared/Skeleton';
 import { useTranslation } from 'react-i18next';
 import { TaskEvent } from '../../entities/TaskEvent';
 import {
@@ -8,13 +11,13 @@ import {
 } from '../../utils/taskEventService';
 import {
     ClockIcon,
-    ExclamationTriangleIcon,
     ChatBubbleBottomCenterTextIcon,
 } from '@heroicons/react/24/outline';
 import {
     getTodayDateString,
     getTomorrowDateString,
     getYesterdayDateString,
+    getIntlLocale,
 } from '../../utils/dateUtils';
 
 interface TaskTimelineProps {
@@ -51,7 +54,12 @@ const TaskTimeline: React.FC<TaskTimelineProps> = ({ taskUid, refreshKey }) => {
                 setEvents(sortedTimeline);
             } catch (err) {
                 console.error('Error fetching task timeline:', err);
-                setError(t('timeline.failedToLoad', 'Failed to load timeline'));
+                setError(
+                    t(
+                        'timeline.failedToLoad',
+                        "Couldn't load timeline. Try again."
+                    )
+                );
             } finally {
                 setLoading(false);
             }
@@ -124,7 +132,7 @@ const TaskTimeline: React.FC<TaskTimelineProps> = ({ taskUid, refreshKey }) => {
                 const oldDate = old_value?.recurrence_end_date;
                 const newDate = new_value?.recurrence_end_date;
                 if (oldDate || newDate) {
-                    return `${t('timeline.events.recurrenceEndDate')}: ${formatDate(oldDate)} to ${formatDate(newDate)}`;
+                    return `${t('timeline.events.recurrenceEndDate')}: ${formatDate(oldDate, 'UTC')} to ${formatDate(newDate, 'UTC')}`;
                 }
                 return t('timeline.events.recurrenceEndDateChanged');
             }
@@ -140,11 +148,11 @@ const TaskTimeline: React.FC<TaskTimelineProps> = ({ taskUid, refreshKey }) => {
                             monthly: t('recurrence.monthly', 'Monthly'),
                             monthly_weekday: t(
                                 'recurrence.monthlyWeekday',
-                                'Monthly (weekday)'
+                                'Monthly on Weekday'
                             ),
                             monthly_last_day: t(
                                 'recurrence.monthlyLastDay',
-                                'Monthly (last day)'
+                                'Monthly on Last Day'
                             ),
                         };
                         return typeMap[type] || type;
@@ -176,7 +184,7 @@ const TaskTimeline: React.FC<TaskTimelineProps> = ({ taskUid, refreshKey }) => {
         }
     };
 
-    const formatDate = (dateString: string | null) => {
+    const formatDate = (dateString: string | null, timeZone?: string) => {
         if (!dateString) return t('timeline.events.none');
 
         // Handle ISO date strings (e.g., "2025-07-15T00:00:00.000Z")
@@ -193,45 +201,20 @@ const TaskTimeline: React.FC<TaskTimelineProps> = ({ taskUid, refreshKey }) => {
         if (dateOnly === yesterday) return t('dateIndicators.yesterday');
 
         // Return formatted date (e.g., "Jul 15, 2025")
-        return date.toLocaleDateString(undefined, {
+        return date.toLocaleDateString(getIntlLocale(), {
             year: 'numeric',
             month: 'short',
             day: 'numeric',
+            timeZone,
         });
     };
 
-    const formatTimeAgo = (dateString: string) => {
-        const date = new Date(dateString);
-        const now = new Date();
-        const diffMs = now.getTime() - date.getTime();
-        const diffMinutes = Math.floor(diffMs / (1000 * 60));
-        const diffHours = Math.floor(diffMs / (1000 * 60 * 60));
-        const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
-
-        if (diffMinutes < 1) return 'Just now';
-        if (diffMinutes < 60) return `${diffMinutes}m ago`;
-        if (diffHours < 24) return `${diffHours}h ago`;
-        if (diffDays < 7) return `${diffDays}d ago`;
-
-        return date.toLocaleDateString();
-    };
-
     if (loading) {
-        return (
-            <div className="flex flex-col items-center justify-center h-32 text-gray-500 dark:text-gray-400">
-                <ClockIcon className="h-6 w-6 mb-2 animate-spin" />
-                <span className="text-sm">Loading timeline...</span>
-            </div>
-        );
+        return <Skeleton kind="lines" rows={4} />;
     }
 
     if (error) {
-        return (
-            <div className="flex flex-col items-center justify-center h-32 text-red-500">
-                <ExclamationTriangleIcon className="h-6 w-6 mb-2" />
-                <span className="text-sm">{error}</span>
-            </div>
-        );
+        return <LoadError>{error}</LoadError>;
     }
 
     if (!taskUid) {
@@ -239,7 +222,10 @@ const TaskTimeline: React.FC<TaskTimelineProps> = ({ taskUid, refreshKey }) => {
             <div className="flex flex-col items-center justify-center h-32 text-gray-500 dark:text-gray-400">
                 <ChatBubbleBottomCenterTextIcon className="h-6 w-6 mb-2" />
                 <span className="text-sm text-center">
-                    Timeline will appear after saving
+                    {t(
+                        'timeline.afterSaving',
+                        'Save the task to start its timeline'
+                    )}
                 </span>
             </div>
         );
@@ -269,7 +255,7 @@ const TaskTimeline: React.FC<TaskTimelineProps> = ({ taskUid, refreshKey }) => {
                                     {getEventDescription(event)}
                                 </div>
                                 <div className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                                    {formatTimeAgo(event.created_at)}
+                                    {timeAgo(event.created_at)}
                                 </div>
 
                                 {/* Additional details for certain events */}

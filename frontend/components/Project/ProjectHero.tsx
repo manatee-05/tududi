@@ -1,6 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { useToast } from '../Shared/ToastContext';
 import { TFunction } from 'i18next';
-import { differenceInCalendarDays, format } from 'date-fns';
+import { differenceInCalendarDays } from 'date-fns';
+import { formatDate } from '../../utils/dateUtils';
 import {
     ArrowUturnLeftIcon,
     CameraIcon,
@@ -68,6 +70,7 @@ const ProjectHero: React.FC<ProjectHeroProps> = ({
     onImportClick,
     onExport,
 }) => {
+    const { showErrorToast } = useToast();
     const [menuOpen, setMenuOpen] = useState(false);
     const menuRef = useRef<HTMLDivElement>(null);
     const [statusOpen, setStatusOpen] = useState(false);
@@ -132,6 +135,12 @@ const ProjectHero: React.FC<ProjectHeroProps> = ({
             await onUpdate({ name: next });
         } catch {
             setNameDraft(project.name);
+            showErrorToast(
+                t(
+                    'errors.changeNotSaved',
+                    "Couldn't save your change. Try again."
+                )
+            );
         }
     };
 
@@ -146,6 +155,12 @@ const ProjectHero: React.FC<ProjectHeroProps> = ({
             await onUpdate({ description: next });
         } catch {
             setDescriptionDraft(project.description || '');
+            showErrorToast(
+                t(
+                    'errors.changeNotSaved',
+                    "Couldn't save your change. Try again."
+                )
+            );
         }
     };
 
@@ -227,8 +242,8 @@ const ProjectHero: React.FC<ProjectHeroProps> = ({
                         onClick={onEditBannerClick}
                         disabled={!onEditBannerClick}
                         className="group relative h-14 w-14 flex-shrink-0 overflow-hidden rounded-xl bg-white shadow-sm ring-4 ring-white dark:bg-gray-800 dark:ring-gray-900"
-                        title={t('project.projectImage', 'Project image')}
-                        aria-label={t('project.projectImage', 'Project image')}
+                        title={t('project.projectImage', 'Project Image')}
+                        aria-label={t('project.projectImage', 'Project Image')}
                     >
                         {project.image_url ? (
                             <img
@@ -248,7 +263,7 @@ const ProjectHero: React.FC<ProjectHeroProps> = ({
                             </span>
                         )}
                         {onEditBannerClick && (
-                            <span className="absolute inset-0 flex items-center justify-center bg-black/40 text-white opacity-0 transition-opacity group-hover:opacity-100">
+                            <span className="absolute inset-0 flex items-center justify-center bg-black/40 text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 touch:bg-transparent touch:items-end touch:justify-end touch:p-1 touch:opacity-100">
                                 <CameraIcon className="h-5 w-5" />
                             </span>
                         )}
@@ -273,7 +288,7 @@ const ProjectHero: React.FC<ProjectHeroProps> = ({
                                 {statusOpen && (
                                     <div
                                         role="menu"
-                                        className="absolute left-0 top-full z-30 mt-1 w-44 overflow-hidden rounded-md bg-white py-1 shadow-lg dark:bg-gray-800"
+                                        className="absolute animate-menu-in left-0 top-full z-30 mt-1 w-44 overflow-hidden rounded-md bg-white py-1 shadow-lg dark:bg-gray-800"
                                     >
                                         {PROJECT_STATUSES.map((status) => (
                                             <button
@@ -321,9 +336,9 @@ const ProjectHero: React.FC<ProjectHeroProps> = ({
                                         'project.completedOn',
                                         'Completed {{date}}',
                                         {
-                                            date: format(
+                                            date: formatDate(
                                                 completedDate,
-                                                'MMM d, yyyy'
+                                                'medium'
                                             ),
                                         }
                                     )}
@@ -340,9 +355,9 @@ const ProjectHero: React.FC<ProjectHeroProps> = ({
                                                   'project.startsOn',
                                                   'Starts {{date}}',
                                                   {
-                                                      date: format(
+                                                      date: formatDate(
                                                           startDate,
-                                                          'MMM d, yyyy'
+                                                          'medium'
                                                       ),
                                                   }
                                               )
@@ -350,9 +365,9 @@ const ProjectHero: React.FC<ProjectHeroProps> = ({
                                                   'project.startedOn',
                                                   'Started {{date}}',
                                                   {
-                                                      date: format(
+                                                      date: formatDate(
                                                           startDate,
-                                                          'MMM d, yyyy'
+                                                          'medium'
                                                       ),
                                                   }
                                               )}
@@ -386,7 +401,7 @@ const ProjectHero: React.FC<ProjectHeroProps> = ({
                                 onClick={() => setEditingName(true)}
                                 title={t(
                                     'project.clickToEdit',
-                                    'Click to edit'
+                                    'Click to Edit'
                                 )}
                                 className="-mx-1 line-clamp-2 cursor-text rounded-md px-1 text-xl font-semibold leading-tight text-gray-900 transition-colors hover:bg-white/60 sm:text-2xl dark:text-gray-100 dark:hover:bg-gray-800/60"
                                 data-testid="project-name"
@@ -439,7 +454,7 @@ const ProjectHero: React.FC<ProjectHeroProps> = ({
                                 onClick={() => setEditingDescription(true)}
                                 title={t(
                                     'project.clickToEdit',
-                                    'Click to edit'
+                                    'Click to Edit'
                                 )}
                                 className={`-mx-1 max-w-3xl cursor-text whitespace-pre-wrap rounded-md px-1 py-0.5 text-sm leading-relaxed transition-colors hover:bg-white/60 dark:hover:bg-gray-800/60 ${
                                     project.description
@@ -466,7 +481,7 @@ const ProjectHero: React.FC<ProjectHeroProps> = ({
                                 data-testid="project-reopen"
                             >
                                 <ArrowUturnLeftIcon className="h-4 w-4" />
-                                {t('projects.reopen', 'Reopen')}
+                                {t('projects.reopen', 'Reopen Project')}
                             </button>
                         ) : (
                             <button
@@ -476,7 +491,7 @@ const ProjectHero: React.FC<ProjectHeroProps> = ({
                                 data-testid="project-mark-complete"
                             >
                                 <CheckCircleIcon className="h-4 w-4 text-green-600 dark:text-green-400" />
-                                {t('project.markComplete', 'Complete')}
+                                {t('project.markComplete', 'Complete Project')}
                             </button>
                         )}
                         {onTogglePin && (
@@ -502,7 +517,7 @@ const ProjectHero: React.FC<ProjectHeroProps> = ({
                             className={actionClass}
                         >
                             <ShareIcon className="h-4 w-4" />
-                            {t('projectItem.share', 'Share')}
+                            {t('projectItem.share', 'Share Project')}
                         </button>
                         <div className="relative" ref={menuRef}>
                             <button
@@ -511,14 +526,14 @@ const ProjectHero: React.FC<ProjectHeroProps> = ({
                                 className="rounded-lg p-2 text-gray-500 transition-colors hover:bg-white hover:text-gray-800 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-gray-200"
                                 aria-label={t(
                                     'project.moreOptions',
-                                    'More options'
+                                    'More Options'
                                 )}
                                 aria-expanded={menuOpen}
                             >
                                 <EllipsisHorizontalIcon className="h-5 w-5" />
                             </button>
                             {menuOpen && (
-                                <div className="absolute right-0 top-full z-30 mt-1 w-52 overflow-hidden rounded-md bg-white py-1 shadow-lg dark:bg-gray-800">
+                                <div className="absolute animate-menu-in right-0 top-full z-30 mt-1 w-52 overflow-hidden rounded-md bg-white py-1 shadow-lg dark:bg-gray-800">
                                     {onEditClick && (
                                         <button
                                             type="button"
@@ -529,7 +544,10 @@ const ProjectHero: React.FC<ProjectHeroProps> = ({
                                             }}
                                             data-testid="project-edit"
                                         >
-                                            {t('common.edit', 'Edit')}
+                                            {t(
+                                                'actions.editProject',
+                                                'Edit Project'
+                                            )}
                                         </button>
                                     )}
                                     {onSaveAsTemplate && (
@@ -581,7 +599,7 @@ const ProjectHero: React.FC<ProjectHeroProps> = ({
                                         >
                                             {t(
                                                 'spreadsheet.menu.import',
-                                                'Import from spreadsheet…'
+                                                'Import from Spreadsheet…'
                                             )}
                                         </button>
                                     )}
@@ -625,7 +643,10 @@ const ProjectHero: React.FC<ProjectHeroProps> = ({
                                             }}
                                             data-testid="project-leave"
                                         >
-                                            {t('shares.leave.action', 'Leave')}
+                                            {t(
+                                                'confirm.leaveProject',
+                                                'Leave Project'
+                                            )}
                                         </button>
                                     )}
                                     <button
@@ -636,7 +657,10 @@ const ProjectHero: React.FC<ProjectHeroProps> = ({
                                             onDeleteClick();
                                         }}
                                     >
-                                        {t('common.delete', 'Delete')}
+                                        {t(
+                                            'confirm.deleteProject',
+                                            'Delete Project'
+                                        )}
                                     </button>
                                 </div>
                             )}

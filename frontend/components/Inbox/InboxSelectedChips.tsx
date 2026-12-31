@@ -17,7 +17,7 @@ import {
 import { useTranslation } from 'react-i18next';
 import { Tag } from '../../entities/Tag';
 import { Project } from '../../entities/Project';
-import { formatLocalizedDate, parseDateString } from '../../utils/dateUtils';
+import { parseDateString, formatDate } from '../../utils/dateUtils';
 
 export interface InboxDateChip {
     date: string;
@@ -88,7 +88,7 @@ const InboxSelectedChips: React.FC<InboxSelectedChipsProps> = ({
     const formatDateLabel = (chip: InboxDateChip) => {
         const parsed = parseDateString(chip.date);
         const formatted = parsed
-            ? formatLocalizedDate(parsed, 'EEE, MMM d')
+            ? formatDate(parsed, 'weekdayShort')
             : chip.date;
         const withTime = chip.time ? `${formatted} ${chip.time}` : formatted;
         return chip.recurring
@@ -220,7 +220,7 @@ const InboxSelectedChips: React.FC<InboxSelectedChipsProps> = ({
                         type="button"
                         onClick={onDismissDate}
                         className="h-3 w-3 text-amber-500 hover:text-red-500 transition-colors"
-                        title={t('inbox.keepDateAsText', 'Keep as text')}
+                        title={t('inbox.keepDateAsText', 'Keep as Text')}
                     >
                         <XMarkIcon className="h-3 w-3" />
                     </button>
@@ -247,7 +247,7 @@ const InboxSelectedChips: React.FC<InboxSelectedChipsProps> = ({
                     type="button"
                     onClick={onRemovePerson}
                     className="h-3 w-3 text-indigo-400 hover:text-red-500 transition-colors"
-                    title={t('inbox.removeAssignee', 'Remove assignee')}
+                    title={t('inbox.removeAssignee', 'Remove Assignee')}
                 >
                     <XMarkIcon className="h-3 w-3" />
                 </button>
@@ -298,7 +298,7 @@ const InboxSelectedChips: React.FC<InboxSelectedChipsProps> = ({
                             {onRemoveArea &&
                                 removeButton(
                                     onRemoveArea,
-                                    t('inbox.removeArea', 'Remove area')
+                                    t('inbox.removeArea', 'Remove Area')
                                 )}
                         </span>
                     </div>
@@ -378,7 +378,7 @@ const InboxSelectedChips: React.FC<InboxSelectedChipsProps> = ({
                         {onDismissDate &&
                             removeButton(
                                 onDismissDate,
-                                t('inbox.keepDateAsText', 'Keep as text')
+                                t('inbox.keepDateAsText', 'Keep as Text')
                             )}
                     </div>
                 )}
@@ -399,7 +399,7 @@ const InboxSelectedChips: React.FC<InboxSelectedChipsProps> = ({
                         {onRemovePerson &&
                             removeButton(
                                 onRemovePerson,
-                                t('inbox.removeAssignee', 'Remove assignee')
+                                t('inbox.removeAssignee', 'Remove Assignee')
                             )}
                     </div>
                 )}
@@ -436,7 +436,7 @@ const InboxSelectedChips: React.FC<InboxSelectedChipsProps> = ({
                                 type="button"
                                 onClick={onRemoveArea}
                                 className="h-3 w-3 text-purple-400 hover:text-red-500 transition-colors"
-                                title={t('inbox.removeArea', 'Remove area')}
+                                title={t('inbox.removeArea', 'Remove Area')}
                             >
                                 <XMarkIcon className="h-3 w-3" />
                             </button>

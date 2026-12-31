@@ -52,10 +52,10 @@ class AuthService {
         };
     }
 
-    async register(email, password, language) {
+    async register(email, password, language, timezone) {
         if (!isPasswordAuthEnabled()) {
             throw new ForbiddenError(
-                'Password registration is disabled. Please use SSO to sign in.'
+                'Registration with a password is off. Sign in with SSO.'
             );
         }
 
@@ -81,7 +81,7 @@ class AuthService {
                 email,
                 password,
                 transaction,
-                { language }
+                { language, timezone }
             );
 
             const emailResult = await sendVerificationEmail(
@@ -99,7 +99,7 @@ class AuthService {
                     'Email sending failed during registration, rolling back user creation'
                 );
                 throw new ServiceUnavailableError(
-                    'Registration is temporarily unavailable because verification emails cannot be sent. Please try again later.'
+                    'Registration is temporarily unavailable because verification emails cannot be sent. Try again later.'
                 );
             }
 
@@ -112,8 +112,7 @@ class AuthService {
             }
 
             return {
-                message:
-                    'Registration successful. Please check your email to verify your account.',
+                message: 'Check your email to verify your account.',
             };
         } catch (error) {
             if (!transaction.finished) {
@@ -138,7 +137,7 @@ class AuthService {
     async resendVerification(email) {
         if (!isPasswordAuthEnabled()) {
             throw new ForbiddenError(
-                'Password registration is disabled. Please use SSO to sign in.'
+                'Registration with a password is off. Sign in with SSO.'
             );
         }
         if (!email || typeof email !== 'string') {
@@ -272,7 +271,7 @@ class AuthService {
     async login(email, password, req) {
         if (!isPasswordAuthEnabled()) {
             throw new ForbiddenError(
-                'Password login is disabled. Please use SSO to sign in.'
+                'Password sign-in is off. Sign in with SSO.'
             );
         }
 
@@ -300,7 +299,7 @@ class AuthService {
                 (process.env.OIDC_ENABLED || '').toLowerCase() === 'true';
             if (oidcEnabled) {
                 throw new UnauthorizedError(
-                    'This account has no password set. Please sign in with your SSO provider, or contact an administrator to set a password.'
+                    'This account has no password set. Sign in with your SSO provider, or contact an administrator to set a password.'
                 );
             }
             throw new UnauthorizedError(
@@ -321,7 +320,7 @@ class AuthService {
 
         if (!user.email_verified) {
             const error = new ForbiddenError(
-                'Please verify your email address before logging in.'
+                'Verify your email address before signing in.'
             );
             error.email_not_verified = true;
             throw error;
@@ -366,7 +365,7 @@ class AuthService {
     async forgotPassword(email) {
         if (!isPasswordAuthEnabled()) {
             throw new ForbiddenError(
-                'Password login is disabled. Please use SSO to sign in.'
+                'Password sign-in is off. Sign in with SSO.'
             );
         }
         if (!email || typeof email !== 'string') {
@@ -384,7 +383,7 @@ class AuthService {
     async resetPassword(token, password) {
         if (!isPasswordAuthEnabled()) {
             throw new ForbiddenError(
-                'Password login is disabled. Please use SSO to sign in.'
+                'Password sign-in is off. Sign in with SSO.'
             );
         }
         if (!token || typeof token !== 'string') {

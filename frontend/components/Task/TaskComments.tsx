@@ -1,4 +1,6 @@
 import React, { useEffect, useState } from 'react';
+import { timeAgo } from '../../utils/timeAgo';
+import { Skeleton } from '../Shared/Skeleton';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { hashColor } from '../../constants/colorPalette';
@@ -206,20 +208,6 @@ function patchReactionInTree(
     });
 }
 
-function formatTimeAgo(dateString: string) {
-    const date = new Date(dateString);
-    const diffMs = Date.now() - date.getTime();
-    const diffMinutes = Math.floor(diffMs / (1000 * 60));
-    const diffHours = Math.floor(diffMs / (1000 * 60 * 60));
-    const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
-
-    if (diffMinutes < 1) return 'Just now';
-    if (diffMinutes < 60) return `${diffMinutes}m ago`;
-    if (diffHours < 24) return `${diffHours}h ago`;
-    if (diffDays < 7) return `${diffDays}d ago`;
-    return date.toLocaleDateString();
-}
-
 interface CommentRowProps {
     comment: Comment;
     isReply: boolean;
@@ -268,7 +256,7 @@ const CommentRow: React.FC<CommentRowProps> = ({
                         </span>
                     )}
                     <span className="text-xs text-gray-400 dark:text-gray-500">
-                        {formatTimeAgo(comment.created_at)}
+                        {timeAgo(comment.created_at)}
                     </span>
                 </div>
                 {isDeleted ? (
@@ -336,10 +324,10 @@ const CommentRow: React.FC<CommentRowProps> = ({
                                 className="text-xs font-medium text-gray-400 dark:text-gray-500 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 touch:opacity-100 transition-opacity hover:text-red-500"
                                 aria-label={t(
                                     'comments.delete',
-                                    'Delete comment'
+                                    'Delete Comment'
                                 )}
                             >
-                                {t('comments.delete', 'Delete comment')}
+                                {t('comments.delete', 'Delete Comment')}
                             </button>
                         )}
                     </div>
@@ -382,7 +370,10 @@ const TaskComments: React.FC<TaskCommentsProps> = ({
                 console.error('Error fetching comments:', err);
                 if (!cancelled) {
                     setError(
-                        t('comments.failedToLoad', 'Failed to load comments')
+                        t(
+                            'comments.failedToLoad',
+                            "Couldn't load comments. Try again."
+                        )
                     );
                 }
             })
@@ -419,7 +410,10 @@ const TaskComments: React.FC<TaskCommentsProps> = ({
         } catch (err) {
             console.error('Error deleting comment:', err);
             showErrorToast(
-                t('comments.failedToDelete', 'Failed to delete comment')
+                t(
+                    'comments.failedToDelete',
+                    "Couldn't delete comment. Try again."
+                )
             );
         }
     };
@@ -434,19 +428,16 @@ const TaskComments: React.FC<TaskCommentsProps> = ({
         } catch (err) {
             console.error('Error updating reaction:', err);
             showErrorToast(
-                t('comments.failedToReact', 'Failed to update reaction')
+                t(
+                    'comments.failedToReact',
+                    "Couldn't update reaction. Try again."
+                )
             );
         }
     };
 
     if (loading) {
-        return (
-            <div className="flex items-center h-32 text-gray-500 dark:text-gray-400">
-                <span className="text-sm">
-                    {t('comments.loading', 'Loading comments...')}
-                </span>
-            </div>
-        );
+        return <Skeleton kind="lines" />;
     }
 
     if (error) {
@@ -502,7 +493,7 @@ const TaskComments: React.FC<TaskCommentsProps> = ({
                                             autoFocus
                                             placeholder={t(
                                                 'comments.replyPlaceholder',
-                                                'Write a reply...'
+                                                'Write a reply'
                                             )}
                                             submitLabel={t(
                                                 'comments.reply',

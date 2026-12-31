@@ -700,7 +700,7 @@ OIDC_PROVIDER_NAME=Your Provider
 If transitioning from password to SSO-only:
 
 1. **Step 1:** Configure OIDC providers with `OIDC_ENABLED=true`
-2. **Step 2:** Notify users to link their SSO accounts (Profile > Security > Connected Accounts)
+2. **Step 2:** Notify users to link their SSO accounts (Account > Security > Connected Accounts)
 3. **Step 3:** Verify all users have SSO identities linked
 4. **Step 4:** Set `PASSWORD_AUTH_ENABLED=false` and restart server
 5. **Step 5:** Monitor logs for authentication issues
@@ -834,7 +834,7 @@ ValidationError: The 'X-Forwarded-For' header is set but the Express 'trust prox
 **Cause:** Safety check prevents losing all access.
 
 **Solution:**
-1. Set a password first (Profile > Security)
+1. Set a password first (Account > Security)
 2. Then unlink OIDC identity, OR
 3. Link another OIDC provider first
 
@@ -915,7 +915,7 @@ Announce new SSO option to users.
 
 **Step 3: Users Link Accounts**
 
-Existing users can link SSO providers to their accounts via Profile > Security.
+Existing users can link SSO providers to their accounts via Account > Security.
 
 **Step 4: Optional - Disable Email/Password**
 

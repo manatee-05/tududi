@@ -2044,7 +2044,7 @@ const QuickCaptureInput = React.forwardRef<
                 showErrorToast(
                     t(
                         'capture.undoError',
-                        'Could not remove it. Find it in its list and delete it there.'
+                        "Couldn't remove it. Find it in its list and delete it there."
                     )
                 );
             }
@@ -2149,7 +2149,7 @@ const QuickCaptureInput = React.forwardRef<
                 showErrorToast(
                     t(
                         'capture.filesNotAttached',
-                        'Saved, but these files could not be attached: {{names}}',
+                        "Saved, but these files couldn't be attached: {{names}}. Add them again from the item.",
                         { names: failed.join(', ') }
                     )
                 );
@@ -2247,7 +2247,7 @@ const QuickCaptureInput = React.forwardRef<
                     showErrorToast(
                         t(
                             'capture.saveError',
-                            'Could not save. Your text is still here.'
+                            "Couldn't save. Your text is still here, try again."
                         )
                     );
                 }
@@ -2866,7 +2866,7 @@ const QuickCaptureInput = React.forwardRef<
                                 'capture.attachHint',
                                 'Attach files. You can also paste or drop them here.'
                             )}
-                            aria-label={t('capture.attach', 'Attach files')}
+                            aria-label={t('capture.attach', 'Attach Files')}
                             className="rounded-lg p-2 text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-black/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
                         >
                             <PaperClipIcon
@@ -2894,9 +2894,9 @@ const QuickCaptureInput = React.forwardRef<
                                 />
                             )}
                             {isUploading
-                                ? t('common.uploading', 'Uploading...')
+                                ? t('common.uploading', 'Uploading…')
                                 : isSaving
-                                  ? t('common.saving', 'Saving...')
+                                  ? t('common.saving', 'Saving…')
                                   : itemTotal > 1
                                     ? t('capture.addN', 'Add {{total}}', {
                                           total: itemTotal,
@@ -2949,7 +2949,7 @@ const QuickCaptureInput = React.forwardRef<
                                     onClick={insertLineBreak}
                                     className={linkButtonClass}
                                 >
-                                    {t('capture.lineBreak', 'Line break')}
+                                    {t('capture.lineBreak', 'Line Break')}
                                 </button>
                             )}
                         </span>
@@ -3314,26 +3314,7 @@ const QuickCaptureInput = React.forwardRef<
                                     <div className="flex items-start gap-3">
                                         <div className="flex h-16 w-16 flex-shrink-0 items-center justify-center overflow-hidden rounded-md bg-blue-100 dark:bg-blue-800">
                                             {urlPreview.isLoading ? (
-                                                <svg
-                                                    className="h-5 w-5 animate-spin text-blue-600 dark:text-blue-300"
-                                                    xmlns="http://www.w3.org/2000/svg"
-                                                    fill="none"
-                                                    viewBox="0 0 24 24"
-                                                >
-                                                    <circle
-                                                        className="opacity-25"
-                                                        cx="12"
-                                                        cy="12"
-                                                        r="10"
-                                                        stroke="currentColor"
-                                                        strokeWidth="4"
-                                                    />
-                                                    <path
-                                                        className="opacity-75"
-                                                        fill="currentColor"
-                                                        d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-                                                    />
-                                                </svg>
+                                                <div className="skeleton h-full w-full" />
                                             ) : urlPreview.image &&
                                               !urlPreviewImageError ? (
                                                 <img
@@ -3413,7 +3394,7 @@ const QuickCaptureInput = React.forwardRef<
                                                             <span className="text-xs text-red-500">
                                                                 {t(
                                                                     'inbox.linkPreviewError',
-                                                                    'Could not fetch link details'
+                                                                    "Couldn't load link details. Try again."
                                                                 )}
                                                             </span>
                                                             <button
@@ -3429,7 +3410,7 @@ const QuickCaptureInput = React.forwardRef<
                                                             >
                                                                 {t(
                                                                     'common.retry',
-                                                                    'Retry'
+                                                                    'Try Again'
                                                                 )}
                                                             </button>
                                                         </>

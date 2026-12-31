@@ -1,5 +1,6 @@
 import React from 'react';
 import { format, isToday } from 'date-fns';
+import { formatDate } from '../../utils/dateUtils';
 import { useTranslation } from 'react-i18next';
 import {
     CalendarEvent,
@@ -134,7 +135,7 @@ const CalendarDayView: React.FC<CalendarDayViewProps> = ({
                             : 'text-gray-400 dark:text-gray-500'
                     }`}
                 >
-                    {format(currentDate, 'EEEE')}
+                    {formatDate(currentDate, 'weekdayFull')}
                 </div>
                 <div>
                     {todayClass ? (
@@ -148,7 +149,7 @@ const CalendarDayView: React.FC<CalendarDayViewProps> = ({
                     )}
                 </div>
                 <div className="text-sm text-gray-400 dark:text-gray-500 mt-1">
-                    {format(currentDate, 'MMMM yyyy')}
+                    {formatDate(currentDate, 'monthYear')}
                 </div>
             </div>
 

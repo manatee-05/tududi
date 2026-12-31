@@ -52,11 +52,12 @@ const authController = {
 
     async register(req, res, next) {
         try {
-            const { email, password, language } = req.body;
+            const { email, password, language, timezone } = req.body;
             const result = await authService.register(
                 email,
                 password,
-                language
+                language,
+                timezone
             );
             res.status(201).json(result);
         } catch (error) {
@@ -76,7 +77,7 @@ const authController = {
             }
             logError('Registration error:', error);
             res.status(500).json({
-                error: 'Registration failed. Please try again.',
+                error: 'Registration failed. Try again.',
             });
         }
     },

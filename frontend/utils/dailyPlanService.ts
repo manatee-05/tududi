@@ -48,8 +48,6 @@ export interface InboxCandidate {
 }
 
 export interface PlanCandidates {
-    // No longer sent; the planner components still read it when present.
-    tagged_today?: Task[];
     in_progress: Task[];
     overdue: Task[];
     due_today: Task[];
@@ -136,7 +134,10 @@ export const fetchDailyPlan = async (
             cache: 'no-store',
         }
     );
-    await handleAuthResponse(response, 'Failed to load the day plan.');
+    await handleAuthResponse(
+        response,
+        "Couldn't load the day plan. Try again."
+    );
     return response.json();
 };
 
@@ -161,7 +162,10 @@ export const fetchPlanCandidates = async (
             cache: 'no-store',
         }
     );
-    await handleAuthResponse(response, 'Failed to load tasks to plan.');
+    await handleAuthResponse(
+        response,
+        "Couldn't load tasks to plan. Try again."
+    );
     return response.json();
 };
 
@@ -170,7 +174,10 @@ export const fetchPlanRanking = async (): Promise<PlanRanking> => {
         credentials: 'include',
         headers: getDefaultHeaders(),
     });
-    await handleAuthResponse(response, 'Failed to load the planning order.');
+    await handleAuthResponse(
+        response,
+        "Couldn't load the planning order. Try again."
+    );
     return response.json();
 };
 
@@ -183,7 +190,10 @@ export const savePlanRanking = async (
         headers: await getPostHeadersWithCsrf(),
         body: JSON.stringify({ order }),
     });
-    await handleAuthResponse(response, 'Failed to save the planning order.');
+    await handleAuthResponse(
+        response,
+        "Couldn't save the planning order. Try again."
+    );
     return response.json();
 };
 
@@ -195,7 +205,7 @@ export const fetchSuggestionSettings =
         });
         await handleAuthResponse(
             response,
-            'Failed to load your suggestion settings.'
+            "Couldn't load your suggestion settings. Try again."
         );
         return response.json();
     };
@@ -211,7 +221,7 @@ export const saveSuggestionSettings = async (
     });
     await handleAuthResponse(
         response,
-        'Failed to save your suggestion settings.'
+        "Couldn't save your suggestion settings. Try again."
     );
     return response.json();
 };
@@ -221,7 +231,10 @@ export const fetchDayHours = async (): Promise<DayHours> => {
         credentials: 'include',
         headers: getDefaultHeaders(),
     });
-    await handleAuthResponse(response, 'Failed to load your day hours.');
+    await handleAuthResponse(
+        response,
+        "Couldn't load your day hours. Try again."
+    );
     return response.json();
 };
 
@@ -232,7 +245,10 @@ export const saveDayHours = async (hours: DayHours): Promise<DayHours> => {
         headers: await getPostHeadersWithCsrf(),
         body: JSON.stringify(hours),
     });
-    await handleAuthResponse(response, 'Failed to save your day hours.');
+    await handleAuthResponse(
+        response,
+        "Couldn't save your day hours. Try again."
+    );
     return response.json();
 };
 
@@ -249,7 +265,10 @@ export const saveDailyPlanItems = async (
             body: JSON.stringify({ items }),
         }
     );
-    await handleAuthResponse(response, 'Failed to save the day plan.');
+    await handleAuthResponse(
+        response,
+        "Couldn't save the day plan. Try again."
+    );
     return response.json();
 };
 

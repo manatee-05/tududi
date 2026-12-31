@@ -4,6 +4,13 @@ import '@testing-library/jest-dom';
 import { MemoryRouter } from 'react-router-dom';
 import Login from '../Login';
 
+jest.mock('../Shared/ToastContext', () => ({
+    useToast: () => ({
+        showSuccessToast: jest.fn(),
+        showErrorToast: jest.fn(),
+        showUndoToast: jest.fn(),
+    }),
+}));
 jest.mock('react-i18next', () => ({
     useTranslation: () => ({
         t: (key: string, fallback?: string) => fallback ?? key,

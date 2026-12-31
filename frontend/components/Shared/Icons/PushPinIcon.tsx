@@ -5,7 +5,10 @@ interface PushPinIconProps {
     filled?: boolean;
 }
 
-const PushPinIcon: React.FC<PushPinIconProps> = ({ className, filled = false }) => {
+const PushPinIcon: React.FC<PushPinIconProps> = ({
+    className,
+    filled = false,
+}) => {
     if (filled) {
         return (
             <svg

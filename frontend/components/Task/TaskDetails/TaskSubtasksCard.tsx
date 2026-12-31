@@ -66,7 +66,7 @@ const TaskSubtasksCard: React.FC<TaskSubtasksCardProps> = ({
                     value={newSubtaskName}
                     onChange={(e) => setNewSubtaskName(e.target.value)}
                     onKeyDown={handleKeyDown}
-                    placeholder={t('subtasks.placeholder', 'Add a subtask...')}
+                    placeholder={t('subtasks.placeholder', 'Add a subtask')}
                     className="text-sm text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-600 bg-transparent focus:outline-none focus:ring-0 w-full cursor-text"
                 />
             </div>

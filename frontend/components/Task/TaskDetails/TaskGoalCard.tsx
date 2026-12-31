@@ -1,7 +1,11 @@
 import React, { useRef, useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
-import { ArrowRightIcon, FlagIcon, XMarkIcon } from '@heroicons/react/24/outline';
+import {
+    ArrowRightIcon,
+    FlagIcon,
+    XMarkIcon,
+} from '@heroicons/react/24/outline';
 import { Goal } from '../../../entities/Goal';
 import { Task } from '../../../entities/Task';
 import { createGoalUrl } from '../../../utils/slugUtils';
@@ -40,7 +44,8 @@ const TaskGoalCard: React.FC<TaskGoalCardProps> = ({
 
         if (dropdownOpen) {
             document.addEventListener('mousedown', handleClickOutside);
-            return () => document.removeEventListener('mousedown', handleClickOutside);
+            return () =>
+                document.removeEventListener('mousedown', handleClickOutside);
         }
     }, [dropdownOpen]);
 
@@ -73,7 +78,10 @@ const TaskGoalCard: React.FC<TaskGoalCardProps> = ({
                             autoFocus
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
-                            placeholder={t('goals.searchGoals', 'Search goals…')}
+                            placeholder={t(
+                                'goals.searchGoals',
+                                'Search goals…'
+                            )}
                             className="w-full text-sm border border-gray-200 dark:border-gray-700 rounded-md px-3 py-1.5 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-1 focus:ring-blue-500"
                         />
                         <div className="mt-2 max-h-48 overflow-y-auto space-y-0.5">
@@ -83,10 +91,11 @@ const TaskGoalCard: React.FC<TaskGoalCardProps> = ({
                                     className="w-full text-left text-sm px-3 py-1.5 rounded text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 flex items-center gap-2"
                                 >
                                     <XMarkIcon className="h-3.5 w-3.5" />
-                                    {t('goals.clearGoal', 'Remove goal')}
+                                    {t('goals.clearGoal', 'Remove Goal')}
                                 </button>
                             )}
-                            {activeGoals.length === 0 && inactiveGoals.length === 0 ? (
+                            {activeGoals.length === 0 &&
+                            inactiveGoals.length === 0 ? (
                                 <div className="text-sm text-gray-400 dark:text-gray-500 px-3 py-2">
                                     {t('goals.noGoalsFound', 'No goals found')}
                                 </div>
@@ -105,16 +114,26 @@ const TaskGoalCard: React.FC<TaskGoalCardProps> = ({
                                     {inactiveGoals.length > 0 && (
                                         <>
                                             <div className="px-3 py-1 text-xs text-gray-400 dark:text-gray-500 border-t border-gray-100 dark:border-gray-700 mt-1">
-                                                {t('goals.inactive', 'Inactive')}
+                                                {t(
+                                                    'goals.inactive',
+                                                    'Inactive'
+                                                )}
                                             </div>
                                             {inactiveGoals.map((goal) => (
                                                 <button
                                                     key={goal.id}
-                                                    onClick={() => handleSelect(goal)}
+                                                    onClick={() =>
+                                                        handleSelect(goal)
+                                                    }
                                                     className="w-full text-left text-sm px-3 py-1.5 rounded text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 flex items-center gap-2"
                                                 >
                                                     <FlagIcon className="h-3.5 w-3.5 flex-shrink-0" />
-                                                    {goal.title} ({t(`goals.status.${goal.status}`, goal.status)})
+                                                    {goal.title} (
+                                                    {t(
+                                                        `goals.status.${goal.status}`,
+                                                        goal.status
+                                                    )}
+                                                    )
                                                 </button>
                                             ))}
                                         </>
@@ -139,10 +158,13 @@ const TaskGoalCard: React.FC<TaskGoalCardProps> = ({
                         <div className="flex items-center gap-1 flex-shrink-0">
                             {selectedGoal.uid && (
                                 <Link
-                                    to={createGoalUrl({ uid: selectedGoal.uid, title: selectedGoal.title })}
+                                    to={createGoalUrl({
+                                        uid: selectedGoal.uid,
+                                        title: selectedGoal.title,
+                                    })}
                                     onClick={(e) => e.stopPropagation()}
                                     className="p-1.5 rounded-full text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 hover:bg-blue-50 dark:hover:bg-blue-900/30 transition-colors"
-                                    title={t('goals.viewGoal', 'Go to goal')}
+                                    title={t('goals.viewGoal', 'Go to Goal')}
                                 >
                                     <ArrowRightIcon className="h-4 w-4" />
                                 </Link>
@@ -150,7 +172,7 @@ const TaskGoalCard: React.FC<TaskGoalCardProps> = ({
                             <button
                                 onClick={handleClear}
                                 className="p-1.5 rounded-full text-gray-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors"
-                                title={t('goals.clearGoal', 'Remove goal')}
+                                title={t('goals.clearGoal', 'Remove Goal')}
                             >
                                 <XMarkIcon className="h-4 w-4" />
                             </button>

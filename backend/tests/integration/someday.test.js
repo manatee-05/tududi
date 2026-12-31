@@ -100,6 +100,15 @@ describe('Someday', () => {
             ]);
         });
 
+        it('exclude keeps open work when nothing is parked', async () => {
+            await someday.destroy();
+            expect(await names('status=active&someday=exclude')).toEqual([
+                'Active',
+                'In project',
+                'Parked',
+            ]);
+        });
+
         it('exclude counts only what it returns', async () => {
             const res = await agent.get(
                 '/api/tasks?status=active&someday=exclude&limit=20&offset=0'

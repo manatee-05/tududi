@@ -22,7 +22,10 @@ export const extractUrlTitle = async (url: string): Promise<UrlTitleResult> => {
             }
         );
 
-        await handleAuthResponse(response, 'Failed to extract URL title');
+        await handleAuthResponse(
+            response,
+            "Couldn't extract URL title. Try again."
+        );
         return await response.json();
     } catch (error) {
         console.error('Error extracting URL title:', error);
@@ -41,7 +44,10 @@ export const extractTitleFromText = async (
             body: JSON.stringify({ text }),
         });
 
-        await handleAuthResponse(response, 'Failed to extract title from text');
+        await handleAuthResponse(
+            response,
+            "Couldn't extract title from text. Try again."
+        );
         const result = await response.json();
 
         if (result.found === false) {

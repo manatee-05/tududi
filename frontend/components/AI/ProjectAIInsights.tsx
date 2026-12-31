@@ -202,7 +202,6 @@ const ProjectAIInsights = forwardRef<
                     <span className="text-sm font-semibold text-gray-700 dark:text-gray-400">
                         {t('aiAssistant.projectInsightsTitle', 'Suggestions')}
                     </span>
-                    <ArrowPathIcon className="h-3 w-3 text-gray-300 dark:text-gray-600 animate-spin ml-1" />
                 </div>
             </div>
         );
@@ -224,7 +223,7 @@ const ProjectAIInsights = forwardRef<
                         onClick={generate}
                         className="flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium rounded bg-gray-50 dark:bg-gray-800/60 text-blue-600 dark:text-blue-400 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
                     >
-                        {t('aiAssistant.generate', 'Write brief')}
+                        {t('aiAssistant.generate', 'Write Brief')}
                     </button>
                 </div>
                 {taskStats && <TaskStatsBar taskStats={taskStats} t={t} />}
@@ -289,7 +288,7 @@ const ProjectAIInsights = forwardRef<
                 )}
 
                 {isLoading && (
-                    <div className="space-y-3 animate-pulse">
+                    <div className="space-y-3 animate-fade-in">
                         {[...Array(3)].map((_, i) => (
                             <div
                                 key={i}
@@ -313,7 +312,7 @@ const ProjectAIInsights = forwardRef<
                                 icon={LightBulbIcon}
                                 label={t(
                                     'aiAssistant.projectInsight',
-                                    'About this project'
+                                    'About This Project'
                                 )}
                                 text={insights.insight}
                                 colorClass="bg-gray-50 dark:bg-gray-800/60 border-gray-200 dark:border-gray-700 text-blue-500 dark:text-blue-400 [&_p:last-child]:text-gray-800 [&_p:last-child]:dark:text-gray-200"
@@ -324,7 +323,7 @@ const ProjectAIInsights = forwardRef<
                                 icon={ArrowRightIcon}
                                 label={t(
                                     'aiAssistant.projectNextAction',
-                                    'Next action'
+                                    'Next Action'
                                 )}
                                 text={insights.next_action}
                                 colorClass="bg-blue-50 dark:bg-blue-900/20 border-blue-100 dark:border-blue-800/40 text-blue-500 dark:text-blue-400 [&_p:last-child]:text-blue-900 [&_p:last-child]:dark:text-blue-100"
@@ -335,7 +334,7 @@ const ProjectAIInsights = forwardRef<
                                 icon={HeartIcon}
                                 label={t(
                                     'aiAssistant.projectHealth',
-                                    'Project health'
+                                    'Project Health'
                                 )}
                                 text={insights.health}
                                 colorClass="bg-green-50 dark:bg-green-900/10 border-green-100 dark:border-green-800/30 text-green-600 dark:text-green-400 [&_p:last-child]:text-green-900 [&_p:last-child]:dark:text-green-100"

@@ -1,6 +1,11 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { Skeleton } from './Skeleton';
 import { useTranslation } from 'react-i18next';
-import { CloudArrowUpIcon, PaperClipIcon } from '@heroicons/react/24/outline';
+import {
+    CloudArrowUpIcon,
+    PaperClipIcon,
+    XMarkIcon,
+} from '@heroicons/react/24/outline';
 import { FileAttachment } from '../../entities/Attachment';
 import {
     AttachmentsApi,
@@ -91,7 +96,13 @@ const AttachmentsPanel: React.FC<AttachmentsPanelProps> = ({
         // Validate file
         const validation = await validateFile(file);
         if (!validation.valid) {
-            showErrorToast(validation.error || 'Invalid file');
+            showErrorToast(
+                validation.error ||
+                    t(
+                        'attachments.invalidFile',
+                        "This file can't be attached. Choose another file."
+                    )
+            );
             if (fileInputRef.current) {
                 fileInputRef.current.value = '';
             }
@@ -116,13 +127,14 @@ const AttachmentsPanel: React.FC<AttachmentsPanelProps> = ({
             const updatedAttachments = [...attachments, newAttachment];
             setAttachments(updatedAttachments);
             onAttachmentsCountChange?.(updatedAttachments.length);
-            showSuccessToast(
-                t('task.attachments.uploadSuccess', 'File uploaded')
-            );
+            showSuccessToast(t('attachments.uploadSuccess', 'File uploaded'));
         } catch (error: any) {
             showErrorToast(
                 error.message ||
-                    t('task.attachments.uploadError', 'Failed to upload file')
+                    t(
+                        'attachments.uploadError',
+                        "Couldn't upload file. Try again."
+                    )
             );
         } finally {
             setUploading(false);
@@ -148,7 +160,7 @@ const AttachmentsPanel: React.FC<AttachmentsPanelProps> = ({
             setAttachments(updatedAttachments);
             onAttachmentsCountChange?.(updatedAttachments.length);
             showSuccessToast(
-                t('task.attachments.deleteSuccess', 'Attachment deleted')
+                t('attachments.deleteSuccess', 'Attachment deleted')
             );
             if (previewAttachment?.uid === attachmentToDelete.uid) {
                 setPreviewAttachment(null);
@@ -157,8 +169,8 @@ const AttachmentsPanel: React.FC<AttachmentsPanelProps> = ({
             showErrorToast(
                 error.message ||
                     t(
-                        'task.attachments.deleteError',
-                        'Failed to delete attachment'
+                        'attachments.deleteError',
+                        "Couldn't delete file. Try again."
                     )
             );
         } finally {
@@ -183,14 +195,10 @@ const AttachmentsPanel: React.FC<AttachmentsPanelProps> = ({
                 {showTitle && (
                     <h4 className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2 flex items-center">
                         <PaperClipIcon className="h-4 w-4 mr-2" />
-                        {t('task.attachments.title', 'Attachments')}
+                        {t('attachments.title', 'Title')}
                     </h4>
                 )}
-                <div className="rounded-lg shadow-sm bg-white dark:bg-gray-900 border-2 border-gray-50 dark:border-gray-800 p-6">
-                    <p className="text-sm text-gray-500 dark:text-gray-400">
-                        {t('common.loading', 'Loading...')}
-                    </p>
-                </div>
+                <Skeleton kind="lines" />
             </div>
         );
     }
@@ -200,8 +208,7 @@ const AttachmentsPanel: React.FC<AttachmentsPanelProps> = ({
             {showTitle && (
                 <h4 className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2 flex items-center">
                     <PaperClipIcon className="h-4 w-4 mr-2" />
-                    {t('task.attachments.title', 'Attachments')} (
-                    {attachments.length})
+                    {t('attachments.title', 'Title')} ({attachments.length})
                 </h4>
             )}
 
@@ -231,24 +238,21 @@ const AttachmentsPanel: React.FC<AttachmentsPanelProps> = ({
                         <CloudArrowUpIcon className="h-12 w-12 text-gray-400 dark:text-gray-500 mb-2" />
                         <p className="text-sm font-medium text-gray-700 dark:text-gray-300">
                             {uploading
-                                ? t(
-                                      'task.attachments.uploading',
-                                      'Uploading...'
-                                  )
+                                ? t('attachments.uploading', 'Uploading…')
                                 : t(
-                                      'task.attachments.clickToUpload',
+                                      'attachments.clickToUpload',
                                       'Click to upload'
                                   )}
                         </p>
                     </div>
                     <div className="p-4 flex-1 flex flex-col justify-center">
                         <p className="text-xs text-gray-500 dark:text-gray-400 text-center">
-                            {t('task.attachments.maxSize', 'Max {{size}}MB', {
+                            {t('attachments.maxSize', 'Max {{size}}MB', {
                                 size: maxSizeMB,
                             })}
                         </p>
                         <p className="text-xs text-gray-500 dark:text-gray-400 text-center mt-1">
-                            {t('task.attachments.anyFormat', 'Any file type')}
+                            {t('attachments.anyFormat', 'Any file type')}
                         </p>
                     </div>
                 </div>
@@ -288,10 +292,12 @@ const AttachmentsPanel: React.FC<AttachmentsPanelProps> = ({
                                 {previewAttachment.original_filename}
                             </h3>
                             <button
+                                type="button"
                                 onClick={() => setPreviewAttachment(null)}
+                                aria-label={t('common.close', 'Close')}
                                 className="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200"
                             >
-                                ✕
+                                <XMarkIcon className="h-3.5 w-3.5" />
                             </button>
                         </div>
                         <div className="p-1">

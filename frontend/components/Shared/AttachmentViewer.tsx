@@ -87,7 +87,10 @@ const AttachmentViewer: React.FC<AttachmentViewerProps> = ({
             setTitle(attachment.title || '');
             showErrorToast(
                 error?.message ||
-                    t('attachments.renameError', 'Could not save the title')
+                    t(
+                        'attachments.renameError',
+                        "Couldn't save the title. Try again."
+                    )
             );
         }
     };
@@ -105,7 +108,10 @@ const AttachmentViewer: React.FC<AttachmentViewerProps> = ({
         } catch (error: any) {
             showErrorToast(
                 error?.message ||
-                    t('task.attachments.deleteError', 'Failed to delete file')
+                    t(
+                        'attachments.deleteError',
+                        "Couldn't delete file. Try again."
+                    )
             );
         } finally {
             setDeleting(false);
@@ -190,8 +196,8 @@ const AttachmentViewer: React.FC<AttachmentViewerProps> = ({
                             type="button"
                             onClick={() => setConfirmingDelete(true)}
                             className="rounded-lg p-1.5 text-gray-300 transition-colors hover:bg-white/10 hover:text-red-400"
-                            aria-label={t('common.delete', 'Delete')}
-                            title={t('common.delete', 'Delete')}
+                            aria-label={t('confirm.deleteFile', 'Delete File')}
+                            title={t('confirm.deleteFile', 'Delete File')}
                         >
                             <TrashIcon className="h-5 w-5" />
                         </button>
@@ -254,7 +260,7 @@ const AttachmentViewer: React.FC<AttachmentViewerProps> = ({
                             className={`${navButton} left-3`}
                             aria-label={t(
                                 'attachments.previous',
-                                'Previous file'
+                                'Previous File'
                             )}
                         >
                             <ChevronLeftIcon className="h-6 w-6" />
@@ -263,7 +269,7 @@ const AttachmentViewer: React.FC<AttachmentViewerProps> = ({
                             type="button"
                             onClick={() => step(1)}
                             className={`${navButton} right-3`}
-                            aria-label={t('attachments.next', 'Next file')}
+                            aria-label={t('attachments.next', 'Next File')}
                         >
                             <ChevronRightIcon className="h-6 w-6" />
                         </button>
