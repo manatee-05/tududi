@@ -106,7 +106,7 @@ async function getOpenAIClient(userId) {
     const { apiKey, baseURL, baseUrlSource } = await resolveAIConfig(userId);
     if (!apiKey) {
         throw new AppError(
-            'AI assistant is not configured. Set LLM_API_KEY (or OPENAI_API_KEY) on the server, or add your own key in Profile → AI Assistant.',
+            'AI assistant is not configured. Set LLM_API_KEY (or OPENAI_API_KEY) on the server, or add your own key in Account > AI Assistant.',
             503,
             'AI_NOT_CONFIGURED'
         );
@@ -119,7 +119,7 @@ async function getOpenAIClient(userId) {
                 await assertSafeAiBaseUrl(baseURL);
             } catch {
                 throw new AppError(
-                    'Your configured AI base URL is not allowed. Use a public http(s) endpoint in Profile → AI Assistant, or ask your administrator to set CALDAV_ALLOW_PRIVATE_HOSTS=true for a server on your own network.',
+                    'Your configured AI base URL is not allowed. Use a public http(s) endpoint in Account > AI Assistant, or ask your administrator to set CALDAV_ALLOW_PRIVATE_HOSTS=true for a server on your own network.',
                     400,
                     'AI_BASE_URL_UNSAFE'
                 );

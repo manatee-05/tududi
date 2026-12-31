@@ -63,7 +63,7 @@ const ProjectsListSettings: React.FC<ProjectsListSettingsProps> = ({
                 )}
             </button>
             {isOpen && (
-                <div className="absolute right-0 mt-1 w-72 rounded-md shadow-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 z-50 p-4 space-y-4">
+                <div className="absolute animate-menu-in right-0 mt-1 w-72 rounded-md shadow-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 z-50 p-4 space-y-4">
                     <ToggleSwitch
                         checked={value.showSomeday}
                         onChange={(checked) =>

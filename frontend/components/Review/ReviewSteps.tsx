@@ -77,7 +77,7 @@ export const InboxStep: React.FC<StepProps> = ({ review }) => {
                 )}
             </ul>
             <Link to="/inbox" className={`mt-4 inline-block text-sm ${LINK}`}>
-                {t('weeklyReview.inbox.open', 'Sort them in the inbox')}
+                {t('weeklyReview.inbox.open', 'Sort Them in the Inbox')}
             </Link>
         </>
     );
@@ -115,7 +115,7 @@ const NextTask: React.FC<{
                 )}
                 aria-label={t(
                     'weeklyReview.stalled.nextTaskFor',
-                    'Next task for {{name}}',
+                    'Next Task for {{name}}',
                     { name: projectName }
                 )}
                 className={`${FORM.input} min-w-0 flex-1`}
@@ -125,7 +125,7 @@ const NextTask: React.FC<{
                 variant="secondary"
                 disabled={saving || !name.trim()}
             >
-                {t('weeklyReview.stalled.add', 'Add')}
+                {t('weeklyReview.stalled.add', 'Add Task')}
             </Button>
         </form>
     );
@@ -234,9 +234,12 @@ export const BalanceStep: React.FC<StepProps> = ({ review }) => {
     if (balance.length === 0) {
         return (
             <Empty>
-                {t('weeklyReview.balance.empty', 'You have no areas yet.')}{' '}
+                {t(
+                    'weeklyReview.balance.empty',
+                    'You have no areas. Add areas to see how your time is split.'
+                )}{' '}
                 <Link to="/areas" className={LINK}>
-                    {t('weeklyReview.balance.addArea', 'Add areas')}
+                    {t('weeklyReview.balance.addArea', 'Add Areas')}
                 </Link>
             </Empty>
         );
@@ -357,7 +360,7 @@ export const WeekStep: React.FC<StepProps> = ({ review }) => {
                             ))}
                             {day.events.length + day.tasks.length === 0 && (
                                 <li className={`leading-6 ${NOTE}`}>
-                                    {t('weeklyReview.week.free', 'Nothing yet')}
+                                    {t('weeklyReview.week.free', 'Free')}
                                 </li>
                             )}
                         </ul>
@@ -368,7 +371,7 @@ export const WeekStep: React.FC<StepProps> = ({ review }) => {
                 to="/calendar"
                 className={`mt-4 inline-block text-sm ${LINK}`}
             >
-                {t('weeklyReview.week.open', 'Plan work time in the calendar')}
+                {t('weeklyReview.week.open', 'Plan Work Time in the Calendar')}
             </Link>
         </>
     );
@@ -381,7 +384,7 @@ export const GoalsStep: React.FC<StepProps> = ({ review }) => {
             <Empty>
                 {t('weeklyReview.goals.empty', 'You have no active goals.')}{' '}
                 <Link to="/goals" className={LINK}>
-                    {t('weeklyReview.goals.open', 'Open goals')}
+                    {t('weeklyReview.goals.open', 'Open Goals')}
                 </Link>
             </Empty>
         );

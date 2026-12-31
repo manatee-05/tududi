@@ -346,13 +346,13 @@ describe('Blog', () => {
                 .get('/')
                 .set('Host', 'blog.tududi.com');
             expect(res.status).toBe(200);
-            expect(res.text).toContain('<h1>Small things, sorted.</h1>');
+            expect(res.text).toContain('<h1>Blog</h1>');
             expect(res.text).toContain(
                 '<a href="/how-to-organize-a-family">How to organize a family</a>'
             );
             expect(res.text).toContain('<a href="/why-cloud">Why Cloud</a>');
             expect(res.text).toMatch(
-                /<meta name="description" content="Ideas and stories for running a busy home, or a busy team, with less in your head\.">/
+                /<meta name="description" content="Notes published from Tasks\.">/
             );
         });
 

@@ -55,12 +55,12 @@ const ResetPassword: React.FC = () => {
                     data.error ||
                         t(
                             'auth.reset_failed',
-                            'This reset link is invalid or has expired.'
+                            'This reset link has expired or was already used. Request a new link.'
                         )
                 );
             }
         } catch (err) {
-            setError(t('auth.error_occurred', 'An error occurred. Try again.'));
+            setError(t('auth.error_occurred', "That didn't work. Try again."));
             console.error('Error resetting password:', err);
         } finally {
             setSubmitting(false);
@@ -69,7 +69,7 @@ const ResetPassword: React.FC = () => {
 
     return (
         <AuthPageShell
-            title={t('auth.reset_password_title', 'Choose a new password')}
+            title={t('auth.reset_password_title', 'Choose a New Password')}
         >
             {!token ? (
                 <div>
@@ -80,7 +80,7 @@ const ResetPassword: React.FC = () => {
                         )}
                     </p>
                     <Link to="/forgot-password" className={AUTH_LINK}>
-                        {t('auth.request_new_link', 'Request a new link')}
+                        {t('auth.request_new_link', 'Request a New Link')}
                     </Link>
                 </div>
             ) : done ? (
@@ -88,11 +88,11 @@ const ResetPassword: React.FC = () => {
                     <p className="text-sm text-gray-600 dark:text-gray-300 mb-6">
                         {t(
                             'auth.reset_password_done',
-                            'Your password has been updated. You can now log in.'
+                            'Your password has been updated. You can sign in now.'
                         )}
                     </p>
                     <Link to="/login" className={AUTH_LINK}>
-                        {t('auth.back_to_login', 'Back to sign in')}
+                        {t('auth.back_to_login', 'Back to Sign In')}
                     </Link>
                 </div>
             ) : (

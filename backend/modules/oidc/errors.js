@@ -11,7 +11,7 @@ class OidcUserError extends Error {
     }
 }
 
-const GENERIC_AUTH_ERROR = 'Authentication failed. Please try again.';
+const GENERIC_AUTH_ERROR = 'Authentication failed. Try again.';
 
 function toUserMessage(error, fallback = GENERIC_AUTH_ERROR) {
     return error instanceof OidcUserError ? error.message : fallback;

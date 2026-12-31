@@ -16,7 +16,7 @@ export const fetchNotes = async (): Promise<Note[]> => {
         },
         cache: 'no-store',
     });
-    await handleAuthResponse(response, 'Failed to fetch notes.');
+    await handleAuthResponse(response, "Couldn't load notes. Try again.");
 
     return await response.json();
 };
@@ -43,7 +43,7 @@ export const createNote = async (noteData: Note): Promise<Note> => {
         body: JSON.stringify(requestData),
     });
 
-    await handleAuthResponse(response, 'Failed to create note.');
+    await handleAuthResponse(response, "Couldn't create note. Try again.");
     const created = await response.json();
     refreshTagCountsIfTagsChanged(noteData);
     return created;
@@ -77,7 +77,7 @@ export const updateNote = async (
         body: JSON.stringify(requestData),
     });
 
-    await handleAuthResponse(response, 'Failed to update note.');
+    await handleAuthResponse(response, "Couldn't update note. Try again.");
     const updated = await response.json();
     refreshTagCountsIfTagsChanged(noteData);
     return updated;
@@ -90,7 +90,7 @@ export const deleteNote = async (noteUid: string): Promise<void> => {
         headers: await getPostHeadersWithCsrf(),
     });
 
-    await handleAuthResponse(response, 'Failed to delete note.');
+    await handleAuthResponse(response, "Couldn't delete note. Try again.");
     refreshTagCountsIfTagsChanged();
 };
 
@@ -99,13 +99,15 @@ export interface BacklinkNote {
     title: string;
 }
 
-export const fetchNoteBacklinks = async (noteUid: string): Promise<BacklinkNote[]> => {
+export const fetchNoteBacklinks = async (
+    noteUid: string
+): Promise<BacklinkNote[]> => {
     const response = await fetch(getApiPath(`note/${noteUid}/backlinks`), {
         credentials: 'include',
         headers: getDefaultHeaders(),
         cache: 'no-store',
     });
-    await handleAuthResponse(response, 'Failed to fetch backlinks.');
+    await handleAuthResponse(response, "Couldn't load backlinks. Try again.");
     return await response.json();
 };
 
@@ -156,6 +158,6 @@ export const fetchNoteBySlug = async (uidSlug: string): Promise<Note> => {
     const response = await (takePrefetchedNote(uidSlug) ??
         requestNoteBySlug(uidSlug));
 
-    await handleAuthResponse(response, 'Failed to fetch note.');
+    await handleAuthResponse(response, "Couldn't load note. Try again.");
     return await response.json();
 };

@@ -104,7 +104,7 @@ const LanguageDropdown: React.FC<LanguageDropdownProps> = ({
 
             {isOpen && (
                 <div
-                    className="absolute z-50 mt-1 w-full bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-md shadow-lg max-h-60 overflow-auto"
+                    className="absolute animate-menu-in z-50 mt-1 w-full bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-md shadow-lg max-h-60 overflow-auto"
                     role="listbox"
                 >
                     {languages.map((language) => (

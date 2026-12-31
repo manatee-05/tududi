@@ -58,7 +58,10 @@ export const fetchAdminBilling = async (
         credentials: 'include',
         headers: { Accept: 'application/json' },
     });
-    await handleAuthResponse(response, 'Failed to load billing accounts.');
+    await handleAuthResponse(
+        response,
+        "Couldn't load billing accounts. Try again."
+    );
     return response.json();
 };
 
@@ -75,7 +78,10 @@ export const setPlanOverride = async (
             body: JSON.stringify(payload),
         }
     );
-    await handleAuthResponse(response, 'Failed to set the plan override.');
+    await handleAuthResponse(
+        response,
+        "Couldn't set the plan override. Try again."
+    );
     return response.json();
 };
 
@@ -90,7 +96,10 @@ export const clearPlanOverride = async (
             headers: await getPostHeadersWithCsrf(),
         }
     );
-    await handleAuthResponse(response, 'Failed to clear the plan override.');
+    await handleAuthResponse(
+        response,
+        "Couldn't clear the plan override. Try again."
+    );
     return response.json();
 };
 
@@ -104,7 +113,7 @@ export const syncAccountFromProvider = async (
     });
     await handleAuthResponse(
         response,
-        'Failed to sync from the payment provider.'
+        "Couldn't sync from the payment provider. Try again."
     );
     return response.json();
 };
@@ -147,6 +156,9 @@ export const fetchAdminSubscriptions =
                 headers: { Accept: 'application/json' },
             }
         );
-        await handleAuthResponse(response, 'Failed to load subscriptions.');
+        await handleAuthResponse(
+            response,
+            "Couldn't load subscriptions. Try again."
+        );
         return response.json();
     };

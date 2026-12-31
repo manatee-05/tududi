@@ -1,8 +1,10 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { useToast } from '../Shared/ToastContext';
+import Notice from '../Shared/Notice';
+import { Skeleton } from '../Shared/Skeleton';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
-    ArrowLeftIcon,
     ArchiveBoxIcon,
     ArrowUturnLeftIcon,
     TrashIcon,
@@ -52,6 +54,7 @@ import { ACCENT, SURFACE } from '../../constants/colorPalette';
 
 const HabitDetails: React.FC = () => {
     const { t } = useTranslation();
+    const { showSuccessToast, showErrorToast, showUndoToast } = useToast();
     const { uid } = useParams<{ uid: string }>();
     const navigate = useNavigate();
     const updateHabitInList = useStore(
@@ -184,23 +187,31 @@ const HabitDetails: React.FC = () => {
         }
     };
 
-    const handleArchive = async () => {
+    const setArchived = async (archived: boolean, undoable = true) => {
         if (!habit?.uid) return;
         try {
-            applyHabit(
-                await setHabitArchived(habit.uid, !habit.habit_archived)
-            );
+            applyHabit(await setHabitArchived(habit.uid, archived));
+            const message = archived
+                ? t('habits.archivedDone', 'Habit archived')
+                : t('habits.restoredDone', 'Habit restored');
+            if (undoable) {
+                showUndoToast(
+                    message,
+                    () => void setArchived(!archived, false)
+                );
+            } else {
+                showSuccessToast(message);
+            }
         } catch (err) {
-            setError(err instanceof Error ? err.message : String(err));
+            showErrorToast(
+                err instanceof Error ? err.message : String(err),
+                err
+            );
         }
     };
 
     if (!habit) {
-        return (
-            <div className="flex items-center justify-center min-h-[50vh] text-gray-600 dark:text-gray-400">
-                {t('common.loading', 'Loading...')}
-            </div>
-        );
+        return <Skeleton kind="page" />;
     }
 
     const quit = isQuitHabit(habit);
@@ -262,14 +273,6 @@ const HabitDetails: React.FC = () => {
             className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-12"
             style={habitAccentStyle(habit)}
         >
-            <button
-                onClick={() => navigate('/habits')}
-                className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white mb-4"
-            >
-                <ArrowLeftIcon className="h-4 w-4" />
-                {t('habits.backToHabits', 'Habits')}
-            </button>
-
             <div className="flex items-start justify-between flex-wrap gap-4 mb-6">
                 <div className="flex-1 min-w-0">
                     {editingName ? (
@@ -292,7 +295,7 @@ const HabitDetails: React.FC = () => {
                                 'habits.namePlaceholder',
                                 'e.g. Read 20 pages, No sugar'
                             )}
-                            aria-label={t('habits.name', 'Habit name')}
+                            aria-label={t('habits.name', 'Habit Name')}
                         />
                     ) : (
                         <button
@@ -327,7 +330,9 @@ const HabitDetails: React.FC = () => {
                             />
                         )}
                         <button
-                            onClick={handleArchive}
+                            onClick={() =>
+                                void setArchived(!habit.habit_archived)
+                            }
                             className="flex items-center gap-1.5 px-3 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"
                         >
                             {habit.habit_archived ? (
@@ -336,14 +341,17 @@ const HabitDetails: React.FC = () => {
                                 <ArchiveBoxIcon className="h-4 w-4" />
                             )}
                             {habit.habit_archived
-                                ? t('habits.restore', 'Restore')
-                                : t('habits.archive', 'Archive')}
+                                ? t('habits.restore', 'Restore Habit')
+                                : t('habits.archive', 'Archive Habit')}
                         </button>
                         <button
                             onClick={() => setIsConfirmDeleteOpen(true)}
                             className="p-2 rounded-lg text-gray-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-950/40"
-                            title={t('common.delete', 'Delete')}
-                            aria-label={t('common.delete', 'Delete')}
+                            title={t('confirm.deleteHabit', 'Delete Habit')}
+                            aria-label={t(
+                                'confirm.deleteHabit',
+                                'Delete Habit'
+                            )}
                         >
                             <TrashIcon className="h-5 w-5" />
                         </button>
@@ -352,12 +360,9 @@ const HabitDetails: React.FC = () => {
             </div>
 
             {error && (
-                <div
-                    role="alert"
-                    className="mb-4 px-4 py-2 rounded-lg bg-red-50 dark:bg-red-950/40 text-sm text-red-700 dark:text-red-300"
-                >
+                <Notice severity="error" className="mb-4">
                     {error}
-                </div>
+                </Notice>
             )}
 
             {!quit && habit.habit_progress && (

@@ -73,7 +73,7 @@ const ViewRow: React.FC<ViewRowProps> = ({
 
     return (
         <div
-            className={`relative flex items-center gap-4 -ml-1.5 py-2.5 pl-5 pr-2 border-l-4 border-transparent group ${
+            className={`relative flex items-center gap-4 py-2.5 pl-4 pr-2 group ${
                 menuOpen ? 'z-50' : ''
             }`}
         >
@@ -97,11 +97,13 @@ const ViewRow: React.FC<ViewRowProps> = ({
             <div className="hidden md:flex items-center gap-3 text-xs text-gray-500 dark:text-gray-400 flex-shrink-0 justify-end">
                 <span className="flex items-center gap-1">
                     <FunnelIcon className="h-3.5 w-3.5" />
-                    {filterCount} {t('views.filters', 'filters')}
+                    {filterCount}{' '}
+                    {t('views.filters', 'filters', { count: filterCount })}
                 </span>
                 <span className="flex items-center gap-1">
                     <TagIcon className="h-3.5 w-3.5" />
-                    {view.tags.length} {t('tags.title', 'tags')}
+                    {view.tags.length}{' '}
+                    {t('views.tagCount', 'tags', { count: view.tags.length })}
                 </span>
             </div>
 
@@ -118,7 +120,7 @@ const ViewRow: React.FC<ViewRowProps> = ({
                     <EllipsisVerticalIcon className="h-4 w-4" />
                 </button>
                 {menuOpen && (
-                    <div className="absolute right-0 top-full mt-1 w-32 bg-white dark:bg-gray-700 shadow-lg rounded-md z-[60] overflow-hidden">
+                    <div className="absolute animate-menu-in right-0 top-full mt-1 w-32 bg-white dark:bg-gray-700 shadow-lg rounded-md z-[60] overflow-hidden">
                         <button
                             type="button"
                             onClick={(e) => {
@@ -143,7 +145,7 @@ const ViewRow: React.FC<ViewRowProps> = ({
                             }}
                             className={`${menuItemClass} text-red-500 dark:text-red-300`}
                         >
-                            {t('areas.delete', 'Delete')}
+                            {t('confirm.deleteView', 'Delete View')}
                         </button>
                     </div>
                 )}

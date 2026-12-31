@@ -1,4 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
+import Notice from '../Shared/Notice';
+import { XMarkIcon } from '@heroicons/react/24/outline';
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import { getPresetBanners, PresetBanner } from '../../utils/bannersService';
@@ -137,7 +139,7 @@ const BannerEditModal: React.FC<BannerEditModalProps> = ({
             setError(
                 t(
                     'errors.projectImageUpload',
-                    'Failed to upload image. Try a smaller file or a different format.'
+                    "Couldn't upload the image. Try a smaller file or a different format."
                 )
             );
             return null;
@@ -176,7 +178,9 @@ const BannerEditModal: React.FC<BannerEditModalProps> = ({
             handleClose();
         } catch (error) {
             console.error('Error saving banner:', error);
-            setError(t('errors.bannerSaveFailed', 'Failed to save banner'));
+            setError(
+                t('errors.bannerSaveFailed', "Couldn't save banner. Try again.")
+            );
         } finally {
             setIsSaving(false);
         }
@@ -227,11 +231,12 @@ const BannerEditModal: React.FC<BannerEditModalProps> = ({
                                     </h2>
 
                                     {error && (
-                                        <div className="mb-4 p-3 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-md">
-                                            <p className="text-red-600 dark:text-red-400 text-sm">
-                                                {error}
-                                            </p>
-                                        </div>
+                                        <Notice
+                                            severity="error"
+                                            className="mb-4"
+                                        >
+                                            {error}
+                                        </Notice>
                                     )}
 
                                     {imagePreview && (
@@ -253,15 +258,22 @@ const BannerEditModal: React.FC<BannerEditModalProps> = ({
                                                                   imagePreview
                                                               )
                                                     }
-                                                    alt="Banner preview"
+                                                    alt={t(
+                                                        'project.bannerPreview',
+                                                        'Banner preview'
+                                                    )}
                                                     className="w-full h-48 object-cover rounded-md border border-gray-300 dark:border-gray-600"
                                                 />
                                                 <button
                                                     type="button"
                                                     onClick={handleRemoveImage}
-                                                    className="absolute top-2 right-2 bg-red-600 text-white rounded-full w-8 h-8 flex items-center justify-center hover:bg-red-700 shadow-lg"
+                                                    aria-label={t(
+                                                        'project.removeImage',
+                                                        'Remove Image'
+                                                    )}
+                                                    className="absolute animate-menu-in top-2 right-2 bg-red-600 text-white rounded-full w-8 h-8 flex items-center justify-center hover:bg-red-700 shadow-lg"
                                                 >
-                                                    ×
+                                                    <XMarkIcon className="h-3.5 w-3.5" />
                                                 </button>
                                             </div>
                                         </div>
@@ -271,7 +283,7 @@ const BannerEditModal: React.FC<BannerEditModalProps> = ({
                                         <h3 className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">
                                             {t(
                                                 'project.choosePreset',
-                                                'Choose a preset banner:'
+                                                'Choose a Preset Banner'
                                             )}
                                         </h3>
                                         <div className="grid grid-cols-2 gap-3">
@@ -295,7 +307,13 @@ const BannerEditModal: React.FC<BannerEditModalProps> = ({
                                                         src={getAssetPath(
                                                             banner.url
                                                         )}
-                                                        alt={`Banner by ${banner.creator}`}
+                                                        alt={t(
+                                                            'project.bannerBy',
+                                                            'Banner by {{name}}',
+                                                            {
+                                                                name: banner.creator,
+                                                            }
+                                                        )}
                                                         className="w-full h-24 object-cover"
                                                     />
                                                     <div className="absolute bottom-0 left-0 right-0 bg-black bg-opacity-60 text-white text-xs px-2 py-1 text-center">
@@ -310,7 +328,7 @@ const BannerEditModal: React.FC<BannerEditModalProps> = ({
                                         <h3 className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">
                                             {t(
                                                 'project.orUploadOwn',
-                                                'Or upload your own:'
+                                                'Upload Your Own'
                                             )}
                                         </h3>
                                         <input
@@ -348,7 +366,7 @@ const BannerEditModal: React.FC<BannerEditModalProps> = ({
                                         <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">
                                             {t(
                                                 'project.uploadImageHint',
-                                                'Upload an image for your project (max {{size}}MB)',
+                                                'Upload an image for your project (max 10MB)',
                                                 { size: maxSizeMB }
                                             )}
                                         </p>
@@ -376,10 +394,10 @@ const BannerEditModal: React.FC<BannerEditModalProps> = ({
                                 }`}
                             >
                                 {isUploading
-                                    ? t('common.uploading', 'Uploading...')
+                                    ? t('common.uploading', 'Uploading…')
                                     : isSaving
-                                      ? t('common.saving', 'Saving...')
-                                      : t('common.save', 'Save')}
+                                      ? t('common.saving', 'Saving…')
+                                      : t('common.save', 'Save Changes')}
                             </button>
                         </div>
                     </div>

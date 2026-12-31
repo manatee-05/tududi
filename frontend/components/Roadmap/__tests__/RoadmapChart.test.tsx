@@ -6,6 +6,7 @@ import { MemoryRouter } from 'react-router-dom';
 import RoadmapChart from '../RoadmapChart';
 import { fetchRoadmap } from '../../../utils/roadmapService';
 
+jest.mock('../../../i18n', () => ({ __esModule: true, default: {} }));
 jest.mock('react-i18next', () => ({
     useTranslation: () => ({
         t: (key: string, fallback?: any, options?: any) =>
@@ -133,14 +134,14 @@ describe('RoadmapChart', () => {
         const { unmount } = renderChart();
         await screen.findByText('BIM reviews');
 
-        await user.click(screen.getByText('Expand all'));
+        await user.click(screen.getByText('Expand All'));
         expect(screen.getByText('Conduct review')).toBeInTheDocument();
 
         unmount();
         renderChart();
         expect(await screen.findByText('Conduct review')).toBeInTheDocument();
 
-        await user.click(screen.getByText('Collapse all'));
+        await user.click(screen.getByText('Collapse All'));
         expect(screen.queryByText('BIM reviews')).not.toBeInTheDocument();
     });
 
@@ -195,7 +196,7 @@ describe('RoadmapChart', () => {
         renderChart();
 
         expect(
-            await screen.findByText('Could not load the roadmap.')
+            await screen.findByText("Couldn't load the roadmap. Try again.")
         ).toBeInTheDocument();
     });
 });

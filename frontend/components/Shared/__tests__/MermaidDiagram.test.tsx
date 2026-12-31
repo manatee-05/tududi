@@ -89,7 +89,7 @@ describe('MermaidDiagram', () => {
             expect.stringMatching(/^mermaid-diagram-\d+$/),
             'graph TD; A-->B'
         );
-        expect(screen.getByRole('img', { name: 'Mermaid diagram' })).toBe(
+        expect(screen.getByRole('img', { name: 'Diagram' })).toBe(
             screen.getByTestId('diagram-svg').parentElement
         );
     });
@@ -143,7 +143,7 @@ describe('MermaidDiagram', () => {
         render(<MermaidDiagram code="not a diagram" />);
 
         const alert = await screen.findByRole('alert');
-        expect(alert).toHaveTextContent('Could not render Mermaid diagram');
+        expect(alert).toHaveTextContent("Couldn't draw this diagram");
         expect(alert).toHaveTextContent('Parse error on line 1');
         expect(alert).toHaveTextContent('not a diagram');
         expect(mockRender).not.toHaveBeenCalled();

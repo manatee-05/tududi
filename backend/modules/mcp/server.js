@@ -24,7 +24,7 @@ async function startMcpServer() {
         if (!apiToken) {
             throw new Error(
                 'TUDUDI_API_TOKEN environment variable is required. ' +
-                    'Generate a token in Profile → API Keys and add it to your Claude Desktop config.'
+                    'Generate a token in Account > API Keys and add it to your Claude Desktop config.'
             );
         }
 
@@ -33,7 +33,7 @@ async function startMcpServer() {
         if (!tokenRecord) {
             throw new Error(
                 'Invalid or expired TUDUDI_API_TOKEN. ' +
-                    'Please generate a new token in Profile → API Keys.'
+                    'Generate a new token in Account > API Keys.'
             );
         }
 

@@ -43,7 +43,7 @@ export const getCsrfToken = async (): Promise<string> => {
     })
         .then((response) => {
             if (!response.ok) {
-                throw new Error('Failed to fetch CSRF token');
+                throw new Error("Couldn't load CSRF token. Try again.");
             }
             return response.json();
         })
@@ -55,7 +55,10 @@ export const getCsrfToken = async (): Promise<string> => {
         .catch((error) => {
             tokenPromise = null;
             lastFailureAt = Date.now();
-            console.warn('Unable to fetch CSRF token, proceeding without one:', error);
+            console.warn(
+                'Unable to fetch CSRF token, proceeding without one:',
+                error
+            );
             return '';
         });
 

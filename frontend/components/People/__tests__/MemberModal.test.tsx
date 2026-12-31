@@ -60,7 +60,7 @@ describe('Member form', () => {
             renderModal();
 
             expect(
-                screen.getByText('Add member', { selector: 'h2' })
+                screen.getByText('Add Member', { selector: 'h2' })
             ).toBeVisible();
             expect(screen.queryByTestId('convert-note')).toBeNull();
         });
@@ -69,7 +69,7 @@ describe('Member form', () => {
             renderModal();
 
             expect(screen.getByTestId('member-email-hint')).toHaveTextContent(
-                'cannot sign in yet'
+                'Without an email this member has no password'
             );
             expect(screen.getByTestId('member-email')).not.toBeRequired();
         });
@@ -265,7 +265,7 @@ describe('Member form', () => {
             fireEvent.click(screen.getByTestId('member-submit'));
 
             await waitFor(() => expect(onClose).toHaveBeenCalled());
-            expect(screen.queryByText('Plan limit reached')).toBeNull();
+            expect(screen.queryByText('Plan Limit Reached')).toBeNull();
             expect(onCreated).not.toHaveBeenCalled();
         });
 
@@ -291,7 +291,7 @@ describe('Member form', () => {
             renderModal(contact);
 
             expect(
-                screen.getByText('Give Emma Veleris an account')
+                screen.getByText('Give Emma Veleris an Account')
             ).toBeVisible();
             expect(screen.getByTestId('convert-note')).toHaveTextContent(
                 'Your private notes on this contact are not carried over'

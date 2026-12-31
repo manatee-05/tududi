@@ -1,4 +1,8 @@
 import React, { useEffect, useState } from 'react';
+import BlankSlate from '../Shared/BlankSlate';
+import { FolderIcon, QueueListIcon } from '@heroicons/react/24/outline';
+import LoadError from '../Shared/LoadError';
+import { Skeleton } from '../Shared/Skeleton';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Goal, GoalStatus } from '../../entities/Goal';
@@ -95,7 +99,10 @@ const GoalDetails: React.FC = () => {
             navigate('/goals');
         } catch {
             showErrorToast(
-                t('errors.failedToDeleteGoal', 'Failed to delete goal.')
+                t(
+                    'errors.failedToDeleteGoal',
+                    "Couldn't delete goal. Try again."
+                )
             );
         }
         setIsConfirmDeleteOpen(false);
@@ -113,7 +120,10 @@ const GoalDetails: React.FC = () => {
             loadGoals(true);
         } catch {
             showErrorToast(
-                t('errors.failedToUpdateGoal', 'Failed to update goal.')
+                t(
+                    'errors.failedToUpdateGoal',
+                    "Couldn't update goal. Try again."
+                )
             );
         }
     };
@@ -143,17 +153,15 @@ const GoalDetails: React.FC = () => {
     };
 
     if (loading) {
-        return (
-            <div className="flex items-center justify-center h-64 text-gray-500 dark:text-gray-400">
-                {t('common.loading', 'Loading...')}
-            </div>
-        );
+        return <Skeleton kind="page" />;
     }
 
     if (error || !goal) {
         return (
-            <div className="text-red-500 p-4">
-                {error ?? t('goals.notFound', 'Goal not found')}
+            <div className="mx-auto w-full max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
+                <LoadError>
+                    {error ?? t('goals.notFound', 'Goal not found')}
+                </LoadError>
             </div>
         );
     }
@@ -217,9 +225,21 @@ const GoalDetails: React.FC = () => {
 
             {activeTab === 'tasks' ? (
                 tasks.length === 0 ? (
-                    <p className="text-sm text-gray-500 dark:text-gray-400 px-2">
-                        {t('goals.noTasks', 'No tasks assigned to this goal.')}
-                    </p>
+                    <BlankSlate
+                        section
+                        title={t('goals.noTasks', 'No Tasks for This Goal')}
+                        hint={t(
+                            'goals.noTasksHint',
+                            'Open a task and choose this goal to see it here.'
+                        )}
+                        actions={[
+                            {
+                                label: t('goals.openTasks', 'Open All Tasks'),
+                                icon: QueueListIcon,
+                                to: '/tasks?status=active',
+                            },
+                        ]}
+                    />
                 ) : (
                     <div className="space-y-6">
                         {activeTasks.length > 0 && (
@@ -248,9 +268,21 @@ const GoalDetails: React.FC = () => {
                     </div>
                 )
             ) : goalProjects.length === 0 ? (
-                <p className="text-sm text-gray-500 dark:text-gray-400 px-2">
-                    {t('goals.noProjects', 'No projects linked to this goal.')}
-                </p>
+                <BlankSlate
+                    section
+                    title={t('goals.noProjects', 'No Projects for This Goal')}
+                    hint={t(
+                        'goals.noProjectsHint',
+                        'Open a project and choose this goal to see its progress here.'
+                    )}
+                    actions={[
+                        {
+                            label: t('goals.openProjects', 'Open Projects'),
+                            icon: FolderIcon,
+                            to: '/projects',
+                        },
+                    ]}
+                />
             ) : (
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                     {goalProjectCards.map((project) => (

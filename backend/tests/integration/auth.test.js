@@ -186,7 +186,7 @@ describe('Auth Routes', () => {
 
                 expect(response.status).toBe(403);
                 expect(response.body.error).toBe(
-                    'Password login is disabled. Please use SSO to sign in.'
+                    'Password sign-in is off. Sign in with SSO.'
                 );
             });
         });
@@ -200,7 +200,7 @@ describe('Auth Routes', () => {
 
                 expect(response.status).toBe(403);
                 expect(response.body.error).toBe(
-                    'Password registration is disabled. Please use SSO to sign in.'
+                    'Registration with a password is off. Sign in with SSO.'
                 );
             });
         });

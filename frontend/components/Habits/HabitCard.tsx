@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { getIntlLocale } from '../../utils/dateUtils';
 import { Task } from '../../entities/Task';
 import {
     FireIcon,
@@ -79,7 +80,7 @@ const HabitCard: React.FC<HabitCardProps> = ({ habit, onCheckIn, onOpen }) => {
     const dotClass = (date: Date) => {
         const key = toDayKey(date);
         const dayTotals = totals.get(key);
-        if (loadingDots) return 'bg-gray-100 dark:bg-gray-700 animate-pulse';
+        if (loadingDots) return 'bg-gray-100 dark:bg-gray-700';
         if (quit) {
             if (dayTotals && dayTotals.checkIns > 0) {
                 return 'bg-red-400 dark:bg-red-500';
@@ -139,7 +140,6 @@ const HabitCard: React.FC<HabitCardProps> = ({ habit, onCheckIn, onOpen }) => {
             onClick={() => onOpen(habit)}
             style={habitAccentStyle(habit)}
         >
-            <div className={`h-1 ${ACCENT.bg}`} aria-hidden="true" />
             <div className="px-5 pt-4 pb-3 flex items-start justify-between gap-3">
                 <div className="flex-1 min-w-0">
                     <h3
@@ -196,10 +196,13 @@ const HabitCard: React.FC<HabitCardProps> = ({ habit, onCheckIn, onOpen }) => {
                         return (
                             <div
                                 key={key}
-                                title={date.toLocaleDateString(undefined, {
-                                    month: 'short',
-                                    day: 'numeric',
-                                })}
+                                title={date.toLocaleDateString(
+                                    getIntlLocale(),
+                                    {
+                                        month: 'short',
+                                        day: 'numeric',
+                                    }
+                                )}
                                 className={`aspect-square rounded-[2px] transition-colors ${dotClass(date)} ${
                                     key === todayKey
                                         ? 'outline outline-1 outline-offset-1 outline-gray-300 dark:outline-gray-500'

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Skeleton } from './Shared/Skeleton';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { getApiPath } from '../config/paths';
@@ -135,17 +136,15 @@ const Register: React.FC = () => {
                 );
             }
         } catch (err) {
-            setError(t('auth.error_occurred', 'An error occurred. Try again.'));
+            setError(t('auth.error_occurred', "That didn't work. Try again."));
             console.error('Error during registration:', err);
         }
     };
 
     if (loading) {
         return (
-            <AuthPageShell title={t('auth.sign_up', 'Sign up')}>
-                <p className="text-sm text-gray-600 dark:text-gray-300">
-                    {t('common.loading', 'Loading...')}
-                </p>
+            <AuthPageShell title={t('auth.sign_up', 'Sign Up')}>
+                <Skeleton kind="lines" />
             </AuthPageShell>
         );
     }
@@ -161,11 +160,11 @@ const Register: React.FC = () => {
                 <p className="mb-6 text-sm text-gray-600 dark:text-gray-300">
                     {t(
                         'auth.password_registration_disabled_message',
-                        'Password-based registration is not available. Use SSO to sign in.'
+                        "New accounts can't use a password here. Sign in with your provider instead."
                     )}
                 </p>
                 <Link to="/login" className={AUTH_LINK}>
-                    {t('auth.back_to_login', 'Back to sign in')}
+                    {t('auth.back_to_login', 'Back to Sign In')}
                 </Link>
             </AuthPageShell>
         );
@@ -182,11 +181,11 @@ const Register: React.FC = () => {
                 <p className="mb-6 text-sm text-gray-600 dark:text-gray-300">
                     {t(
                         'auth.registration_closed_message',
-                        'New account registration is currently disabled. Contact your administrator for access.'
+                        'New accounts are off. Ask your administrator for access.'
                     )}
                 </p>
                 <Link to="/login" className={AUTH_LINK}>
-                    {t('auth.back_to_login', 'Back to sign in')}
+                    {t('auth.back_to_login', 'Back to Sign In')}
                 </Link>
             </AuthPageShell>
         );
@@ -197,7 +196,7 @@ const Register: React.FC = () => {
             <AuthPageShell
                 title={t(
                     'auth.registration_successful',
-                    'Verify your email address'
+                    'Verify Your Email Address'
                 )}
                 titleTestId="register-success-heading"
             >
@@ -207,7 +206,7 @@ const Register: React.FC = () => {
                 >
                     {t(
                         'auth.registration_email_sent',
-                        'Verify your email address to activate your account. We have sent you a link, check your inbox.'
+                        'Check your inbox for a link that verifies your email address and activates your account.'
                     )}
                 </p>
                 <Link
@@ -215,7 +214,7 @@ const Register: React.FC = () => {
                     className={AUTH_LINK}
                     data-testid="register-success-back-link"
                 >
-                    {t('auth.back_to_login', 'Back to sign in')}
+                    {t('auth.back_to_login', 'Back to Sign In')}
                 </Link>
             </AuthPageShell>
         );
@@ -223,7 +222,7 @@ const Register: React.FC = () => {
 
     return (
         <AuthPageShell
-            title={t('auth.sign_up', 'Sign up')}
+            title={t('auth.sign_up', 'Sign Up')}
             titleTestId="register-heading"
         >
             {error && (
@@ -239,7 +238,7 @@ const Register: React.FC = () => {
                     className={`mt-3 ${AUTH_SECONDARY}`}
                     data-testid="register-use-email"
                 >
-                    {t('auth.use_email_password', 'Use email and password')}
+                    {t('auth.use_email_password', 'Use Email and Password')}
                 </button>
             ) : (
                 <div
@@ -301,7 +300,7 @@ const Register: React.FC = () => {
                             className={AUTH_PRIMARY}
                             data-testid="register-submit"
                         >
-                            {t('auth.sign_up', 'Sign up')}
+                            {t('auth.sign_up', 'Sign Up')}
                         </button>
                     </form>
                 </div>
@@ -313,7 +312,7 @@ const Register: React.FC = () => {
                     className={AUTH_LINK}
                     data-testid="register-login-link"
                 >
-                    {t('auth.login', 'Sign in')}
+                    {t('auth.login', 'Sign In')}
                 </Link>
             </p>
         </AuthPageShell>

@@ -35,7 +35,7 @@ export const submitFeedback = async (payload: {
         },
         body: JSON.stringify(payload),
     });
-    await handleAuthResponse(response, 'Failed to send feedback.');
+    await handleAuthResponse(response, "Couldn't send feedback. Try again.");
 };
 
 export const fetchFeedback = async (
@@ -54,7 +54,7 @@ export const fetchFeedback = async (
         credentials: 'include',
         headers: { Accept: 'application/json' },
     });
-    await handleAuthResponse(response, 'Failed to load feedback.');
+    await handleAuthResponse(response, "Couldn't load feedback. Try again.");
     return response.json();
 };
 
@@ -71,7 +71,7 @@ export const setFeedbackResolved = async (
         },
         body: JSON.stringify({ resolved }),
     });
-    await handleAuthResponse(response, 'Failed to update feedback.');
+    await handleAuthResponse(response, "Couldn't update feedback. Try again.");
     return response.json();
 };
 
@@ -81,5 +81,5 @@ export const deleteFeedback = async (id: number): Promise<void> => {
         credentials: 'include',
         headers: { Accept: 'application/json' },
     });
-    await handleAuthResponse(response, 'Failed to delete feedback.');
+    await handleAuthResponse(response, "Couldn't delete feedback. Try again.");
 };

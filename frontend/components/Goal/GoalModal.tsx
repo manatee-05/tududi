@@ -20,6 +20,8 @@ interface GoalModalProps {
     onClose: () => void;
     goal?: Goal | null;
     onSaved?: (goal: Goal) => void;
+    // Pre-selected area for a new goal
+    defaultAreaId?: number | null;
 }
 
 const emptyGoal = (): Partial<Goal> => ({
@@ -32,7 +34,10 @@ const emptyGoal = (): Partial<Goal> => ({
     color: '',
 });
 
-const toFormData = (goal?: Goal | null): Partial<Goal> =>
+const toFormData = (
+    goal?: Goal | null,
+    defaultAreaId?: number | null
+): Partial<Goal> =>
     goal
         ? {
               title: goal.title,
@@ -43,7 +48,7 @@ const toFormData = (goal?: Goal | null): Partial<Goal> =>
               area_id: goal.area_id ?? null,
               color: goal.color ?? '',
           }
-        : emptyGoal();
+        : { ...emptyGoal(), area_id: defaultAreaId ?? null };
 
 // Creates a goal, or edits one, in the side panel. A new goal opens its page
 // once saved, the same as before the panel existed.
@@ -52,6 +57,7 @@ const GoalModal: React.FC<GoalModalProps> = ({
     onClose,
     goal,
     onSaved,
+    defaultAreaId,
 }) => {
     const { t } = useTranslation();
     const navigate = useNavigate();
@@ -60,16 +66,16 @@ const GoalModal: React.FC<GoalModalProps> = ({
     const loadGoals = useStore((state: any) => state.goalsStore.loadGoals);
 
     const [formData, setFormData] = useState<Partial<Goal>>(() =>
-        toFormData(goal)
+        toFormData(goal, defaultAreaId)
     );
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [error, setError] = useState<string | null>(null);
 
     useEffect(() => {
         if (!isOpen) return;
-        setFormData(toFormData(goal));
+        setFormData(toFormData(goal, defaultAreaId));
         setError(null);
-    }, [isOpen, goal]);
+    }, [isOpen, goal, defaultAreaId]);
 
     const isEdit = !!goal?.uid;
 
@@ -137,7 +143,7 @@ const GoalModal: React.FC<GoalModalProps> = ({
         } catch (err) {
             setError((err as Error).message);
             showErrorToast(
-                t('errors.failedToSaveGoal', 'Failed to save goal.')
+                t('errors.failedToSaveGoal', "Couldn't save goal. Try again.")
             );
         } finally {
             setIsSubmitting(false);
@@ -191,7 +197,7 @@ const GoalModal: React.FC<GoalModalProps> = ({
                     className={`${sidePanelInputClass} resize-none`}
                     placeholder={t(
                         'forms.goalWhyPlaceholder',
-                        'What will achieving this enable?'
+                        'What changes when you reach it?'
                     )}
                 />
             </SidePanelField>

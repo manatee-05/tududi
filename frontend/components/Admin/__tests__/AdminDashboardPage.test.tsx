@@ -319,7 +319,7 @@ describe('Admin dashboard funnel', () => {
             expect(screen.getByTestId('admin-funnel')).toBeInTheDocument()
         );
         expect(
-            screen.getByText('Trial funnel, last 30 days')
+            screen.getByText('Trial Funnel, Last 30 Days')
         ).toBeInTheDocument();
         // 20 of 400 visitors, 10 of 20 signups, 2 of 10 activated
         expect(
@@ -379,7 +379,7 @@ describe('Admin dashboard funnel', () => {
             expect(screen.getByTestId('admin-funnel')).toBeInTheDocument()
         );
         expect(
-            screen.getByText('Signup funnel, last 30 days')
+            screen.getByText('Signup Funnel, Last 30 Days')
         ).toBeInTheDocument();
         expect(
             screen.getByTestId('admin-funnel-activated')

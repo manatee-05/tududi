@@ -560,7 +560,7 @@ const TodayPage: React.FC = () => {
                                                     <span className="hidden sm:inline">
                                                         {t(
                                                             'dailyPlan.remove',
-                                                            'Remove'
+                                                            'Remove from Today'
                                                         )}
                                                     </span>
                                                 </Button>

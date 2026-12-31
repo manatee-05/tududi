@@ -4,7 +4,7 @@ A webhook is an address tududi POSTs JSON to when something happens: a reminder 
 
 ## Setup
 
-1. Open **Profile → Notifications** and press **Add webhook** in the Webhooks card.
+1. Open **Account → Notifications** and press **Add webhook** in the Webhooks card.
 2. Give it a name, paste the address, and pick the events.
 3. Copy the signing secret that appears. It is shown once; **New secret** makes another.
 4. Press **Test**. The card shows whether the receiver accepted the message, and **History** lists the last 20 deliveries.

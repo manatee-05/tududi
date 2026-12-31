@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { XMarkIcon } from '@heroicons/react/24/outline';
 import { Tag } from '../../entities/Tag';
 import { useTranslation } from 'react-i18next';
 
@@ -226,10 +227,10 @@ const TagInput: React.FC<TagInputProps> = ({
                             className="flex items-center gap-1 text-xs px-2 py-0.5 rounded border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-blue-50 hover:border-blue-400 hover:text-blue-700 dark:hover:bg-blue-900/30 dark:hover:border-blue-600 dark:hover:text-blue-300 transition-colors duration-100"
                             title={
                                 tag.pinned
-                                    ? t('tags.pinnedTag', 'Pinned tag')
+                                    ? t('tags.pinnedTag', 'Pinned Tag')
                                     : t(
                                           'tags.frequentlyUsed',
-                                          'Frequently used'
+                                          'Frequently Used'
                                       )
                             }
                         >
@@ -260,9 +261,13 @@ const TagInput: React.FC<TagInputProps> = ({
                                   type="button"
                                   onClick={() => removeTag(index)}
                                   className="ml-1 text-gray-600 dark:text-gray-300 hover:text-gray-800 dark:hover:text-white focus:outline-none"
-                                  aria-label={`Remove tag ${tag}`}
+                                  aria-label={t(
+                                      'actions.removeNamed',
+                                      'Remove {{name}}',
+                                      { name: tag }
+                                  )}
                               >
-                                  &times;
+                                  <XMarkIcon className="h-3.5 w-3.5" />
                               </button>
                           </span>
                       ))
@@ -293,7 +298,7 @@ const TagInput: React.FC<TagInputProps> = ({
             {isDropdownOpen && (
                 <div
                     ref={dropdownRef}
-                    className="absolute z-[60] mt-1 w-full bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded-md shadow-lg max-h-60 overflow-auto"
+                    className="absolute animate-menu-in z-[60] mt-1 w-full bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded-md shadow-lg max-h-60 overflow-auto"
                     role="listbox"
                     id="tag-suggestions"
                     style={{ position: 'absolute', top: '100%' }}

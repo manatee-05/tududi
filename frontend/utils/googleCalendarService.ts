@@ -106,7 +106,7 @@ const send = async (
     method: string,
     path: string,
     body?: unknown,
-    error = 'Could not reach Google Calendar.'
+    error = "Couldn't reach Google Calendar. Try again."
 ) => {
     const response = await fetch(getApiPath(`google-calendar${path}`), {
         method,

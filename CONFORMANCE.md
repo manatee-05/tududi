@@ -10,14 +10,14 @@ The brand stays the product's own: the Tasks mark, the blue accent, Outfit and I
 
 | Rule | Status | Where | Notes |
 | --- | --- | --- | --- |
-| QUAL-1 | partly | whole app | Shared pieces and Today are done. Older pages have not been reviewed one by one. |
-| QUAL-2 | partly | `public/locales/en` | English copy was cleaned of banned words. The other 25 languages were not reviewed. |
-| QUAL-3 | partly | whole app | An audit of the design tells exists. Its fixes are not all made. |
-| QUAL-4 | partly | `styles/tailwind.css`, `Shared/Skeleton.tsx` | Endless pulses removed. Today loads with skeletons. About 24 files still use a spinner, some of them for page content. |
-| QUAL-5 | partly | `tailwind.config.js` | The motion tokens are the defaults, and reduced motion is respected everywhere. Not every state change is animated. |
-| QUAL-6 | partly | whole app | Today has loading, empty and error states. Other pages vary. |
+| QUAL-1 | meets | whole app | Every page was opened and reviewed on 2026-12-27 in light mode, and nearly all of them also in dark mode and at phone width. |
+| QUAL-2 | meets | `public/locales`, `backend/emails/locales` | All English copy was rewritten, and `utils/__tests__/copyRules.test.ts` checks it. The 25 other languages were cleaned of dashes used as joiners, emoji and exclamation marks. Russian, Ukrainian and Bulgarian keep the dash that stands for "is", which their grammar asks for. |
+| QUAL-3 | meets | whole app | No gradients as decoration, glow, glass on panels or colored edge stripes. An area, tag, goal or person shows its color as a dot (`Shared/ColorDot.tsx`), and the color is the one people picked. |
+| QUAL-4 | meets | `Shared/Skeleton.tsx`, `Shared/BlankSlate.tsx` | Content loads as skeletons and spinners are only in buttons. Empty pages say what goes there and offer the action that adds it. Actions that appear on hover also appear on keyboard focus and on touch screens. |
+| QUAL-5 | meets | `tailwind.config.js` | Transitions use the 150, 250 and 350 ms tokens. Dialogs, menus, toasts and notices animate in. Reduced motion is respected everywhere. |
+| QUAL-6 | meets | `styles/tailwind.css`, `Shared/LoadError.tsx`, `Shared/OfflineNotice.tsx` | Loading, empty, error and offline states are shared pieces. Every control shows keyboard focus. |
 | QUAL-7 | meets | app screens | No made-up figures or quotes. |
-| QUAL-8 | doesn't | | A person has to run the tell test before a release. |
+| QUAL-8 | waiting | | The rule asks for a person. The owner runs the tell test on this version before it ships. |
 
 ## Platforms
 
@@ -47,11 +47,11 @@ The brand stays the product's own: the Tasks mark, the blue accent, Outfit and I
 
 | Rule | Status | Where | Notes |
 | --- | --- | --- | --- |
-| FEED-1 | partly | `Shared/ToastContext.tsx` | Results are toasts. Page notices have not been reviewed. |
+| FEED-1 | meets | `Shared/ToastContext.tsx`, `Shared/Notice.tsx` | Results are toasts. Lasting states, such as offline, a payment problem or a page that did not load, are notices in the page. |
 | FEED-2 to FEED-5 | meets | `Shared/ToastContext.tsx` | Top centre, dark surface, 4, 6 and 8 seconds, up to three. |
-| FEED-6 | partly | | Undo is offered where the server can reverse the action. |
-| FEED-7 | meets | `Shared/ToastContext.tsx` | Status and alert roles. |
-| FEED-8 | partly | `public/locales/en` | Many older errors still say what failed without saying what to do. |
+| FEED-6 | meets | `Shared/ToastContext.tsx` | Archiving, unpinning, completing a project, moving to Someday and taking something off a list offer Undo. Deleting is final in this app, so it asks first instead. |
+| FEED-7 | meets | `Shared/ToastContext.tsx`, `Shared/Notice.tsx` | Status and alert roles on toasts and notices. |
+| FEED-8 | meets | `utils/errorText.ts`, `public/locales/en` | Errors say what happened and what to do. Errors from the server get a next step when they lack one. |
 
 ## Confirmations
 
@@ -108,13 +108,13 @@ The brand stays the product's own: the Tasks mark, the blue accent, Outfit and I
 
 | Rule | Status | Where | Notes |
 | --- | --- | --- | --- |
-| COPY-1 | partly | `public/locales/en` | |
-| COPY-2 | partly | `public/locales/en` | Title Case in the navigation, confirmations and Today. Other buttons still use sentence case. |
-| COPY-3 | partly | `public/locales/en` | Done for confirmations. |
-| COPY-4 | partly | `public/locales/en` | See FEED-8. |
-| COPY-5 | meets | `public/locales/en` | English only. |
-| COPY-6 | partly | | A 12 or 24 hour setting exists beside the locale's default. |
-| COPY-7 | partly | `public/locales/en` | Sign Out is used in the app. |
+| COPY-1 | meets | `public/locales/en`, `backend/emails/locales/en` | |
+| COPY-2 | meets | `public/locales/en` | |
+| COPY-3 | meets | `public/locales/en` | Cancel, Close, Back, Next and Done stand alone, as they do in the standard's own patterns. |
+| COPY-4 | meets | `public/locales/en` | See FEED-8. |
+| COPY-5 | meets | `public/locales/en` | Checked by `copyRules.test.ts`. |
+| COPY-6 | meets | `utils/dateUtils.ts`, `utils/timeAgo.ts` | Dates and times use the platform formatter in the person's language. The clock follows the device unless the person picks 12 or 24 hours. |
+| COPY-7 | meets | `public/locales/en` | |
 | COPY-8 | meets | | |
 
 ## Versions
@@ -122,7 +122,7 @@ The brand stays the product's own: the Tasks mark, the blue accent, Outfit and I
 | Rule | Status | Where | Notes |
 | --- | --- | --- | --- |
 | VER-1 | meets | `package.json` | Continues the original project's numbers. |
-| VER-2, VER-3 | meets | `package.json` | 2.1.7 became 2.2.0 with this work. A later release of the original project may use the same number. |
+| VER-2, VER-3 | meets | `package.json` | 2.1.7 became 2.2.0, then 2.3.0 with this work. A later release of the original project may use the same number. |
 
 ## Suggested additions to the standards
 

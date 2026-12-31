@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { Skeleton } from '../Shared/Skeleton';
 import { Navigate, useLocation, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { DevicePhoneMobileIcon } from '@heroicons/react/24/outline';
@@ -66,11 +67,7 @@ const MobileConnect: React.FC<MobileConnectProps> = ({
 
     if (!isSignedIn) {
         if (valid && PROVIDER_SLUG.test(provider)) {
-            return (
-                <div className="bg-gray-100 dark:bg-gray-900 min-h-screen flex items-center justify-center text-gray-500 dark:text-gray-400">
-                    {t('common.loading', 'Loading...')}
-                </div>
-            );
+            return <Skeleton kind="page" />;
         }
         rememberConsentPage(`${location.pathname}${location.search}`);
         return <Navigate to="/login" replace />;
@@ -116,7 +113,7 @@ const MobileConnect: React.FC<MobileConnectProps> = ({
                     >
                         {t(
                             'mobileConnect.invalid',
-                            'This link is not valid. Start again from the tududi Android app.'
+                            'This link is not valid. Start again from the Tasks Android app.'
                         )}
                     </p>
                 ) : (
@@ -127,7 +124,7 @@ const MobileConnect: React.FC<MobileConnectProps> = ({
                         <h1 className="text-center text-xl font-semibold text-gray-900 dark:text-white mb-2">
                             {t(
                                 'mobileConnect.title',
-                                'Connect the tududi Android app?'
+                                'Connect the Tasks Android app?'
                             )}
                         </h1>
                         <div className="bg-gray-50 dark:bg-gray-900/40 rounded-lg p-4 my-6 text-sm text-gray-700 dark:text-gray-300 space-y-2">
@@ -140,7 +137,7 @@ const MobileConnect: React.FC<MobileConnectProps> = ({
                             <p className="text-gray-500 dark:text-gray-400">
                                 {t(
                                     'mobileConnect.revoke',
-                                    'You can revoke it at any time under Profile, API Keys.'
+                                    'You can revoke it at any time under Account > API Keys.'
                                 )}
                             </p>
                         </div>
@@ -169,7 +166,7 @@ const MobileConnect: React.FC<MobileConnectProps> = ({
                                 disabled={busy}
                                 className="flex-1 px-4 py-2 rounded-lg bg-blue-500 text-white hover:bg-blue-600 disabled:opacity-60"
                             >
-                                {t('mobileConnect.connect', 'Connect')}
+                                {t('mobileConnect.connect', 'Connect App')}
                             </button>
                         </div>
                     </>

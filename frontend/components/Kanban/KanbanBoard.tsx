@@ -1,4 +1,7 @@
 import { isSomeday } from '../../utils/someday';
+import { useToast } from '../Shared/ToastContext';
+import LoadError from '../Shared/LoadError';
+import { Skeleton } from '../Shared/Skeleton';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Cog6ToothIcon } from '@heroicons/react/24/outline';
@@ -141,6 +144,7 @@ const COL_CONFIG: Record<
 
 const KanbanBoard: React.FC = () => {
     const { t } = useTranslation();
+    const { showErrorToast } = useToast();
     const projects: Project[] = useStore(
         (state: any) => state.projectsStore.projects
     );
@@ -243,6 +247,13 @@ const KanbanBoard: React.FC = () => {
             }
         } catch (e) {
             console.error('Error updating task:', e);
+            showErrorToast(
+                t(
+                    'errors.changeNotSaved',
+                    "Couldn't save your change. Try again."
+                ),
+                e
+            );
         }
     };
 
@@ -266,6 +277,10 @@ const KanbanBoard: React.FC = () => {
             }
         } catch (e) {
             console.error('Error deleting task:', e);
+            showErrorToast(
+                t('errors.notDeleted', "Couldn't delete it. Try again."),
+                e
+            );
         }
     };
 
@@ -347,14 +362,14 @@ const KanbanBoard: React.FC = () => {
                         className="p-1.5 rounded-lg text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
                         title={t(
                             'tasks.kanban.customizeColumns',
-                            'Customize columns'
+                            'Customize Columns'
                         )}
                     >
                         <Cog6ToothIcon className="w-5 h-5" />
                     </button>
 
                     {settingsOpen && (
-                        <div className="absolute right-0 top-full mt-1 z-50 w-52 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 shadow-lg py-1">
+                        <div className="absolute animate-menu-in right-0 top-full mt-1 z-50 w-52 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 shadow-lg py-1">
                             <p className="px-3 pt-2 pb-1 text-xs font-semibold text-gray-400 dark:text-gray-500">
                                 {t('tasks.kanban.columns', 'Columns')}
                             </p>
@@ -386,11 +401,11 @@ const KanbanBoard: React.FC = () => {
             </div>
 
             {loading && (
-                <p className="text-sm text-gray-500 dark:text-gray-400">
-                    {t('common.loading', 'Loading...')}
-                </p>
+                <div className="px-4 sm:px-6">
+                    <Skeleton kind="columns" />
+                </div>
             )}
-            {error && <p className="text-sm text-red-500">{error}</p>}
+            {error && <LoadError className="mx-4 sm:mx-6">{error}</LoadError>}
 
             {!loading && !error && (
                 <div className="flex-1 flex min-h-0 overflow-auto px-4 sm:px-6 gap-3">

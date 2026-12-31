@@ -1,4 +1,5 @@
 import React, { useEffect, useState, Suspense, lazy } from 'react';
+import { Skeleton } from './components/Shared/Skeleton';
 import {
     Routes,
     Route,
@@ -430,13 +431,7 @@ const App: React.FC = () => {
         return () => mediaQuery.removeEventListener('change', mediaListener);
     }, [isDarkMode]);
 
-    const LoadingComponent = () => (
-        <div className="flex items-center justify-center h-screen bg-gray-100 dark:bg-gray-900">
-            <div className="text-xl font-semibold text-gray-700 dark:text-gray-200">
-                {i18n.t('common.loading', 'Loading Tasks…')}
-            </div>
-        </div>
-    );
+    const LoadingComponent = () => <Skeleton kind="page" />;
 
     // Only after every hook above: returning earlier would change the hook
     // count between renders and React would tear the whole tree down.
@@ -580,14 +575,7 @@ const App: React.FC = () => {
                                 path="/upcoming"
                                 element={
                                     <Suspense
-                                        fallback={
-                                            <div className="p-4">
-                                                {i18n.t(
-                                                    'common.loading',
-                                                    'Loading...'
-                                                )}
-                                            </div>
-                                        }
+                                        fallback={<Skeleton kind="page" />}
                                     >
                                         <Tasks />
                                     </Suspense>
@@ -597,14 +585,7 @@ const App: React.FC = () => {
                                 path="/tasks"
                                 element={
                                     <Suspense
-                                        fallback={
-                                            <div className="p-4">
-                                                {i18n.t(
-                                                    'common.loading',
-                                                    'Loading...'
-                                                )}
-                                            </div>
-                                        }
+                                        fallback={<Skeleton kind="page" />}
                                     >
                                         <Tasks />
                                     </Suspense>

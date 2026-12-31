@@ -20,9 +20,9 @@ All three features call an OpenAI-compatible API and cache results in the databa
 
 Setup differs by mode. **Self-hosted** installs let each user bring their own provider. **Hosted** (`TUDUDI_HOSTED_MODE=true`) installs use one operator-configured provider shared by every subscriber, who instead gets a monthly AI Credits allowance.
 
-### Self-hosted: per-user provider (Profile → AI Assistant)
+### Self-hosted: per-user provider (Account → AI Assistant)
 
-Each user can configure their own provider from **Profile → AI Assistant → AI Provider**: API key, base URL (for any OpenAI-compatible provider — Ollama, LM Studio, Groq, Azure OpenAI, etc.), and model. Values are stored per-user in the database (the API key encrypted at rest — see `backend/shared/crypto/secretCipher.js`) and take priority over `.env`, field by field. Leaving a field blank falls back to the corresponding `.env` value below, if the operator has set one.
+Each user can configure their own provider from **Account → AI Assistant → AI Provider**: API key, base URL (for any OpenAI-compatible provider — Ollama, LM Studio, Groq, Azure OpenAI, etc.), and model. Values are stored per-user in the database (the API key encrypted at rest — see `backend/shared/crypto/secretCipher.js`) and take priority over `.env`, field by field. Leaving a field blank falls back to the corresponding `.env` value below, if the operator has set one.
 
 The API key is never sent back to the browser in full — the UI shows only that a key is set, plus its last 4 characters, and a "Clear" action to remove it.
 
@@ -32,7 +32,7 @@ A per-user base URL must resolve to a public address (the same guard `modules/ur
 
 ### Hosted mode: shared provider + AI Credits
 
-When `TUDUDI_HOSTED_MODE=true`, `resolveAIConfig()` (`backend/modules/ai-assistant/service.js`) never applies a per-user override — every subscriber uses the operator's own `.env` provider (below), and **`LLM_API_KEY` is required** for AI features to work at all. Profile → AI Assistant shows no provider fields for a hosted account; instead it shows an **AI Credits** balance for the current calendar month.
+When `TUDUDI_HOSTED_MODE=true`, `resolveAIConfig()` (`backend/modules/ai-assistant/service.js`) never applies a per-user override — every subscriber uses the operator's own `.env` provider (below), and **`LLM_API_KEY` is required** for AI features to work at all. Account → AI Assistant shows no provider fields for a hosted account; instead it shows an **AI Credits** balance for the current calendar month.
 
 One credit is consumed per daily brief, task insight, or project insight generated — enforced pre-flight via `entitlements.consumeMonthlyUsage(userId, 'ai_credits')` (`backend/services/entitlementsService.js`), which throws the same `PlanLimitError` (`402`, `PLAN_LIMIT_REACHED`) used by every other plan limit once a plan's `ai_credits_per_month` (`backend/config/plans.js`) is exhausted. The balance resets on the 1st of each month (calendar-month, not anchored to the subscription's billing cycle).
 
@@ -40,7 +40,7 @@ An admin can see every subscriber's credit usage, plus the combined total across
 
 ### Optional: server-wide `.env` defaults (self-hosted)
 
-Self-hosters can still set instance-wide defaults in `.env`; any user without their own Profile → AI Assistant settings uses these:
+Self-hosters can still set instance-wide defaults in `.env`; any user without their own Account → AI Assistant settings uses these:
 
 ```bash
 # Generic: works with any provider
@@ -60,7 +60,7 @@ LLM_MODEL=llama3.2
 
 Without a key (from either the DB or `.env`), the generation endpoints return HTTP `503` with `{ "error": "AI assistant is not configured...", "code": "AI_NOT_CONFIGURED" }`. `GET /api/ai-assistant/config` still responds with `api_key_set: false`, and the frontend uses it to skip auto-generation and show a calm "AI is not configured" state instead of an error.
 
-On a hosted instance, `base_url`/`model` sourced from `.env` are never returned to a caller who isn't the operator (they describe the operator's own infra); a value the caller configured themselves in Profile → AI Assistant is always returned to them.
+On a hosted instance, `base_url`/`model` sourced from `.env` are never returned to a caller who isn't the operator (they describe the operator's own infra); a value the caller configured themselves in Account → AI Assistant is always returned to them.
 
 > **Note on reasoning models:** reasoning models (e.g. DeepSeek-R1, o1-mini) consume hidden tokens before producing output. The daily brief allows up to 1500 completion tokens to accommodate this; task and project insights allow 1000 and 600 respectively. If a reasoning model still exhausts its budget before writing the final answer (cached result comes back with empty fields and `usage.completion_tokens` pinned at the cap), raise the relevant limit below rather than switching models.
 
@@ -242,7 +242,7 @@ All endpoints require an authenticated session. Unauthenticated requests return 
 
 ## Model and Provider
 
-Resolution order for every setting below is: the user's own Profile → AI Assistant value, then the matching `.env` variable, then the default.
+Resolution order for every setting below is: the user's own Account → AI Assistant value, then the matching `.env` variable, then the default.
 
 | Setting | Primary variable | Fallback variable | Default |
 |---------|-----------------|-------------------|---------|
@@ -263,7 +263,7 @@ All three LLM calls request `response_format: { type: 'json_object' }` for struc
 
 ## User Profile Context
 
-Users can set an "About You" text in **Profile → AI Assistant → About You**. This text is injected into the daily brief prompt as an `## About This User` section, allowing the AI to tailor its language and framing to the user's actual domain (e.g. academic research, healthcare, design) rather than defaulting to software development metaphors.
+Users can set an "About You" text in **Account → AI Assistant → About You**. This text is injected into the daily brief prompt as an `## About This User` section, allowing the AI to tailor its language and framing to the user's actual domain (e.g. academic research, healthcare, design) rather than defaulting to software development metaphors.
 
 The field is stored in `users.ai_profile` (TEXT, max 500 chars in the UI).
 

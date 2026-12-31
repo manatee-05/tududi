@@ -31,7 +31,7 @@ An app Google has not verified shows a warning page before the permissions, and 
 
 ## Linking and choosing calendars
 
-Profile → **Calendars**, or the **Calendars** button on the Calendar page.
+Account → **Calendars**, or the **Calendars** button on the Calendar page.
 
 - Every calendar of the account is listed. Only the main one is used until others are ticked.
 - **Counts as busy time** decides if its events count as busy time for API clients that plan around them. It is on by default.

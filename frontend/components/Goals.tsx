@@ -110,6 +110,12 @@ const Goals: React.FC = () => {
             return localStorage.getItem('goalsSortOrder') || 'title:asc';
         } catch {
             return 'title:asc';
+            showErrorToast(
+                t(
+                    'errors.changeNotSaved',
+                    "Couldn't save your change. Try again."
+                )
+            );
         }
     });
 
@@ -122,7 +128,7 @@ const Goals: React.FC = () => {
     }, [orderBy]);
 
     const sortOptions: SortOption[] = [
-        { value: 'title:asc', label: t('goals.sort.titleAsc', 'Title A to Z') },
+        { value: 'title:asc', label: t('goals.sort.titleAsc', 'Title a to Z') },
         {
             value: 'title:desc',
             label: t('goals.sort.titleDesc', 'Title Z to A'),
@@ -132,10 +138,10 @@ const Goals: React.FC = () => {
         { value: 'area:asc', label: t('goals.sort.area', 'Area') },
         {
             value: 'projects:desc',
-            label: t('goals.sort.projects', 'Most projects'),
+            label: t('goals.sort.projects', 'Most Projects'),
         },
-        { value: 'tasks:desc', label: t('goals.sort.tasks', 'Most tasks') },
-        { value: 'custom:asc', label: t('goals.sort.custom', 'Custom order') },
+        { value: 'tasks:desc', label: t('goals.sort.tasks', 'Most Tasks') },
+        { value: 'custom:asc', label: t('goals.sort.custom', 'Custom Order') },
     ];
 
     useEffect(() => {
@@ -217,7 +223,7 @@ const Goals: React.FC = () => {
             setGoals(prevGoals);
             setOrderBy(prevOrderBy);
             showErrorToast(
-                t('goals.reorderError', 'Failed to save goal order')
+                t('goals.reorderError', "Couldn't save goal order. Try again.")
             );
         }
     };
@@ -284,9 +290,9 @@ const Goals: React.FC = () => {
                             options={sortOptions}
                             value={orderBy}
                             onChange={setOrderBy}
-                            ariaLabel={t('goals.sort.label', 'Sort goals')}
-                            title={t('goals.sort.label', 'Sort goals')}
-                            dropdownLabel={t('goals.sort.label', 'Sort goals')}
+                            ariaLabel={t('goals.sort.label', 'Sort Goals')}
+                            title={t('goals.sort.label', 'Sort Goals')}
+                            dropdownLabel={t('goals.sort.label', 'Sort Goals')}
                             align="right"
                         />
                     </div>
@@ -295,7 +301,7 @@ const Goals: React.FC = () => {
                 {filteredGoals.length === 0 ? (
                     hasLoaded && (
                         <BlankSlate
-                            title={t('goals.noGoalsYet', 'No goals.')}
+                            title={t('goals.noGoalsYet', 'No Goals')}
                             hint={t(
                                 'goals.blankSlateHint',
                                 'A goal is an outcome you want to reach this season or this year, like running a half marathon. Link projects to it to see the work that gets you there.'
@@ -306,7 +312,7 @@ const Goals: React.FC = () => {
                                           {
                                               label: t(
                                                   'goals.blankSlateNew',
-                                                  'Create your first goal'
+                                                  'Create Your First Goal'
                                               ),
                                               icon: PlusIcon,
                                               onClick: () =>
@@ -315,7 +321,7 @@ const Goals: React.FC = () => {
                                           {
                                               label: t(
                                                   'goals.blankSlateAreas',
-                                                  'Set up areas'
+                                                  'Set Up Areas'
                                               ),
                                               icon: Squares2X2Icon,
                                               to: '/areas',

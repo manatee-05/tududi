@@ -1,3 +1,4 @@
+import { errorText } from './errorText';
 import { getApiPath } from '../config/paths';
 import { fetchWithCsrf } from './csrfService';
 import { RoleId } from '../entities/Role';
@@ -47,10 +48,10 @@ export const createMember = async (
         // The upgrade dialog already explains a plan limit, so the caller
         // should not show the same message again.
         if (await handlePlanLimit(response)) throw new PlanLimitShownError();
-        let message = 'Failed to add member.';
+        let message = "Couldn't add member. Try again.";
         try {
             const body = await response.json();
-            if (body?.error) message = body.error;
+            if (body?.error) message = errorText(body.error);
         } catch {
             // ignore non-JSON error bodies
         }
@@ -70,7 +71,7 @@ export interface SignInLink {
 const failure = async (response: Response, fallback: string) => {
     try {
         const body = await response.json();
-        if (body?.error) return new Error(body.error);
+        if (body?.error) return new Error(errorText(body.error));
     } catch {
         // ignore non-JSON error bodies
     }
@@ -109,7 +110,7 @@ export const updateMember = async (
         body: JSON.stringify(input),
     });
     if (!response.ok) {
-        throw await failure(response, 'Failed to update the member.');
+        throw await failure(response, "Couldn't update the member. Try again.");
     }
     return response.json();
 };
@@ -139,7 +140,7 @@ export const fetchMemberHandoff = async (
         }
     );
     if (!response.ok) {
-        throw await failure(response, 'Failed to load the member.');
+        throw await failure(response, "Couldn't load the member. Try again.");
     }
     return response.json();
 };
@@ -164,7 +165,7 @@ export const removeMember = async (
         ),
     });
     if (!response.ok) {
-        throw await failure(response, 'Failed to remove the member.');
+        throw await failure(response, "Couldn't remove the member. Try again.");
     }
 };
 
@@ -182,7 +183,10 @@ export const createSignInLink = async (
         }
     );
     if (!response.ok) {
-        throw await failure(response, 'Failed to create the sign-in link.');
+        throw await failure(
+            response,
+            "Couldn't create the sign-in link. Try again."
+        );
     }
     return response.json();
 };
@@ -198,7 +202,7 @@ export const revokeSignInLink = async (memberId: number): Promise<void> => {
         }
     );
     if (!response.ok) {
-        throw await failure(response, 'Failed to revoke access.');
+        throw await failure(response, "Couldn't revoke access. Try again.");
     }
 };
 
@@ -218,7 +222,7 @@ export const peekSignInLink = async (
     });
     if (response.status === 404) return null;
     if (!response.ok)
-        throw await failure(response, 'Could not check the link.');
+        throw await failure(response, "Couldn't check the link. Try again.");
     return response.json();
 };
 
@@ -232,6 +236,7 @@ export const redeemSignInLink = async (token: string) => {
         },
         body: JSON.stringify({ token }),
     });
-    if (!response.ok) throw await failure(response, 'Could not sign in.');
+    if (!response.ok)
+        throw await failure(response, "Couldn't sign in. Try again.");
     return response.json();
 };

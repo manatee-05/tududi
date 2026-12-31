@@ -24,10 +24,10 @@ spec:
         fsGroup: 1001
       containers:
         - name: tududi
-          # This fork's image, built locally (docker build -t tududi-fork:2.2.0 .)
+          # This fork's image, built locally (docker build -t tududi-fork:2.3.0 .)
           # and loaded into the cluster; see docs/22-kubernetes.md. Use a new
           # tag for each build so the node picks it up.
-          image: tududi-fork:2.2.0
+          image: tududi-fork:2.3.0
           imagePullPolicy: IfNotPresent
           ports:
             - name: http

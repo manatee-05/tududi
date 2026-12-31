@@ -125,7 +125,7 @@ describe('FocusChip', () => {
                 .getAllByRole('button')
                 .slice(1)
                 .map((button) => button.textContent)
-        ).toEqual(['Any project', 'Launch']);
+        ).toEqual(['Any Project', 'Launch']);
         fireEvent.change(projectField.getByTestId('filter-dropdown-search'), {
             target: { value: 'lau' },
         });
@@ -191,7 +191,7 @@ describe('FocusChip', () => {
                 .getAllByRole('button')
                 .slice(1)
                 .map((button) => button.textContent)
-        ).toEqual(['Any project', 'Launch']);
+        ).toEqual(['Any Project', 'Launch']);
     });
 
     it('offers only the tags used in the picked project', async () => {
@@ -241,7 +241,7 @@ describe('FocusChip', () => {
             area_uid: 'work',
         });
         expect(screen.getByTestId('focus-popover')).toHaveTextContent(
-            'Could not save the focus.'
+            "Couldn't save the focus. Try again."
         );
     });
 });

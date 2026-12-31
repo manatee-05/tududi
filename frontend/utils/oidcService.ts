@@ -39,9 +39,7 @@ export async function fetchOIDCIdentities(): Promise<OIDCIdentity[]> {
     const response = await fetch(getApiPath('oidc/identities'), {
         credentials: 'include',
     });
-    const data = await handleResponse<{ identities: OIDCIdentity[] }>(
-        response
-    );
+    const data = await handleResponse<{ identities: OIDCIdentity[] }>(response);
     return data.identities;
 }
 
@@ -55,7 +53,8 @@ export async function unlinkOIDCIdentity(identityId: number): Promise<void> {
     });
     if (!response.ok) {
         const errorBody = await response.json().catch(() => null);
-        const message = errorBody?.error || 'Failed to unlink account';
+        const message =
+            errorBody?.error || "Couldn't unlink account. Try again.";
         throw new Error(message);
     }
 }
@@ -71,7 +70,8 @@ export async function initiateOIDCLink(providerSlug: string): Promise<void> {
 
     if (!response.ok) {
         const errorBody = await response.json().catch(() => null);
-        const message = errorBody?.error || 'Failed to initiate account linking';
+        const message =
+            errorBody?.error || "Couldn't initiate account linking. Try again.";
         throw new Error(message);
     }
 

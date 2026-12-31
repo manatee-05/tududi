@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useSearchParams } from 'react-router-dom';
 import { format } from 'date-fns';
+import { formatDate } from '../../utils/dateUtils';
 import { ChevronLeftIcon, ChevronRightIcon } from '@heroicons/react/24/outline';
 import { Task } from '../../entities/Task';
 import { isTaskDone } from '../../constants/taskStatus';
@@ -153,7 +154,7 @@ const RoadmapChart: React.FC<RoadmapChartProps> = ({ areaUid }) => {
         }
     }, []);
 
-    const formatDay = (day: number) => format(dateOf(day), 'MMM d');
+    const formatDay = (day: number) => formatDate(dateOf(day), 'dayMonth');
 
     const formatRange = (
         start: string | null,
@@ -238,7 +239,7 @@ const RoadmapChart: React.FC<RoadmapChartProps> = ({ areaUid }) => {
                     type="button"
                     onClick={() => toggle(row.key)}
                     aria-expanded={row.open}
-                    aria-label={t('roadmap.toggle', 'Show or hide {{name}}', {
+                    aria-label={t('roadmap.toggle', 'Show or Hide {{name}}', {
                         name,
                     })}
                     data-testid={`roadmap-toggle-${row.key}`}
@@ -386,7 +387,7 @@ const RoadmapChart: React.FC<RoadmapChartProps> = ({ areaUid }) => {
                         onClick={() => goToQuarter(shiftQuarter(quarter, -1))}
                         aria-label={t(
                             'roadmap.previousQuarter',
-                            'Previous quarter'
+                            'Previous Quarter'
                         )}
                         data-testid="roadmap-previous"
                         className="flex h-9 w-9 items-center justify-center rounded-lg bg-gray-100 text-gray-700 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-200 dark:hover:bg-gray-700"
@@ -402,7 +403,7 @@ const RoadmapChart: React.FC<RoadmapChartProps> = ({ areaUid }) => {
                     <button
                         type="button"
                         onClick={() => goToQuarter(shiftQuarter(quarter, 1))}
-                        aria-label={t('roadmap.nextQuarter', 'Next quarter')}
+                        aria-label={t('roadmap.nextQuarter', 'Next Quarter')}
                         data-testid="roadmap-next"
                         className="flex h-9 w-9 items-center justify-center rounded-lg bg-gray-100 text-gray-700 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-200 dark:hover:bg-gray-700"
                     >
@@ -413,7 +414,7 @@ const RoadmapChart: React.FC<RoadmapChartProps> = ({ areaUid }) => {
                         onClick={() => goToQuarter(quarterOfDay(today))}
                         className={`${buttonClass} ml-1`}
                     >
-                        {t('roadmap.thisQuarter', 'This quarter')}
+                        {t('roadmap.thisQuarter', 'This Quarter')}
                     </button>
                 </div>
                 <div className="flex items-center gap-2">
@@ -422,21 +423,24 @@ const RoadmapChart: React.FC<RoadmapChartProps> = ({ areaUid }) => {
                         onClick={() => changeOpen(new Set(allKeys(areas)))}
                         className={buttonClass}
                     >
-                        {t('roadmap.expandAll', 'Expand all')}
+                        {t('roadmap.expandAll', 'Expand All')}
                     </button>
                     <button
                         type="button"
                         onClick={() => changeOpen(new Set())}
                         className={buttonClass}
                     >
-                        {t('roadmap.collapseAll', 'Collapse all')}
+                        {t('roadmap.collapseAll', 'Collapse All')}
                     </button>
                 </div>
             </div>
 
             {failed && (
                 <p className="text-sm text-red-600 dark:text-red-400">
-                    {t('roadmap.loadError', 'Could not load the roadmap.')}
+                    {t(
+                        'roadmap.loadError',
+                        "Couldn't load the roadmap. Try again."
+                    )}
                 </p>
             )}
 
@@ -528,7 +532,7 @@ const RoadmapChart: React.FC<RoadmapChartProps> = ({ areaUid }) => {
                                         className="absolute top-1 whitespace-nowrap pl-1.5 text-xs font-semibold text-gray-700 dark:text-gray-300"
                                         style={{ left: `${month.left}%` }}
                                     >
-                                        {format(dateOf(month.day), 'MMM')}
+                                        {formatDate(dateOf(month.day), 'month')}
                                     </span>
                                 ))}
                                 {weeks.map((week) => (

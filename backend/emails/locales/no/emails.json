@@ -1,13 +1,13 @@
 {
     "common": {
         "greeting": "Hei,",
-        "signoff": "Vennlig hilsen\nTududi-teamet",
+        "signoff": "Vennlig hilsen\nTasks-teamet",
         "copyLink": "Eller kopier og lim inn denne lenken i nettleseren din:",
         "trialUntil": "Den gratis prøveperioden din varer til {{date}}."
     },
     "verification": {
-        "subject": "Velkommen til Tasks - Bekreft e-postadressen din",
-        "welcome": "Velkommen til Tasks!",
+        "subject": "Velkommen til Tasks: Bekreft e-postadressen din",
+        "welcome": "Velkommen til Tasks.",
         "opening": "Takk for at du registrerte deg. For å fullføre registreringen og begynne å bruke Tasks, bekrefter du e-postadressen din ved å klikke på lenken nedenfor:",
         "button": "Bekreft e-postadresse",
         "expires_one": "Denne bekreftelseslenken utløper om {{count}} time.",
@@ -28,16 +28,16 @@
         "opening": "Du registrerte deg hos Tasks for omtrent en dag siden, men e-postadressen din er ikke bekreftet ennå. Kontoen din (og den gratis prøveperioden) starter så snart du bekrefter den."
     },
     "passwordReset": {
-        "subject": "Tilbakestill Tududi-passordet ditt",
-        "intro": "Noen har bedt om å tilbakestille passordet for Tududi-kontoen din.",
+        "subject": "Tilbakestill Tasks-passordet ditt",
+        "intro": "Noen har bedt om å tilbakestille passordet for Tasks-kontoen din.",
         "action": "Åpne denne lenken for å velge et nytt passord:",
         "button": "Velg et nytt passord",
         "expires_one": "Lenken utløper om {{count}} minutt. Hvis du ikke ba om en tilbakestilling, kan du se bort fra denne e-posten; passordet ditt forblir som det er.",
         "expires_other": "Lenken utløper om {{count}} minutter. Hvis du ikke ba om en tilbakestilling, kan du se bort fra denne e-posten; passordet ditt forblir som det er."
     },
     "memberInvite": {
-        "subject": "Du er lagt til i et Tududi-arbeidsområde",
-        "intro": "Du er lagt til i et Tududi-arbeidsområde.",
+        "subject": "Du er lagt til i et Tasks-arbeidsområde",
+        "intro": "Du er lagt til i et Tasks-arbeidsområde.",
         "action": "Velg et passord for å aktivere kontoen din og logge inn:",
         "button": "Angi passordet ditt",
         "expires_one": "Lenken utløper om {{count}} time. Hvis du ikke ventet dette, kan du se bort fra denne e-posten.",
@@ -47,18 +47,18 @@
         "subjectTomorrow": "Prøveperioden din for Tasks slutter i morgen",
         "subjectDays_one": "Prøveperioden din for Tasks slutter om {{count}} dag",
         "subjectDays_other": "Prøveperioden din for Tasks slutter om {{count}} dager",
-        "endsTomorrow": "Prøveperioden din for tududi Cloud slutter i morgen, {{date}}.",
-        "endsInDays_one": "Prøveperioden din for tududi Cloud slutter om {{count}} dag, {{date}}.",
-        "endsInDays_other": "Prøveperioden din for tududi Cloud slutter om {{count}} dager, {{date}}.",
+        "endsTomorrow": "Prøveperioden din for Tasks slutter i morgen, {{date}}.",
+        "endsInDays_one": "Prøveperioden din for Tasks slutter om {{count}} dag, {{date}}.",
+        "endsInDays_other": "Prøveperioden din for Tasks slutter om {{count}} dager, {{date}}.",
         "afterReadOnly_one": "Deretter blir kontoen din skrivebeskyttet i {{count}} dag, slik at du fortsatt kan eksportere dataene dine, og så slettes den.",
         "afterReadOnly_other": "Deretter blir kontoen din skrivebeskyttet i {{count}} dager, slik at du fortsatt kan eksportere dataene dine, og så slettes den.",
         "afterFree": "Deretter flyttes kontoen din over til gratisplanen.",
-        "keep": "Vil du fortsette å bruke tududi Cloud slik det er nå, med AI-assistent og medlemmer, kan du abonnere her:",
+        "keep": "Vil du fortsette å bruke Tasks slik det er nå, med AI-assistent og medlemmer, kan du abonnere her:",
         "button": "Abonner"
     },
     "deletionWarning": {
-        "subject": "tududi-kontoen din slettes {{date}}",
-        "ended": "Prøveperioden din for tududi Cloud er over, og kontoen din har vært skrivebeskyttet siden da.",
+        "subject": "Tasks-kontoen din slettes {{date}}",
+        "ended": "Prøveperioden din for Tasks er over, og kontoen din har vært skrivebeskyttet siden da.",
         "deleteOn": "{{date}} slettes kontoen og alt innholdet i den.",
         "keep": "Vil du beholde den, kan du abonnere her:",
         "button": "Behold kontoen min",
@@ -66,8 +66,8 @@
         "final": "Hvis du ikke gjør noe, slettes kontoen {{date}}, og dette er den siste e-posten du får fra oss om dette."
     },
     "emptyAccount": {
-        "subject": "tududi-en din er fortsatt tom",
-        "intro": "Du har hatt en tududi-konto i et par dager, men det er ingenting i den ennå. De fleste begynner med en av disse, og hver tar under ett minutt:",
+        "subject": "Tasks-en din er fortsatt tom",
+        "intro": "Du har hatt en Tasks-konto i et par dager, men det er ingenting i den ennå. De fleste begynner med en av disse, og hver tar under ett minutt:",
         "ideas": [
             "Skriv ned det du har i hodet i Innboksen, og sorter det senere.",
             "Åpne Plan, velg tre ting for i dag, og la resten ligge.",
@@ -86,23 +86,23 @@
     "securityNotice": {
         "mfaEnabled": {
             "subject": "Tofaktorautentisering er på",
-            "body": "Tofaktorautentisering ble slått på for Tududi-kontoen din. Innlogging krever nå en kode fra autentiseringsappen din, og alle andre enheter ble logget ut."
+            "body": "Tofaktorautentisering ble slått på for Tasks-kontoen din. Innlogging krever nå en kode fra autentiseringsappen din, og alle andre enheter ble logget ut."
         },
         "mfaDisabled": {
             "subject": "Tofaktorautentisering er av",
-            "body": "Tofaktorautentisering ble slått av for Tududi-kontoen din. Innlogging krever nå bare passordet ditt."
+            "body": "Tofaktorautentisering ble slått av for Tasks-kontoen din. Innlogging krever nå bare passordet ditt."
         },
         "mfaReset": {
             "subject": "Tofaktorautentiseringen din ble tilbakestilt",
-            "body": "En administrator tilbakestilte tofaktorautentisering for Tududi-kontoen din, og alle enheter ble logget ut. Du kan logge inn med passordet ditt og slå den på igjen."
+            "body": "En administrator tilbakestilte tofaktorautentisering for Tasks-kontoen din, og alle enheter ble logget ut. Du kan logge inn med passordet ditt og slå den på igjen."
         },
         "recoveryCodeUsed": {
             "subject": "En gjenopprettingskode ble brukt",
-            "body": "Noen logget inn på Tududi-kontoen din med en av gjenopprettingskodene dine. Hver kode virker én gang."
+            "body": "Noen logget inn på Tasks-kontoen din med en av gjenopprettingskodene dine. Hver kode virker én gang."
         },
         "recoveryCodesRegenerated": {
             "subject": "Nye gjenopprettingskoder ble laget",
-            "body": "Nye gjenopprettingskoder ble laget for Tududi-kontoen din. De gamle virker ikke lenger."
+            "body": "Nye gjenopprettingskoder ble laget for Tasks-kontoen din. De gamle virker ikke lenger."
         },
         "button": "Åpne sikkerhetsinnstillinger",
         "notYou": "Hvis dette ikke var deg, bytt passord nå og si fra til administratoren din."

@@ -7,6 +7,7 @@ import React, {
 } from 'react';
 import { useTranslation } from 'react-i18next';
 import { format } from 'date-fns';
+import { formatDate } from '../../utils/dateUtils';
 import {
     ChevronLeftIcon,
     ChevronRightIcon,
@@ -264,7 +265,10 @@ const EveryoneTimeline: React.FC<{ header: React.ReactNode }> = ({
         } catch (err: any) {
             showErrorToast(
                 err?.message ||
-                    t('projectTimeline.saveError', 'Could not move the task')
+                    t(
+                        'projectTimeline.saveError',
+                        "Couldn't move the task. Try again."
+                    )
             );
         }
         load();
@@ -306,8 +310,8 @@ const EveryoneTimeline: React.FC<{ header: React.ReactNode }> = ({
                         <ChevronRightIcon className="h-4 w-4" />
                     </button>
                     <span className="ml-1 text-sm font-medium text-gray-700 dark:text-gray-300">
-                        {format(dateOf(first), 'MMM d')} –{' '}
-                        {format(dateOf(last), 'MMM d')}
+                        {formatDate(dateOf(first), 'dayMonth')} –{' '}
+                        {formatDate(dateOf(last), 'dayMonth')}
                     </span>
                 </div>
                 <div
@@ -317,8 +321,8 @@ const EveryoneTimeline: React.FC<{ header: React.ReactNode }> = ({
                 >
                     <button
                         type="button"
-                        aria-label={t('everyoneTimeline.zoomIn', 'Zoom in')}
-                        title={t('everyoneTimeline.zoomIn', 'Zoom in')}
+                        aria-label={t('everyoneTimeline.zoomIn', 'Zoom In')}
+                        title={t('everyoneTimeline.zoomIn', 'Zoom In')}
                         disabled={spanIndex <= 0}
                         onClick={() => changeDays(SPANS[spanIndex - 1])}
                         className="rounded-md p-1.5 text-gray-600 hover:bg-white disabled:opacity-40 disabled:hover:bg-transparent dark:text-gray-300 dark:hover:bg-gray-700"
@@ -333,8 +337,8 @@ const EveryoneTimeline: React.FC<{ header: React.ReactNode }> = ({
                     </span>
                     <button
                         type="button"
-                        aria-label={t('everyoneTimeline.zoomOut', 'Zoom out')}
-                        title={t('everyoneTimeline.zoomOut', 'Zoom out')}
+                        aria-label={t('everyoneTimeline.zoomOut', 'Zoom Out')}
+                        title={t('everyoneTimeline.zoomOut', 'Zoom Out')}
                         disabled={spanIndex >= SPANS.length - 1}
                         onClick={() => changeDays(SPANS[spanIndex + 1])}
                         className="rounded-md p-1.5 text-gray-600 hover:bg-white disabled:opacity-40 disabled:hover:bg-transparent dark:text-gray-300 dark:hover:bg-gray-700"
@@ -348,7 +352,7 @@ const EveryoneTimeline: React.FC<{ header: React.ReactNode }> = ({
                 <div className="mb-3 rounded-xl bg-white p-4 text-sm text-red-600 dark:bg-gray-800 dark:text-red-400">
                     {t(
                         'everyoneTimeline.loadError',
-                        'Could not load the timeline.'
+                        "Couldn't load the timeline. Try again."
                     )}
                 </div>
             )}
@@ -386,7 +390,7 @@ const EveryoneTimeline: React.FC<{ header: React.ReactNode }> = ({
                                                 ) * dayW,
                                         }}
                                     >
-                                        {format(dateOf(day), 'MMM d')}
+                                        {formatDate(dateOf(day), 'dayMonth')}
                                     </div>
                                 ) : null
                             )}
@@ -405,9 +409,11 @@ const EveryoneTimeline: React.FC<{ header: React.ReactNode }> = ({
                                     >
                                         {dayW >= 36 && (
                                             <span>
-                                                {format(
+                                                {formatDate(
                                                     dateOf(day),
-                                                    dayW >= 56 ? 'EEE' : 'EEEEE'
+                                                    dayW >= 56
+                                                        ? 'weekdayName'
+                                                        : 'weekdayLetter'
                                                 )}
                                             </span>
                                         )}

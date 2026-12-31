@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { Skeleton } from '../Shared/Skeleton';
 import { useTranslation } from 'react-i18next';
 import MarkdownRenderer from '../Shared/MarkdownRenderer';
 import {
@@ -74,26 +75,19 @@ const BlogIndexPage: React.FC<BlogPageProps> = (props) => {
             </header>
 
             <main className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                {stage === 'loading' && (
-                    <p className="text-gray-500 dark:text-gray-400">
-                        {t('common.loading', 'Loading...')}
-                    </p>
-                )}
+                {stage === 'loading' && <Skeleton kind="list" />}
                 {stage === 'unavailable' && (
                     <BlogMessage
-                        title={t('blog.emptyTitle', 'Nothing here')}
-                        body={t(
-                            'blog.emptyBody',
-                            'The first posts are on their way. Come back soon.'
-                        )}
+                        title={t('blog.emptyTitle', 'Nothing Here')}
+                        body={t('blog.emptyBody', 'No posts are published.')}
                     />
                 )}
                 {stage === 'failed' && (
                     <BlogMessage
-                        title={t('blog.failedTitle', 'Could not load the blog')}
+                        title={t('blog.failedTitle', "The Blog Didn't Load")}
                         body={t(
                             'blog.failedBody',
-                            'Something went wrong on our side. Try again in a moment.'
+                            'The server had a problem. Try again in a moment.'
                         )}
                     />
                 )}
@@ -123,7 +117,7 @@ const BlogIndexPage: React.FC<BlogPageProps> = (props) => {
                                         <h2 className="text-2xl font-bold tracking-tight text-gray-900 dark:text-white mb-6">
                                             {t(
                                                 'blog.morePosts',
-                                                'More from the blog'
+                                                'More from the Blog'
                                             )}
                                         </h2>
                                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -140,10 +134,10 @@ const BlogIndexPage: React.FC<BlogPageProps> = (props) => {
                             </div>
                         ) : (
                             <BlogMessage
-                                title={t('blog.emptyTitle', 'Nothing here')}
+                                title={t('blog.emptyTitle', 'Nothing Here')}
                                 body={t(
                                     'blog.emptyBody',
-                                    'The first posts are on their way. Come back soon.'
+                                    'No posts are published.'
                                 )}
                             />
                         )}

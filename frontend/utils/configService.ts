@@ -23,7 +23,7 @@ export async function getServerConfig(): Promise<ServerConfig> {
         });
 
         if (!response.ok) {
-            throw new Error('Failed to fetch server configuration');
+            throw new Error("Couldn't load server configuration. Try again.");
         }
 
         cachedConfig = await response.json();

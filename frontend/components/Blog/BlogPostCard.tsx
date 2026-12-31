@@ -88,7 +88,7 @@ const BlogPostCard: React.FC<{
                         featured ? '' : 'mt-auto pt-2'
                     }`}
                 >
-                    {t('blog.readPost', 'Read the post')} &rarr;
+                    {t('blog.readPost', 'Read the Post')}
                 </span>
             </div>
         </Link>

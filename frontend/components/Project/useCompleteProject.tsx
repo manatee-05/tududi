@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Project } from '../../entities/Project';
-import { completeProject } from '../../utils/projectsService';
+import { completeProject, updateProject } from '../../utils/projectsService';
 import Button from '../Shared/Button';
 import Dialog from '../Shared/Dialog';
 import { useToast } from '../Shared/ToastContext';
@@ -23,7 +23,7 @@ interface PendingCompletion {
 // nothing is open; otherwise `dialog` shows the question.
 const useCompleteProject = () => {
     const { t } = useTranslation();
-    const { showSuccessToast, showErrorToast } = useToast();
+    const { showSuccessToast, showErrorToast, showUndoToast } = useToast();
     const [pending, setPending] = useState<PendingCompletion | null>(null);
     const [saving, setSaving] = useState(false);
 
@@ -40,20 +40,37 @@ const useCompleteProject = () => {
                 completeOpenTasks
             );
             onDone(result.project);
-            showSuccessToast(
-                result.completed_tasks > 0
-                    ? t(
-                          'project.completedWithTasks',
-                          'Project completed, {{count}} tasks marked done',
-                          { count: result.completed_tasks }
-                      )
-                    : t('project.completedToast', 'Project completed')
-            );
+            if (result.completed_tasks > 0) {
+                showSuccessToast(
+                    t(
+                        'project.completedWithTasks',
+                        'Project completed, {{count}} tasks marked done',
+                        { count: result.completed_tasks }
+                    )
+                );
+            } else {
+                showUndoToast(
+                    t('project.completedToast', 'Project completed'),
+                    () => {
+                        updateProject(project.uid!, { status: project.status })
+                            .then(onDone)
+                            .catch((error) =>
+                                showErrorToast(
+                                    t(
+                                        'errors.projectStatusUpdateFailed',
+                                        "Couldn't update project status. Try again."
+                                    ),
+                                    error
+                                )
+                            );
+                    }
+                );
+            }
         } catch {
             showErrorToast(
                 t(
                     'errors.projectStatusUpdateFailed',
-                    'Failed to update project status'
+                    "Couldn't update project status. Try again."
                 )
             );
         } finally {
@@ -103,7 +120,7 @@ const useCompleteProject = () => {
                         }
                         data-testid="complete-project-leave-tasks"
                     >
-                        {t('project.leaveTasksOpen', 'Leave them open')}
+                        {t('project.leaveTasksOpen', 'Leave Them Open')}
                     </Button>
                     <Button
                         disabled={saving}
@@ -112,7 +129,7 @@ const useCompleteProject = () => {
                         }
                         data-testid="complete-project-with-tasks"
                     >
-                        {t('project.completeTasksToo', 'Mark them done too')}
+                        {t('project.completeTasksToo', 'Mark Them Done Too')}
                     </Button>
                 </>
             }

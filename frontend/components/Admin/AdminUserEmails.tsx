@@ -1,4 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
+import { getIntlLocale } from '../../utils/dateUtils';
+import Notice from '../Shared/Notice';
 import { useTranslation } from 'react-i18next';
 import { XMarkIcon } from '@heroicons/react/24/outline';
 import {
@@ -34,7 +36,7 @@ const FAILED = 'text-red-700 dark:text-red-400';
 const NOT_SENT = 'text-gray-600 dark:text-gray-400';
 
 const formatDateTime = (value: string) =>
-    new Date(value).toLocaleString(undefined, {
+    new Date(value).toLocaleString(getIntlLocale(), {
         dateStyle: 'medium',
         timeStyle: 'short',
     });
@@ -61,7 +63,10 @@ const AdminUserEmails: React.FC<AdminUserEmailsProps> = ({
         try {
             setData(await fetchUserEmails(userId));
         } catch (err: any) {
-            setError(err.message || 'Could not load emails');
+            setError(
+                err.message ||
+                    t('errors.loadEmails', "Couldn't load emails. Try again.")
+            );
         }
     }, [userId]);
 
@@ -94,7 +99,8 @@ const AdminUserEmails: React.FC<AdminUserEmailsProps> = ({
                           to: preview.to,
                       })
                     : t('admin.userEmails.failedNotice', {
-                          defaultValue: 'Not sent: {{error}}',
+                          defaultValue:
+                              'Not sent: {{error}}. Check the email settings.',
                           error: result.error,
                       })
             );
@@ -196,12 +202,12 @@ const AdminUserEmails: React.FC<AdminUserEmailsProps> = ({
                         </p>
                     )}
                     {notice && (
-                        <p
-                            className="rounded-md bg-blue-50 dark:bg-blue-900/30 px-3 py-2 text-blue-900 dark:text-blue-100"
+                        <Notice
+                            severity="info"
                             data-testid="admin-user-emails-notice"
                         >
                             {notice}
-                        </p>
+                        </Notice>
                     )}
 
                     {preview ? (
@@ -237,9 +243,9 @@ const AdminUserEmails: React.FC<AdminUserEmailsProps> = ({
                                 </p>
                             )}
                             {preview.note && (
-                                <p className="rounded-md bg-amber-50 dark:bg-amber-900/30 px-3 py-2 text-amber-900 dark:text-amber-100">
+                                <Notice severity="warning">
                                     {preview.note}
-                                </p>
+                                </Notice>
                             )}
                             <div className="flex justify-end gap-2 pt-2">
                                 <button
@@ -260,11 +266,11 @@ const AdminUserEmails: React.FC<AdminUserEmailsProps> = ({
                                     {sending
                                         ? t(
                                               'admin.userEmails.sending',
-                                              'Sending...'
+                                              'Sending…'
                                           )
                                         : t(
                                               'admin.userEmails.sendNow',
-                                              'Send email'
+                                              'Send Email'
                                           )}
                                 </button>
                             </div>
@@ -306,11 +312,11 @@ const AdminUserEmails: React.FC<AdminUserEmailsProps> = ({
                                                 e.recorded_before_log
                                                     ? t(
                                                           'admin.userEmails.sendAgain',
-                                                          'Send again'
+                                                          'Send Again'
                                                       )
                                                     : t(
                                                           'admin.userEmails.send',
-                                                          'Send'
+                                                          'Send Email'
                                                       )}
                                             </button>
                                         </li>
@@ -328,7 +334,7 @@ const AdminUserEmails: React.FC<AdminUserEmailsProps> = ({
                                         <p className="text-gray-500 dark:text-gray-400">
                                             {t(
                                                 'admin.userEmails.noHistory',
-                                                'Nothing recorded yet.'
+                                                'No emails recorded.'
                                             )}
                                         </p>
                                     ) : (

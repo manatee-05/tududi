@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { Skeleton } from '../Shared/Skeleton';
 import { useTranslation } from 'react-i18next';
 import { CheckCircleIcon } from '@heroicons/react/24/outline';
 import Button from '../Shared/Button';
@@ -45,7 +46,10 @@ const MarketplacePreviewModal: React.FC<MarketplacePreviewModalProps> = ({
                     <span className="mr-auto text-xs text-gray-500 dark:text-gray-400">
                         {tasks.length > 0 && (
                             <>
-                                {tasks.length} {t('templates.tasks', 'tasks')}
+                                {tasks.length}{' '}
+                                {t('templates.tasks', 'tasks', {
+                                    count: tasks.length,
+                                })}
                             </>
                         )}
                         {full.clone_count !== undefined &&
@@ -69,9 +73,12 @@ const MarketplacePreviewModal: React.FC<MarketplacePreviewModalProps> = ({
                         {installing
                             ? t(
                                   'templates.marketplace.installing',
-                                  'Installing...'
+                                  'Installing…'
                               )
-                            : t('templates.marketplace.install', 'Install')}
+                            : t(
+                                  'templates.marketplace.install',
+                                  'Install Template'
+                              )}
                     </Button>
                 </>
             }
@@ -100,9 +107,7 @@ const MarketplacePreviewModal: React.FC<MarketplacePreviewModalProps> = ({
             </h3>
 
             {loading ? (
-                <div className="flex justify-center py-8">
-                    <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-blue-500" />
-                </div>
+                <Skeleton kind="lines" />
             ) : tasks.length === 0 ? (
                 <p className="text-sm text-gray-400 dark:text-gray-500 text-center py-6">
                     {t('templates.noTasks', 'No tasks in this template')}

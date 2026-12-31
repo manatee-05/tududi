@@ -103,7 +103,10 @@ const AdminUserForm: React.FC<{
             setTimeout(() => setPasswordCopied(false), 2000);
         } catch {
             setError(
-                t('admin.failedToCopyPassword', 'Failed to copy to clipboard')
+                t(
+                    'admin.failedToCopyPassword',
+                    "Couldn't copy to clipboard. Try again."
+                )
             );
         }
     };
@@ -142,7 +145,7 @@ const AdminUserForm: React.FC<{
         e.preventDefault();
         setError(null);
         if (hasEmail && !isValidEmail(email)) {
-            setError(t('errors.invalidEmail', 'Invalid email address'));
+            setError(t('errors.invalidEmail', 'Enter a valid email address.'));
             return;
         }
         if (!hasEmail && !name.trim() && !surname.trim()) {
@@ -358,11 +361,11 @@ const AdminUserForm: React.FC<{
                                             showPassword
                                                 ? t(
                                                       'admin.hidePassword',
-                                                      'Hide password'
+                                                      'Hide Password'
                                                   )
                                                 : t(
                                                       'admin.showPassword',
-                                                      'Show password'
+                                                      'Show Password'
                                                   )
                                         }
                                         aria-pressed={showPassword}
@@ -381,7 +384,7 @@ const AdminUserForm: React.FC<{
                                         disabled={!password}
                                         aria-label={t(
                                             'admin.copyPassword',
-                                            'Copy password'
+                                            'Copy Password'
                                         )}
                                         data-testid="copy-password"
                                         className="p-1 text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 focus:outline-none disabled:opacity-40 disabled:cursor-not-allowed"
@@ -399,13 +402,16 @@ const AdminUserForm: React.FC<{
                                 onClick={handleGeneratePassword}
                                 title={t(
                                     'admin.generatePasswordTitle',
-                                    'Generate a secure random password'
+                                    'Generate a Secure Random Password'
                                 )}
                                 data-testid="generate-password"
                                 className="inline-flex items-center gap-1 px-3 py-2 rounded border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors whitespace-nowrap"
                             >
                                 <KeyIcon className="h-4 w-4" />
-                                {t('admin.generatePassword', 'Generate')}
+                                {t(
+                                    'admin.generatePassword',
+                                    'Generate Password'
+                                )}
                             </button>
                         </div>
                     </div>
@@ -432,7 +438,7 @@ const AdminUserForm: React.FC<{
                             />
                         </button>
                         {isRoleDropdownOpen && !roleLocked && (
-                            <div className="absolute mt-1 w-full rounded-md shadow-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 focus:outline-none z-50">
+                            <div className="absolute animate-menu-in mt-1 w-full rounded-md shadow-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 focus:outline-none z-50">
                                 <div className="p-1">
                                     {roleOptions.map((id) => (
                                         <button
@@ -588,7 +594,7 @@ const AdminUserForm: React.FC<{
                         className={BUTTON.primary}
                     >
                         {submitting
-                            ? t('common.saving', 'Saving...')
+                            ? t('common.saving', 'Saving…')
                             : editingUser
                               ? t('adminArea.saveChanges', 'Save Changes')
                               : t('adminArea.users.create', 'Create Account')}

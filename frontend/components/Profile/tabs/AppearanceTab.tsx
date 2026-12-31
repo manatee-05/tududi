@@ -110,7 +110,7 @@ const AppearanceTab: React.FC<AppearanceTabProps> = ({
                         }`}
                     >
                         <SunIcon className="h-4 w-4 mr-2" />
-                        {t('profile.lightMode', 'Light')}
+                        {t('profile.lightMode', 'Light Mode')}
                     </button>
                     <button
                         type="button"
@@ -122,7 +122,7 @@ const AppearanceTab: React.FC<AppearanceTabProps> = ({
                         }`}
                     >
                         <MoonIcon className="h-4 w-4 mr-2" />
-                        {t('profile.darkMode', 'Dark')}
+                        {t('profile.darkMode', 'Dark Mode')}
                     </button>
                     <button
                         type="button"

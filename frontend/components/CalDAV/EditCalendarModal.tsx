@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import Notice from '../Shared/Notice';
 import { useTranslation } from 'react-i18next';
 import Button from '../Shared/Button';
 import Dialog from '../Shared/Dialog';
@@ -102,7 +103,7 @@ const EditCalendarModal: React.FC<EditCalendarModalProps> = ({
                 err.message ||
                 t(
                     'profile.editCalendar.updateError',
-                    'Failed to update calendar'
+                    "Couldn't update calendar. Try again."
                 );
             setError(errorMessage);
             showErrorToast(errorMessage);
@@ -132,8 +133,8 @@ const EditCalendarModal: React.FC<EditCalendarModalProps> = ({
                     </Button>
                     <Button type="submit" disabled={isSubmitting}>
                         {isSubmitting
-                            ? t('common.saving', 'Saving...')
-                            : t('common.save', 'Save')}
+                            ? t('common.saving', 'Saving…')
+                            : t('common.save', 'Save Changes')}
                     </Button>
                 </>
             }
@@ -207,7 +208,7 @@ const EditCalendarModal: React.FC<EditCalendarModalProps> = ({
                         <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
                             {t(
                                 'profile.editCalendar.enableSync',
-                                'Enable synchronization'
+                                'Synchronize this calendar'
                             )}
                         </span>
                     </label>
@@ -241,13 +242,13 @@ const EditCalendarModal: React.FC<EditCalendarModalProps> = ({
                         <option value="pull_only">
                             {t(
                                 'profile.caldavWizard.pullOnly',
-                                'Pull only (from server to Tududi)'
+                                'Pull only (from server to Tasks)'
                             )}
                         </option>
                         <option value="push_only">
                             {t(
                                 'profile.caldavWizard.pushOnly',
-                                'Push only (from Tududi to server)'
+                                'Push only (from Tasks to server)'
                             )}
                         </option>
                     </select>
@@ -331,13 +332,7 @@ const EditCalendarModal: React.FC<EditCalendarModalProps> = ({
                     </select>
                 </div>
 
-                {error && (
-                    <div className="p-3 bg-red-50 dark:bg-red-900/30 border border-red-200 dark:border-red-700 rounded-md">
-                        <p className="text-sm text-red-800 dark:text-red-200">
-                            {error}
-                        </p>
-                    </div>
-                )}
+                {error && <Notice severity="error">{error}</Notice>}
             </div>
         </Dialog>
     );

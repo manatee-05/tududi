@@ -1,3 +1,4 @@
+import { errorText } from './errorText';
 import { getApiPath, getBasePath } from '../config/paths';
 import { fetchWithCsrf } from './csrfService';
 import { handlePlanLimit } from './planLimits';
@@ -50,7 +51,7 @@ const readShare = async (
     let message = fallback;
     try {
         const body = await response.json();
-        message = body.error || body.message || fallback;
+        message = errorText(body.error || body.message || fallback);
     } catch {
         // keep the fallback message
     }
@@ -66,7 +67,7 @@ export const getNotePublicShare = async (
             headers: { Accept: 'application/json' },
             cache: 'no-store',
         }),
-        'Could not load the sharing settings.'
+        "Couldn't load the sharing settings. Try again."
     );
 
 export const enableNotePublicShare = async (
@@ -80,7 +81,7 @@ export const enableNotePublicShare = async (
             headers: JSON_HEADERS,
             body: look ? JSON.stringify(look) : undefined,
         }),
-        'Could not turn on public sharing.'
+        "Couldn't turn on public sharing. Try again."
     );
 
 // A new link for a shared note; the old one stops working.
@@ -93,7 +94,7 @@ export const rotateNotePublicShare = async (
             credentials: 'include',
             headers: JSON_HEADERS,
         }),
-        'Could not make a new link.'
+        "Couldn't make a new link. Try again."
     );
 
 export const updateNotePublicLook = async (
@@ -107,7 +108,7 @@ export const updateNotePublicLook = async (
             headers: JSON_HEADERS,
             body: JSON.stringify(look),
         }),
-        'Could not save the public page look.'
+        "Couldn't save the public page look. Try again."
     );
 
 export const disableNotePublicShare = async (
@@ -119,7 +120,7 @@ export const disableNotePublicShare = async (
             credentials: 'include',
             headers: JSON_HEADERS,
         }),
-        'Could not turn off public sharing.'
+        "Couldn't turn off public sharing. Try again."
     );
 
 // null means the link is not available: it never existed, or the owner turned
@@ -135,7 +136,7 @@ export const fetchPublicNote = async (
         }
     );
     if (response.status === 404) return null;
-    if (!response.ok) throw new Error('Could not load the note.');
+    if (!response.ok) throw new Error("Couldn't load the note. Try again.");
     return response.json();
 };
 

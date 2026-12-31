@@ -196,15 +196,15 @@ export class SpreadsheetError extends Error {
 }
 
 const fallbackReasons: Record<string, string> = {
-    'Could not export the tasks': 'export_failed',
-    'Could not download the template': 'export_failed',
-    'Could not read the file': 'read_failed',
-    'Could not read the columns': 'read_failed',
-    'Could not check the file': 'check_failed',
-    'Could not import the file': 'import_failed',
-    'Could not undo the import': 'undo_failed',
-    'Could not cancel the import': 'request_failed',
-    'Could not load imports': 'request_failed',
+    "Couldn't export the tasks. Try again.": 'export_failed',
+    "Couldn't download the template. Try again.": 'export_failed',
+    "Couldn't read the file. Try again.": 'read_failed',
+    "Couldn't read the columns. Try again.": 'read_failed',
+    "Couldn't check the file. Try again.": 'check_failed',
+    "Couldn't import the file. Try again.": 'import_failed',
+    "Couldn't undo the import. Try again.": 'undo_failed',
+    "Couldn't cancel the import. Try again.": 'request_failed',
+    "Couldn't load imports. Try again.": 'request_failed',
 };
 
 const readError = async (response: Response, fallback: string) => {
@@ -277,13 +277,16 @@ export const exportTasks = (
     if (filters.include_completed === false) {
         params.set('include_completed', 'false');
     }
-    return download(`export/tasks?${params}`, 'Could not export the tasks');
+    return download(
+        `export/tasks?${params}`,
+        "Couldn't export the tasks. Try again."
+    );
 };
 
 export const downloadImportTemplate = (format: SpreadsheetFormat = 'xlsx') =>
     download(
         `export/template?format=${format}`,
-        'Could not download the template'
+        "Couldn't download the template. Try again."
     );
 
 export const uploadImportFile = async (
@@ -300,7 +303,7 @@ export const uploadImportFile = async (
         body: formData,
     });
     if (!response.ok) {
-        throw await readError(response, 'Could not read the file');
+        throw await readError(response, "Couldn't read the file. Try again.");
     }
     return response.json();
 };
@@ -313,7 +316,7 @@ export const loadImportColumns = (
     send<SheetColumns>(
         `imports/${uid}/columns`,
         'POST',
-        'Could not read the columns',
+        "Couldn't read the columns. Try again.",
         { sheet, header_row: headerRow }
     );
 
@@ -321,7 +324,7 @@ export const previewImport = (uid: string, options: ImportOptions) =>
     send<ImportPreview>(
         `imports/${uid}/preview`,
         'POST',
-        'Could not check the file',
+        "Couldn't check the file. Try again.",
         options
     );
 
@@ -329,7 +332,7 @@ export const commitImport = (uid: string, options: ImportOptions) =>
     send<ImportCommitResult>(
         `imports/${uid}/commit`,
         'POST',
-        'Could not import the file',
+        "Couldn't import the file. Try again.",
         options
     );
 
@@ -337,11 +340,19 @@ export const undoImport = (uid: string) =>
     send<{ kept_changed: number }>(
         `imports/${uid}/undo`,
         'POST',
-        'Could not undo the import'
+        "Couldn't undo the import. Try again."
     );
 
 export const discardImport = (uid: string) =>
-    send<void>(`imports/${uid}`, 'DELETE', 'Could not cancel the import');
+    send<void>(
+        `imports/${uid}`,
+        'DELETE',
+        "Couldn't cancel the import. Try again."
+    );
 
 export const listImports = () =>
-    send<ImportHistoryItem[]>('imports', 'GET', 'Could not load imports');
+    send<ImportHistoryItem[]>(
+        'imports',
+        'GET',
+        "Couldn't load imports. Try again."
+    );

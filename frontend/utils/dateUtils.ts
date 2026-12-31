@@ -3,7 +3,7 @@ import { toZonedTime } from 'date-fns-tz';
 import { enUS } from 'date-fns/locale/en-US';
 import { es } from 'date-fns/locale/es';
 import { el } from 'date-fns/locale/el';
-import i18n from '../i18n';
+import i18n from 'i18next';
 import {
     isTaskInProgress,
     isTaskPlanned,
@@ -110,8 +110,49 @@ const INTL_LOCALE: Record<string, string> = { jp: 'ja', ua: 'uk' };
 
 export const getIntlLocale = (): string => {
     const language = i18n.language || 'en';
-    return INTL_LOCALE[language] || language;
+    const locale = INTL_LOCALE[language] || language;
+    // The device knows the region too (en-GB, pt-BR), which decides the order
+    // of day and month.
+    const device = typeof navigator === 'undefined' ? '' : navigator.language;
+    return device?.split('-')[0] === locale.split('-')[0] ? device : locale;
 };
+
+const DATE_STYLES = {
+    // Jan 5
+    dayMonth: { month: 'short', day: 'numeric' },
+    // January 5
+    dayMonthLong: { month: 'long', day: 'numeric' },
+    // Jan 5, 2026
+    medium: { dateStyle: 'medium' },
+    // Jan 5, 2026, 2:30 PM
+    mediumTime: { dateStyle: 'medium', timeStyle: 'short' },
+    // Monday, January 5, 2026
+    long: { dateStyle: 'full' },
+    // Monday, January 5
+    weekdayLong: { weekday: 'long', month: 'long', day: 'numeric' },
+    // Mon, Jan 5
+    weekdayShort: { weekday: 'short', month: 'short', day: 'numeric' },
+    weekdayName: { weekday: 'short' },
+    weekdayFull: { weekday: 'long' },
+    weekdayLetter: { weekday: 'narrow' },
+    month: { month: 'short' },
+    monthFull: { month: 'long' },
+    monthYear: { month: 'long', year: 'numeric' },
+    monthYearShort: { month: 'short', year: 'numeric' },
+} satisfies Record<string, Intl.DateTimeFormatOptions>;
+
+/**
+ * Writes a date the way the person's language and region do. Use this for
+ * every date people read; date-fns patterns fix the order of day and month.
+ */
+export const formatDate = (
+    date: Date | number,
+    style: keyof typeof DATE_STYLES
+): string =>
+    new Intl.DateTimeFormat(getIntlLocale(), {
+        ...DATE_STYLES[style],
+        ...(style === 'mediumTime' && { hour12: getTimeFormat() === '12' }),
+    }).format(date);
 
 /**
  * Checks if a task is past its due date
@@ -162,34 +203,14 @@ export const formatLocalizedDate = (
 };
 
 /**
- * Gets the date format pattern from translation file
- *
- * @param formatKey - The key for the format in the dateFormats object
- * @param fallback - Fallback format to use if translation is missing
- * @returns The format pattern string
- */
-export const getDateFormatPattern = (
-    formatKey: string,
-    fallback: string
-): string => {
-    const pattern = i18n.t(`dateFormats.${formatKey}`);
-    // If the translation key doesn't exist, it will return the key itself
-    return pattern === `dateFormats.${formatKey}` ? fallback : pattern;
-};
-
-/**
  * Formats a date in a long readable format based on the current locale
  * Example: "Monday, January 1, 2023" (in English)
  *
  * @param date - The date to format
  * @returns The formatted date string
  */
-export const formatLongDate = (date: Date | number): string => {
-    return formatLocalizedDate(
-        date,
-        getDateFormatPattern('long', 'EEEE, MMMM d, yyyy')
-    );
-};
+export const formatLongDate = (date: Date | number): string =>
+    formatDate(date, 'long');
 
 /**
  * Formats a date in a short format based on the current locale
@@ -198,12 +219,8 @@ export const formatLongDate = (date: Date | number): string => {
  * @param date - The date to format
  * @returns The formatted date string
  */
-export const formatShortDate = (date: Date | number): string => {
-    return formatLocalizedDate(
-        date,
-        getDateFormatPattern('short', 'MMM d, yyyy')
-    );
-};
+export const formatShortDate = (date: Date | number): string =>
+    formatDate(date, 'medium');
 
 /**
  * Formats a date to show only month and year based on the current locale
@@ -212,12 +229,8 @@ export const formatShortDate = (date: Date | number): string => {
  * @param date - The date to format
  * @returns The formatted date string
  */
-export const formatMonthYear = (date: Date | number): string => {
-    return formatLocalizedDate(
-        date,
-        getDateFormatPattern('monthYear', 'MMMM yyyy')
-    );
-};
+export const formatMonthYear = (date: Date | number): string =>
+    formatDate(date, 'monthYear');
 
 /**
  * Formats a date to show only day and month based on the current locale
@@ -226,12 +239,8 @@ export const formatMonthYear = (date: Date | number): string => {
  * @param date - The date to format
  * @returns The formatted date string
  */
-export const formatDayMonth = (date: Date | number): string => {
-    return formatLocalizedDate(
-        date,
-        getDateFormatPattern('dayMonth', 'MMMM d')
-    );
-};
+export const formatDayMonth = (date: Date | number): string =>
+    formatDate(date, 'dayMonthLong');
 
 /**
  * Formats a date to show only time based on the current locale
@@ -302,141 +311,4 @@ export const isTaskOverdueInTodayPlan = (task: {
     // This is an approximation - tasks created yesterday or earlier that are in today plan
     // are likely to have been sitting there for a while
     return createdDate.getTime() < yesterday.getTime();
-};
-
-/**
- * Maps ISO 3166-1 country codes to date format patterns.
- * Used to ensure consistent date formatting based on regional conventions,
- * independent of browser locale support.
- *
- * @returns Object mapping country code to date-fns format string
- */
-const getCountryDateFormats = (): Record<string, string> => ({
-    // DD/MM/YYYY format (most common globally - European standard)
-    AT: 'dd/MM/yyyy', // Austria
-    BE: 'dd/MM/yyyy', // Belgium
-    BG: 'dd/MM/yyyy', // Bulgaria
-    CH: 'dd/MM/yyyy', // Switzerland
-    CY: 'dd/MM/yyyy', // Cyprus
-    CZ: 'dd/MM/yyyy', // Czech Republic
-    DE: 'dd/MM/yyyy', // Germany
-    DK: 'dd/MM/yyyy', // Denmark
-    EE: 'dd/MM/yyyy', // Estonia
-    ES: 'dd/MM/yyyy', // Spain
-    FI: 'dd/MM/yyyy', // Finland
-    FR: 'dd/MM/yyyy', // France
-    GB: 'dd/MM/yyyy', // United Kingdom
-    GR: 'dd/MM/yyyy', // Greece
-    HR: 'dd/MM/yyyy', // Croatia
-    IE: 'dd/MM/yyyy', // Ireland
-    IS: 'dd/MM/yyyy', // Iceland
-    IT: 'dd/MM/yyyy', // Italy
-    LT: 'dd/MM/yyyy', // Lithuania
-    LU: 'dd/MM/yyyy', // Luxembourg
-    LV: 'dd/MM/yyyy', // Latvia
-    MT: 'dd/MM/yyyy', // Malta
-    NL: 'dd/MM/yyyy', // Netherlands
-    NO: 'dd/MM/yyyy', // Norway
-    PL: 'dd/MM/yyyy', // Poland
-    PT: 'dd/MM/yyyy', // Portugal
-    RO: 'dd/MM/yyyy', // Romania
-    SE: 'dd/MM/yyyy', // Sweden
-    SI: 'dd/MM/yyyy', // Slovenia
-    SK: 'dd/MM/yyyy', // Slovakia
-    TR: 'dd/MM/yyyy', // Turkey
-    RU: 'dd/MM/yyyy', // Russia
-
-    // DD/MM/YYYY format (Africa)
-    DZ: 'dd/MM/yyyy', // Algeria
-    EG: 'dd/MM/yyyy', // Egypt
-    GH: 'dd/MM/yyyy', // Ghana
-    KE: 'dd/MM/yyyy', // Kenya
-    MA: 'dd/MM/yyyy', // Morocco
-    NG: 'dd/MM/yyyy', // Nigeria
-    TN: 'dd/MM/yyyy', // Tunisia
-    ZA: 'dd/MM/yyyy', // South Africa
-
-    // DD/MM/YYYY format (Asia/Pacific)
-    AU: 'dd/MM/yyyy', // Australia
-    BD: 'dd/MM/yyyy', // Bangladesh
-    FJ: 'dd/MM/yyyy', // Fiji
-    GU: 'dd/MM/yyyy', // Guam
-    HK: 'dd/MM/yyyy', // Hong Kong
-    ID: 'dd/MM/yyyy', // Indonesia
-    IN: 'dd/MM/yyyy', // India
-    MY: 'dd/MM/yyyy', // Malaysia
-    NZ: 'dd/MM/yyyy', // New Zealand
-    PK: 'dd/MM/yyyy', // Pakistan
-    SG: 'dd/MM/yyyy', // Singapore
-    TH: 'dd/MM/yyyy', // Thailand
-
-    // DD/MM/YYYY format (Middle East)
-    AE: 'dd/MM/yyyy', // United Arab Emirates
-    IL: 'dd/MM/yyyy', // Israel
-    IR: 'dd/MM/yyyy', // Iran
-    SA: 'dd/MM/yyyy', // Saudi Arabia
-
-    // DD/MM/YYYY format (Americas - except US/CA)
-    AR: 'dd/MM/yyyy', // Argentina
-    BR: 'dd/MM/yyyy', // Brazil
-    CL: 'dd/MM/yyyy', // Chile
-    CO: 'dd/MM/yyyy', // Colombia
-    MX: 'dd/MM/yyyy', // Mexico
-    PE: 'dd/MM/yyyy', // Peru
-    VE: 'dd/MM/yyyy', // Venezuela
-
-    // MM/DD/YYYY format (North America and some others)
-    US: 'MM/dd/yyyy', // United States
-    CA: 'MM/dd/yyyy', // Canada
-    PH: 'MM/dd/yyyy', // Philippines
-
-    // YYYY/MM/DD format (East Asia - ISO-like format)
-    CN: 'yyyy/MM/dd', // China
-    JP: 'yyyy/MM/dd', // Japan
-    KR: 'yyyy/MM/dd', // South Korea
-    TW: 'yyyy/MM/dd', // Taiwan
-});
-
-/**
- * Formats a date using country-specific format pattern.
- * This provides consistent date formatting independent of browser locale support.
- *
- * @param date - Date to format
- * @param country - ISO 3166-1 country code (optional)
- * @returns Formatted date string (e.g., "15/03/2026" for Greece, "03/15/2026" for US)
- */
-export const formatDateByCountry = (
-    date: Date,
-    country?: string | null
-): string => {
-    const formats = getCountryDateFormats();
-
-    // Use country-specific format if available, otherwise default to DD/MM/YYYY
-    const formatPattern =
-        country && formats[country] ? formats[country] : 'dd/MM/yyyy';
-
-    return format(date, formatPattern);
-};
-
-/**
- * Formats a datetime using country-specific date format and the user's 12 or 24 hour time.
- * This provides consistent datetime formatting independent of browser locale support.
- *
- * @param date - Date to format
- * @param country - ISO 3166-1 country code (optional)
- * @returns Formatted datetime string (e.g., "15/03/2026 14:30" for Greece)
- */
-export const formatDateTimeByCountry = (
-    date: Date,
-    country?: string | null
-): string => {
-    const formats = getCountryDateFormats();
-
-    // Use country-specific format if available, otherwise default to DD/MM/YYYY
-    const datePattern =
-        country && formats[country] ? formats[country] : 'dd/MM/yyyy';
-
-    const datetimePattern = `${datePattern} ${timePattern()}`;
-
-    return format(date, datetimePattern);
 };

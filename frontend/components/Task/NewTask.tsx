@@ -30,7 +30,7 @@ const NewTask: React.FC<NewTaskProps> = ({ onTaskCreate }) => {
                 console.error('NewTask: Error creating task:', error);
                 setTaskName(taskText);
                 showErrorToast(
-                    t('errors.taskCreate', 'Failed to create task.')
+                    t('errors.taskCreate', "Couldn't create task. Try again.")
                 );
             }
         }
@@ -48,10 +48,7 @@ const NewTask: React.FC<NewTaskProps> = ({ onTaskCreate }) => {
                     onChange={handleInputChange}
                     onKeyDown={handleKeyDown}
                     className="font-semibold text-base text-gray-900 dark:text-gray-100 placeholder-gray-500 dark:placeholder-gray-400 bg-transparent dark:bg-transparent focus:outline-none focus:ring-0 w-full appearance-none"
-                    placeholder={t(
-                        'tasks.addNewTask',
-                        'Προσθήκη Νέας Εργασίας'
-                    )}
+                    placeholder={t('tasks.addNewTask', 'Add New Task')}
                     data-testid="new-task-input"
                 />
             </div>

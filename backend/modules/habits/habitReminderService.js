@@ -93,7 +93,7 @@ async function checkHabitReminders(now = new Date()) {
             if (!inApp) continue;
 
             const message = isQuit
-                ? `Keep it going: ${evaluation.currentStreak} clean so far for "${habit.name}".`
+                ? `${evaluation.currentStreak} clean so far for "${habit.name}".`
                 : `Time for "${habit.name}".`;
 
             await Notification.createNotification({

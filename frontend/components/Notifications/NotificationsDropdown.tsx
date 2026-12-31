@@ -1,4 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { useToast } from '../Shared/ToastContext';
+import { timeAgo } from '../../utils/timeAgo';
+import { Skeleton } from '../Shared/Skeleton';
 import {
     BellIcon,
     CheckIcon,
@@ -56,6 +59,7 @@ const NotificationsDropdown: React.FC<NotificationsDropdownProps> = ({
     isDarkMode,
 }) => {
     const { t } = useTranslation();
+    const { showErrorToast } = useToast();
     const navigate = useNavigate();
     const loadProjects = useStore((state) => state.projectsStore.loadProjects);
     const [isOpen, setIsOpen] = useState(false);
@@ -146,6 +150,13 @@ const NotificationsDropdown: React.FC<NotificationsDropdownProps> = ({
             }
         } catch (error) {
             console.error('Error marking notification as read:', error);
+            showErrorToast(
+                t(
+                    'errors.changeNotSaved',
+                    "Couldn't save your change. Try again."
+                ),
+                error
+            );
         }
     };
 
@@ -168,6 +179,13 @@ const NotificationsDropdown: React.FC<NotificationsDropdownProps> = ({
             }
         } catch (error) {
             console.error('Error marking all notifications as read:', error);
+            showErrorToast(
+                t(
+                    'errors.changeNotSaved',
+                    "Couldn't save your change. Try again."
+                ),
+                error
+            );
         }
     };
 
@@ -186,6 +204,10 @@ const NotificationsDropdown: React.FC<NotificationsDropdownProps> = ({
             }
         } catch (error) {
             console.error('Error deleting notification:', error);
+            showErrorToast(
+                t('errors.notDeleted', "Couldn't delete it. Try again."),
+                error
+            );
         }
     };
 
@@ -239,6 +261,13 @@ const NotificationsDropdown: React.FC<NotificationsDropdownProps> = ({
             }
         } catch (error) {
             console.error('Error answering share invitation:', error);
+            showErrorToast(
+                t(
+                    'errors.changeNotSaved',
+                    "Couldn't save your change. Try again."
+                ),
+                error
+            );
         }
     };
 
@@ -261,30 +290,6 @@ const NotificationsDropdown: React.FC<NotificationsDropdownProps> = ({
                     <InformationCircleIcon className="h-5 w-5 text-blue-500 flex-shrink-0" />
                 );
         }
-    };
-
-    const formatTimestamp = (timestamp: string) => {
-        const date = new Date(timestamp);
-        const now = new Date();
-        const diff = now.getTime() - date.getTime();
-        const minutes = Math.floor(diff / 60000);
-        const hours = Math.floor(diff / 3600000);
-        const days = Math.floor(diff / 86400000);
-
-        if (minutes < 1) return t('notifications.justNow', 'Just now');
-        if (minutes < 60)
-            return t('notifications.minutesAgo', '{{count}} min ago', {
-                count: minutes,
-            });
-        if (hours < 24)
-            return t('notifications.hoursAgo', '{{count}}h ago', {
-                count: hours,
-            });
-        if (days < 7)
-            return t('notifications.daysAgo', '{{count}}d ago', {
-                count: days,
-            });
-        return date.toLocaleDateString();
     };
 
     const handleNotificationClick = (notification: Notification) => {
@@ -339,7 +344,7 @@ const NotificationsDropdown: React.FC<NotificationsDropdownProps> = ({
 
             {isOpen && (
                 <div
-                    className={`absolute right-0 mt-2 w-96 max-md:fixed max-md:left-2 max-md:right-2 max-md:w-auto rounded-lg shadow-lg z-50 ${
+                    className={`absolute animate-menu-in right-0 mt-2 w-96 max-md:fixed max-md:left-2 max-md:right-2 max-md:w-auto rounded-lg shadow-lg z-50 ${
                         isDarkMode ? 'bg-gray-800' : 'bg-white'
                     } border ${
                         isDarkMode ? 'border-gray-700' : 'border-gray-200'
@@ -360,24 +365,20 @@ const NotificationsDropdown: React.FC<NotificationsDropdownProps> = ({
                             >
                                 {t(
                                     'notifications.markAllRead',
-                                    'Mark all as read'
+                                    'Mark All as Read'
                                 )}
                             </button>
                         )}
                     </div>
                     <div className="max-h-96 overflow-y-auto">
                         {loading ? (
-                            <div className="p-4 text-center">
-                                <p className="text-sm text-gray-500 dark:text-gray-400">
-                                    {t('notifications.loading', 'Loading...')}
-                                </p>
-                            </div>
+                            <Skeleton kind="lines" />
                         ) : notifications.length === 0 ? (
                             <div className="p-4 text-center">
                                 <p className="text-sm text-gray-500 dark:text-gray-400">
                                     {t(
                                         'notifications.noNotifications',
-                                        'No notifications'
+                                        'No notifications. Reminders and shared items show here.'
                                     )}
                                 </p>
                             </div>
@@ -427,7 +428,7 @@ const NotificationsDropdown: React.FC<NotificationsDropdownProps> = ({
                                                         {notification.message}
                                                     </p>
                                                     <p className="text-xs text-gray-500 dark:text-gray-500 mt-1">
-                                                        {formatTimestamp(
+                                                        {timeAgo(
                                                             notification.created_at
                                                         )}
                                                     </p>
@@ -449,7 +450,7 @@ const NotificationsDropdown: React.FC<NotificationsDropdownProps> = ({
                                                             >
                                                                 {t(
                                                                     'shares.acceptInvitation',
-                                                                    'Accept'
+                                                                    'Accept Invitation'
                                                                 )}
                                                             </button>
                                                             <button
@@ -466,7 +467,7 @@ const NotificationsDropdown: React.FC<NotificationsDropdownProps> = ({
                                                             >
                                                                 {t(
                                                                     'shares.declineInvitation',
-                                                                    'Decline'
+                                                                    'Decline Invitation'
                                                                 )}
                                                             </button>
                                                         </div>
@@ -501,7 +502,7 @@ const NotificationsDropdown: React.FC<NotificationsDropdownProps> = ({
                                                             className="p-1 hover:bg-gray-200 dark:hover:bg-gray-600 rounded"
                                                             title={t(
                                                                 'notifications.markAsRead',
-                                                                'Mark as read'
+                                                                'Mark as Read'
                                                             )}
                                                         >
                                                             <CheckIcon className="h-4 w-4 text-gray-500 dark:text-gray-400" />

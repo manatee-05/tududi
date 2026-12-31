@@ -15,7 +15,7 @@ import useCompleteProject, { countOpenTasks } from './useCompleteProject';
 // same cards /projects shows. `refresh` reloads that page's project list.
 const useProjectCardActions = (refresh: () => Promise<void>) => {
     const { t } = useTranslation();
-    const { showSuccessToast, showErrorToast } = useToast();
+    const { showErrorToast, showUndoToast } = useToast();
     const areas: Area[] = useStore((state: any) => state.areasStore.areas);
     const areasLoaded = useStore((state: any) => state.areasStore.hasLoaded);
     const loadAreas = useStore((state: any) => state.areasStore.loadAreas);
@@ -44,7 +44,10 @@ const useProjectCardActions = (refresh: () => Promise<void>) => {
             await refresh();
         } catch {
             showErrorToast(
-                t('errors.failedToSaveProject', 'Failed to save project.')
+                t(
+                    'errors.failedToSaveProject',
+                    "Couldn't save project. Try again."
+                )
             );
         } finally {
             closeModal();
@@ -57,7 +60,10 @@ const useProjectCardActions = (refresh: () => Promise<void>) => {
             await refresh();
         } catch {
             showErrorToast(
-                t('errors.failedToDeleteProject', 'Failed to delete project.')
+                t(
+                    'errors.failedToDeleteProject',
+                    "Couldn't delete project. Try again."
+                )
             );
         } finally {
             closeModal();
@@ -86,26 +92,40 @@ const useProjectCardActions = (refresh: () => Promise<void>) => {
             await refresh();
         } catch {
             showErrorToast(
-                t('errors.failedToSaveProject', 'Failed to save project.')
+                t(
+                    'errors.failedToSaveProject',
+                    "Couldn't save project. Try again."
+                )
             );
         }
     };
 
     const handleToggleSomeday = async (project: Project) => {
         if (!project.uid) return;
+        const uid = project.uid;
         const parked = isSomeday(project);
-        try {
-            await updateProject(project.uid, {
-                tags: toggledSomedayTags(project).map((name) => ({ name })),
-            });
-            await refresh();
-            showSuccessToast(
+        const before = (project.tags || []).map((tag) => tag.name);
+        const setTagNames = async (names: string[]) => {
+            try {
+                await updateProject(uid, {
+                    tags: names.map((name) => ({ name })),
+                });
+                await refresh();
+                return true;
+            } catch {
+                showErrorToast(
+                    t('someday.moveFailed', 'Move failed. Try again.')
+                );
+                return false;
+            }
+        };
+        if (await setTagNames(toggledSomedayTags(project))) {
+            showUndoToast(
                 parked
                     ? t('someday.movedOut', 'Moved out of Someday')
-                    : t('someday.movedIn', 'Moved to Someday')
+                    : t('someday.movedIn', 'Moved to Someday'),
+                () => void setTagNames(before)
             );
-        } catch {
-            showErrorToast(t('someday.moveFailed', 'Move failed. Try again.'));
         }
     };
 

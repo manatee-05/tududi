@@ -168,7 +168,10 @@ const AreaModal: React.FC<AreaModalProps> = ({
             } catch (err) {
                 setError((err as Error).message);
                 showErrorToast(
-                    t('errors.failedToDeleteArea', 'Failed to delete area.')
+                    t(
+                        'errors.failedToDeleteArea',
+                        "Couldn't delete area. Try again."
+                    )
                 );
             }
         }
@@ -274,7 +277,7 @@ const AreaModal: React.FC<AreaModalProps> = ({
                         </button>
 
                         {isGoalDropdownOpen && (
-                            <div className="absolute left-0 right-0 top-full z-50 mt-1 max-h-52 overflow-y-auto rounded-md bg-white shadow-lg dark:bg-gray-800">
+                            <div className="absolute animate-menu-in left-0 right-0 top-full z-50 mt-1 max-h-52 overflow-y-auto rounded-md bg-white shadow-lg dark:bg-gray-800">
                                 {availableGoals.length === 0 ? (
                                     <p className="px-3 py-2.5 text-sm text-gray-400 dark:text-gray-500">
                                         {t(

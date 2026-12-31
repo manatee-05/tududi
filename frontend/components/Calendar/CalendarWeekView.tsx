@@ -7,6 +7,7 @@ import {
     eachDayOfInterval,
     isToday,
 } from 'date-fns';
+import { formatDate } from '../../utils/dateUtils';
 import {
     getFirstDayOfWeek,
     getLocaleFirstDayOfWeek,
@@ -148,7 +149,7 @@ const CalendarWeekView: React.FC<CalendarWeekViewProps> = ({
                                     : 'text-gray-400 dark:text-gray-500'
                             }`}
                         >
-                            {format(day, 'EEE')}
+                            {formatDate(day, 'weekdayName')}
                         </div>
                         <div>
                             {isToday(day) ? (

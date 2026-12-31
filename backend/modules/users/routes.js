@@ -36,7 +36,7 @@ const storage = multer.diskStorage({
 });
 
 const fileFilter = imageFileFilter(
-    'Only image files (JPEG, PNG, GIF, WebP) are allowed!'
+    'Only image files (JPEG, PNG, GIF, WebP) are allowed.'
 );
 
 const upload = multer({

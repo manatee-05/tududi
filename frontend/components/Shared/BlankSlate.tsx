@@ -26,6 +26,9 @@ interface BlankSlateProps {
     actions?: BlankSlateAction[];
     presetsLabel?: string;
     presets?: BlankSlatePreset[];
+    // Sits inside a page, under a tab or a heading, so it takes less room.
+    section?: boolean;
+    children?: React.ReactNode;
 }
 
 const BUTTON =
@@ -41,15 +44,23 @@ const BlankSlate: React.FC<BlankSlateProps> = ({
     actions = [],
     presetsLabel,
     presets = [],
+    section = false,
+    children,
 }) => (
-    <div className="flex justify-center items-center mt-4">
-        <div className="w-full px-6 py-12 sm:px-10 sm:py-16 flex flex-col items-center">
-            <p className="text-xl font-semibold text-center text-gray-900 dark:text-white mb-2">
+    <div
+        className={`flex justify-center items-center ${section ? '' : 'mt-4'}`}
+    >
+        <div
+            className={`w-full px-6 flex flex-col items-center ${section ? 'py-6 sm:py-8' : 'py-12 sm:px-10 sm:py-16'}`}
+        >
+            <p
+                className={`${section ? 'text-base' : 'text-xl'} font-semibold text-center text-gray-900 dark:text-white mb-2`}
+            >
                 {title}
             </p>
             <p
-                className={`text-base text-center text-gray-600 dark:text-gray-300 max-w-md ${
-                    actions.length > 0 ? 'mb-8' : ''
+                className={`${section ? 'text-sm' : 'text-base'} text-center text-gray-600 dark:text-gray-300 max-w-md ${
+                    actions.length > 0 ? (section ? 'mb-5' : 'mb-8') : ''
                 }`}
             >
                 {hint}
@@ -89,6 +100,7 @@ const BlankSlate: React.FC<BlankSlateProps> = ({
                     )}
                 </div>
             )}
+            {children}
             {presets.length > 0 && (
                 <div
                     className="mt-8 flex flex-col items-center gap-3"

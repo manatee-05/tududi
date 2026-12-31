@@ -155,7 +155,10 @@ const AIAssistantTab: React.FC<AIAssistantTabProps> = ({
                                         className="flex items-center gap-1 text-xs font-medium text-red-500 hover:text-red-600 dark:text-red-400 dark:hover:text-red-300"
                                     >
                                         <XMarkIcon className="w-4 h-4" />
-                                        {t('profile.aiApiKeyClear', 'Clear')}
+                                        {t(
+                                            'profile.aiApiKeyClear',
+                                            'Clear Key'
+                                        )}
                                     </button>
                                 </div>
                             ) : (
@@ -176,7 +179,7 @@ const AIAssistantTab: React.FC<AIAssistantTabProps> = ({
                                         loaded
                                             ? t(
                                                   'profile.aiApiKeyPlaceholder',
-                                                  'sk-...'
+                                                  'sk-…'
                                               )
                                             : '…'
                                     }
@@ -233,7 +236,7 @@ const AIAssistantTab: React.FC<AIAssistantTabProps> = ({
                         <p className="mt-2 text-xs text-amber-500 dark:text-amber-400">
                             {t(
                                 'profile.aiKeyMissingHint',
-                                'Set an API key above to enable AI features.'
+                                'Set an API key above to use the AI features.'
                             )}
                         </p>
                     )}
@@ -243,7 +246,7 @@ const AIAssistantTab: React.FC<AIAssistantTabProps> = ({
             {/* Enable toggle */}
             <div className="mb-8">
                 <h4 className="text-base font-semibold text-gray-900 dark:text-white mb-3">
-                    {t('profile.aiEnableSection', 'Enable')}
+                    {t('profile.aiEnableSection', 'Turn On')}
                 </h4>
                 <div className="rounded-lg border border-gray-200 dark:border-gray-700">
                     <div className="flex items-center justify-between px-4 py-4">
@@ -303,7 +306,7 @@ const AIAssistantTab: React.FC<AIAssistantTabProps> = ({
                     }
                     placeholder={t(
                         'profile.aiProfilePlaceholder',
-                        'e.g. Academic researcher. My work revolves around grant deadlines, paper reviews, and teaching cycles, not sprints or deploys.'
+                        'Academic researcher. My work follows grant deadlines, paper reviews and teaching terms.'
                     )}
                     className={FORM.input}
                 />

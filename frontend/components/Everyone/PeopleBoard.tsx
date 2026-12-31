@@ -1,4 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import LoadError from '../Shared/LoadError';
+import { Skeleton } from '../Shared/Skeleton';
 import { useTranslation } from 'react-i18next';
 import { UsersIcon } from '@heroicons/react/24/outline';
 import {
@@ -218,7 +220,6 @@ const PersonColumn: React.FC<PersonColumnProps> = ({
                     : {}),
             }}
         >
-            <div className="h-1 shrink-0" style={{ backgroundColor: color }} />
             <div
                 ref={setActivatorNodeRef}
                 {...attributes}
@@ -345,7 +346,13 @@ function PeopleBoard<T extends EveryoneResponse>({
             setColumns(next.columns);
             setSummary(next.summary ?? null);
         } catch (e: any) {
-            setError(e?.message || 'Failed to load the dashboard.');
+            setError(
+                e?.message ||
+                    t(
+                        'errors.loadDashboard',
+                        "Couldn't load the dashboard. Try again."
+                    )
+            );
         }
     }, [fetchBoard]);
 
@@ -452,7 +459,7 @@ function PeopleBoard<T extends EveryoneResponse>({
                         e?.message ||
                             t(
                                 'everyone.reorderFailed',
-                                'Could not save the column order.'
+                                "Couldn't save the column order. Try again."
                             )
                     )
             );
@@ -498,7 +505,7 @@ function PeopleBoard<T extends EveryoneResponse>({
                     e?.message ||
                         t(
                             'everyone.reassignFailed',
-                            'Could not assign this task.'
+                            "Couldn't assign this task. Try again."
                         )
                 );
             }
@@ -515,21 +522,13 @@ function PeopleBoard<T extends EveryoneResponse>({
     if (error) {
         return (
             <div className="px-4 sm:px-6 py-6">
-                <p className="text-sm text-red-600 dark:text-red-400">
-                    {error}
-                </p>
+                <LoadError>{error}</LoadError>
             </div>
         );
     }
 
     if (!columns || !ordered) {
-        return (
-            <div className="px-4 sm:px-6 py-6">
-                <p className="text-sm text-gray-500 dark:text-gray-400">
-                    {t('common.loading', 'Loading...')}
-                </p>
-            </div>
-        );
+        return <Skeleton kind="columns" page />;
     }
 
     const anyTasks = columns.some((c) =>

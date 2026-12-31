@@ -37,7 +37,7 @@ const TemplateCloneModal: React.FC<TemplateCloneModalProps> = ({
 
     return (
         <Dialog
-            title={t('templates.cloneTitle', 'Create project from template')}
+            title={t('templates.cloneTitle', 'Create Project from Template')}
             onClose={onClose}
             size="sm"
             showClose
@@ -48,7 +48,7 @@ const TemplateCloneModal: React.FC<TemplateCloneModalProps> = ({
                         {t('common.cancel', 'Cancel')}
                     </Button>
                     <Button type="submit">
-                        {t('templates.createProject', 'Create project')}
+                        {t('templates.createProject', 'Create Project')}
                     </Button>
                 </>
             }
@@ -71,7 +71,7 @@ const TemplateCloneModal: React.FC<TemplateCloneModalProps> = ({
                     <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">
                         {t('templates.area', 'Area')}
                         <span className="ml-1 font-normal text-gray-400 dark:text-gray-500 text-xs">
-                            {t('common.optional', '(optional)')}
+                            {t('common.optional', 'optional')}
                         </span>
                     </label>
                     <select

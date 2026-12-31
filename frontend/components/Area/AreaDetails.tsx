@@ -1,5 +1,11 @@
 import React, { useEffect, useState, useCallback } from 'react';
-import { ChevronRightIcon } from '@heroicons/react/24/outline';
+import BlankSlate from '../Shared/BlankSlate';
+import { onCaptureSaved, openCapture } from '../../utils/captureUi';
+import { formatTokenName } from '../../utils/inboxTokens';
+import ProjectModal from '../Project/ProjectModal';
+import GoalModal from '../Goal/GoalModal';
+import { Skeleton } from '../Shared/Skeleton';
+import { ChevronRightIcon, PlusIcon } from '@heroicons/react/24/outline';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useStore } from '../../store/useStore';
@@ -8,7 +14,7 @@ import { Goal } from '../../entities/Goal';
 import { Project } from '../../entities/Project';
 import { Task } from '../../entities/Task';
 import { fetchTasks } from '../../utils/tasksService';
-import { fetchProjects } from '../../utils/projectsService';
+import { createProject, fetchProjects } from '../../utils/projectsService';
 import { updateArea } from '../../utils/areasService';
 import { updateGoal } from '../../utils/goalsService';
 import RoadmapChart from '../Roadmap/RoadmapChart';
@@ -30,7 +36,7 @@ const AreaDetails: React.FC = () => {
     const { t } = useTranslation();
     const { uidSlug } = useParams<{ uidSlug: string }>();
     const navigate = useNavigate();
-    const { showSuccessToast, showErrorToast } = useToast();
+    const { showSuccessToast, showErrorToast, showUndoToast } = useToast();
 
     const areasStore = useStore((state: any) => state.areasStore);
     const projectsStore = useStore((state: any) => state.projectsStore);
@@ -40,6 +46,8 @@ const AreaDetails: React.FC = () => {
     const [area, setArea] = useState<Area | null>(null);
     const [isLoading, setIsLoading] = useState(true);
     const [isError, setIsError] = useState(false);
+    const [isNewProjectOpen, setIsNewProjectOpen] = useState(false);
+    const [isNewGoalOpen, setIsNewGoalOpen] = useState(false);
     const [areaTasks, setAreaTasks] = useState<Task[]>([]);
     const [loadingTasks, setLoadingTasks] = useState(false);
     const [isEditModalOpen, setIsEditModalOpen] = useState(false);
@@ -106,6 +114,29 @@ const AreaDetails: React.FC = () => {
         if (area?.uid) loadAreaTasks();
     }, [area?.uid, loadAreaTasks]);
 
+    // A task added with the capture box shows up without a reload
+    useEffect(
+        () => onCaptureSaved(() => void loadAreaTasks(true)),
+        [loadAreaTasks]
+    );
+
+    const handleCreateProject = async (project: Project) => {
+        try {
+            await createProject(project);
+            await refreshProjects();
+            setIsNewProjectOpen(false);
+        } catch (error) {
+            console.error('Error creating project:', error);
+            showErrorToast(
+                t(
+                    'errors.changeNotSaved',
+                    "Couldn't save your change. Try again."
+                ),
+                error
+            );
+        }
+    };
+
     // Reloads the full project list and keeps the global store in step.
     const refreshProjects = async () => {
         const list = await fetchProjects('all', '');
@@ -170,19 +201,35 @@ const AreaDetails: React.FC = () => {
             g.Area?.uid === areaUid || (area && g.area_id === (area as any).id)
     );
 
-    const handleRemoveGoalFromArea = async (goal: Goal) => {
+    const setGoalArea = async (goal: Goal, areaId: number | null) => {
         if (!goal.uid) return;
         try {
-            const result = await updateGoal(goal.uid, { area_id: null });
-            goalsStore.setGoals(
-                goalsStore.goals.map((g: Goal) =>
+            const result = await updateGoal(goal.uid, { area_id: areaId });
+            const store = useStore.getState().goalsStore;
+            store.setGoals(
+                store.goals.map((g: Goal) =>
                     g.uid === result.goal.uid ? result.goal : g
                 )
             );
-        } catch {
-            // silently ignore
+            if (areaId === null) {
+                const before = goal.area_id ?? (area as any)?.id ?? null;
+                showUndoToast(
+                    t('areas.goalRemoved', 'Goal removed from the area'),
+                    () => void setGoalArea(goal, before)
+                );
+            }
+        } catch (error) {
+            showErrorToast(
+                t(
+                    'errors.changeNotSaved',
+                    "Couldn't save your change. Try again."
+                ),
+                error
+            );
         }
     };
+
+    const handleRemoveGoalFromArea = (goal: Goal) => setGoalArea(goal, null);
 
     const handleTaskUpdate = async (updatedTask: Task) => {
         setAreaTasks((prev) =>
@@ -233,7 +280,7 @@ const AreaDetails: React.FC = () => {
             await leaveShare('area', area.uid);
         } catch {
             showErrorToast(
-                t('shares.leave.failed', 'Could not leave. Try again.')
+                t('shares.leave.failed', "Couldn't leave. Try again.")
             );
             return;
         }
@@ -248,17 +295,13 @@ const AreaDetails: React.FC = () => {
     };
 
     if (isLoading) {
-        return (
-            <div className="flex items-center justify-center h-64 text-gray-500 dark:text-gray-400">
-                {t('areas.loading', 'Loading…')}
-            </div>
-        );
+        return <Skeleton kind="page" />;
     }
 
     if (isError || !area) {
         return (
             <div className="flex items-center justify-center h-64 text-red-500">
-                {t('areas.notFound', 'Area not found')}
+                {t('areas.notFound', 'Area not found.')}
             </div>
         );
     }
@@ -341,9 +384,24 @@ const AreaDetails: React.FC = () => {
 
             {activeTab === 'projects' &&
                 (areaProjects.length === 0 ? (
-                    <p className="text-sm text-gray-500 dark:text-gray-400 px-2">
-                        {t('areas.noProjects', 'No projects in this area.')}
-                    </p>
+                    <BlankSlate
+                        section
+                        title={t(
+                            'areas.noProjects',
+                            'No Projects in This Area'
+                        )}
+                        hint={t(
+                            'areas.noProjectsHint',
+                            'Projects you put in this area show here with their progress.'
+                        )}
+                        actions={[
+                            {
+                                label: t('projects.newProject', 'New Project'),
+                                icon: PlusIcon,
+                                onClick: () => setIsNewProjectOpen(true),
+                            },
+                        ]}
+                    />
                 ) : (
                     <div className="space-y-6">
                         {openProjects.length > 0 && (
@@ -385,12 +443,24 @@ const AreaDetails: React.FC = () => {
 
             {activeTab === 'goals' &&
                 (areaGoals.length === 0 ? (
-                    <p className="text-sm text-gray-500 dark:text-gray-400 px-2">
-                        {t(
+                    <BlankSlate
+                        section
+                        title={t(
                             'goals.noGoalsInArea',
-                            'No goals linked to this area.'
+                            'No Goals in This Area'
                         )}
-                    </p>
+                        hint={t(
+                            'goals.noGoalsInAreaHint',
+                            'Goals you link to this area show here.'
+                        )}
+                        actions={[
+                            {
+                                label: t('goals.newGoal', 'New Goal'),
+                                icon: PlusIcon,
+                                onClick: () => setIsNewGoalOpen(true),
+                            },
+                        ]}
+                    />
                 ) : (
                     <div
                         className={`task-list-container overflow-visible ${TASK_SHEET_CLASS} task-sheet-rails`}
@@ -408,13 +478,28 @@ const AreaDetails: React.FC = () => {
 
             {activeTab === 'tasks' &&
                 (loadingTasks ? (
-                    <div className="px-2 text-sm text-gray-400 dark:text-gray-500">
-                        {t('loading.tasks', 'Loading tasks…')}
-                    </div>
+                    <Skeleton kind="list" />
                 ) : activeTasks.length === 0 && completedTasks.length === 0 ? (
-                    <p className="text-sm text-gray-400 dark:text-gray-500 px-2">
-                        {t('areas.noTasks', 'No tasks directly in this area')}
-                    </p>
+                    <BlankSlate
+                        section
+                        title={t('areas.noTasks', 'No Tasks in This Area')}
+                        hint={t(
+                            'areas.noTasksHint',
+                            'Tasks with this area show here, whether or not they have a project.'
+                        )}
+                        actions={[
+                            {
+                                label: t('tasks.addTask', 'Add Task'),
+                                icon: PlusIcon,
+                                onClick: () =>
+                                    openCapture(
+                                        'task',
+                                        null,
+                                        `~${formatTokenName(area.name)} `
+                                    ),
+                            },
+                        ]}
+                    />
                 ) : (
                     <div className="space-y-6">
                         {activeTasks.length > 0 && (
@@ -446,6 +531,24 @@ const AreaDetails: React.FC = () => {
                 ))}
 
             {projectModals}
+
+            {isNewProjectOpen && (
+                <ProjectModal
+                    isOpen={isNewProjectOpen}
+                    onClose={() => setIsNewProjectOpen(false)}
+                    onSave={handleCreateProject}
+                    areas={areasStore.areas}
+                    defaultAreaId={area.id}
+                />
+            )}
+
+            {isNewGoalOpen && (
+                <GoalModal
+                    isOpen={isNewGoalOpen}
+                    onClose={() => setIsNewGoalOpen(false)}
+                    defaultAreaId={area.id}
+                />
+            )}
 
             {isEditModalOpen && (
                 <AreaModal

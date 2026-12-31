@@ -170,8 +170,8 @@ describe('ProjectDetails delete confirmation (#1826)', () => {
             expect(screen.getByText('Apollo Moon Mission')).toBeInTheDocument();
         });
 
-        fireEvent.click(screen.getByLabelText('More options'));
-        fireEvent.click(screen.getByText('Delete'));
+        fireEvent.click(screen.getByLabelText('More Options'));
+        fireEvent.click(screen.getByText('Delete Project'));
 
         expect(
             screen.getByText(
@@ -205,7 +205,7 @@ describe('ProjectDetails edit menu item', () => {
             screen.queryByTestId('project-edit-panel')
         ).not.toBeInTheDocument();
 
-        fireEvent.click(screen.getByLabelText('More options'));
+        fireEvent.click(screen.getByLabelText('More Options'));
         fireEvent.click(screen.getByTestId('project-edit'));
 
         expect(screen.getByTestId('project-edit-panel')).toHaveTextContent(
@@ -235,7 +235,7 @@ describe('ProjectDetails when the project cannot be loaded (#2022)', () => {
         ).toBeInTheDocument();
         expect(screen.getByText('Back to Projects')).toBeInTheDocument();
         expect(
-            screen.queryByText('Failed to load project details.')
+            screen.queryByText("Couldn't load project details. Try again.")
         ).not.toBeInTheDocument();
         expect(fetchProjectBySlug).toHaveBeenCalledTimes(1);
     });
@@ -257,7 +257,7 @@ describe('ProjectDetails when the project cannot be loaded (#2022)', () => {
         render(<ProjectDetails />);
 
         expect(
-            await screen.findByText('Failed to load project details.')
+            await screen.findByText("Couldn't load project details. Try again.")
         ).toBeInTheDocument();
         expect(
             screen.queryByText("You don't have access to this project")

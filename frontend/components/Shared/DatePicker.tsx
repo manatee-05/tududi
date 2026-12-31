@@ -1,9 +1,11 @@
-import React, { useState, useRef, useEffect, useMemo } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
+import { getIntlLocale } from '../../utils/dateUtils';
 import { createPortal } from 'react-dom';
 import {
+    CalendarDaysIcon,
     ChevronLeftIcon,
     ChevronRightIcon,
-    CalendarDaysIcon,
+    XMarkIcon,
 } from '@heroicons/react/24/outline';
 import {
     getFirstDayOfWeek,
@@ -11,7 +13,6 @@ import {
 } from '../../utils/profileService';
 import { useTranslation } from 'react-i18next';
 import { FORM } from '../../constants/formClasses';
-import { resolveUserLocale } from '../../utils/localeUtils';
 
 interface DatePickerProps {
     value: string;
@@ -34,11 +35,7 @@ const DatePicker: React.FC<DatePickerProps> = ({
     className = '',
     renderTrigger,
 }) => {
-    const { i18n } = useTranslation();
-    const displayLocale = useMemo(
-        () => resolveUserLocale(i18n?.language),
-        [i18n?.language]
-    );
+    const { t } = useTranslation();
     const [isOpen, setIsOpen] = useState(false);
     const [position, setPosition] = useState({
         top: 0,
@@ -91,7 +88,7 @@ const DatePicker: React.FC<DatePickerProps> = ({
         if (!dateString) return placeholder;
         const date = parseDate(dateString);
         if (!date || isNaN(date.getTime())) return placeholder;
-        return date.toLocaleDateString(displayLocale, {
+        return date.toLocaleDateString(getIntlLocale(), {
             year: 'numeric',
             month: 'short',
             day: 'numeric',
@@ -317,9 +314,10 @@ const DatePicker: React.FC<DatePickerProps> = ({
                         <button
                             type="button"
                             onClick={handleClear}
+                            aria-label={t('datePicker.clear', 'Clear Date')}
                             className="absolute right-8 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 text-xs w-4 h-4 flex items-center justify-center"
                         >
-                            ×
+                            <XMarkIcon className="h-3.5 w-3.5" />
                         </button>
                     )}
                 </div>
@@ -330,7 +328,7 @@ const DatePicker: React.FC<DatePickerProps> = ({
                     <div
                         ref={menuRef}
                         data-portal-menu
-                        className="fixed z-[10050] bg-white dark:bg-gray-700 shadow-lg rounded-md border border-gray-200 dark:border-gray-600 date-picker-menu"
+                        className="fixed animate-menu-in z-[10050] bg-white dark:bg-gray-700 shadow-lg rounded-md border border-gray-200 dark:border-gray-600 date-picker-menu"
                         style={{
                             top: `${position.top}px`,
                             left: `${position.left}px`,
@@ -407,7 +405,7 @@ const DatePicker: React.FC<DatePickerProps> = ({
                                 onClick={() => handleDateSelect(new Date())}
                                 className="text-xs text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300"
                             >
-                                Today
+                                {t('datePicker.today', 'Today')}
                             </button>
                             {value && (
                                 <button
@@ -415,7 +413,7 @@ const DatePicker: React.FC<DatePickerProps> = ({
                                     onClick={handleClear}
                                     className="text-xs text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300"
                                 >
-                                    Clear
+                                    {t('datePicker.clear', 'Clear Date')}
                                 </button>
                             )}
                         </div>

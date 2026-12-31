@@ -51,8 +51,11 @@ export const fetchTasks = async (
         }),
     ]);
 
-    await handleAuthResponse(tasksResponse, 'Failed to fetch tasks.');
-    await handleAuthResponse(metricsResponse, 'Failed to fetch metrics.');
+    await handleAuthResponse(tasksResponse, "Couldn't load tasks. Try again.");
+    await handleAuthResponse(
+        metricsResponse,
+        "Couldn't load metrics. Try again."
+    );
 
     const tasksResult = await tasksResponse.json();
     const metrics = await metricsResponse.json();
@@ -85,7 +88,7 @@ export const createTask = async (taskData: Task): Promise<Task> => {
         body: JSON.stringify(taskData),
     });
 
-    await handleAuthResponse(response, 'Failed to create task.');
+    await handleAuthResponse(response, "Couldn't create task. Try again.");
     const created = await response.json();
     refreshTagCountsIfTagsChanged(taskData);
     return created;
@@ -112,7 +115,7 @@ export const updateTask = async (
         }
     );
 
-    await handleAuthResponse(response, 'Failed to update task.');
+    await handleAuthResponse(response, "Couldn't update task. Try again.");
     const updated = await response.json();
     refreshTagCountsIfTagsChanged(taskData);
     return updated;
@@ -172,7 +175,7 @@ export const skipTaskOccurrence = async (taskUid: string): Promise<Task> => {
         }
     );
 
-    await handleAuthResponse(response, 'Failed to skip occurrence.');
+    await handleAuthResponse(response, "Couldn't skip occurrence. Try again.");
     return await response.json();
 };
 
@@ -206,7 +209,7 @@ export const fetchRecurringHistory = async (
         }
     );
 
-    await handleAuthResponse(response, 'Failed to load history.');
+    await handleAuthResponse(response, "Couldn't load history. Try again.");
     return await response.json();
 };
 
@@ -218,7 +221,7 @@ export const fetchTaskOrder = async (
         credentials: 'include',
         headers: getDefaultHeaders(),
     });
-    await handleAuthResponse(response, 'Failed to fetch task order.');
+    await handleAuthResponse(response, "Couldn't load task order. Try again.");
     const data = await response.json();
     return data.task_uids || [];
 };
@@ -241,7 +244,7 @@ export const saveTaskOrder = async (
             ...(baseOrderBy ? { base_order_by: baseOrderBy } : {}),
         }),
     });
-    await handleAuthResponse(response, 'Failed to save task order.');
+    await handleAuthResponse(response, "Couldn't save task order. Try again.");
 };
 
 export const deleteTask = async (taskUid: string): Promise<void> => {
@@ -262,7 +265,7 @@ export const deleteTask = async (taskUid: string): Promise<void> => {
         return;
     }
 
-    await handleAuthResponse(response, 'Failed to delete task.');
+    await handleAuthResponse(response, "Couldn't delete task. Try again.");
     refreshTagCountsIfTagsChanged();
 };
 
@@ -272,7 +275,7 @@ export const fetchTaskById = async (taskId: number): Promise<Task> => {
         headers: getDefaultHeaders(),
     });
 
-    await handleAuthResponse(response, 'Failed to fetch task.');
+    await handleAuthResponse(response, "Couldn't load task. Try again.");
     return await response.json();
 };
 
@@ -285,7 +288,7 @@ export const fetchTaskByUid = async (uid: string): Promise<Task> => {
         }
     );
 
-    await handleAuthResponse(response, 'Failed to fetch task.');
+    await handleAuthResponse(response, "Couldn't load task. Try again.");
     return await response.json();
 };
 
@@ -295,7 +298,7 @@ export const fetchSubtasks = async (parentTaskUid: string): Promise<Task[]> => {
         headers: getDefaultHeaders(),
     });
 
-    await handleAuthResponse(response, 'Failed to fetch subtasks.');
+    await handleAuthResponse(response, "Couldn't load subtasks. Try again.");
     return await response.json();
 };
 
@@ -319,7 +322,10 @@ export const fetchTaskNextIterations = async (
         headers: getDefaultHeaders(),
     });
 
-    await handleAuthResponse(response, 'Failed to fetch task iterations.');
+    await handleAuthResponse(
+        response,
+        "Couldn't load task iterations. Try again."
+    );
     const result = await response.json();
     return result.iterations || [];
 };
@@ -352,7 +358,10 @@ export const fetchTaskRelations = async (
         }
     );
 
-    await handleAuthResponse(response, 'Failed to fetch task relations.');
+    await handleAuthResponse(
+        response,
+        "Couldn't load task relations. Try again."
+    );
     const data = await response.json();
     return data.relations || [];
 };
@@ -372,7 +381,7 @@ export const createTaskRelation = async (
         }
     );
 
-    await handleAuthResponse(response, 'Failed to add relation.');
+    await handleAuthResponse(response, "Couldn't add relation. Try again.");
     const relation = await response.json();
     notifyTaskRelationsChanged([taskUid, targetUid]);
     return relation;
@@ -394,7 +403,7 @@ export const deleteTaskRelation = async (
         }
     );
 
-    await handleAuthResponse(response, 'Failed to remove relation.');
+    await handleAuthResponse(response, "Couldn't remove relation. Try again.");
     notifyTaskRelationsChanged(
         otherTaskUid ? [taskUid, otherTaskUid] : [taskUid]
     );

@@ -65,12 +65,12 @@ const AndroidAppTab: React.FC<AndroidAppTabProps> = ({ isActive }) => {
         <div>
             <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-6 flex items-center">
                 <DevicePhoneMobileIcon className="w-6 h-6 mr-3 text-blue-500" />
-                {t('profile.androidApp.title', 'Android app')}
+                {t('profile.androidApp.title', 'Android App')}
             </h3>
             <p className="text-sm text-gray-600 dark:text-gray-300 mb-6">
                 {t(
                     'profile.androidApp.description',
-                    'Sign in to the tududi Android app by scanning a QR code. In the app, choose "Scan QR code", or scan it with your phone camera. The code works once and expires after 5 minutes.'
+                    'Sign in to the Tasks Android app by scanning a QR code. In the app, choose "Scan QR code", or scan it with your phone camera. The code works once and expires after 5 minutes.'
                 )}
             </p>
 
@@ -121,8 +121,8 @@ const AndroidAppTab: React.FC<AndroidAppTabProps> = ({ isActive }) => {
                     className="px-4 py-2 rounded-lg bg-blue-500 text-white hover:bg-blue-600 disabled:opacity-60"
                 >
                     {expired
-                        ? t('profile.androidApp.newCode', 'Show a new code')
-                        : t('profile.androidApp.showCode', 'Show QR code')}
+                        ? t('profile.androidApp.newCode', 'Show a New Code')
+                        : t('profile.androidApp.showCode', 'Show QR Code')}
                 </button>
             )}
 

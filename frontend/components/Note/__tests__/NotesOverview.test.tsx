@@ -375,7 +375,7 @@ describe('NotesOverview', () => {
         fireEvent.click(screen.getByTestId('notes-tag-filter'));
         fireEvent.click(screen.getByTestId('notes-project-filter'));
         tick('Alpha');
-        tick('No project');
+        tick('No Project');
         expect(titles()).toEqual([
             'Banana recipe',
             'Cherry plan',
@@ -468,9 +468,9 @@ describe('NotesOverview', () => {
         });
         renderOverview();
         expect(titles()).toHaveLength(100);
-        fireEvent.click(screen.getByRole('button', { name: 'Show more' }));
+        fireEvent.click(screen.getByRole('button', { name: 'Show More' }));
         expect(titles()).toHaveLength(150);
-        expect(screen.queryByRole('button', { name: 'Show more' })).toBeNull();
+        expect(screen.queryByRole('button', { name: 'Show More' })).toBeNull();
     });
 
     it('asks the page to start a new note', () => {

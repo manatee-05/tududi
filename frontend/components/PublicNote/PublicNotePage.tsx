@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { Skeleton } from '../Shared/Skeleton';
 import { Link, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { MoonIcon, SunIcon } from '@heroicons/react/24/solid';
@@ -110,7 +111,7 @@ const PublicNotePage: React.FC<PublicNotePageProps> = ({
                             className="p-2 rounded-full text-gray-500 hover:text-gray-700 dark:text-gray-300 dark:hover:text-white focus:outline-none"
                             aria-label={t(
                                 'publicNote.toggleTheme',
-                                'Toggle dark mode'
+                                'Toggle Dark Mode'
                             )}
                         >
                             {isDarkMode ? (
@@ -152,12 +153,9 @@ const PublicNotePage: React.FC<PublicNotePageProps> = ({
                 className={`relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 ${showSignUp ? 'pb-24' : 'pb-16'}`}
             >
                 {stage === 'loading' && (
-                    <p
-                        className="text-center text-gray-600 dark:text-gray-300"
-                        data-testid="public-note-loading"
-                    >
-                        {t('common.loading', 'Loading...')}
-                    </p>
+                    <div data-testid="public-note-loading">
+                        <Skeleton kind="page" />
+                    </div>
                 )}
 
                 {stage === 'unavailable' && (
@@ -168,7 +166,7 @@ const PublicNotePage: React.FC<PublicNotePageProps> = ({
                         <h1 className="text-2xl font-semibold mb-3">
                             {t(
                                 'publicNote.unavailableTitle',
-                                'This note is not available'
+                                'This Note Is Not Available'
                             )}
                         </h1>
                         <p className="text-gray-600 dark:text-gray-300">
@@ -188,13 +186,13 @@ const PublicNotePage: React.FC<PublicNotePageProps> = ({
                         <h1 className="text-2xl font-semibold mb-3">
                             {t(
                                 'publicNote.failedTitle',
-                                'Could not load this note'
+                                "This Note Didn't Load"
                             )}
                         </h1>
                         <p className="text-gray-600 dark:text-gray-300">
                             {t(
                                 'publicNote.failedBody',
-                                'Something went wrong on our side. Try again in a moment.'
+                                'The server had a problem. Try again in a moment.'
                             )}
                         </p>
                     </div>
@@ -236,7 +234,7 @@ const PublicNotePage: React.FC<PublicNotePageProps> = ({
                             to="/register"
                             className="flex-shrink-0 px-3 py-1 rounded border border-blue-600/40 text-sm text-blue-600 dark:text-blue-400 dark:border-blue-400/40 hover:bg-blue-50 dark:hover:bg-blue-900/30"
                         >
-                            {t('publicNote.ctaButton', 'Sign up now')}
+                            {t('publicNote.ctaButton', 'Sign Up Now')}
                         </Link>
                     </div>
                 </footer>

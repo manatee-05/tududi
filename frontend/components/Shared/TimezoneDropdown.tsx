@@ -124,7 +124,7 @@ const TimezoneDropdown: React.FC<TimezoneDropdownProps> = ({
 
             {/* Dropdown menu */}
             {isOpen && (
-                <div className="absolute z-50 mt-1 w-full bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-md shadow-lg max-h-96 overflow-hidden">
+                <div className="absolute animate-menu-in z-50 mt-1 w-full bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-md shadow-lg max-h-96 overflow-hidden">
                     {/* Search input */}
                     <div className="sticky top-0 p-2 bg-white dark:bg-gray-700 border-b border-gray-200 dark:border-gray-600">
                         <input
@@ -190,8 +190,11 @@ const TimezoneDropdown: React.FC<TimezoneDropdownProps> = ({
                             'utc'.includes(searchQuery.toLowerCase()) ===
                                 false && (
                                 <div className="px-3 py-8 text-center text-gray-500 dark:text-gray-400">
-                                    No timezones found matching &quot;
-                                    {searchQuery}&quot;
+                                    {t(
+                                        'profile.noTimezone',
+                                        'No time zone matches "{{query}}"',
+                                        { query: searchQuery }
+                                    )}
                                 </div>
                             )}
                     </div>

@@ -68,15 +68,21 @@ const TagHero: React.FC<TagHeroProps> = ({
                         <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-gray-500 dark:text-gray-400">
                             <span className="rounded-md bg-gray-100 px-2 py-0.5 font-medium text-gray-600 dark:bg-gray-800 dark:text-gray-300">
                                 {isSystem
-                                    ? t('tags.systemTag', 'System tag')
+                                    ? t('tags.systemTag', 'System Tag')
                                     : t('tags.tag', 'Tag')}
                             </span>
                             <span>
-                                {tasksCount} {t('tags.stats.tasks', 'tasks')}
+                                {tasksCount}{' '}
+                                {t('tags.stats.tasks', 'tasks', {
+                                    count: tasksCount,
+                                })}
                             </span>
                             <span>·</span>
                             <span>
-                                {notesCount} {t('tags.stats.notes', 'notes')}
+                                {notesCount}{' '}
+                                {t('tags.stats.notes', 'notes', {
+                                    count: notesCount,
+                                })}
                             </span>
                             {projectsCount > 0 && (
                                 <>
@@ -102,7 +108,7 @@ const TagHero: React.FC<TagHeroProps> = ({
                             type="button"
                             onClick={onSearchToggle}
                             className={actionClass}
-                            title={t('common.search', 'Search tasks')}
+                            title={t('common.search', 'Search')}
                         >
                             <MagnifyingGlassIcon className="h-4 w-4" />
                             {t('common.search', 'Search')}
@@ -116,9 +122,9 @@ const TagHero: React.FC<TagHeroProps> = ({
                                 tag.pinned
                                     ? t(
                                           'tags.unpinFromSidebar',
-                                          'Unpin from sidebar'
+                                          'Unpin from Sidebar'
                                       )
-                                    : t('tags.pinToSidebar', 'Pin to sidebar')
+                                    : t('tags.pinToSidebar', 'Pin to Sidebar')
                             }
                         >
                             <PushPinIcon
@@ -142,8 +148,8 @@ const TagHero: React.FC<TagHeroProps> = ({
                         >
                             <PencilSquareIcon className="h-4 w-4" />
                             {isSystem
-                                ? t('tags.customize', 'Customize')
-                                : t('common.edit', 'Edit')}
+                                ? t('tags.customize', 'Customize Tag')
+                                : t('actions.editTag', 'Edit Tag')}
                         </button>
                         {!isSystem && (
                             <button
@@ -158,7 +164,7 @@ const TagHero: React.FC<TagHeroProps> = ({
                                 })}
                             >
                                 <TrashIcon className="h-4 w-4" />
-                                {t('common.delete', 'Delete')}
+                                {t('confirm.deleteTag', 'Delete Tag')}
                             </button>
                         )}
                     </div>

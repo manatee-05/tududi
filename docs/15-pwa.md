@@ -166,7 +166,7 @@ When a new version of `sw.js` is deployed:
 
 ## Push Notifications
 
-Tududi sends notifications to phones and desktops with the standard Web Push protocol (VAPID), so one implementation covers every platform. Each user turns push on per device in **Profile → Notifications**, then picks which notification types use the **Push** column.
+Tududi sends notifications to phones and desktops with the standard Web Push protocol (VAPID), so one implementation covers every platform. Each user turns push on per device in **Account → Notifications**, then picks which notification types use the **Push** column.
 
 ### Platform support
 

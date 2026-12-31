@@ -249,13 +249,13 @@ const SearchMenu: React.FC<SearchMenuProps> = ({
             // Show success toast with link to the view
             showSuccessToast(
                 <div className="flex items-center gap-2">
-                    <span>View saved</span>
+                    <span>{t('views.saved', 'View saved')}</span>
                     <Link
                         to={`/views/${savedView.uid}`}
-                        className="underline font-semibold hover:text-green-100"
+                        className="underline font-semibold hover:opacity-80"
                         onClick={onClose}
                     >
-                        View now
+                        {t('views.openView', 'Open View')}
                     </Link>
                 </div>
             );
@@ -264,7 +264,9 @@ const SearchMenu: React.FC<SearchMenuProps> = ({
             window.dispatchEvent(new CustomEvent('viewUpdated'));
         } catch (err) {
             setSaveError(t('search.failedToSave'));
-            showErrorToast('The view was not saved. Try again.');
+            showErrorToast(
+                t('views.saveFailed', "Couldn't save the view. Try again.")
+            );
             console.error('Error saving view:', err);
         } finally {
             setIsSaving(false);
@@ -504,7 +506,7 @@ const SearchMenu: React.FC<SearchMenuProps> = ({
 
     return (
         <div
-            className="fixed left-1/2 transform -translate-x-1/2 top-32 md:top-20 w-[95vw] md:w-[90vw] max-w-full md:max-w-4xl h-[75vh] md:h-[80vh] max-h-[600px] md:max-h-[700px] bg-white dark:bg-gray-800 rounded-lg shadow-2xl border border-gray-200 dark:border-gray-700 z-50 flex flex-col"
+            className="fixed animate-fade-in left-1/2 transform -translate-x-1/2 top-32 md:top-20 w-[95vw] md:w-[90vw] max-w-full md:max-w-4xl h-[75vh] md:h-[80vh] max-h-[600px] md:max-h-[700px] bg-white dark:bg-gray-800 rounded-lg shadow-2xl border border-gray-200 dark:border-gray-700 z-50 flex flex-col"
             onMouseDown={(e) => {
                 // Prevent input blur on mobile when clicking inside the search menu
                 e.preventDefault();

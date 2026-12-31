@@ -51,7 +51,7 @@ const FocusChip: React.FC = () => {
                 title={
                     active
                         ? t('focus.activeTitle', 'Focus: {{label}}', { label })
-                        : t('focus.title', 'Focus on')
+                        : t('focus.title', 'Focus On')
                 }
                 className={`inline-flex h-9 max-w-[16rem] items-center gap-1.5 rounded-lg px-2.5 text-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
                     active
@@ -72,8 +72,8 @@ const FocusChip: React.FC = () => {
                 <button
                     type="button"
                     onClick={() => void applyFocus(null).catch(() => undefined)}
-                    aria-label={t('focus.clearFocus', 'Clear focus')}
-                    title={t('focus.clearFocus', 'Clear focus')}
+                    aria-label={t('focus.clearFocus', 'Clear Focus')}
+                    title={t('focus.clearFocus', 'Clear Focus')}
                     className="ml-0.5 hidden h-7 w-7 items-center justify-center rounded-md text-blue-600 hover:bg-blue-100 dark:text-blue-300 dark:hover:bg-blue-900/50 sm:inline-flex"
                     data-testid="focus-chip-clear"
                 >

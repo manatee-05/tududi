@@ -136,9 +136,9 @@ describe('PlanningTab', () => {
         await waitFor(() => expect(rows()).toHaveLength(8));
         expect(screen.getByText('Overdue · in a project')).toBeInTheDocument();
         expect(
-            screen.getByText('Everything else · no project')
+            screen.getByText('Everything Else · no project')
         ).toBeInTheDocument();
-        expect(screen.queryByText('Reset to default')).not.toBeInTheDocument();
+        expect(screen.queryByText('Reset to Default')).not.toBeInTheDocument();
     });
 
     it('moves a row and saves the new order', async () => {
@@ -146,7 +146,7 @@ describe('PlanningTab', () => {
         await waitFor(() => expect(rows()).toHaveLength(8));
 
         fireEvent.click(
-            screen.getByRole('button', { name: 'Move Overdue · no project up' })
+            screen.getByRole('button', { name: 'Move Overdue · no project Up' })
         );
 
         const expected = [
@@ -157,7 +157,7 @@ describe('PlanningTab', () => {
         expect(savePlanRanking).toHaveBeenCalledWith(expected);
         expect(rows()[0]).toBe('planning-bucket-overdue:none');
 
-        fireEvent.click(screen.getByText('Reset to default'));
+        fireEvent.click(screen.getByText('Reset to Default'));
         expect(savePlanRanking).toHaveBeenLastCalledWith(DEFAULT);
     });
 
@@ -167,7 +167,7 @@ describe('PlanningTab', () => {
         await waitFor(() => expect(rows()).toHaveLength(8));
 
         fireEvent.click(
-            screen.getByRole('button', { name: 'Move Overdue · no project up' })
+            screen.getByRole('button', { name: 'Move Overdue · no project Up' })
         );
 
         await waitFor(() =>
@@ -277,7 +277,7 @@ describe('PlanningTab', () => {
             ).toHaveTextContent('Garden');
 
             fireEvent.click(
-                screen.getByRole('button', { name: 'Suggest Garden again' })
+                screen.getByRole('button', { name: 'Suggest Garden Again' })
             );
             expect(saveSuggestionSettings).toHaveBeenLastCalledWith({
                 excludedProjectIds: [],
@@ -308,7 +308,7 @@ describe('PlanningTab', () => {
                 )
             );
             expect(showErrorToast).toHaveBeenCalledWith(
-                'Could not save your suggestion settings'
+                "Couldn't save your suggestion settings. Try again."
             );
         });
     });

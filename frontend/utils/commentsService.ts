@@ -9,7 +9,7 @@ export const fetchComments = async (taskUid: string): Promise<Comment[]> => {
         credentials: 'include',
         headers: { Accept: 'application/json' },
     });
-    await handleAuthResponse(response, 'Failed to fetch comments.');
+    await handleAuthResponse(response, "Couldn't load comments. Try again.");
     const data = await response.json();
     return data.comments;
 };
@@ -32,7 +32,7 @@ export const createComment = async (
             parent_comment_uid: data.parentCommentUid,
         }),
     });
-    await handleAuthResponse(response, 'Failed to post comment.');
+    await handleAuthResponse(response, "Couldn't post comment. Try again.");
     return response.json();
 };
 
@@ -52,7 +52,7 @@ export const uploadCommentImage = async (
             body: formData,
         }
     );
-    await handleAuthResponse(response, 'Failed to upload image.');
+    await handleAuthResponse(response, "Couldn't upload image. Try again.");
     return response.json();
 };
 
@@ -68,7 +68,7 @@ export const deleteComment = async (uid: string): Promise<Comment> => {
             'x-csrf-token': await getCsrfToken(),
         },
     });
-    await handleAuthResponse(response, 'Failed to delete comment.');
+    await handleAuthResponse(response, "Couldn't delete comment. Try again.");
     return response.json();
 };
 
@@ -83,6 +83,6 @@ export const setCommentReaction = async (
         headers: await getPostHeadersWithCsrf(),
         body: JSON.stringify({ type }),
     });
-    await handleAuthResponse(response, 'Failed to update reaction.');
+    await handleAuthResponse(response, "Couldn't update reaction. Try again.");
     return response.json();
 };

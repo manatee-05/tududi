@@ -77,7 +77,7 @@ const authController = {
             }
             logError('Registration error:', error);
             res.status(500).json({
-                error: 'Registration failed. Please try again.',
+                error: 'Registration failed. Try again.',
             });
         }
     },

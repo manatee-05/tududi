@@ -1,4 +1,5 @@
 import React from 'react';
+import { getIntlLocale } from '../../../utils/dateUtils';
 import { useTranslation } from 'react-i18next';
 import { TFunction } from 'i18next';
 import {
@@ -196,7 +197,7 @@ const WebhookForm: React.FC<WebhookFormProps> = ({
                     }
                     aria-label={t(
                         'notifications.webhooks.urlLabel',
-                        'Webhook address'
+                        'Webhook Address'
                     )}
                     className={`${inputClass} sm:col-span-2`}
                 />
@@ -273,8 +274,8 @@ const WebhookForm: React.FC<WebhookFormProps> = ({
                     className={primaryButton}
                 >
                     {busy
-                        ? t('notifications.webhooks.saving', 'Saving...')
-                        : t('notifications.webhooks.save', 'Save')}
+                        ? t('notifications.webhooks.saving', 'Saving…')
+                        : t('notifications.webhooks.save', 'Save Webhook')}
                 </button>
             </div>
         </div>
@@ -297,7 +298,7 @@ const DeliveryList: React.FC<{ uid: string }> = ({ uid }) => {
             <p className="mt-2 text-xs text-red-700 dark:text-red-400">
                 {t(
                     'notifications.webhooks.deliveriesFailed',
-                    'Could not load deliveries.'
+                    "Couldn't load deliveries. Try again."
                 )}
             </p>
         );
@@ -320,7 +321,10 @@ const DeliveryList: React.FC<{ uid: string }> = ({ uid }) => {
                     <span className="truncate">
                         {eventLabel(t, row.event)}
                         <span className="ml-2 text-gray-400">
-                            {new Date(row.created_at).toLocaleString()}
+                            {new Date(row.created_at).toLocaleString(
+                                getIntlLocale(),
+                                { dateStyle: 'medium', timeStyle: 'short' }
+                            )}
                         </span>
                     </span>
                     <span
@@ -477,7 +481,7 @@ const WebhooksCard: React.FC = () => {
         if (webhook.last_delivery_status === 'failed') {
             return t(
                 'notifications.webhooks.lastFailed',
-                'The last delivery failed.'
+                'The last delivery failed. Check the address and send a test.'
             );
         }
         if (webhook.last_delivery_at) {
@@ -485,7 +489,10 @@ const WebhooksCard: React.FC = () => {
                 'notifications.webhooks.lastDelivered',
                 'Last delivered {{when}}.',
                 {
-                    when: new Date(webhook.last_delivery_at).toLocaleString(),
+                    when: new Date(webhook.last_delivery_at).toLocaleString(
+                        getIntlLocale(),
+                        { dateStyle: 'medium', timeStyle: 'short' }
+                    ),
                 }
             );
         }
@@ -528,7 +535,7 @@ const WebhooksCard: React.FC = () => {
                         }}
                         className={smallButton}
                     >
-                        {t('notifications.webhooks.add', 'Add webhook')}
+                        {t('notifications.webhooks.add', 'Add Webhook')}
                     </button>
                 )}
             </div>
@@ -554,7 +561,7 @@ const WebhooksCard: React.FC = () => {
                             }
                             className={smallButton}
                         >
-                            {t('notifications.webhooks.copy', 'Copy')}
+                            {t('notifications.webhooks.copy', 'Copy Secret')}
                         </button>
                         <button
                             type="button"
@@ -629,7 +636,7 @@ const WebhooksCard: React.FC = () => {
                                         >
                                             {t(
                                                 'notifications.test.button',
-                                                'Test'
+                                                'Send Test'
                                             )}
                                         </button>
                                         <button
@@ -643,11 +650,11 @@ const WebhooksCard: React.FC = () => {
                                             {webhook.enabled
                                                 ? t(
                                                       'notifications.webhooks.turnOff',
-                                                      'Turn off'
+                                                      'Turn Off'
                                                   )
                                                 : t(
                                                       'notifications.webhooks.turnOn',
-                                                      'Turn on'
+                                                      'Turn On'
                                                   )}
                                         </button>
                                         <button
@@ -661,7 +668,7 @@ const WebhooksCard: React.FC = () => {
                                         >
                                             {t(
                                                 'notifications.webhooks.edit',
-                                                'Edit'
+                                                'Edit Webhook'
                                             )}
                                         </button>
                                         <button
@@ -674,7 +681,7 @@ const WebhooksCard: React.FC = () => {
                                         >
                                             {t(
                                                 'notifications.webhooks.newSecret',
-                                                'New secret'
+                                                'New Secret'
                                             )}
                                         </button>
                                         <button
@@ -691,7 +698,7 @@ const WebhooksCard: React.FC = () => {
                                         >
                                             {t(
                                                 'notifications.webhooks.history',
-                                                'History'
+                                                'Show Deliveries'
                                             )}
                                         </button>
                                         <button
@@ -722,7 +729,7 @@ const WebhooksCard: React.FC = () => {
                                                   )
                                                 : t(
                                                       'notifications.webhooks.delete',
-                                                      'Delete'
+                                                      'Delete Webhook'
                                                   )}
                                         </button>
                                     </div>

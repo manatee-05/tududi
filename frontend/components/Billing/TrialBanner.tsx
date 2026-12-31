@@ -1,4 +1,6 @@
 import React from 'react';
+import Notice, { NOTICE_ACTION } from '../Shared/Notice';
+import { formatDate } from '../../utils/dateUtils';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useBillingStatus } from '../../hooks/useTrialStatus';
@@ -21,25 +23,25 @@ const TrialBanner: React.FC = () => {
     if (!status?.read_only || !status.read_only_until) return null;
 
     return (
-        <div
-            className="sticky top-0 z-20 mx-4 mt-2 mb-4 px-4 py-2 rounded-lg text-sm flex items-center gap-3 bg-amber-50 dark:bg-amber-900/40 text-amber-900 dark:text-amber-100"
+        <Notice
+            severity="warning"
             data-testid="trial-read-only-banner"
+            action={
+                <Link
+                    to="/subscription/new"
+                    className={NOTICE_ACTION}
+                    data-testid="trial-banner-subscribe"
+                >
+                    {t('subscription.subscribe', 'Subscribe')}
+                </Link>
+            }
         >
-            <p className="flex-1">
-                {t('subscription.readOnlyBanner', {
-                    defaultValue:
-                        'Your trial has ended, so your data is read-only. Subscribe to keep using tududi, or export your data. The account will be deleted on {{date}}.',
-                    date: new Date(status.read_only_until).toLocaleDateString(),
-                })}
-            </p>
-            <Link
-                to="/subscription/new"
-                className="px-3 py-1.5 rounded bg-blue-600 text-white hover:bg-blue-700 text-center whitespace-nowrap"
-                data-testid="trial-banner-subscribe"
-            >
-                {t('subscription.subscribe', 'Subscribe')}
-            </Link>
-        </div>
+            {t('subscription.readOnlyBanner', {
+                defaultValue:
+                    'Your trial has ended, so your data is read-only. Subscribe to keep using Tasks, or export your data. The account will be deleted on {{date}}.',
+                date: formatDate(new Date(status.read_only_until), 'medium'),
+            })}
+        </Notice>
     );
 };
 

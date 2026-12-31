@@ -110,7 +110,7 @@ const PhoneBar: React.FC = () => {
         <nav
             aria-label={t('navigation.main', 'Main')}
             data-testid="phone-bar"
-            className="fixed inset-x-[6px] bottom-[calc(6px+env(safe-area-inset-bottom))] z-[10030] grid h-16 grid-cols-5 rounded-nav border border-gray-200 bg-white shadow-lg phone:hidden dark:border-gray-700 dark:bg-gray-900"
+            className="fixed animate-menu-in inset-x-[6px] bottom-[calc(6px+env(safe-area-inset-bottom))] z-[10030] grid h-16 grid-cols-5 rounded-nav border border-gray-200 bg-white shadow-lg phone:hidden dark:border-gray-700 dark:bg-gray-900"
         >
             <ActivePill />
             {tab('/today', t('sidebar.today', 'Today'), CalendarDaysIcon)}

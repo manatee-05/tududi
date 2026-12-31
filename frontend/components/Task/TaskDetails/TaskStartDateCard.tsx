@@ -3,12 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { PlayIcon } from '@heroicons/react/24/outline';
 import TaskDueDateSection from '../TaskForm/TaskDueDateSection';
 import { Task } from '../../../entities/Task';
-import {
-    parseDateString,
-    formatDateByCountry,
-    getUserTimezone,
-} from '../../../utils/dateUtils';
-import { getCountryFromTimezone } from '../../../utils/localeUtils';
+import { parseDateString, formatDate } from '../../../utils/dateUtils';
 import { formatClock } from '../../../utils/timeFormat';
 
 interface TaskStartDateCardProps {
@@ -39,8 +34,7 @@ const TaskStartDateCard: React.FC<TaskStartDateCardProps> = ({
     const formatted = (() => {
         const date = task.start_date ? parseDateString(task.start_date) : null;
         if (!date) return null;
-        const country = getCountryFromTimezone(getUserTimezone());
-        return formatDateByCountry(date, country);
+        return formatDate(date, 'medium');
     })();
 
     return (
@@ -66,7 +60,7 @@ const TaskStartDateCard: React.FC<TaskStartDateCardProps> = ({
                                 onClick={onSave}
                                 className="px-4 py-2 text-sm bg-green-600 dark:bg-green-500 text-white rounded hover:bg-green-700 dark:hover:bg-green-600 transition-colors"
                             >
-                                {t('common.save', 'Save')}
+                                {t('common.save', 'Save Changes')}
                             </button>
                             <button
                                 onClick={onCancel}
@@ -93,7 +87,7 @@ const TaskStartDateCard: React.FC<TaskStartDateCardProps> = ({
                             </span>
                         ) : (
                             <span className="text-sm text-gray-500 dark:text-gray-400 italic">
-                                {t('task.noStartDate', 'No start date')}
+                                {t('task.noStartDate', 'No Start Date')}
                             </span>
                         )}
                     </button>

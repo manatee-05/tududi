@@ -29,7 +29,7 @@ const UnscheduledTasks: React.FC<UnscheduledTasksProps> = ({
                     id="unscheduled-tasks-title"
                     className="text-sm font-semibold text-gray-900 dark:text-gray-100"
                 >
-                    {t('calendar.unscheduled', 'No work time yet')}
+                    {t('calendar.unscheduled', 'No Work Time')}
                 </h3>
                 <p className="mt-0.5 text-xs text-gray-500 dark:text-gray-400">
                     {t(

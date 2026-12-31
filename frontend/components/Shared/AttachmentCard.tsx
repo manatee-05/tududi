@@ -1,4 +1,5 @@
 import React from 'react';
+import { getIntlLocale } from '../../utils/dateUtils';
 import {
     TrashIcon,
     ArrowDownTrayIcon,
@@ -101,7 +102,7 @@ const AttachmentCard: React.FC<AttachmentCardProps> = ({
                                 onDelete(attachment);
                             }}
                             className="p-2 bg-white dark:bg-gray-800 rounded-full shadow-lg hover:bg-red-100 dark:hover:bg-red-900 transition-colors"
-                            title={t('common.delete')}
+                            title={t('confirm.deleteFile', 'Delete File')}
                         >
                             <TrashIcon className="h-5 w-5 text-red-600 dark:text-red-400" />
                         </button>
@@ -125,7 +126,10 @@ const AttachmentCard: React.FC<AttachmentCardProps> = ({
 
                 {/* Date */}
                 <p className="text-xs text-gray-400 dark:text-gray-500 mt-2">
-                    {new Date(attachment.created_at).toLocaleDateString()}
+                    {new Date(attachment.created_at).toLocaleDateString(
+                        getIntlLocale(),
+                        { dateStyle: 'medium' }
+                    )}
                 </p>
             </div>
         </div>

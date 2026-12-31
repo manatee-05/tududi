@@ -174,7 +174,7 @@ describe('Calendar page feeds', () => {
 
         expect(await screen.findByRole('dialog')).toBeInTheDocument();
         expect(
-            screen.getByText('Add a calendar by link (read only)')
+            screen.getByText('Add a Calendar by Link (Read Only)')
         ).toBeInTheDocument();
     });
 });

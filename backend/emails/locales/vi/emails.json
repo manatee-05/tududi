@@ -6,8 +6,8 @@
         "trialUntil": "Bản dùng thử miễn phí của bạn kéo dài đến {{date}}."
     },
     "verification": {
-        "subject": "Chào mừng bạn đến với Tasks - Xác minh email của bạn",
-        "welcome": "Chào mừng bạn đến với Tasks!",
+        "subject": "Chào mừng bạn đến với Tasks: Xác minh email của bạn",
+        "welcome": "Chào mừng bạn đến với Tasks.",
         "opening": "Cảm ơn bạn đã đăng ký. Để hoàn tất đăng ký và bắt đầu sử dụng Tasks, vui lòng xác minh địa chỉ email bằng cách nhấp vào liên kết bên dưới:",
         "button": "Xác minh địa chỉ email",
         "expires_other": "Liên kết xác minh này sẽ hết hạn sau {{count}} giờ.",
@@ -42,16 +42,16 @@
     "trialReminder": {
         "subjectTomorrow": "Thời gian dùng thử Tasks của bạn kết thúc vào ngày mai",
         "subjectDays_other": "Thời gian dùng thử Tasks của bạn kết thúc sau {{count}} ngày",
-        "endsTomorrow": "Thời gian dùng thử tududi Cloud của bạn kết thúc vào ngày mai, {{date}}.",
-        "endsInDays_other": "Thời gian dùng thử tududi Cloud của bạn kết thúc sau {{count}} ngày, vào {{date}}.",
+        "endsTomorrow": "Thời gian dùng thử Tasks của bạn kết thúc vào ngày mai, {{date}}.",
+        "endsInDays_other": "Thời gian dùng thử Tasks của bạn kết thúc sau {{count}} ngày, vào {{date}}.",
         "afterReadOnly_other": "Sau đó, tài khoản của bạn sẽ chuyển sang chế độ chỉ đọc trong {{count}} ngày để bạn vẫn có thể xuất dữ liệu, rồi sẽ bị xóa.",
         "afterFree": "Sau đó, tài khoản của bạn sẽ chuyển sang gói miễn phí.",
-        "keep": "Để tiếp tục dùng tududi Cloud như hiện tại, bao gồm trợ lý AI và thành viên, hãy đăng ký gói:",
+        "keep": "Để tiếp tục dùng Tasks như hiện tại, bao gồm trợ lý AI và thành viên, hãy đăng ký gói:",
         "button": "Đăng ký"
     },
     "deletionWarning": {
         "subject": "Tài khoản Tasks của bạn sẽ bị xóa vào {{date}}",
-        "ended": "Thời gian dùng thử tududi Cloud của bạn đã kết thúc và tài khoản đã ở chế độ chỉ đọc kể từ đó.",
+        "ended": "Thời gian dùng thử Tasks của bạn đã kết thúc và tài khoản đã ở chế độ chỉ đọc kể từ đó.",
         "deleteOn": "Vào {{date}}, tài khoản và mọi nội dung trong đó sẽ bị xóa.",
         "keep": "Để giữ tài khoản, hãy đăng ký gói:",
         "button": "Giữ tài khoản của tôi",

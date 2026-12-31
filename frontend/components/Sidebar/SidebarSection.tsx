@@ -142,12 +142,12 @@ const SidebarSection: React.FC<SidebarSectionProps> = ({
                                 expanded
                                     ? t(
                                           'sidebar.collapseList',
-                                          'Hide {{name}} List',
+                                          'Collapse {{name}}',
                                           { name: label }
                                       )
                                     : t(
                                           'sidebar.expandList',
-                                          'Show {{name}} List',
+                                          'Expand {{name}}',
                                           { name: label }
                                       )
                             }

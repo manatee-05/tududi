@@ -3,16 +3,20 @@ import { handleAuthResponse, getPostHeadersWithCsrf } from './authUtils';
 import { getApiPath } from '../config/paths';
 import { getCsrfToken } from './csrfService';
 
-export const fetchPeople = async (params: {
-    archived?: boolean;
-    sort?: string;
-    relationship_type?: string;
-    unlinked?: boolean;
-} = {}): Promise<Person[]> => {
+export const fetchPeople = async (
+    params: {
+        archived?: boolean;
+        sort?: string;
+        relationship_type?: string;
+        unlinked?: boolean;
+    } = {}
+): Promise<Person[]> => {
     const query = new URLSearchParams();
-    if (params.archived !== undefined) query.set('archived', String(params.archived));
+    if (params.archived !== undefined)
+        query.set('archived', String(params.archived));
     if (params.sort) query.set('sort', params.sort);
-    if (params.relationship_type) query.set('relationship_type', params.relationship_type);
+    if (params.relationship_type)
+        query.set('relationship_type', params.relationship_type);
     if (params.unlinked) query.set('unlinked', 'true');
 
     const url = query.toString() ? `people?${query.toString()}` : 'people';
@@ -20,7 +24,7 @@ export const fetchPeople = async (params: {
         credentials: 'include',
         headers: { Accept: 'application/json' },
     });
-    await handleAuthResponse(response, 'Failed to fetch people.');
+    await handleAuthResponse(response, "Couldn't load people. Try again.");
     const data = await response.json();
     return data.people;
 };
@@ -32,7 +36,10 @@ export const fetchWorkspaceAssignablePeople = async (): Promise<Person[]> => {
         credentials: 'include',
         headers: { Accept: 'application/json' },
     });
-    await handleAuthResponse(response, 'Failed to fetch assignable people.');
+    await handleAuthResponse(
+        response,
+        "Couldn't load assignable people. Try again."
+    );
     const data = await response.json();
     return data.people;
 };
@@ -47,9 +54,11 @@ export const fetchAssignablePeopleForProject = async (
     } = {}
 ): Promise<Person[]> => {
     const query = new URLSearchParams();
-    if (params.archived !== undefined) query.set('archived', String(params.archived));
+    if (params.archived !== undefined)
+        query.set('archived', String(params.archived));
     if (params.sort) query.set('sort', params.sort);
-    if (params.relationship_type) query.set('relationship_type', params.relationship_type);
+    if (params.relationship_type)
+        query.set('relationship_type', params.relationship_type);
     if (params.unlinked) query.set('unlinked', 'true');
 
     const path = `projects/${projectUid}/assignable-people`;
@@ -58,7 +67,10 @@ export const fetchAssignablePeopleForProject = async (
         credentials: 'include',
         headers: { Accept: 'application/json' },
     });
-    await handleAuthResponse(response, 'Failed to fetch assignable people.');
+    await handleAuthResponse(
+        response,
+        "Couldn't load assignable people. Try again."
+    );
     const data = await response.json();
     return data.people;
 };
@@ -68,7 +80,7 @@ export const fetchPersonByUid = async (uid: string): Promise<Person> => {
         credentials: 'include',
         headers: { Accept: 'application/json' },
     });
-    await handleAuthResponse(response, 'Failed to fetch person.');
+    await handleAuthResponse(response, "Couldn't load person. Try again.");
     return response.json();
 };
 
@@ -81,7 +93,7 @@ export const createPerson = async (
         headers: await getPostHeadersWithCsrf(),
         body: JSON.stringify(data),
     });
-    await handleAuthResponse(response, 'Failed to create person.');
+    await handleAuthResponse(response, "Couldn't create person. Try again.");
     return response.json();
 };
 
@@ -95,7 +107,7 @@ export const updatePerson = async (
         headers: await getPostHeadersWithCsrf(),
         body: JSON.stringify(data),
     });
-    await handleAuthResponse(response, 'Failed to update person.');
+    await handleAuthResponse(response, "Couldn't update person. Try again.");
     return response.json();
 };
 
@@ -108,5 +120,5 @@ export const deletePerson = async (uid: string): Promise<void> => {
             'x-csrf-token': await getCsrfToken(),
         },
     });
-    await handleAuthResponse(response, 'Failed to delete person.');
+    await handleAuthResponse(response, "Couldn't delete person. Try again.");
 };

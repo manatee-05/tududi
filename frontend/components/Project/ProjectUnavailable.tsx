@@ -51,7 +51,7 @@ const ProjectUnavailable: React.FC<{ reason: ProjectLoadError }> = ({
             Icon: ExclamationTriangleIcon,
             title: t(
                 'projects.unavailable.failedTitle',
-                'Failed to load project details.'
+                "Couldn't load project details. Try again."
             ),
             hint: t(
                 'projects.unavailable.failedHint',

@@ -111,7 +111,7 @@ const WikilinkMenu: React.FC<WikilinkMenuProps> = ({
 
     return ReactDOM.createPortal(
         <div
-            className="fixed z-[300] bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-xl overflow-y-auto"
+            className="fixed animate-menu-in z-[300] bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-xl overflow-y-auto"
             style={{
                 left: x,
                 top,
@@ -123,7 +123,7 @@ const WikilinkMenu: React.FC<WikilinkMenuProps> = ({
         >
             {itemCount === 0 && (
                 <div className="px-3 py-2.5 text-sm text-gray-400 dark:text-gray-500">
-                    No matching notes
+                    {t('notes.noMatches', 'No matching notes')}
                 </div>
             )}
             {matches.map((note, i) => (

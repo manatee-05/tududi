@@ -62,7 +62,7 @@ describe('TaskDetailsHeader copy link', () => {
 
         await waitFor(() => {
             expect(writeText).toHaveBeenCalledWith(expected);
-            expect(link).toHaveAttribute('title', 'Link copied');
+            expect(link).toHaveAttribute('title', 'Link Copied');
         });
     });
 });

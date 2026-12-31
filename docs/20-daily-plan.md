@@ -32,7 +32,7 @@ From top to bottom. A part with nothing in it is left out.
 - **Habits** due today.
 - **Schedule:** the day's events and the tasks with work time, in time order. Only with the Calendar feature on. **Open Calendar** leads to where times are set and changed.
 - **For Today:** tasks picked for today without a time. **Add to Today** on a suggested task puts it here, and so does the `today` flag of the API and MCP. **Remove** takes it off, with Undo. With the Calendar feature off, tasks with work time show here too.
-- **Overdue, Due Today, In Progress:** the matching open tasks, eight at a time. The order of the lists and of the tasks in them follows Profile > Planning (see **Candidate order**). A task in the Schedule or For Today is not repeated here.
+- **Overdue, Due Today, In Progress:** the matching open tasks, eight at a time. The order of the lists and of the tasks in them follows Account > Planning (see **Candidate order**). A task in the Schedule or For Today is not repeated here.
 - **Suggested:** folded by default.
 
 Other rules:
@@ -46,12 +46,12 @@ Other rules:
 
 ### Candidate order
 
-The order comes from `backend/modules/daily-plan/ranking.js` and each user sets it in **Profile > Planning**.
+The order comes from `backend/modules/daily-plan/ranking.js` and each user sets it in **Account > Planning**.
 
 1. Every candidate falls in one of eight buckets: its group (overdue, including started tasks past their due date; due today; in progress; everything else) split into tasks in a project and tasks without one.
 2. Groups follow the user's bucket order (drag or the arrow buttons; saved at once): a group sits where its first bucket does. The default is each group in turn, project tasks first.
 3. Inside a group: higher priority first, then the bucket order (so a project task without priority never passes a higher-priority task without a project), then the earlier due date, then the user's tie-break (most recently changed by default, or newest, or oldest), then the task id.
-4. The suggestion cap (Profile > Planning) keeps the first suggestions in this order, so higher-priority suggestions always make the cut.
+4. The suggestion cap (Account > Planning) keeps the first suggestions in this order, so higher-priority suggestions always make the cut.
 
 The order is stored in `users.ui_settings.planning.candidateOrder`. A saved order that is missing buckets or has unknown ones is repaired on read (missing buckets go last), and the profile form's own save keeps the stored order.
 
@@ -59,7 +59,7 @@ Groups follow the task's own due date. A task with no date of its own in a late 
 
 ### Which tasks are suggested
 
-"Everything else" is shaped by settings in **Profile > Planning**, stored next to `candidateOrder` in `users.ui_settings.planning` and read through `backend/modules/daily-plan/planningSettings.js`. A missing or unknown value falls back to its default on read; the API rejects unknown values.
+"Everything else" is shaped by settings in **Account > Planning**, stored next to `candidateOrder` in `users.ui_settings.planning` and read through `backend/modules/daily-plan/planningSettings.js`. A missing or unknown value falls back to its default on read; the API rejects unknown values.
 
 | Setting              | Default            | Values                                                         |
 | -------------------- | ------------------ | -------------------------------------------------------------- |
@@ -75,7 +75,7 @@ These only filter the suggested group: overdue, due-today and in-progress tasks 
 
 ### Day hours
 
-The user's day is 08:00 to 18:00 by default, set in **Profile > Planning** in 30-minute steps in the user's timezone. The week and day views of the calendar open at its start. Stored in `users.ui_settings.planning.dayHours` as `{ start, end }` minutes after local midnight; an invalid value falls back to the default.
+The user's day is 08:00 to 18:00 by default, set in **Account > Planning** in 30-minute steps in the user's timezone. The week and day views of the calendar open at its start. Stored in `users.ui_settings.planning.dayHours` as `{ start, end }` minutes after local midnight; an invalid value falls back to the default.
 
 ## Task estimates
 
@@ -85,11 +85,11 @@ Tasks have an optional `estimated_minutes` (5 to 720), set from the **Estimate**
 
 ## Calendar feeds
 
-Profile → **Calendars**, or the **Calendars** button on the Calendar page, connects read-only iCal feeds, such as Google Calendar's "Secret address in iCal format". Apple Calendar, Outlook and Fastmail links work too, and `webcal://` links are accepted. To add and change Google events as well, see [Google Calendar](33-google-calendar.md).
+Account → **Calendars**, or the **Calendars** button on the Calendar page, connects read-only iCal feeds, such as Google Calendar's "Secret address in iCal format". Apple Calendar, Outlook and Fastmail links work too, and `webcal://` links are accepted. To add and change Google events as well, see [Google Calendar](33-google-calendar.md).
 
-- **Calendar page:** each connected calendar is a chip above the month, week and day views. Click a chip to show or hide that calendar's events; the choice is saved per calendar (`show_on_calendar`, on by default). The same switch is in Profile → Calendars. A hidden calendar is also left out of Today.
+- **Calendar page:** each connected calendar is a chip above the month, week and day views. Click a chip to show or hide that calendar's events; the choice is saved per calendar (`show_on_calendar`, on by default). The same switch is in Account → Calendars. A hidden calendar is also left out of Today.
 
-- **Where things sit on the Calendar page:** tasks with a due time sit at that time. Tasks without one, and all day events, go in the All day row above the hours. Dropping a task on an hour sets its due time, dropping it on All day clears it, and dropping it on a day in the month view keeps the time it had. Week and day views open at the start of the day set in Profile > Planning, and events that overlap sit side by side.
+- **Where things sit on the Calendar page:** tasks with a due time sit at that time. Tasks without one, and all day events, go in the All day row above the hours. Dropping a task on an hour sets its due time, dropping it on All day clears it, and dropping it on a day in the month view keeps the time it had. Week and day views open at the start of the day set in Account > Planning, and events that overlap sit side by side.
 - Tasks never writes to calendars connected by link.
 - The address is a secret: it is stored encrypted (needs `TUDUDI_ENCRYPTION_KEY` or `TUDUDI_SESSION_SECRET`) and the API only returns its host.
 - The server fetches the feed through the SSRF guard (public hosts only, every redirect checked; `CALDAV_ALLOW_PRIVATE_HOSTS=true` also allows LAN hosts, never link-local or metadata addresses), with a 10 second timeout and a 50 MB limit. One-off events that ended more than 400 days ago are dropped before parsing (series and their `RANGE=THISANDFUTURE` changes are kept), so a busy work calendar stays small in memory. It caches the result for 15 minutes per process, along with the date ranges already expanded from that copy.

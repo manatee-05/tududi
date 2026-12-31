@@ -106,7 +106,7 @@ const AppriseCard: React.FC<AppriseCardProps> = ({ onStateChange }) => {
                         disabled={busy}
                         className="px-2.5 py-1 text-xs font-medium rounded-md text-red-700 dark:text-red-300 bg-red-50 dark:bg-red-900/30 hover:bg-red-100 dark:hover:bg-red-900/50 disabled:opacity-40 transition-colors"
                     >
-                        {t('notifications.apprise.remove', 'Remove')}
+                        {t('notifications.apprise.remove', 'Remove Server')}
                     </button>
                 )}
             </div>
@@ -128,7 +128,7 @@ const AppriseCard: React.FC<AppriseCardProps> = ({ onStateChange }) => {
                         placeholder="http://192.168.1.10:8000"
                         aria-label={t(
                             'notifications.apprise.serverLabel',
-                            'Apprise server address'
+                            'Apprise Server Address'
                         )}
                         className={inputClass}
                     />
@@ -143,7 +143,7 @@ const AppriseCard: React.FC<AppriseCardProps> = ({ onStateChange }) => {
                         )}
                         aria-label={t(
                             'notifications.apprise.keyLabel',
-                            'Config key'
+                            'Config Key'
                         )}
                         className={inputClass}
                     />
@@ -175,8 +175,11 @@ const AppriseCard: React.FC<AppriseCardProps> = ({ onStateChange }) => {
                             className="px-3 py-1.5 text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
                         >
                             {busy
-                                ? t('notifications.test.sending', 'Sending...')
-                                : t('notifications.apprise.save', 'Save')}
+                                ? t('notifications.test.sending', 'Sending…')
+                                : t(
+                                      'notifications.apprise.save',
+                                      'Save Server'
+                                  )}
                         </button>
                     </div>
                 </div>

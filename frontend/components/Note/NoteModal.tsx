@@ -531,8 +531,10 @@ const NoteModal: React.FC<NoteModalProps> = ({
                                                                 'forms.noteContent'
                                                             )}{' '}
                                                             <span className="text-gray-500">
-                                                                (Markdown
-                                                                supported)
+                                                                {t(
+                                                                    'notes.markdownSupported',
+                                                                    '(Markdown supported)'
+                                                                )}
                                                             </span>
                                                         </label>
                                                         <div className="flex space-x-1">
@@ -552,7 +554,10 @@ const NoteModal: React.FC<NoteModalProps> = ({
                                                             >
                                                                 <PencilIcon className="h-3 w-3" />
                                                                 <span>
-                                                                    Edit
+                                                                    {t(
+                                                                        'notes.editTab',
+                                                                        'Edit'
+                                                                    )}
                                                                 </span>
                                                             </button>
                                                             <button
@@ -571,7 +576,10 @@ const NoteModal: React.FC<NoteModalProps> = ({
                                                             >
                                                                 <EyeIcon className="h-3 w-3" />
                                                                 <span>
-                                                                    Preview
+                                                                    {t(
+                                                                        'notes.previewTab',
+                                                                        'Preview'
+                                                                    )}
                                                                 </span>
                                                             </button>
                                                         </div>
@@ -630,11 +638,10 @@ const NoteModal: React.FC<NoteModalProps> = ({
                                                                 />
                                                             ) : (
                                                                 <p className="text-gray-500 dark:text-gray-400 italic">
-                                                                    No content
-                                                                    to preview.
-                                                                    Switch to
-                                                                    Edit tab to
-                                                                    add content.
+                                                                    {t(
+                                                                        'notes.nothingToPreview',
+                                                                        'Nothing to preview. Write something under Edit first.'
+                                                                    )}
                                                                 </p>
                                                             )}
                                                         </div>
@@ -773,8 +780,8 @@ const NoteModal: React.FC<NoteModalProps> = ({
                                                 }
                                                 className="p-2 border border-red-300 dark:border-red-600 text-red-600 dark:text-red-400 rounded-md hover:bg-red-50 dark:hover:bg-red-900/20 focus:outline-none transition duration-150 ease-in-out"
                                                 title={t(
-                                                    'common.delete',
-                                                    'Delete'
+                                                    'confirm.deleteNote',
+                                                    'Delete Note'
                                                 )}
                                             >
                                                 <TrashIcon className="h-4 w-4" />
@@ -823,7 +830,7 @@ const NoteModal: React.FC<NoteModalProps> = ({
                         {
                             noteTitle:
                                 formData.title ||
-                                t('notes.untitled', 'Untitled'),
+                                t('notes.untitled', 'Untitled Note'),
                         }
                     )}
                     message={t(
@@ -832,7 +839,7 @@ const NoteModal: React.FC<NoteModalProps> = ({
                         {
                             noteTitle:
                                 formData.title ||
-                                t('notes.untitled', 'Untitled'),
+                                t('notes.untitled', 'Untitled Note'),
                         }
                     )}
                     confirmButtonText={t('confirm.deleteNote', 'Delete Note')}

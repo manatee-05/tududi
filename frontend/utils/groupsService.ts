@@ -1,3 +1,4 @@
+import { errorText } from './errorText';
 import { getApiPath } from '../config/paths';
 import { EveryoneResponse } from './everyoneService';
 import { fetchWithCsrf } from './csrfService';
@@ -48,7 +49,7 @@ export interface GroupInput {
 async function readError(res: Response, fallback: string): Promise<Error> {
     try {
         const body = await res.json();
-        if (body?.error) return new Error(body.error);
+        if (body?.error) return new Error(errorText(body.error));
         if (body?.message) return new Error(body.message);
     } catch {
         // ignore non-JSON error bodies
@@ -67,7 +68,7 @@ export async function fetchGroups(): Promise<GroupSummary[]> {
         credentials: 'include',
         headers: { Accept: 'application/json' },
     });
-    if (!res.ok) throw await readError(res, 'Failed to load groups');
+    if (!res.ok) throw await readError(res, "Couldn't load groups. Try again.");
     const data = await res.json();
     return data.groups || [];
 }
@@ -87,7 +88,8 @@ export async function fetchGroupPage(uid: string): Promise<GroupPage> {
         credentials: 'include',
         headers: { Accept: 'application/json' },
     });
-    if (!res.ok) throw await readError(res, 'Failed to load the group');
+    if (!res.ok)
+        throw await readError(res, "Couldn't load the group. Try again.");
     return res.json();
 }
 
@@ -96,7 +98,7 @@ export async function fetchAdminGroups(): Promise<AdminGroup[]> {
         credentials: 'include',
         headers: { Accept: 'application/json' },
     });
-    if (!res.ok) throw await readError(res, 'Failed to load groups');
+    if (!res.ok) throw await readError(res, "Couldn't load groups. Try again.");
     const data = await res.json();
     return data.groups || [];
 }
@@ -106,7 +108,7 @@ export async function fetchAdminGroup(uid: string): Promise<AdminGroupDetail> {
         credentials: 'include',
         headers: { Accept: 'application/json' },
     });
-    if (!res.ok) throw await readError(res, 'Failed to load group');
+    if (!res.ok) throw await readError(res, "Couldn't load group. Try again.");
     return res.json();
 }
 
@@ -117,7 +119,8 @@ export async function createAdminGroup(input: GroupInput): Promise<AdminGroup> {
         headers: JSON_HEADERS,
         body: JSON.stringify(input),
     });
-    if (!res.ok) throw await readError(res, 'Failed to create group');
+    if (!res.ok)
+        throw await readError(res, "Couldn't create group. Try again.");
     const data = await res.json();
     return data.group;
 }
@@ -132,7 +135,8 @@ export async function updateAdminGroup(
         headers: JSON_HEADERS,
         body: JSON.stringify(input),
     });
-    if (!res.ok) throw await readError(res, 'Failed to update group');
+    if (!res.ok)
+        throw await readError(res, "Couldn't update group. Try again.");
     const data = await res.json();
     return data.group;
 }
@@ -144,7 +148,7 @@ export async function deleteAdminGroup(uid: string): Promise<void> {
         headers: { Accept: 'application/json' },
     });
     if (!res.ok && res.status !== 204) {
-        throw await readError(res, 'Failed to delete group');
+        throw await readError(res, "Couldn't delete group. Try again.");
     }
 }
 
@@ -158,7 +162,7 @@ export async function addGroupMembers(
         headers: JSON_HEADERS,
         body: JSON.stringify({ user_ids: userIds }),
     });
-    if (!res.ok) throw await readError(res, 'Failed to add members');
+    if (!res.ok) throw await readError(res, "Couldn't add members. Try again.");
     return res.json();
 }
 
@@ -175,7 +179,7 @@ export async function removeGroupMember(
         }
     );
     if (!res.ok && res.status !== 204) {
-        throw await readError(res, 'Failed to remove member');
+        throw await readError(res, "Couldn't remove member. Try again.");
     }
 }
 
@@ -192,6 +196,6 @@ export async function fetchUserOptions(): Promise<UserOption[]> {
         credentials: 'include',
         headers: { Accept: 'application/json' },
     });
-    if (!res.ok) throw await readError(res, 'Failed to load users');
+    if (!res.ok) throw await readError(res, "Couldn't load users. Try again.");
     return res.json();
 }

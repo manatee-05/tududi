@@ -38,7 +38,10 @@ const CalendarFeedsTab: React.FC<CalendarFeedsTabProps> = ({ isActive }) => {
             .then(setFeeds)
             .catch(() =>
                 showErrorToast(
-                    t('profile.calendars.loadError', 'Could not load calendars')
+                    t(
+                        'profile.calendars.loadError',
+                        "Couldn't load calendars. Try again."
+                    )
                 )
             )
             .finally(() => setLoading(false));

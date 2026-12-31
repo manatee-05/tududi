@@ -1,4 +1,6 @@
 import React, { useState } from 'react';
+import { getIntlLocale } from '../../utils/dateUtils';
+import { Skeleton } from '../Shared/Skeleton';
 import { useTranslation } from 'react-i18next';
 import { TrashIcon } from '@heroicons/react/24/outline';
 import { useToast } from '../Shared/ToastContext';
@@ -66,7 +68,7 @@ const CalendarFeedsManager: React.FC<CalendarFeedsManagerProps> = ({
                     ? err.message
                     : t(
                           'profile.calendars.addError',
-                          'Could not add that calendar'
+                          "Couldn't add that calendar. Try again."
                       )
             );
         } finally {
@@ -87,7 +89,7 @@ const CalendarFeedsManager: React.FC<CalendarFeedsManagerProps> = ({
             showErrorToast(
                 t(
                     'profile.calendars.deleteError',
-                    'Could not remove that calendar'
+                    "Couldn't remove that calendar. Try again."
                 )
             );
         }
@@ -109,7 +111,7 @@ const CalendarFeedsManager: React.FC<CalendarFeedsManagerProps> = ({
             showErrorToast(
                 t(
                     'profile.calendars.toggleError',
-                    'Could not update that calendar'
+                    "Couldn't update that calendar. Try again."
                 )
             );
         }
@@ -118,11 +120,7 @@ const CalendarFeedsManager: React.FC<CalendarFeedsManagerProps> = ({
     return (
         <>
             <div className="mb-8 space-y-3">
-                {loading && (
-                    <p className="text-sm text-gray-500 dark:text-gray-400">
-                        {t('common.loading', 'Loading...')}
-                    </p>
-                )}
+                {loading && <Skeleton kind="lines" />}
                 {!loading && feeds.length === 0 && (
                     <p className="rounded-lg border-2 border-dashed border-gray-300 bg-gray-50 px-4 py-6 text-center text-sm text-gray-600 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-400">
                         {t(
@@ -155,7 +153,13 @@ const CalendarFeedsManager: React.FC<CalendarFeedsManagerProps> = ({
                                             {
                                                 time: new Date(
                                                     feed.last_fetched_at
-                                                ).toLocaleString(),
+                                                ).toLocaleString(
+                                                    getIntlLocale(),
+                                                    {
+                                                        dateStyle: 'medium',
+                                                        timeStyle: 'short',
+                                                    }
+                                                ),
                                             }
                                         )}`
                                       : ''}
@@ -222,7 +226,7 @@ const CalendarFeedsManager: React.FC<CalendarFeedsManagerProps> = ({
                 <h4 className="text-base font-medium text-gray-900 dark:text-white">
                     {t(
                         'profile.calendars.addTitle',
-                        'Add a calendar by link (read only)'
+                        'Add a Calendar by Link (Read Only)'
                     )}
                 </h4>
                 <div>
@@ -298,7 +302,7 @@ const CalendarFeedsManager: React.FC<CalendarFeedsManagerProps> = ({
                               'profile.calendars.checking',
                               'Checking the calendar…'
                           )
-                        : t('profile.calendars.add', 'Connect')}
+                        : t('profile.calendars.add', 'Connect Calendar')}
                 </button>
             </section>
 

@@ -6,8 +6,8 @@
         "trialUntil": "無料トライアルは {{date}} まで利用できます。"
     },
     "verification": {
-        "subject": "Tasks へようこそ - メールアドレスを確認してください",
-        "welcome": "Tasks へようこそ！",
+        "subject": "Tasks へようこそ: メールアドレスを確認してください",
+        "welcome": "Tasks へようこそ.",
         "opening": "ご登録ありがとうございます。登録を完了して Tasks を使い始めるには、下のリンクをクリックしてメールアドレスを確認してください：",
         "button": "メールアドレスを確認",
         "expires_other": "この確認リンクの有効期限は {{count}} 時間です。",
@@ -42,16 +42,16 @@
     "trialReminder": {
         "subjectTomorrow": "Tasks のトライアルは明日終了します",
         "subjectDays_other": "Tasks のトライアルは {{count}} 日後に終了します",
-        "endsTomorrow": "tududi Cloud のトライアルは明日（{{date}}）終了します。",
-        "endsInDays_other": "tududi Cloud のトライアルは {{count}} 日後の {{date}} に終了します。",
+        "endsTomorrow": "Tasks のトライアルは明日（{{date}}）終了します。",
+        "endsInDays_other": "Tasks のトライアルは {{count}} 日後の {{date}} に終了します。",
         "afterReadOnly_other": "その後、アカウントは {{count}} 日間読み取り専用になり（その間もデータをエクスポートできます）、その後削除されます。",
         "afterFree": "その後、アカウントは無料プランに移行します。",
-        "keep": "AIアシスタントやメンバーも含め、今と同じように tududi Cloud を使い続けるには、購読してください：",
+        "keep": "AIアシスタントやメンバーも含め、今と同じように Tasks を使い続けるには、購読してください：",
         "button": "購読する"
     },
     "deletionWarning": {
         "subject": "Tasks アカウントは {{date}} に削除されます",
-        "ended": "tududi Cloud のトライアルが終了し、それ以降アカウントは読み取り専用になっています。",
+        "ended": "Tasks のトライアルが終了し、それ以降アカウントは読み取り専用になっています。",
         "deleteOn": "{{date}} に、アカウントとその中のすべてのデータが削除されます。",
         "keep": "アカウントを残すには、購読してください：",
         "button": "アカウントを残す",

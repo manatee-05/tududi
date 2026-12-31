@@ -40,8 +40,8 @@ const NoteBackgroundPicker: React.FC<NoteBackgroundPickerProps> = ({
                 disabled={disabled}
                 onClick={() => onChange(null)}
                 className={`${swatch(!value)} bg-white dark:bg-gray-700`}
-                title={t('notes.noBackground', 'No background')}
-                aria-label={t('notes.noBackground', 'No background')}
+                title={t('notes.noBackground', 'No Background')}
+                aria-label={t('notes.noBackground', 'No Background')}
                 aria-pressed={!value}
             >
                 <XMarkIcon className="h-5 w-5 text-gray-400" />

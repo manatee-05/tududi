@@ -9,7 +9,7 @@ export const fetchGoals = async (areaUid?: string): Promise<Goal[]> => {
         credentials: 'include',
         headers: { Accept: 'application/json' },
     });
-    await handleAuthResponse(response, 'Failed to fetch goals.');
+    await handleAuthResponse(response, "Couldn't load goals. Try again.");
     const data = await response.json();
     return data.goals;
 };
@@ -19,7 +19,7 @@ export const fetchGoalByUid = async (uid: string): Promise<Goal> => {
         credentials: 'include',
         headers: { Accept: 'application/json' },
     });
-    await handleAuthResponse(response, 'Failed to fetch goal.');
+    await handleAuthResponse(response, "Couldn't load goal. Try again.");
     const data = await response.json();
     return data.goal;
 };
@@ -33,7 +33,7 @@ export const createGoal = async (
         headers: await getPostHeadersWithCsrf(),
         body: JSON.stringify(data),
     });
-    await handleAuthResponse(response, 'Failed to create goal.');
+    await handleAuthResponse(response, "Couldn't create goal. Try again.");
     return response.json();
 };
 
@@ -47,7 +47,7 @@ export const updateGoal = async (
         headers: await getPostHeadersWithCsrf(),
         body: JSON.stringify(data),
     });
-    await handleAuthResponse(response, 'Failed to update goal.');
+    await handleAuthResponse(response, "Couldn't update goal. Try again.");
     return response.json();
 };
 
@@ -63,7 +63,7 @@ export const reorderGoals = async (goalUids: string[]): Promise<void> => {
         },
         body: JSON.stringify({ goal_uids: goalUids }),
     });
-    await handleAuthResponse(response, 'Failed to save goal order.');
+    await handleAuthResponse(response, "Couldn't save goal order. Try again.");
 };
 
 export const deleteGoal = async (uid: string): Promise<void> => {
@@ -75,5 +75,5 @@ export const deleteGoal = async (uid: string): Promise<void> => {
             'x-csrf-token': await getCsrfToken(),
         },
     });
-    await handleAuthResponse(response, 'Failed to delete goal.');
+    await handleAuthResponse(response, "Couldn't delete goal. Try again.");
 };

@@ -1,4 +1,5 @@
 import React from 'react';
+import { getIntlLocale } from '../../utils/dateUtils';
 import { useTranslation } from 'react-i18next';
 import { CheckCircleIcon } from '@heroicons/react/24/outline';
 import Button from '../Shared/Button';
@@ -25,7 +26,10 @@ const TaskTree: React.FC<{ task: Task }> = ({ task }) => {
                 </span>
                 {(task as any).due_date && (
                     <span className="text-xs text-gray-400 dark:text-gray-500 ml-auto whitespace-nowrap">
-                        {new Date((task as any).due_date).toLocaleDateString()}
+                        {new Date((task as any).due_date).toLocaleDateString(
+                            getIntlLocale(),
+                            { dateStyle: 'medium' }
+                        )}
                     </span>
                 )}
             </div>
@@ -61,7 +65,8 @@ const TemplatePreviewModal: React.FC<TemplatePreviewModalProps> = ({
             footer={
                 <>
                     <span className="mr-auto text-xs text-gray-500 dark:text-gray-400">
-                        {tasks.length} {t('templates.tasks', 'tasks')}
+                        {tasks.length}{' '}
+                        {t('templates.tasks', 'tasks', { count: tasks.length })}
                         {template.clone_count !== undefined &&
                             template.clone_count > 0 && (
                                 <>

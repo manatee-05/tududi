@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { Skeleton } from '../Shared/Skeleton';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { FORM } from '../../constants/formClasses';
@@ -42,7 +43,7 @@ const GoogleContactsDialog: React.FC<GoogleContactsDialogProps> = ({
                 ? err.message
                 : t(
                       'googleContacts.error',
-                      'Could not reach Google Contacts. Try again.'
+                      "Couldn't reach Google Contacts. Try again."
                   )
         );
 
@@ -131,7 +132,7 @@ const GoogleContactsDialog: React.FC<GoogleContactsDialogProps> = ({
                         to="/profile?section=calendars"
                         className="font-medium text-blue-700 underline dark:text-blue-300"
                     >
-                        {t('google.openSettings', 'Open calendar settings')}
+                        {t('google.openSettings', 'Open Calendar Settings')}
                     </Link>
                 </p>
             </Dialog>
@@ -190,7 +191,7 @@ const GoogleContactsDialog: React.FC<GoogleContactsDialogProps> = ({
                         onClick={() => void finish(stopGoogleContacts)}
                         disabled={busy}
                     >
-                        {t('googleContacts.stop', 'Stop using contacts')}
+                        {t('googleContacts.stop', 'Stop Using Contacts')}
                     </Button>
                     <Button
                         ref={cancelRef}
@@ -206,16 +207,14 @@ const GoogleContactsDialog: React.FC<GoogleContactsDialogProps> = ({
                         }
                         disabled={busy || !contacts}
                     >
-                        {t('common.save', 'Save')}
+                        {t('common.save', 'Save Changes')}
                     </Button>
                 </>
             }
         >
             <div className="space-y-3">
                 {errorText}
-                {!contacts && !error && (
-                    <p>{t('common.loading', 'Loading...')}</p>
-                )}
+                {!contacts && !error && <Skeleton kind="lines" />}
                 {contacts?.length === 0 && (
                     <p>
                         {t(
@@ -232,11 +231,11 @@ const GoogleContactsDialog: React.FC<GoogleContactsDialogProps> = ({
                             onChange={(e) => setSearch(e.target.value)}
                             placeholder={t(
                                 'googleContacts.search',
-                                'Find a contact'
+                                'Find a Contact'
                             )}
                             aria-label={t(
                                 'googleContacts.search',
-                                'Find a contact'
+                                'Find a Contact'
                             )}
                             className={`${FORM.input} w-full`}
                         />
@@ -257,10 +256,10 @@ const GoogleContactsDialog: React.FC<GoogleContactsDialogProps> = ({
                                 className="font-medium text-blue-700 hover:underline dark:text-blue-300"
                             >
                                 {allShownChosen
-                                    ? t('googleContacts.clearAll', 'Clear all')
+                                    ? t('googleContacts.clearAll', 'Clear All')
                                     : t(
                                           'googleContacts.chooseAll',
-                                          'Choose all'
+                                          'Choose All'
                                       )}
                             </button>
                         </div>

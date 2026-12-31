@@ -36,7 +36,7 @@ const DemoEntry: React.FC = () => {
                         <h1 className="text-xl font-semibold text-gray-800 dark:text-gray-100 mb-2">
                             {t(
                                 'demo.unavailableTitle',
-                                'The demo is not available'
+                                'The Demo Is Not Available'
                             )}
                         </h1>
                         <p className="text-gray-600 dark:text-gray-400 mb-6">
@@ -49,7 +49,7 @@ const DemoEntry: React.FC = () => {
                             href="/login"
                             className="text-blue-500 hover:text-blue-600"
                         >
-                            {t('auth.back_to_login', 'Back to Login')}
+                            {t('auth.back_to_login', 'Back to Sign In')}
                         </a>
                     </>
                 ) : (
@@ -57,7 +57,7 @@ const DemoEntry: React.FC = () => {
                         className="text-gray-600 dark:text-gray-400"
                         data-testid="demo-opening"
                     >
-                        {t('demo.opening', 'Opening the demo...')}
+                        {t('demo.opening', 'Opening the demo…')}
                     </p>
                 )}
             </div>

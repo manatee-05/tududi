@@ -70,7 +70,7 @@ const fetchFeedList = async (): Promise<{
         credentials: 'include',
         headers: getDefaultHeaders(),
     });
-    await handleAuthResponse(response, 'Failed to load calendars.');
+    await handleAuthResponse(response, "Couldn't load calendars. Try again.");
     return response.json();
 };
 
@@ -111,7 +111,10 @@ export const createCalendarFeed = async (data: {
         headers: await getPostHeadersWithCsrf(),
         body: JSON.stringify(data),
     });
-    await handleAuthResponse(response, 'Could not add that calendar.');
+    await handleAuthResponse(
+        response,
+        "Couldn't add that calendar. Try again."
+    );
     const body = await response.json();
     return body.feed;
 };
@@ -134,7 +137,10 @@ export const updateCalendarFeed = async (
             body: JSON.stringify(data),
         }
     );
-    await handleAuthResponse(response, 'Could not update that calendar.');
+    await handleAuthResponse(
+        response,
+        "Couldn't update that calendar. Try again."
+    );
     const body = await response.json();
     return body.feed;
 };
@@ -148,7 +154,10 @@ export const deleteCalendarFeed = async (uid: string): Promise<void> => {
             headers: await getPostHeadersWithCsrf(),
         }
     );
-    await handleAuthResponse(response, 'Could not remove that calendar.');
+    await handleAuthResponse(
+        response,
+        "Couldn't remove that calendar. Try again."
+    );
 };
 
 export const fetchCalendarEvents = async (
@@ -163,7 +172,10 @@ export const fetchCalendarEvents = async (
         credentials: 'include',
         headers: getDefaultHeaders(),
     });
-    await handleAuthResponse(response, 'Failed to load calendar events.');
+    await handleAuthResponse(
+        response,
+        "Couldn't load calendar events. Try again."
+    );
     return response.json();
 };
 
@@ -176,6 +188,9 @@ export const fetchCalendarEventsRange = async (
         credentials: 'include',
         headers: getDefaultHeaders(),
     });
-    await handleAuthResponse(response, 'Failed to load calendar events.');
+    await handleAuthResponse(
+        response,
+        "Couldn't load calendar events. Try again."
+    );
     return response.json();
 };

@@ -1,5 +1,11 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { FunnelIcon, CheckIcon } from '@heroicons/react/24/outline';
+import { useTranslation } from 'react-i18next';
+import {
+    ArrowDownIcon,
+    ArrowUpIcon,
+    CheckIcon,
+    FunnelIcon,
+} from '@heroicons/react/24/outline';
 
 export interface SortOption {
     value: string;
@@ -21,6 +27,7 @@ const SortFilterButton: React.FC<SortFilterButtonProps> = ({
     size = 'desktop',
     className = '',
 }) => {
+    const { t } = useTranslation();
     const [isOpen, setIsOpen] = useState(false);
     const dropdownRef = useRef<HTMLDivElement>(null);
 
@@ -76,16 +83,21 @@ const SortFilterButton: React.FC<SortFilterButtonProps> = ({
                 <div className="flex items-center">
                     <FunnelIcon className={`${iconSize} ${iconMargin}`} />
                     <span className="whitespace-nowrap">
-                        {selectedOption?.label || 'Created at'}
+                        {selectedOption?.label ||
+                            t('sort.created_at', 'Created At')}
                     </span>
                 </div>
                 <span className={`${textSize} ${arrowMargin}`}>
-                    {value?.includes(':desc') ? '↓' : '↑'}
+                    {value?.includes(':desc') ? (
+                        <ArrowDownIcon className="h-3.5 w-3.5" />
+                    ) : (
+                        <ArrowUpIcon className="h-3.5 w-3.5" />
+                    )}
                 </span>
             </button>
             {isOpen && (
                 <div
-                    className={`origin-top-right absolute right-0 mt-1 rounded-md shadow-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 focus:outline-none z-50`}
+                    className={`origin-top-right absolute animate-menu-in right-0 mt-1 rounded-md shadow-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 focus:outline-none z-50`}
                     style={buttonStyle}
                 >
                     <div className="p-1">

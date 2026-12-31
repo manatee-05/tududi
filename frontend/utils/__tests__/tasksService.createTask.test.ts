@@ -33,9 +33,11 @@ describe('createTask', () => {
                 jsonResponse(201, { id: 1, uid: 'abc', name: 'Buy milk' })
             ) as jest.Mock; // POST /task
 
-        await expect(createTask({ name: 'Buy milk' } as any)).resolves.toEqual(
-            { id: 1, uid: 'abc', name: 'Buy milk' }
-        );
+        await expect(createTask({ name: 'Buy milk' } as any)).resolves.toEqual({
+            id: 1,
+            uid: 'abc',
+            name: 'Buy milk',
+        });
     });
 
     // #1417: when the network is unavailable, the CSRF fetch degrades
@@ -54,8 +56,8 @@ describe('createTask', () => {
                 )
             ) as jest.Mock; // POST /task queued by the service worker
 
-        await expect(createTask({ name: 'Buy milk' } as any)).rejects.toBeInstanceOf(
-            OfflineQueuedError
-        );
+        await expect(
+            createTask({ name: 'Buy milk' } as any)
+        ).rejects.toBeInstanceOf(OfflineQueuedError);
     });
 });

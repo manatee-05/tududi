@@ -1,4 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
+import { getIntlLocale } from '../../utils/dateUtils';
+import { Skeleton } from '../Shared/Skeleton';
 import { useTranslation } from 'react-i18next';
 import {
     CreditCardIcon,
@@ -70,7 +72,13 @@ const AdminBillingPage: React.FC = () => {
                 setTotal(data.total);
                 setOnTrial(data.on_trial ?? 0);
             } catch (err: any) {
-                showErrorToast(err.message || 'Failed to load billing');
+                showErrorToast(
+                    err.message ||
+                        t(
+                            'errors.loadBilling',
+                            "Couldn't load billing. Try again."
+                        )
+                );
             } finally {
                 setLoading(false);
             }
@@ -83,7 +91,11 @@ const AdminBillingPage: React.FC = () => {
     }, [load]);
 
     const formatDate = (value: string | null) =>
-        value ? new Date(value).toLocaleDateString() : '';
+        value
+            ? new Date(value).toLocaleDateString(getIntlLocale(), {
+                  dateStyle: 'medium',
+              })
+            : '';
 
     const formatTokens = (value: number) => {
         if (value >= 1_000_000) return `${(value / 1_000_000).toFixed(1)}M`;
@@ -117,7 +129,13 @@ const AdminBillingPage: React.FC = () => {
             setEditing(null);
             await load();
         } catch (err: any) {
-            showErrorToast(err.message || 'Failed to save override');
+            showErrorToast(
+                err.message ||
+                    t(
+                        'errors.saveOverride',
+                        "Couldn't save override. Try again."
+                    )
+            );
         } finally {
             setBusyUser(null);
         }
@@ -132,7 +150,13 @@ const AdminBillingPage: React.FC = () => {
             );
             await load();
         } catch (err: any) {
-            showErrorToast(err.message || 'Failed to remove override');
+            showErrorToast(
+                err.message ||
+                    t(
+                        'errors.removeOverride',
+                        "Couldn't remove override. Try again."
+                    )
+            );
         } finally {
             setBusyUser(null);
         }
@@ -147,7 +171,13 @@ const AdminBillingPage: React.FC = () => {
             );
             await load();
         } catch (err: any) {
-            showErrorToast(err.message || 'Sync failed');
+            showErrorToast(
+                err.message ||
+                    t(
+                        'admin.billing.syncFailed',
+                        "Couldn't sync with the payment provider. Try again."
+                    )
+            );
         } finally {
             setBusyUser(null);
         }
@@ -202,7 +232,7 @@ const AdminBillingPage: React.FC = () => {
             <AdminSubscriptionsTable />
 
             <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-3">
-                {t('admin.billing.allAccounts', 'All accounts')}
+                {t('admin.billing.allAccounts', 'All Accounts')}
             </h2>
 
             <form
@@ -240,7 +270,7 @@ const AdminBillingPage: React.FC = () => {
                     }`}
                     data-testid="admin-billing-trials-only"
                 >
-                    {t('admin.billing.trialsOnly', 'Trials only')}
+                    {t('admin.billing.trialsOnly', 'Trials Only')}
                 </button>
             </form>
 
@@ -303,7 +333,7 @@ const AdminBillingPage: React.FC = () => {
                                     className="px-4 py-3 text-gray-500"
                                     colSpan={7}
                                 >
-                                    {t('common.loading', 'Loading...')}
+                                    <Skeleton kind="lines" rows={4} />
                                 </td>
                             </tr>
                         ) : accounts.length === 0 ? (
@@ -314,7 +344,7 @@ const AdminBillingPage: React.FC = () => {
                                 >
                                     {t(
                                         'admin.billing.empty',
-                                        'No billing accounts yet'
+                                        'No billing accounts'
                                     )}
                                 </td>
                             </tr>
@@ -422,7 +452,7 @@ const AdminBillingPage: React.FC = () => {
                                             <span>
                                                 {a.override_plan}
                                                 {a.override_expires_at &&
-                                                    ` (${t('admin.billing.until', 'until')} ${formatDate(a.override_expires_at)})`}
+                                                    ` (${t('admin.billing.until', 'Until')} ${formatDate(a.override_expires_at)})`}
                                             </span>
                                         ) : (
                                             <span className="text-gray-400">
@@ -435,7 +465,7 @@ const AdminBillingPage: React.FC = () => {
                                             type="button"
                                             title={t(
                                                 'admin.billing.setOverride',
-                                                'Set override'
+                                                'Set Override'
                                             )}
                                             onClick={() => openOverride(a)}
                                             disabled={busyUser === a.user_id}
@@ -449,7 +479,7 @@ const AdminBillingPage: React.FC = () => {
                                                 type="button"
                                                 title={t(
                                                     'admin.billing.clearOverride',
-                                                    'Remove override'
+                                                    'Remove Override'
                                                 )}
                                                 onClick={() =>
                                                     removeOverride(a)
@@ -468,7 +498,7 @@ const AdminBillingPage: React.FC = () => {
                                                 type="button"
                                                 title={t(
                                                     'admin.billing.sync',
-                                                    'Sync from the payment provider'
+                                                    'Sync from the Payment Provider'
                                                 )}
                                                 onClick={() => sync(a)}
                                                 disabled={
@@ -499,7 +529,7 @@ const AdminBillingPage: React.FC = () => {
                         <div className="px-6 py-4 border-b border-gray-200 dark:border-gray-700">
                             <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
                                 {t('admin.billing.overrideFor', {
-                                    defaultValue: 'Plan override for {{email}}',
+                                    defaultValue: 'Plan Override for {{email}}',
                                     email: editing.email,
                                 })}
                             </h3>
@@ -571,7 +601,7 @@ const AdminBillingPage: React.FC = () => {
                                 className="px-4 py-2 rounded bg-blue-600 text-white hover:bg-blue-700 disabled:opacity-60"
                                 data-testid="admin-billing-override-save"
                             >
-                                {t('common.save', 'Save')}
+                                {t('common.save', 'Save Changes')}
                             </button>
                         </div>
                     </div>

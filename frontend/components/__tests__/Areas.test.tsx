@@ -61,9 +61,9 @@ describe('Areas overview page', () => {
     it('shows the blank slate with create actions when there are no areas', () => {
         renderAreas();
 
-        expect(screen.getByText('No areas.')).toBeInTheDocument();
-        expect(screen.getByText('Create your first area')).toBeInTheDocument();
-        expect(screen.getByText('Go to projects')).toBeInTheDocument();
+        expect(screen.getByText('No Areas')).toBeInTheDocument();
+        expect(screen.getByText('Create Your First Area')).toBeInTheDocument();
+        expect(screen.getByText('Go to Projects')).toBeInTheDocument();
         expect(screen.getByTestId('new-area-button')).toBeInTheDocument();
     });
 });

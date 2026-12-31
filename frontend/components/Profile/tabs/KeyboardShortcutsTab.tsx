@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import Notice from '../../Shared/Notice';
 import { useTranslation } from 'react-i18next';
 import { CommandLineIcon, ArrowPathIcon } from '@heroicons/react/24/outline';
 import {
@@ -177,7 +178,7 @@ const KeyboardShortcutsTab: React.FC<KeyboardShortcutsTabProps> = ({
                     <label className="text-sm font-medium text-gray-700 dark:text-gray-300">
                         {t(
                             'profile.shortcuts.enableShortcuts',
-                            'Enable Keyboard Shortcuts'
+                            'Keyboard Shortcuts'
                         )}
                     </label>
                     <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
@@ -207,19 +208,19 @@ const KeyboardShortcutsTab: React.FC<KeyboardShortcutsTabProps> = ({
 
             {/* Validation Warnings */}
             {!validation.valid && (
-                <div className="mb-6 p-4 bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-lg">
-                    <p className="text-sm font-medium text-yellow-800 dark:text-yellow-200">
+                <Notice severity="warning" className="mb-6">
+                    <p className="font-medium">
                         {t(
                             'profile.shortcuts.duplicateWarning',
                             'Duplicate shortcuts detected:'
                         )}
                     </p>
-                    <ul className="mt-2 text-xs text-yellow-700 dark:text-yellow-300 list-disc list-inside">
+                    <ul className="mt-1 list-disc list-inside">
                         {validation.duplicates.map((dup, idx) => (
                             <li key={idx}>{dup}</li>
                         ))}
                     </ul>
-                </div>
+                </Notice>
             )}
 
             {/* Shortcuts List */}
@@ -243,10 +244,10 @@ const KeyboardShortcutsTab: React.FC<KeyboardShortcutsTabProps> = ({
                             {isEditing ? (
                                 <div className="flex items-center space-x-2">
                                     {isRecording ? (
-                                        <div className="px-3 py-1.5 bg-blue-100 dark:bg-blue-900/30 border-2 border-blue-400 dark:border-blue-600 rounded text-blue-700 dark:text-blue-300 text-sm font-mono animate-pulse">
+                                        <div className="px-3 py-1.5 bg-blue-100 dark:bg-blue-900/30 border-2 border-blue-400 dark:border-blue-600 rounded text-blue-700 dark:text-blue-300 text-sm font-mono">
                                             {t(
                                                 'profile.shortcuts.pressKeys',
-                                                'Press keys...'
+                                                'Press keys'
                                             )}
                                         </div>
                                     ) : tempShortcut ? (
@@ -280,7 +281,7 @@ const KeyboardShortcutsTab: React.FC<KeyboardShortcutsTabProps> = ({
                                     >
                                         {t(
                                             'profile.shortcuts.record',
-                                            'Record'
+                                            'Record Keys'
                                         )}
                                     </button>
                                     <button
@@ -289,7 +290,7 @@ const KeyboardShortcutsTab: React.FC<KeyboardShortcutsTabProps> = ({
                                         disabled={!tempShortcut}
                                         className="px-3 py-1.5 text-xs bg-green-600 text-white rounded hover:bg-green-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                                     >
-                                        {t('common.save', 'Save')}
+                                        {t('common.save', 'Save Changes')}
                                     </button>
                                     <button
                                         type="button"
@@ -311,7 +312,10 @@ const KeyboardShortcutsTab: React.FC<KeyboardShortcutsTabProps> = ({
                                         onClick={() => handleEditClick(action)}
                                         className="px-3 py-1.5 text-xs bg-gray-200 dark:bg-gray-600 text-gray-700 dark:text-gray-200 rounded hover:bg-gray-300 dark:hover:bg-gray-500 transition-colors"
                                     >
-                                        {t('common.edit', 'Edit')}
+                                        {t(
+                                            'actions.editShortcut',
+                                            'Edit Shortcut'
+                                        )}
                                     </button>
                                 </div>
                             )}
@@ -340,14 +344,12 @@ const KeyboardShortcutsTab: React.FC<KeyboardShortcutsTabProps> = ({
             </div>
 
             {/* Info Box */}
-            <div className="mt-6 p-4 bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg">
-                <p className="text-xs text-blue-700 dark:text-blue-300">
-                    {t(
-                        'profile.shortcuts.info',
-                        'Keyboard shortcuts help you navigate quickly. Changes are saved when you click "Save Changes" at the bottom of the page. Shortcuts are disabled when typing in text fields.'
-                    )}
-                </p>
-            </div>
+            <p className="mt-6 text-sm text-gray-600 dark:text-gray-300">
+                {t(
+                    'profile.shortcuts.info',
+                    'Choose "Save Changes" at the bottom of the page to keep your changes. Shortcuts are off while you type in a text field.'
+                )}
+            </p>
         </div>
     );
 };

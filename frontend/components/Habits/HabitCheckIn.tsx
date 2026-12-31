@@ -84,7 +84,7 @@ const HabitCheckIn: React.FC<HabitCheckInProps> = ({
                             onClick={() => run()}
                             className="px-2.5 py-1 text-xs rounded-lg bg-red-600 text-white hover:bg-red-700"
                         >
-                            {t('habits.confirmSlip', 'Log slip')}
+                            {t('habits.confirmSlip', 'Log Slip')}
                         </button>
                         <button
                             type="button"
@@ -113,7 +113,7 @@ const HabitCheckIn: React.FC<HabitCheckInProps> = ({
                     >
                         <NoSymbolIcon className={lg ? 'h-5 w-5' : 'h-4 w-4'} />
                         {slippedToday
-                            ? t('habits.slippedToday', 'Slipped today')
+                            ? t('habits.slippedToday', 'Slipped Today')
                             : t('habits.slipped', 'Slipped')}
                     </button>
                 )}
@@ -153,7 +153,7 @@ const HabitCheckIn: React.FC<HabitCheckInProps> = ({
                             disabled={busy || !(parseFloat(amount) > 0)}
                             className={`px-2.5 py-1 text-xs rounded-lg ${ACCENT.solid} disabled:opacity-40`}
                         >
-                            {t('habits.add', 'Add')}
+                            {t('habits.add', 'Add Amount')}
                         </button>
                     </form>
                 ) : (
@@ -167,10 +167,10 @@ const HabitCheckIn: React.FC<HabitCheckInProps> = ({
                                 ? `${ACCENT.softBg} ${ACCENT.text}`
                                 : `${ACCENT.softerBg} ${ACCENT.text} ${ACCENT.hoverSoftBg}`
                         }`}
-                        title={t('habits.logAmount', 'Log an amount')}
+                        title={t('habits.logAmount', 'Log an Amount')}
                     >
                         <PlusIcon className={lg ? 'h-5 w-5' : 'h-4 w-4'} />
-                        {habit.habit_unit || t('habits.log', 'Log')}
+                        {habit.habit_unit || t('habits.log', 'Log Amount')}
                     </button>
                 )}
             </div>
@@ -189,7 +189,7 @@ const HabitCheckIn: React.FC<HabitCheckInProps> = ({
                 className={`flex items-center gap-1 rounded-lg ${ACCENT.softerBg} ${ACCENT.text} ${ACCENT.hoverSoftBg} transition-colors ${
                     lg ? 'px-4 py-2 text-sm' : 'px-2 py-1 text-xs'
                 }`}
-                title={t('habits.checkInOnce', 'Check in once')}
+                title={t('habits.checkInOnce', 'Check in Once')}
             >
                 <PlusIcon className={lg ? 'h-5 w-5' : 'h-4 w-4'} />1
             </button>
@@ -211,8 +211,8 @@ const HabitCheckIn: React.FC<HabitCheckInProps> = ({
             }`}
             title={
                 done
-                    ? t('habits.doneForPeriod', 'Done for now')
-                    : t('habits.complete', 'Complete habit')
+                    ? t('habits.doneForPeriod', 'Done for Now')
+                    : t('habits.complete', 'Complete Habit')
             }
         >
             {done ? (

@@ -100,7 +100,7 @@ const TaskContentCard: React.FC<TaskContentCardProps> = ({
                                 className="w-full min-h-[200px] bg-transparent border-none focus:ring-0 focus:outline-none text-gray-900 dark:text-gray-100 resize-y font-normal pr-20"
                                 placeholder={t(
                                     'task.contentPlaceholder',
-                                    'Add content here... (Markdown supported)'
+                                    'Add notes. Markdown works here'
                                 )}
                             />
                         ) : (
@@ -134,7 +134,7 @@ const TaskContentCard: React.FC<TaskContentCardProps> = ({
                                 onClick={handleSave}
                                 className="px-4 py-2 text-sm bg-green-600 dark:bg-green-500 text-white rounded hover:bg-green-700 dark:hover:bg-green-600 transition-colors"
                             >
-                                {t('common.save', 'Save')}
+                                {t('common.save', 'Save Changes')}
                             </button>
                             <button
                                 onClick={handleCancel}
@@ -151,7 +151,7 @@ const TaskContentCard: React.FC<TaskContentCardProps> = ({
                     className="rounded-lg shadow-sm bg-white dark:bg-gray-900 border-2 border-gray-50 dark:border-gray-800 hover:border-gray-200 dark:hover:border-gray-700 p-6 cursor-pointer transition-colors"
                     title={t(
                         'task.clickToEditContent',
-                        'Click to edit content'
+                        'Click to Edit Content'
                     )}
                 >
                     <MarkdownRenderer
@@ -164,7 +164,7 @@ const TaskContentCard: React.FC<TaskContentCardProps> = ({
                 <div
                     onClick={handleStartEdit}
                     className="rounded-lg shadow-sm bg-white dark:bg-gray-900 border-2 border-gray-50 dark:border-gray-800 hover:border-gray-200 dark:hover:border-gray-700 p-6 cursor-pointer transition-colors"
-                    title={t('task.clickToAddContent', 'Click to add content')}
+                    title={t('task.clickToAddContent', 'Click to Add Content')}
                 >
                     <div className="flex flex-col items-center justify-center py-8 text-gray-500 dark:text-gray-400">
                         <PencilSquareIcon className="h-12 w-12 mb-3 opacity-50" />

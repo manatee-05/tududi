@@ -104,13 +104,9 @@ describe('Blog front page', () => {
         });
         renderAt('/blog');
 
-        expect(screen.getByTestId('blog-title')).toHaveTextContent(
-            'Small things, sorted.'
-        );
+        expect(screen.getByTestId('blog-title')).toHaveTextContent('Blog');
         expect(
-            screen.getByText(
-                'Ideas and stories for running a busy home, or a busy team, with less in your head.'
-            )
+            screen.getByText('Notes published from Tasks.')
         ).toBeInTheDocument();
 
         const cards = await screen.findAllByTestId('blog-post-card');
@@ -136,7 +132,7 @@ describe('Blog front page', () => {
     it('says so when there is no blog yet', async () => {
         fetchBlogIndex.mockResolvedValue(null);
         renderAt('/blog');
-        expect(await screen.findByText('Nothing here')).toBeInTheDocument();
+        expect(await screen.findByText('Nothing Here')).toBeInTheDocument();
         expect(screen.queryByTestId('blog-cta')).not.toBeInTheDocument();
     });
 
@@ -202,8 +198,8 @@ describe('Blog post', () => {
         fetchBlogPost.mockResolvedValue(null);
         renderAt('/blog/nope');
         expect(
-            await screen.findByText('This post is not here')
+            await screen.findByText('This Post Is Not Here')
         ).toBeInTheDocument();
-        expect(screen.getByText(/All posts/)).toHaveAttribute('href', '/blog');
+        expect(screen.getByText(/All Posts/)).toHaveAttribute('href', '/blog');
     });
 });

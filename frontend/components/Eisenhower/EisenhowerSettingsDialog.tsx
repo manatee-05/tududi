@@ -211,7 +211,7 @@ const EisenhowerSettingsDialog: React.FC<EisenhowerSettingsDialogProps> = ({
                         className={hasErrors ? 'opacity-50' : ''}
                     >
                         {saving
-                            ? t('common.saving', 'Saving...')
+                            ? t('common.saving', 'Saving…')
                             : t('tasks.eisenhower.save', 'Save Categories')}
                     </Button>
                 </>

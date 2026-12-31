@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { Skeleton } from '../Shared/Skeleton';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import { useToast } from '../Shared/ToastContext';
@@ -70,7 +71,10 @@ const GroupModal: React.FC<GroupModalProps> = ({ group, onClose, onSaved }) => {
         } catch (err: any) {
             setError(
                 err.message ||
-                    t('admin.groups.failedToSave', 'Failed to save group')
+                    t(
+                        'admin.groups.failedToSave',
+                        "Couldn't save group. Try again."
+                    )
             );
         } finally {
             setSaving(false);
@@ -168,7 +172,7 @@ const MembersModal: React.FC<MembersModalProps> = ({
     onChanged,
 }) => {
     const { t } = useTranslation();
-    const { showSuccessToast, showErrorToast } = useToast();
+    const { showSuccessToast, showErrorToast, showUndoToast } = useToast();
     const [detail, setDetail] = useState<AdminGroupDetail | null>(null);
     const [users, setUsers] = useState<UserOption[]>([]);
     const [query, setQuery] = useState('');
@@ -186,7 +190,10 @@ const MembersModal: React.FC<MembersModalProps> = ({
         } catch (err: any) {
             setError(
                 err.message ||
-                    t('admin.groups.failedToLoad', 'Failed to load group')
+                    t(
+                        'admin.groups.failedToLoad',
+                        "Couldn't load group. Try again."
+                    )
             );
         } finally {
             setLoading(false);
@@ -215,12 +222,12 @@ const MembersModal: React.FC<MembersModalProps> = ({
             .slice(0, MAX_SUGGESTIONS);
     }, [users, memberIds, query]);
 
-    const add = async (user: UserOption) => {
+    const add = async (user: Pick<UserOption, 'id'>, label?: string) => {
         try {
             await addGroupMembers(group.uid, [user.id]);
             showSuccessToast(
                 t('admin.groups.memberAdded', '{{name}} added to the group', {
-                    name: displayName(user),
+                    name: label ?? displayName(user as UserOption),
                 })
             );
             await load();
@@ -228,7 +235,10 @@ const MembersModal: React.FC<MembersModalProps> = ({
         } catch (err: any) {
             showErrorToast(
                 err.message ||
-                    t('admin.groups.failedToAddMember', 'Failed to add member')
+                    t(
+                        'admin.groups.failedToAddMember',
+                        "Couldn't add member. Try again."
+                    )
             );
         }
     };
@@ -236,12 +246,13 @@ const MembersModal: React.FC<MembersModalProps> = ({
     const remove = async (userId: number, label: string) => {
         try {
             await removeGroupMember(group.uid, userId);
-            showSuccessToast(
+            showUndoToast(
                 t(
                     'admin.groups.memberRemoved',
                     '{{name}} removed from the group',
                     { name: label }
-                )
+                ),
+                () => void add({ id: userId }, label)
             );
             await load();
             onChanged();
@@ -250,7 +261,7 @@ const MembersModal: React.FC<MembersModalProps> = ({
                 err.message ||
                     t(
                         'admin.groups.failedToRemoveMember',
-                        'Failed to remove member'
+                        "Couldn't remove member. Try again."
                     )
             );
         }
@@ -274,9 +285,7 @@ const MembersModal: React.FC<MembersModalProps> = ({
                     </div>
                 )}
                 {loading ? (
-                    <div className="text-sm text-gray-600 dark:text-gray-400">
-                        {t('common.loading', 'Loading...')}
-                    </div>
+                    <Skeleton kind="lines" />
                 ) : (
                     <>
                         <div>
@@ -318,7 +327,7 @@ const MembersModal: React.FC<MembersModalProps> = ({
                                                 >
                                                     {t(
                                                         'admin.groups.removeMember',
-                                                        'Remove'
+                                                        'Remove Member'
                                                     )}
                                                 </button>
                                             </li>
@@ -380,7 +389,7 @@ const MembersModal: React.FC<MembersModalProps> = ({
                                                 >
                                                     {t(
                                                         'admin.groups.addMember',
-                                                        'Add'
+                                                        'Add Member'
                                                     )}
                                                 </button>
                                             </li>
@@ -453,7 +462,10 @@ const AdminGroupsPanel: React.FC = () => {
         } catch (err: any) {
             setError(
                 err.message ||
-                    t('admin.groups.failedToLoadList', 'Failed to load groups')
+                    t(
+                        'admin.groups.failedToLoadList',
+                        "Couldn't load groups. Try again."
+                    )
             );
             if (err.message === 'Forbidden') navigate('/today');
         } finally {
@@ -488,7 +500,10 @@ const AdminGroupsPanel: React.FC = () => {
         } catch (err: any) {
             showErrorToast(
                 err.message ||
-                    t('admin.groups.failedToDelete', 'Failed to delete group')
+                    t(
+                        'admin.groups.failedToDelete',
+                        "Couldn't delete group. Try again."
+                    )
             );
         } finally {
             setToDelete(null);
@@ -617,7 +632,10 @@ const AdminGroupsPanel: React.FC = () => {
                                                     }
                                                     className={BUTTON.secondary}
                                                 >
-                                                    {t('common.edit', 'Edit')}
+                                                    {t(
+                                                        'actions.editGroup',
+                                                        'Edit Group'
+                                                    )}
                                                 </button>
                                                 <button
                                                     type="button"
@@ -629,8 +647,8 @@ const AdminGroupsPanel: React.FC = () => {
                                                     }
                                                 >
                                                     {t(
-                                                        'common.delete',
-                                                        'Delete'
+                                                        'actions.deleteGroup',
+                                                        'Delete Group'
                                                     )}
                                                 </button>
                                             </div>

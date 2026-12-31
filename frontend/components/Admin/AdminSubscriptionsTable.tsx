@@ -1,4 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
+import { getIntlLocale } from '../../utils/dateUtils';
+import { Skeleton } from '../Shared/Skeleton';
 import { useTranslation } from 'react-i18next';
 import { ArrowPathIcon } from '@heroicons/react/24/outline';
 import {
@@ -25,7 +27,11 @@ const formatMoney = (cents: number, currency: string | null) => {
 };
 
 const formatDate = (value: string | null) =>
-    value ? new Date(value).toLocaleDateString() : '';
+    value
+        ? new Date(value).toLocaleDateString(getIntlLocale(), {
+              dateStyle: 'medium',
+          })
+        : '';
 
 const time = (value: string | null) =>
     value ? new Date(value).getTime() : null;
@@ -45,7 +51,13 @@ const AdminSubscriptionsTable: React.FC = () => {
         try {
             setData(await fetchAdminSubscriptions());
         } catch (err: any) {
-            setError(err.message || 'Failed to load subscriptions');
+            setError(
+                err.message ||
+                    t(
+                        'errors.loadSubscriptions',
+                        "Couldn't load subscriptions. Try again."
+                    )
+            );
         } finally {
             setLoading(false);
         }
@@ -98,7 +110,7 @@ const AdminSubscriptionsTable: React.FC = () => {
                     <h2 className="text-lg font-semibold text-gray-900 dark:text-white">
                         {t(
                             'admin.billing.subscriptions.title',
-                            'Paying customers'
+                            'Paying Customers'
                         )}
                     </h2>
                     {data && (
@@ -147,7 +159,7 @@ const AdminSubscriptionsTable: React.FC = () => {
                             data-testid="admin-subscriptions-show-ended"
                         >
                             {t('admin.billing.subscriptions.showEnded', {
-                                defaultValue: 'Show cancelled ({{count}})',
+                                defaultValue: 'Show Cancelled ({{count}})',
                                 count: endedCount,
                             })}
                         </button>
@@ -216,7 +228,7 @@ const AdminSubscriptionsTable: React.FC = () => {
                                     className="px-4 py-3 text-gray-500"
                                     colSpan={7}
                                 >
-                                    {t('common.loading', 'Loading...')}
+                                    <Skeleton kind="lines" rows={4} />
                                 </td>
                             </tr>
                         ) : error ? (
@@ -236,7 +248,7 @@ const AdminSubscriptionsTable: React.FC = () => {
                                 >
                                     {t(
                                         'admin.billing.subscriptions.empty',
-                                        'No paying customers yet'
+                                        'No paying customers'
                                     )}
                                 </td>
                             </tr>

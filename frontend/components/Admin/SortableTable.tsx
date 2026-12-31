@@ -106,7 +106,7 @@ export const SortHeader: React.FC<SortHeaderProps> = ({
             >
                 <span>{label}</span>
                 <Icon
-                    className={`h-4 w-4 ${active ? '' : 'opacity-0 group-hover:opacity-40'}`}
+                    className={`h-4 w-4 ${active ? '' : 'opacity-0 group-hover:opacity-40 group-focus-visible:opacity-40 touch:opacity-40'}`}
                     aria-hidden="true"
                 />
             </button>

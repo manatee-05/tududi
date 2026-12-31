@@ -125,7 +125,7 @@ const AdminUsersPage: React.FC = () => {
             showErrorToast(
                 t(
                     'adminArea.users.verificationNotSent',
-                    'Account created, but the verification email was not sent. They cannot sign in until their email is verified.'
+                    'Account created, but the verification email was not sent. Verify their email address yourself so they can sign in.'
                 )
             );
         } else if (user.invited) {

@@ -8,7 +8,7 @@ Tasks go out to Excel or CSV and come back in from either. An import is checked 
 |---|---|
 | Project page, **⋯** menu | **Import from spreadsheet…** (tasks go into this project), **Export to Excel**, **Export to CSV** (this project's tasks) |
 | **Projects** page, **Import** button | Import with no project chosen, typically a sheet with a Project column |
-| **Profile → Import & export** | Import, download the template, export every task you can see, recent imports with **Undo** |
+| **Account → Import & export** | Import, download the template, export every task you can see, recent imports with **Undo** |
 
 ## Export
 
@@ -58,7 +58,7 @@ When a UID column is mapped and **Update tasks that are already in tududi** is o
 
 ### Undo
 
-Available for 7 days, from the wizard's last step or **Profile → Import & export**. It deletes the tasks the import created, puts updated tasks back to their earlier fields and tags, and removes projects and areas the import created if nothing is left in them. Tags it created stay. A task someone changed after the import is left as it is (created or updated), and the response says how many were kept; subtasks left behind move to the top level.
+Available for 7 days, from the wizard's last step or **Account → Import & export**. It deletes the tasks the import created, puts updated tasks back to their earlier fields and tags, and removes projects and areas the import created if nothing is left in them. Tags it created stay. A task someone changed after the import is left as it is (created or updated), and the response says how many were kept; subtasks left behind move to the top level.
 
 ## Limits and safeguards
 

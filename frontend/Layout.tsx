@@ -1,4 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { useToast } from './components/Shared/ToastContext';
+import OfflineNotice from './components/Shared/OfflineNotice';
+import Notice, { NOTICE_ACTION } from './components/Shared/Notice';
+import { Skeleton } from './components/Shared/Skeleton';
 import { useTranslation } from 'react-i18next';
 import UpgradeModal from './components/Billing/UpgradeModal';
 import TrialBanner from './components/Billing/TrialBanner';
@@ -63,6 +67,7 @@ const Layout: React.FC<LayoutProps> = ({
     children,
 }) => {
     const { t } = useTranslation();
+    const { showErrorToast } = useToast();
     const navigate = useNavigate();
     const location = useLocation();
     const isUpcomingView = location.pathname === '/upcoming';
@@ -505,13 +510,7 @@ const Layout: React.FC<LayoutProps> = ({
     );
 
     if (isLoading) {
-        return renderShell(
-            <div className="flex-1 flex items-center justify-center">
-                <div className="text-xl text-gray-700 dark:text-gray-200">
-                    {t('common.loading')}
-                </div>
-            </div>
-        );
+        return renderShell(<Skeleton kind="page" />);
     }
 
     return (
@@ -538,24 +537,26 @@ const Layout: React.FC<LayoutProps> = ({
                             } max-phone:pb-[calc(84px+env(safe-area-inset-bottom))]`}
                             data-page-scroll
                         >
-                            {isError && (
-                                <div
-                                    role="alert"
-                                    className="mx-4 mb-3 flex items-center justify-between gap-3 rounded-lg bg-red-50 px-4 py-2.5 text-sm text-red-700 dark:bg-red-900/20 dark:text-red-300"
-                                >
-                                    <span>
-                                        {t('errors.somethingWentWrong')}
-                                    </span>
-                                    <button
-                                        type="button"
-                                        onClick={retryFailedLoads}
-                                        className="flex-shrink-0 rounded-md px-2.5 py-1 font-medium hover:bg-red-100 dark:hover:bg-red-900/40"
+                            <div className="mx-4 mb-3 flex flex-col gap-2 empty:hidden">
+                                {isError && (
+                                    <Notice
+                                        severity="error"
+                                        action={
+                                            <button
+                                                type="button"
+                                                onClick={retryFailedLoads}
+                                                className={NOTICE_ACTION}
+                                            >
+                                                {t('common.retry')}
+                                            </button>
+                                        }
                                     >
-                                        {t('common.retry')}
-                                    </button>
-                                </div>
-                            )}
-                            <TrialBanner />
+                                        {t('errors.somethingWentWrong')}
+                                    </Notice>
+                                )}
+                                <OfflineNotice />
+                                <TrialBanner />
+                            </div>
                             <Breadcrumbs />
                             <TaskRowExpansionProvider key={pageKey}>
                                 {page}
@@ -591,6 +592,13 @@ const Layout: React.FC<LayoutProps> = ({
                                 } catch (error) {
                                     console.error(
                                         'Error deleting project:',
+                                        error
+                                    );
+                                    showErrorToast(
+                                        t(
+                                            'errors.notDeleted',
+                                            "Couldn't delete it. Try again."
+                                        ),
                                         error
                                     );
                                 }
