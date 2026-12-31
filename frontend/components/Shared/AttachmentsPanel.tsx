@@ -292,6 +292,7 @@ const AttachmentsPanel: React.FC<AttachmentsPanelProps> = ({
                                 {previewAttachment.original_filename}
                             </h3>
                             <button
+                                type="button"
                                 onClick={() => setPreviewAttachment(null)}
                                 aria-label={t('common.close', 'Close')}
                                 className="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200"

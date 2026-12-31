@@ -52,7 +52,7 @@ class AuthService {
         };
     }
 
-    async register(email, password, language) {
+    async register(email, password, language, timezone) {
         if (!isPasswordAuthEnabled()) {
             throw new ForbiddenError(
                 'Registration with a password is off. Sign in with SSO.'
@@ -81,7 +81,7 @@ class AuthService {
                 email,
                 password,
                 transaction,
-                { language }
+                { language, timezone }
             );
 
             const emailResult = await sendVerificationEmail(
