@@ -27,7 +27,7 @@ describe('AttachmentCard inside a form', () => {
     it.each([
         ['common.preview', 'onPreview'],
         ['common.download', 'onDownload'],
-        ['common.delete', 'onDelete'],
+        ['Delete File', 'onDelete'],
     ] as const)(
         'runs its %s action without submitting the form',
         (title, handler) => {

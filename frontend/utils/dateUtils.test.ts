@@ -1,4 +1,4 @@
-import i18n from '../i18n';
+import i18n from 'i18next';
 import { formatDate, getIntlLocale } from './dateUtils';
 
 const setDevice = (language: string) =>

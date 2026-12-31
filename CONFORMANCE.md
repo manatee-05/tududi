@@ -122,7 +122,7 @@ The brand stays the product's own: the Tasks mark, the blue accent, Outfit and I
 | Rule | Status | Where | Notes |
 | --- | --- | --- | --- |
 | VER-1 | meets | `package.json` | Continues the original project's numbers. |
-| VER-2, VER-3 | meets | `package.json` | 2.1.7 became 2.2.0 with this work. A later release of the original project may use the same number. |
+| VER-2, VER-3 | meets | `package.json` | 2.1.7 became 2.2.0, then 2.3.0 with this work. A later release of the original project may use the same number. |
 
 ## Suggested additions to the standards
 

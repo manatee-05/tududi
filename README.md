@@ -229,7 +229,7 @@ tududi runs on PostgreSQL only. Set `DATABASE_URL` (for example `postgres://tudu
 
 ### Kubernetes and Helm
 
-A Helm chart lives in [`charts/tududi`](charts/tududi). Build the image first with `docker build -t tududi-fork:2.2.0 .` and load it into your cluster (`kind load docker-image`, `minikube image load`, `k3s ctr images import`; see [docs/22-kubernetes.md](docs/22-kubernetes.md#building-the-image)). The chart runs the app against PostgreSQL outside the cluster (a managed database or one you already run) or, for a quick try, a small bundled PostgreSQL:
+A Helm chart lives in [`charts/tududi`](charts/tududi). Build the image first with `docker build -t tududi-fork:2.3.0 .` and load it into your cluster (`kind load docker-image`, `minikube image load`, `k3s ctr images import`; see [docs/22-kubernetes.md](docs/22-kubernetes.md#building-the-image)). The chart runs the app against PostgreSQL outside the cluster (a managed database or one you already run) or, for a quick try, a small bundled PostgreSQL:
 
 ```bash
 # External PostgreSQL

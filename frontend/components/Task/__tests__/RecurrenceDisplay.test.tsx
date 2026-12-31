@@ -24,7 +24,9 @@ describe('RecurrenceDisplay', () => {
             />
         );
 
-        const endDay = new Date(2030, 3, 10).toLocaleDateString();
+        const endDay = new Date(2030, 3, 10).toLocaleDateString('en-US', {
+            dateStyle: 'medium',
+        });
         expect(screen.getByText(`Until ${endDay}`)).toBeInTheDocument();
     });
 });
