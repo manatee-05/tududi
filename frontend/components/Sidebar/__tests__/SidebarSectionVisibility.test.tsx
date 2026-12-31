@@ -30,6 +30,7 @@ jest.mock('../SidebarAdmin', () => ({
 jest.mock('../SidebarBookmarks', () => ({
     __esModule: true,
     default: mockStub('favorites'),
+    useHasFavorites: () => true,
 }));
 jest.mock('../SidebarProjects', () => ({
     __esModule: true,
@@ -86,11 +87,14 @@ const sections = [
     'insights',
 ];
 
-const renderSidebar = () =>
+const renderSidebar = (isOpen = true) =>
     render(
         <Sidebar
-            isSidebarOpen
-            setIsSidebarOpen={jest.fn()}
+            isOpen={isOpen}
+            setOpen={jest.fn()}
+            isPeeking={false}
+            setPeeking={jest.fn()}
+            setCurrentUser={jest.fn()}
             currentUser={{ email: 'test@example.com' }}
             isDarkMode={false}
             toggleDarkMode={jest.fn()}
@@ -186,14 +190,14 @@ describe('Sidebar section visibility', () => {
 
         expect(
             document.documentElement.style.getPropertyValue('--sidebar-width')
-        ).toBe('20.9rem');
+        ).toBe('228px');
 
         act(() => {
             useStore.getState().userSettingsStore.setSidebarWidthPercent(100);
         });
         expect(
             document.documentElement.style.getPropertyValue('--sidebar-width')
-        ).toBe('22rem');
+        ).toBe('240px');
     });
 
     it('offers a resize handle while the sidebar is open', () => {
@@ -202,10 +206,31 @@ describe('Sidebar section visibility', () => {
         expect(screen.getByTestId('sidebar-resize-handle')).toBeInTheDocument();
     });
 
-    it('renders the sections in the saved order', () => {
+    it('shows icons only, without a resize handle, when collapsed', () => {
+        renderSidebar(false);
+
+        expect(screen.getByTestId('sidebar')).toHaveAttribute(
+            'data-state',
+            'rail'
+        );
+        expect(screen.queryByTestId('sidebar-resize-handle')).toBeNull();
+        expect(screen.queryByText('Organize')).toBeNull();
+    });
+
+    it('labels the groups', () => {
+        renderSidebar();
+        expect(
+            screen.getByRole('region', { name: 'Organize' })
+        ).toContainElement(screen.getByTestId('projects'));
+        expect(screen.getByRole('region', { name: 'Track' })).toContainElement(
+            screen.getByTestId('habits')
+        );
+    });
+
+    it('renders the sections in the saved order inside each group', () => {
         act(() => {
             useStore.getState().userSettingsStore.setSidebarOrder({
-                sectionOrder: ['insights', 'notes'],
+                sectionOrder: ['insights', 'notes', 'projects', 'habits'],
             });
         });
 
@@ -214,7 +239,10 @@ describe('Sidebar section visibility', () => {
         const rendered = screen
             .getAllByTestId(new RegExp(`^(${sections.join('|')})$`))
             .map((el) => el.getAttribute('data-testid'));
-        expect(rendered.slice(0, 2)).toEqual(['insights', 'notes']);
+        expect(rendered.slice(0, 2)).toEqual(['notes', 'projects']);
+        expect(rendered.indexOf('insights')).toBeLessThan(
+            rendered.indexOf('habits')
+        );
         expect(rendered).toHaveLength(sections.length);
 
         act(() => {

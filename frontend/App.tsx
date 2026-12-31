@@ -707,6 +707,9 @@ const App: React.FC = () => {
                                     />
                                 }
                             />
+                            {/* Drawn by Layout */}
+                            <Route path="/browse" element={null} />
+                            <Route path="/account" element={null} />
                             <Route
                                 path="/about"
                                 element={<About isDarkMode={isDarkMode} />}

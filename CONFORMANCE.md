@@ -2,7 +2,7 @@
 
 Checked against contract version 0.4.0 of `manatee-05/manatee-labs-standards` on 2026-12-27. This covers the web app. The Android app lives in its own repository and needs its own file.
 
-Statuses: **meets**, **partly**, **doesn't**, **n.a.** (not applicable). A MUST that is not met needs either work or a waiver from the owner. No waivers have been granted yet.
+Statuses: **meets**, **partly**, **doesn't**, **n.a.** (not applicable). A MUST that is not met needs either work or a waiver from the owner. Waivers are listed at the end.
 
 The brand stays the product's own: the Tasks mark, the blue accent, Outfit and Inter, and light and dark surfaces.
 
@@ -30,17 +30,17 @@ The brand stays the product's own: the Tasks mark, the blue accent, Outfit and I
 | Rule | Status | Where | Notes |
 | --- | --- | --- | --- |
 | NAV-1 | meets | `Sidebar/`, `Sidebar/SidebarRail.tsx` | Items have icons and labels. In the rail the label is a tooltip and the accessible name. |
-| NAV-2 | doesn't | `Layout.tsx`, `Navbar.tsx` | A sidebar and a top bar show together, and phones have no bottom bar. |
+| NAV-2 | meets | `Sidebar.tsx`, `PhoneBar.tsx`, `Navbar.tsx` | A sidebar from 600px, a bottom bar below it. The slim bar over the page holds search and tools, no destinations. |
 | NAV-2a | meets | `Sidebar/` | More than five destinations, so a sidebar. |
-| NAV-3 | doesn't | `Layout.tsx` | The sidebar does not float. |
-| NAV-4 | doesn't | `Sidebar/` | The active pill does not glide. |
-| NAV-5 | doesn't | `Navbar.tsx` | Account is at the top right, though the app has a sidebar. |
+| NAV-3 | meets | `Sidebar.tsx`, `PhoneBar.tsx`, `Navbar.tsx` | 6px from the edges, 12px corners. |
+| NAV-4 | meets | `Sidebar/ActivePill.tsx` | Glides in the sidebar, the rail and the phone bar. Instant with reduced motion. |
+| NAV-5 | meets | `Sidebar/SidebarFooter.tsx`, `Account/` | Bottom left, above the button that collapses the sidebar. The last tab on phones. |
 | NAV-6 | meets | `Shared/SignOutDialog.tsx` | Sign Out is in the account menu and always asks. |
-| NAV-7, NAV-7a | partly | `Layout.tsx`, `Sidebar/SidebarRail.tsx` | The sidebar collapses to a rail and the content moves with it. Pages do not declare a mode, the choice is not remembered per page type, and the rail does not peek open. |
-| NAV-8, NAV-8b | doesn't | | No phone bottom bar. |
-| NAV-8a | n.a. | | Optional. |
+| NAV-7, NAV-7a | meets | `utils/navMode.ts`, `Sidebar.tsx` | Notes and tasks start as a rail, everything else open. The choice is kept per kind of page and per person, in the browser, so a second device starts from the default. The content moves for the peek too. |
+| NAV-8, NAV-8b | meets | `PhoneBar.tsx` | Today, Calendar, Browse and Account, with the button that adds things in the middle. Upcoming takes Calendar's place when the calendar is off. |
+| NAV-8a | meets | `PhoneBar.tsx` | Adding is the one action people use all day. |
 | NAV-9 | n.a. | `backend/modules/landing` | The landing pages are the original project's hosted service and are not used here. |
-| NAV-10 | partly | | The Android app's tabs have not been compared with the web. |
+| NAV-10 | partly | | The Android app has Tasks, Calendar, Projects, Inbox and Notes as tabs, and no Account tab. |
 | NAV-11 | n.a. | | Android only. |
 
 ## Feedback
@@ -128,3 +128,9 @@ The brand stays the product's own: the Tasks mark, the blue accent, Outfit and I
 
 - Where a version may be shown. The contract covers numbering only. The owner's decision for this app: people do not see it in the navigation, and admins find it in the admin area.
 - What a sidebar product does with search, notifications and quick capture, which now sit in the top bar.
+
+## Waivers
+
+| Pattern | Granted | What is allowed |
+| --- | --- | --- |
+| Sidebar groups never fold (`patterns/navigation`) | By the owner, 2026-12-27 | Projects, Areas, Notes, Tags, People, Boards, Reports and Views unfold their own items inside the sidebar. The groups themselves (Organize, Track, Favorites) are always open. |

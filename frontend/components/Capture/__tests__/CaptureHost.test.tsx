@@ -73,17 +73,14 @@ describe('CaptureHost', () => {
         act(() => closeCapture());
     });
 
-    it('shows nothing but the phone button until it is opened', () => {
+    it('shows nothing until it is opened', () => {
         renderHost();
         expect(screen.queryByTestId('capture-dialog')).not.toBeInTheDocument();
-        expect(screen.getByTestId('capture-phone-button')).toHaveTextContent(
-            'Add'
-        );
     });
 
-    it('opens on Inbox from the phone button and hides the button', async () => {
+    it('opens on Inbox with the cursor in the box', async () => {
         renderHost();
-        fireEvent.click(screen.getByTestId('capture-phone-button'));
+        act(() => openCapture('inbox'));
 
         const dialog = screen.getByTestId('capture-dialog');
         expect(dialog).not.toHaveAttribute('hidden');
@@ -91,9 +88,6 @@ describe('CaptureHost', () => {
             'aria-checked',
             'true'
         );
-        expect(
-            screen.queryByTestId('capture-phone-button')
-        ).not.toBeInTheDocument();
         await waitFor(() =>
             expect(screen.getByTestId('quick-capture-input')).toHaveFocus()
         );
@@ -236,14 +230,4 @@ describe('CaptureHost', () => {
         });
         stop();
     });
-
-    it.each(['/inbox', '/task/abc', '/note/xyz'])(
-        'keeps the phone button out of the way on %s',
-        (path) => {
-            renderHost(path);
-            expect(
-                screen.queryByTestId('capture-phone-button')
-            ).not.toBeInTheDocument();
-        }
-    );
 });

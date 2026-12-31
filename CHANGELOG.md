@@ -16,6 +16,8 @@ Notable changes to tududi. Versions match the git tags and the
 
 ### Added
 
+- On phones a bar at the bottom holds Today, Calendar, Browse and Account, with
+  the button that adds things in the middle. Browse is the sidebar as a page.
 - The Eisenhower matrix has an Edit Categories button: rename the four
   categories, pick their colors, and choose which tags, due dates and
   priorities make a task urgent or important. See
@@ -40,6 +42,10 @@ Notable changes to tududi. Versions match the git tags and the
 
 ### Changed
 
+- The sidebar floats beside the page, its items sit in labelled groups that stay
+  open, and your account is at its bottom left. Collapsed, it shows icons and
+  opens while the pointer is on it. Notes and tasks start with it collapsed;
+  your own choice is remembered.
 - On a phone the Eisenhower categories stack in one column.
 - Toasts sit at the top centre, stay longer for errors, wait while the pointer
   is on them and stack up to three.

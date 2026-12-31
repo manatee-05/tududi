@@ -368,7 +368,10 @@ tududi/                      # Repository root
 │   ├── UniversalSearch/ # Search interface
 │   │
 │   ├── Sidebar.tsx     # Left navigation sidebar
-│   ├── Navbar.tsx      # Top navigation bar
+│   ├── Navbar.tsx      # Slim bar over the page: search, Focus, capture, notifications
+│   ├── PhoneBar.tsx    # Bottom bar on phones (below 600px)
+│   ├── BrowsePage.tsx  # The sidebar's list as a page, for phones
+│   ├── Account/        # Account menu, and the Account page on phones
 │   │
 │   ├── Shared/         # Shared UI components
 │   │   ├── ConfirmDialog.tsx, DiscardChangesDialog.tsx

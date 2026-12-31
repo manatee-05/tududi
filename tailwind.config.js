@@ -50,8 +50,8 @@ module.exports = {
                 sm: ['max(0.875rem, 14px)', { lineHeight: '1.4rem' }],
             },
             spacing: {
-                sidebar: 'var(--sidebar-width, 22rem)',
-                rail: '3.5rem',
+                sidebar: 'var(--sidebar-width, 240px)',
+                rail: '56px',
             },
             // Shape, breakpoint and motion values shared by every Manatee Labs
             // product (tokens/shared.json in the standards repository).

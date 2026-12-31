@@ -13,6 +13,7 @@ import {
     filterNotesByTag,
     getRecentNotes,
 } from '../../utils/notesTreeUtils';
+import { SidebarRow } from './SidebarSection';
 
 interface SidebarNotesTreeProps {
     notes: Note[];
@@ -20,7 +21,7 @@ interface SidebarNotesTreeProps {
     handleNavClick: (path: string, title: string, icon: JSX.Element) => void;
 }
 
-const BASE_PADDING_PX = 30;
+const BASE_PADDING_PX = 40;
 const RECENT_LIMIT = 3;
 // The notes table is the place for the full list.
 const TAG_NOTES_LIMIT = 10;
@@ -59,19 +60,16 @@ const SidebarNotesTree: React.FC<SidebarNotesTreeProps> = ({
         [notes, activeTag]
     );
 
-    const itemClass = (isActive: boolean) =>
-        `flex justify-between items-center gap-2 rounded-[8px] py-[4px] max-sm:min-h-[44px] pr-[10px] text-[13.5px] max-sm:text-[16px] cursor-pointer text-gray-500 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 ${
-            isActive ? 'bg-gray-100 dark:bg-gray-700' : ''
-        }`;
-
     const sectionLabelClass =
         'pt-2 pb-0.5 pr-[10px] text-[12px] font-semibold text-gray-400 dark:text-gray-500';
 
     const renderNoteRow = (note: Note) => {
         const path = getNotePath(note);
         return (
-            <div
+            <SidebarRow
                 key={note.uid}
+                label={note.title || t('notes.untitled', 'Untitled Note')}
+                active={location.pathname === path}
                 onClick={() =>
                     handleNavClick(
                         path,
@@ -79,27 +77,23 @@ const SidebarNotesTree: React.FC<SidebarNotesTreeProps> = ({
                         <BookOpenIcon className="h-4 w-4 mr-2" />
                     )
                 }
-                style={{ paddingLeft: BASE_PADDING_PX }}
-                className={itemClass(location.pathname === path)}
-            >
-                <span className="truncate min-w-0">
-                    {note.title || t('notes.untitled', 'Untitled Note')}
-                </span>
-                {note.is_public && (
-                    <GlobeAltIcon
-                        className="h-3.5 w-3.5 flex-shrink-0 text-green-600 dark:text-green-400"
-                        title={t(
-                            'notes.publicShare.sharedTitle',
-                            'Shared with anyone who has the link'
-                        )}
-                        aria-label={t(
-                            'notes.publicShare.sharedTitle',
-                            'Shared with anyone who has the link'
-                        )}
-                        data-testid={`note-shared-indicator-${note.uid}`}
-                    />
-                )}
-            </div>
+                action={
+                    note.is_public ? (
+                        <GlobeAltIcon
+                            className="h-3.5 w-3.5 flex-shrink-0 text-green-600 dark:text-green-400"
+                            title={t(
+                                'notes.publicShare.sharedTitle',
+                                'Shared with anyone who has the link'
+                            )}
+                            aria-label={t(
+                                'notes.publicShare.sharedTitle',
+                                'Shared with anyone who has the link'
+                            )}
+                            data-testid={`note-shared-indicator-${note.uid}`}
+                        />
+                    ) : undefined
+                }
+            />
         );
     };
 
