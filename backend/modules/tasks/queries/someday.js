@@ -51,6 +51,9 @@ async function fetchSomedayExcludedTaskIds(userId) {
 async function somedayCondition(userId, mode) {
     const ids = await fetchSomedayExcludedTaskIds(userId);
     if (mode === 'only') return { id: { [Op.in]: ids } };
+    // Sequelize drops an empty NOT IN, which would leave only the closed
+    // statuses of the OR below.
+    if (ids.length === 0) return {};
     return {
         [Op.or]: [
             { id: { [Op.notIn]: ids } },
