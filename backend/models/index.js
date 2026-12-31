@@ -75,6 +75,7 @@ const Account = require('./account')(sequelize);
 const OAuthClient = require('./oauth_client')(sequelize);
 const OAuthAuthorizationCode = require('./oauth_authorization_code')(sequelize);
 const OAuthGrant = require('./oauth_grant')(sequelize);
+const ConnectToken = require('./connect_token')(sequelize);
 const { selfPersonName } = require('../utils/selfPersonName');
 
 User.hasOne(BillingAccount, { foreignKey: 'user_id', as: 'BillingAccount' });
@@ -105,6 +106,7 @@ Webhook.hasMany(WebhookDelivery, {
 WebhookDelivery.belongsTo(Webhook, { foreignKey: 'webhook_id', as: 'Webhook' });
 User.hasMany(OAuthGrant, { foreignKey: 'user_id', as: 'OAuthGrants' });
 OAuthGrant.belongsTo(User, { foreignKey: 'user_id', as: 'User' });
+ConnectToken.belongsTo(User, { foreignKey: 'user_id', as: 'User' });
 User.hasMany(ImportJob, { foreignKey: 'user_id', as: 'ImportJobs' });
 ImportJob.belongsTo(User, { foreignKey: 'user_id', as: 'User' });
 
@@ -723,4 +725,5 @@ module.exports = {
     OAuthClient,
     OAuthAuthorizationCode,
     OAuthGrant,
+    ConnectToken,
 };

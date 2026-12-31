@@ -184,7 +184,7 @@ OIDC_PROVIDER_3_AUTO_PROVISION=true
 | `OIDC_AUTO_PROVISION` | No | `true` | Auto-create users on first login |
 | `OIDC_ADMIN_EMAIL_DOMAINS` | No | - | Comma-separated domains for auto-admin |
 | `OIDC_REQUIRE_VERIFIED_EMAIL` | No | `false` | Refuse first sign-ins when the provider does not report the email as verified (see [Email verification](#email-verification)). Numbered providers use `OIDC_PROVIDER_<n>_REQUIRE_VERIFIED_EMAIL`. |
-| `OIDC_ACCESS_TOKEN_AUDIENCE` | No | - | Comma-separated audiences accepted for OAuth bearer tokens (MCP and other API clients). When unset, tokens from any audience are accepted and a warning is logged. |
+| `OIDC_ACCESS_TOKEN_AUDIENCE` | No | - | Comma-separated audiences accepted for OAuth bearer tokens (MCP and other API clients). When unset, no such token is accepted. A token that also names another audience is refused. Limited access for other projects is set up separately: [Connected Projects](38-connected-projects.md). |
 | `BASE_URL` | Yes | - | Tududi base URL (for OAuth callbacks) |
 
 **Scope Formatting:**

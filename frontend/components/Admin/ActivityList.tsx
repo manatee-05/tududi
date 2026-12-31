@@ -155,6 +155,18 @@ const describeEvent = (
                 'adminArea.activity.ssoChanged',
                 'Single sign-on settings saved'
             );
+        case 'app_api_call':
+            return t(
+                'adminArea.activity.appApiCall',
+                'Used by app {{name}}: {{action}}',
+                { name, action: details.action ?? '' }
+            );
+        case 'app_api_refused':
+            return t(
+                'adminArea.activity.appApiRefused',
+                'App {{name}} refused: {{action}}',
+                { name, action: details.action ?? '' }
+            );
         default:
             return event.type.replace(/_/g, ' ');
     }

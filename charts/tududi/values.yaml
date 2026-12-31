@@ -123,6 +123,13 @@ legal:
 extraEnv: []
 #  - name: LLM_BASE_URL
 #    value: https://api.openai.com/v1
+# Sharing with other Manatee ID projects (docs/38-connected-projects.md):
+#  - name: TUDUDI_CONNECT_ISSUERS
+#    value: https://id.example.com/application/o/printscrip/
+#  - name: TUDUDI_CONNECT_AUDIENCE
+#    value: tududi-api
+#  - name: TUDUDI_CONNECT_CLIENT_IDS
+#    value: the-calling-client-id
 # Whole Secrets or ConfigMaps to load as env (OIDC, SMTP, LLM keys...).
 extraEnvFrom: []
 #  - secretRef:

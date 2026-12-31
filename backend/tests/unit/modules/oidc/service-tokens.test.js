@@ -39,7 +39,9 @@ describe('OIDC service: tokens', () => {
             jwks_uri: 'https://id.example.test/jwks',
         });
         createRemoteJWKSet.mockReturnValue('key-set');
-        jwtVerify.mockResolvedValue({ payload: { sub: 'user-1' } });
+        jwtVerify.mockResolvedValue({
+            payload: { sub: 'user-1', aud: 'tududi-api' },
+        });
     });
 
     afterEach(() => {
@@ -50,7 +52,7 @@ describe('OIDC service: tokens', () => {
         it('verifies against the provider key set, issuer, audience and asymmetric algorithms only', async () => {
             const payload = await oidcService.validateAccessToken('token');
 
-            expect(payload).toEqual({ sub: 'user-1' });
+            expect(payload).toEqual({ sub: 'user-1', aud: 'tududi-api' });
             expect(createRemoteJWKSet).toHaveBeenCalledWith(
                 new URL('https://id.example.test/jwks')
             );
@@ -81,17 +83,29 @@ describe('OIDC service: tokens', () => {
             ).rejects.toThrow('signature verification failed');
         });
 
-        it('accepts any audience without a setting, and warns once', async () => {
+        it('refuses everything without an audience setting', async () => {
             process.env.OIDC_ACCESS_TOKEN_AUDIENCE = '';
-            const warn = jest
-                .spyOn(console, 'warn')
-                .mockImplementation(() => {});
+            await expect(oidcService.validateAccessToken('a')).rejects.toThrow(
+                'OIDC_ACCESS_TOKEN_AUDIENCE is not configured'
+            );
+            expect(jwtVerify).not.toHaveBeenCalled();
+        });
 
-            await oidcService.validateAccessToken('a');
-            await oidcService.validateAccessToken('b');
+        it('refuses a token that was also handed to another app', async () => {
+            jwtVerify.mockResolvedValue({
+                payload: { sub: 'user-1', aud: ['tududi-api', 'printscrip'] },
+            });
+            await expect(oidcService.validateAccessToken('a')).rejects.toThrow(
+                'also meant for another application'
+            );
+        });
 
-            expect(jwtVerify.mock.calls[0][2].audience).toBeUndefined();
-            expect(warn).toHaveBeenCalledTimes(1);
+        it('never accepts the audience of the limited API', async () => {
+            process.env.OIDC_ACCESS_TOKEN_AUDIENCE = 'shared-audience';
+            process.env.TUDUDI_CONNECT_AUDIENCE = 'shared-audience';
+            await expect(oidcService.validateAccessToken('a')).rejects.toThrow(
+                'OIDC_ACCESS_TOKEN_AUDIENCE is not configured'
+            );
         });
 
         it('refuses everything when no issuer is configured', async () => {

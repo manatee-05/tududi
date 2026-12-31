@@ -87,6 +87,7 @@ async function describe(rows) {
             fields: details.fields ?? null,
             role: details.role ?? null,
             name: details.name ?? null,
+            action: details.action ?? null,
             enabled: details.enabled ?? null,
         },
     }));

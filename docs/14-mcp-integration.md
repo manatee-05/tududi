@@ -139,7 +139,7 @@ Connected apps are listed under `Profile → MCP`, where **Disconnect** cuts an 
 
 A request to `/api/mcp` without credentials answers 401 with `WWW-Authenticate: Bearer resource_metadata="…"`, which is how clients find the rest.
 
-**When it is on:** by default, when the public address (`BACKEND_URL` or `BASE_URL`) is `https://` or `localhost`, and a key is set for encrypting registered client secrets (`TUDUDI_ENCRYPTION_KEY` or `TUDUDI_SESSION_SECRET`). OAuth clients refuse plain `http://` servers on other hosts, so it stays off there. Set `TUDUDI_MCP_OAUTH=false` to turn it off. With it off, an instance with `OIDC_ENABLED=true` and `OIDC_ISSUER_URL` points clients at that identity provider instead, as before; JWTs from that provider are accepted either way.
+**When it is on:** by default, when the public address (`BACKEND_URL` or `BASE_URL`) is `https://` or `localhost`, and a key is set for encrypting registered client secrets (`TUDUDI_ENCRYPTION_KEY` or `TUDUDI_SESSION_SECRET`). OAuth clients refuse plain `http://` servers on other hosts, so it stays off there. Set `TUDUDI_MCP_OAUTH=false` to turn it off. With it off, an instance with `OIDC_ENABLED=true` and `OIDC_ISSUER_URL` points clients at that identity provider instead, as before; JWTs from that provider are accepted either way, as long as `OIDC_ACCESS_TOKEN_AUDIENCE` names the audience they carry.
 
 ---
 

@@ -1,4 +1,5 @@
 const { OIDCIdentity, User } = require('../../models');
+const { tokenStore } = require('../connect');
 
 async function getUserIdentities(userId) {
     return await OIDCIdentity.findAll({
@@ -59,6 +60,7 @@ async function unlinkIdentity(identityId, userId) {
     }
 
     await identity.destroy();
+    await tokenStore.forget(userId, identity.provider_slug);
 
     return true;
 }
