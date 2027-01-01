@@ -40,6 +40,8 @@
         "intro": "Du er blevet tilføjet til et Tasks-arbejdsområde.",
         "action": "Vælg en adgangskode for at aktivere din konto og logge ind:",
         "button": "Vælg din adgangskode",
+        "actionProvider": "Accepter invitationen, og log ind med {{provider}}:",
+        "buttonProvider": "Accepter invitationen",
         "expires_one": "Linket udløber om {{count}} time. Hvis du ikke ventede dette, kan du se bort fra denne e-mail.",
         "expires_other": "Linket udløber om {{count}} timer. Hvis du ikke ventede dette, kan du se bort fra denne e-mail."
     },

@@ -7,7 +7,14 @@ const { User } = require('../../models');
 const mfaService = require('../mfa/service');
 const mfaSession = require('../mfa/session');
 const { tokenStore } = require('../connect');
-const { OidcUserError, toUserMessage } = require('./errors');
+const invitations = require('../auth/invitationService');
+const { isRegistrationEnabled } = require('../auth/registrationService');
+const { hashToken } = require('../auth/passwordResetService');
+const {
+    OidcUserError,
+    INVITATION_INVALID,
+    toUserMessage,
+} = require('./errors');
 const {
     isSuspended,
     SUSPENDED_MESSAGE,
@@ -62,10 +69,14 @@ async function listProviders(req, res) {
     try {
         const providers = await providerConfig.getAllProviders();
 
+        const open = providers.length > 0 && (await isRegistrationEnabled());
+
         const publicProviders = providers.map((p) => ({
             slug: p.slug,
             name: p.name,
             type: 'oidc',
+            // Whether signing in with it opens an account for someone new.
+            sign_up: open && p.autoProvision !== false,
         }));
 
         res.json({ providers: publicProviders });
@@ -94,6 +105,36 @@ async function initiateAuth(req, res) {
                 toUserMessage(error, 'Failed to initiate authentication')
             )
         );
+    }
+}
+
+// The "Continue with" button on an invitation page. The invitation token comes
+// in the body, so it stays out of access logs.
+async function initiateInvite(req, res) {
+    try {
+        const { slug } = req.params;
+        const token = req.body?.token;
+        if (!(await invitations.findByToken(token))) {
+            return res.status(404).json({ error: INVITATION_INVALID });
+        }
+
+        const { authUrl, bindingToken } = await oidcService.initiateAuthFlow(
+            slug,
+            false,
+            null,
+            hashToken(token)
+        );
+
+        setBindingCookie(req, res, bindingToken);
+        res.json({ redirectUrl: authUrl });
+    } catch (error) {
+        console.error('Error starting OIDC from an invitation:', error);
+        res.status(500).json({
+            error: toUserMessage(
+                error,
+                "Couldn't start signing in. Try again."
+            ),
+        });
     }
 }
 
@@ -158,11 +199,13 @@ async function handleCallback(req, res) {
             return res.redirect('/profile?section=oidc&success=linked');
         }
 
-        const { user, isNewUser } = await provisioningService.provisionUser(
-            slug,
-            result.claims,
-            req
-        );
+        const { user, isNewUser } = result.inviteTokenHash
+            ? await provisioningService.acceptInvitation(
+                  slug,
+                  result.claims,
+                  result.inviteTokenHash
+              )
+            : await provisioningService.provisionUser(slug, result.claims, req);
 
         if (isSuspended(user)) throw new OidcUserError(SUSPENDED_MESSAGE);
 
@@ -324,6 +367,7 @@ async function getUserIdentities(req, res) {
 module.exports = {
     listProviders,
     initiateAuth,
+    initiateInvite,
     handleCallback,
     initiateLink,
     unlinkIdentity,

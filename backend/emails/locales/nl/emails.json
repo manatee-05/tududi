@@ -40,6 +40,8 @@
         "intro": "Je bent toegevoegd aan een Tasks-werkruimte.",
         "action": "Kies een wachtwoord om je account te activeren en in te loggen:",
         "button": "Stel je wachtwoord in",
+        "actionProvider": "Accepteer de uitnodiging en log in met {{provider}}:",
+        "buttonProvider": "Uitnodiging accepteren",
         "expires_one": "De link verloopt over {{count}} uur. Verwachtte je dit niet? Dan kun je deze e-mail negeren.",
         "expires_other": "De link verloopt over {{count}} uur. Verwachtte je dit niet? Dan kun je deze e-mail negeren."
     },

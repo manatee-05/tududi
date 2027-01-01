@@ -25,6 +25,7 @@ const NO_QUEUE_PATHS = [
     '/api/reset-password',
     '/api/resend-verification',
     '/api/sign-in-link/',
+    '/api/invitation/',
     '/api/oidc/',
     '/api/profile/mfa',
     '/api/auth/reverify',

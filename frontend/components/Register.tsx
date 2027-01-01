@@ -6,7 +6,7 @@ import { getApiPath } from '../config/paths';
 import { PASSWORD_MIN_LENGTH } from '../utils/passwordPolicy';
 import AuthPageShell from './Auth/AuthPageShell';
 import CaptchaWidget from './Auth/CaptchaWidget';
-import OIDCProviderButtons from './Auth/OIDCProviderButtons';
+import OIDCProviderButtons, { OIDCProvider } from './Auth/OIDCProviderButtons';
 import { fetchCaptchaConfig, CaptchaConfig } from '../utils/captcha';
 import AuthField, {
     AUTH_LINK,
@@ -28,9 +28,7 @@ const Register: React.FC = () => {
     const [captchaToken, setCaptchaToken] = useState<string | null>(null);
     const [emailFormOpen, setEmailFormOpen] = useState(false);
     const [captchaReset, setCaptchaReset] = useState(0);
-    const [oidcProviders, setOidcProviders] = useState<
-        { slug: string; name: string }[]
-    >([]);
+    const [oidcProviders, setOidcProviders] = useState<OIDCProvider[]>([]);
 
     useEffect(() => {
         fetchCaptchaConfig().then(setCaptcha);
@@ -39,7 +37,14 @@ const Register: React.FC = () => {
     useEffect(() => {
         fetch(getApiPath('oidc/providers'), { credentials: 'include' })
             .then((response) => (response.ok ? response.json() : null))
-            .then((data) => setOidcProviders(data?.providers || []))
+            .then((data) =>
+                // Only the ones that open an account for someone new.
+                setOidcProviders(
+                    (data?.providers || []).filter(
+                        (provider: OIDCProvider) => provider.sign_up
+                    )
+                )
+            )
             .catch((err) =>
                 console.error('Error fetching OIDC providers:', err)
             );
@@ -149,7 +154,28 @@ const Register: React.FC = () => {
         );
     }
 
-    if (!passwordAuthEnabled) {
+    if (!registrationEnabled) {
+        return (
+            <AuthPageShell
+                title={t(
+                    'auth.registration_closed_title',
+                    'You Need an Invitation'
+                )}
+            >
+                <p className="mb-6 text-sm text-gray-600 dark:text-gray-300">
+                    {t(
+                        'auth.registration_closed_message',
+                        'New accounts on this server are by invitation. If you have one, open the link in your invitation email. If not, ask the person who runs the server.'
+                    )}
+                </p>
+                <Link to="/login" className={AUTH_LINK}>
+                    {t('auth.back_to_login', 'Back to Sign In')}
+                </Link>
+            </AuthPageShell>
+        );
+    }
+
+    if (!passwordAuthEnabled && oidcProviders.length === 0) {
         return (
             <AuthPageShell
                 title={t(
@@ -161,27 +187,6 @@ const Register: React.FC = () => {
                     {t(
                         'auth.password_registration_disabled_message',
                         "New accounts can't use a password here. Sign in with your provider instead."
-                    )}
-                </p>
-                <Link to="/login" className={AUTH_LINK}>
-                    {t('auth.back_to_login', 'Back to Sign In')}
-                </Link>
-            </AuthPageShell>
-        );
-    }
-
-    if (!registrationEnabled) {
-        return (
-            <AuthPageShell
-                title={t(
-                    'auth.registration_closed_title',
-                    'Registration Closed'
-                )}
-            >
-                <p className="mb-6 text-sm text-gray-600 dark:text-gray-300">
-                    {t(
-                        'auth.registration_closed_message',
-                        'New accounts are off. Ask your administrator for access.'
                     )}
                 </p>
                 <Link to="/login" className={AUTH_LINK}>
@@ -231,7 +236,8 @@ const Register: React.FC = () => {
                 </AuthMessage>
             )}
             <OIDCProviderButtons providers={oidcProviders} mode="signUp" />
-            {oidcProviders.length > 0 && !emailFormOpen ? (
+            {!passwordAuthEnabled ? null : oidcProviders.length > 0 &&
+              !emailFormOpen ? (
                 <button
                     type="button"
                     onClick={() => setEmailFormOpen(true)}

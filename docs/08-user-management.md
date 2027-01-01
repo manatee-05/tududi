@@ -11,7 +11,7 @@ This document explains how user management works in tududi from a user behavior 
 1. **Registration is controlled by admins**
     - By default, registration is disabled
     - Admins toggle registration on/off in Admin > Sign-In (`POST /api/admin/toggle-registration`)
-    - When disabled, only admins can create new user accounts
+    - When disabled, new people need an invitation, also to sign in with single sign-on for the first time (see [Invitations](10-oidc-sso.md#invitations))
 
 2. **Email verification is required**
     - When a user registers, they receive a verification email
@@ -324,9 +324,10 @@ to an account, so it cannot be used to discover who has signed up - Declining re
       `verification_requested: true` and `email_sent`; if email is disabled the
       account is still kept and must be verified manually.
     - **Without a password (invite):** the account is created unverified with no
-      password, and an email is sent with a set-password link (reuses the
+      password, and an email is sent with a link to `/invite` (reuses the
       password-reset token; expiry `INVITE_TOKEN_EXPIRY_HOURS`, default 168).
-      Using the link sets the password and verifies the email. The response
+      The page offers single sign-on first and a password second. Either one
+      activates the account and verifies the email. The response
       carries `invited: true` and `email_sent`; if email is disabled the account
       is still kept and the admin sets a password via update.
     - **Without an email:** a member such as a child or another household

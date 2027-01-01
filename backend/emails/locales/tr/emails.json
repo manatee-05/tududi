@@ -40,6 +40,8 @@
         "intro": "Bir Tasks çalışma alanına eklendiniz.",
         "action": "Hesabınızı etkinleştirip giriş yapmak için bir şifre belirleyin:",
         "button": "Şifrenizi belirleyin",
+        "actionProvider": "Daveti kabul edin ve {{provider}} ile giriş yapın:",
+        "buttonProvider": "Daveti kabul et",
         "expires_one": "Bağlantının süresi {{count}} saat içinde dolacak. Bunu beklemiyorsanız bu e-postayı yok sayabilirsiniz.",
         "expires_other": "Bağlantının süresi {{count}} saat içinde dolacak. Bunu beklemiyorsanız bu e-postayı yok sayabilirsiniz."
     },

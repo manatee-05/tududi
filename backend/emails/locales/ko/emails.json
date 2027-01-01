@@ -37,6 +37,8 @@
         "intro": "Tasks 워크스페이스에 추가되었습니다.",
         "action": "비밀번호를 설정해 계정을 활성화하고 로그인하세요:",
         "button": "비밀번호 설정",
+        "actionProvider": "초대를 수락하고 {{provider}}(으)로 로그인하세요:",
+        "buttonProvider": "초대 수락",
         "expires_other": "링크는 {{count}}시간 후에 만료됩니다. 예상하지 못한 이메일이라면 무시하셔도 됩니다."
     },
     "trialReminder": {

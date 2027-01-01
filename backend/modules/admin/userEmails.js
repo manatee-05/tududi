@@ -94,10 +94,10 @@ const EMAILS = [
             user.created_by_user_id && !user.password_digest
                 ? null
                 : 'Only for a member added without a password',
-        vars: () => ({
-            url: `${base()}/reset-password?token=${LINK_ON_SEND}`,
-            expiryHours: getConfig().inviteTokenExpiryHours,
-        }),
+        vars: () =>
+            require('../auth/passwordResetService').memberInviteVars(
+                LINK_ON_SEND
+            ),
         send: async ({ user }, adminId) => {
             const {
                 sendMemberInviteEmail,

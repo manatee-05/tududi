@@ -21,6 +21,7 @@ import Register from './components/Register';
 import ForgotPassword from './components/Auth/ForgotPassword';
 import ResetPassword from './components/Auth/ResetPassword';
 import SignInLink from './components/Auth/SignInLink';
+import Invitation from './components/Auth/Invitation';
 import OIDCCallback from './components/Auth/OIDCCallback';
 import OAuthConsent from './components/OAuth/OAuthConsent';
 import MobileConnect from './components/Mobile/MobileConnect';
@@ -449,6 +450,7 @@ const App: React.FC = () => {
                 {/* Reachable signed in or out: a browser that already has a
                     session can still open a member's link. */}
                 <Route path="/sign-in-link" element={<SignInLink />} />
+                <Route path="/invite" element={<Invitation />} />
                 {/* An MCP app asking for access: signed-out visitors are sent
                     to /login and brought back. Outside the app layout. */}
                 <Route

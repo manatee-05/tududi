@@ -37,6 +37,8 @@
         "intro": "あなたは Tasks のワークスペースに追加されました。",
         "action": "パスワードを設定してアカウントを有効にし、サインインしてください：",
         "button": "パスワードを設定",
+        "actionProvider": "招待を承諾し、{{provider}} でサインインしてください：",
+        "buttonProvider": "招待を承諾",
         "expires_other": "このリンクの有効期限は {{count}} 時間です。心当たりがない場合は、このメールを無視してください。"
     },
     "trialReminder": {

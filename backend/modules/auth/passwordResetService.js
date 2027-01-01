@@ -35,8 +35,23 @@ async function issueResetToken(user, expiresAt = tokenExpiry()) {
     return token;
 }
 
+// Where an invitation link leads, and the sign-in its email names first:
+// Manatee ID when the server has it, else the first provider, else none and
+// the person chooses a password.
+async function memberInviteVars(token) {
+    const config = getConfig();
+    const providers = await require('../oidc/providerConfig').getAllProviders();
+    const provider =
+        providers.find(({ slug }) => slug === 'manatee-id') || providers[0];
+    return {
+        url: `${config.frontendUrl}/invite?token=${token}`,
+        expiryHours: config.inviteTokenExpiryHours,
+        provider: provider?.name || null,
+    };
+}
+
 // Creates a set-password token for an admin-created account and emails the
-// activation link. Returns whether the email was actually sent so the caller
+// invitation link. Returns whether the email was actually sent so the caller
 // can report it; unlike registration, the account is kept either way.
 async function sendMemberInviteEmail(user, { triggeredBy = null } = {}) {
     const config = getConfig();
@@ -51,11 +66,10 @@ async function sendMemberInviteEmail(user, { triggeredBy = null } = {}) {
         return { sent: false };
     }
 
-    const setPasswordUrl = `${config.frontendUrl}/reset-password?token=${token}`;
     const result = await deliver('memberInvite', {
         user,
         triggeredBy,
-        vars: { url: setPasswordUrl, expiryHours: hours },
+        vars: await memberInviteVars(token),
     });
 
     if (result.success) {
@@ -148,6 +162,7 @@ module.exports = {
     requestPasswordReset,
     resetPasswordWithToken,
     sendMemberInviteEmail,
+    memberInviteVars,
     issueResetToken,
     hashToken,
 };

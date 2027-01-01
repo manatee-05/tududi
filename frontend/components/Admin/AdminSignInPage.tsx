@@ -92,7 +92,7 @@ const AdminSignInPage: React.FC = () => {
                                 <span className="text-amber-700 dark:text-amber-400">
                                     {t(
                                         'adminArea.signIn.registrationNoEmail',
-                                        'New accounts confirm their address by email, and email is not set up, so nobody can finish.'
+                                        "Email is not set up, so nobody can confirm their address after signing up with a password, and invitations can't be sent."
                                     )}{' '}
                                     <Link to="/admin/email" className={LINK}>
                                         {t(
@@ -104,7 +104,7 @@ const AdminSignInPage: React.FC = () => {
                             ) : (
                                 t(
                                     'adminArea.signIn.registrationHint',
-                                    'When off, accounts come from an admin or from single sign-on.'
+                                    'When off, new people need an invitation, also with single sign-on. People who have an account keep signing in.'
                                 )
                             )
                         }

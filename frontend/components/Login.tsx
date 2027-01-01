@@ -4,7 +4,7 @@ import { useNavigate, useSearchParams, Link } from 'react-router-dom';
 import i18n from 'i18next';
 import { useTranslation } from 'react-i18next';
 import { getApiPath } from '../config/paths';
-import OIDCProviderButtons from './Auth/OIDCProviderButtons';
+import OIDCProviderButtons, { OIDCProvider } from './Auth/OIDCProviderButtons';
 import CaptchaWidget from './Auth/CaptchaWidget';
 import { fetchCaptchaConfig, CaptchaConfig } from '../utils/captcha';
 import { clearCsrfToken } from '../utils/csrfService';
@@ -22,7 +22,11 @@ const Login: React.FC = () => {
     const [password, setPassword] = useState('');
     const [error, setError] = useState<string | null>(null);
     const [successMessage, setSuccessMessage] = useState<string | null>(null);
-    const [registrationEnabled, setRegistrationEnabled] = useState(false);
+    // Unknown until the server answers, so neither line about new accounts
+    // shows by mistake.
+    const [registrationEnabled, setRegistrationEnabled] = useState<
+        boolean | null
+    >(null);
     const [unverifiedEmail, setUnverifiedEmail] = useState<string | null>(null);
     const [resendState, setResendState] = useState<'idle' | 'sent'>('idle');
     const [captcha, setCaptcha] = useState<CaptchaConfig | null>(null);
@@ -33,9 +37,7 @@ const Login: React.FC = () => {
     >('loading');
     // Password (or SSO) accepted, the 2FA code still to come.
     const [mfaStep, setMfaStep] = useState(false);
-    const [oidcProviders, setOidcProviders] = useState<
-        Array<{ slug: string; name: string }>
-    >([]);
+    const [oidcProviders, setOidcProviders] = useState<OIDCProvider[]>([]);
     const navigate = useNavigate();
     const { t } = useTranslation();
     const { showErrorToast } = useToast();
@@ -265,6 +267,9 @@ const Login: React.FC = () => {
 
     // With a provider on offer the email form waits behind its own button.
     const showChoice = oidcProviders.length > 0;
+    const canSignUp =
+        registrationEnabled === true &&
+        (passwordAuthEnabled || oidcProviders.some((p) => p.sign_up));
     const showEmailForm = passwordAuthEnabled && (!showChoice || emailFormOpen);
 
     return (
@@ -419,12 +424,23 @@ const Login: React.FC = () => {
                             )}
                         </p>
                     )}
-                    {registrationEnabled && passwordAuthEnabled && (
+                    {canSignUp && (
                         <p className="mt-6 text-sm text-gray-600 dark:text-gray-300">
                             {t('auth.no_account', "Don't have an account?")}{' '}
                             <Link to="/register" className={AUTH_LINK}>
                                 {t('auth.sign_up', 'Sign Up')}
                             </Link>
+                        </p>
+                    )}
+                    {registrationEnabled === false && (
+                        <p
+                            className="mt-6 text-sm text-gray-600 dark:text-gray-300"
+                            data-testid="login-invitation-only"
+                        >
+                            {t(
+                                'auth.invitation_only',
+                                'New here? You need an invitation to join.'
+                            )}
                         </p>
                     )}
                 </>

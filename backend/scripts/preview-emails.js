@@ -47,7 +47,15 @@ const SAMPLES = {
     memberInvite: [
         {
             label: '',
-            vars: { url: url('/reset-password?token=sample'), expiryHours: 72 },
+            vars: {
+                url: url('/invite?token=sample'),
+                expiryHours: 72,
+                provider: 'Manatee ID',
+            },
+        },
+        {
+            label: 'password only',
+            vars: { url: url('/invite?token=sample'), expiryHours: 72 },
         },
     ],
     trialReminder: [

@@ -116,12 +116,10 @@ OIDC_AUTO_PROVISION=true
 OIDC_ADMIN_EMAIL_DOMAINS=example.com,mycompany.com
 ```
 
-Auto-provisioning creates an account for anyone the provider authenticates,
-regardless of the admin "registration enabled" toggle. That is the intent on
-a self-hosted instance where the IdP is the company directory. On a hosted
-instance (`TUDUDI_HOSTED_MODE=true`) the provider may be a public one such as
-Google, so new accounts are only provisioned while registration is enabled;
-existing users keep signing in either way.
+Auto-provisioning creates an account at the first sign-in, but only while
+**Let anyone create an account** is on in Admin > Sign-In. With it off (the
+default) a new person needs an invitation, see [Invitations](#invitations).
+Existing users keep signing in either way.
 
 **Required Variables:**
 - `OIDC_PROVIDER_NAME`: Display name shown to users (e.g., "Google", "Company SSO")
@@ -582,12 +580,29 @@ When `OIDC_AUTO_PROVISION=true` (default), new users are automatically created o
 2. Tududi checks if an OIDC identity exists for this provider + user ID
 3. If not, checks if a user with the email exists:
    - **User exists:** Links OIDC identity to existing user
-   - **User doesn't exist:** Creates new user with:
+   - **User doesn't exist:** Creates new user, if new accounts are open (see [Invitations](#invitations)), with:
      - Email from OIDC claims (marked verified in tududi)
      - Username from email prefix
      - No password (OIDC-only account)
      - Optional admin role (if domain matches)
 4. User is logged in
+
+#### Invitations
+
+With **Let anyone create an account** off, a first sign-in is handled like this:
+
+| Who | What happens |
+|---|---|
+| Already has a tududi account with that email | The two are linked and they are signed in |
+| Came from the link in an invitation email | The invited account is linked and they are signed in |
+| Was invited, but did not use the link | Refused, and told to open the link, unless the provider sends `email_verified: true` for that address |
+| Nobody invited them | Refused with "You need an invitation to join Tasks" |
+
+An invitation is a member added with an email and no password (Admin > Users, or Add member on the People page). Its email links to `/invite`, which offers the sign-on provider first and a password second. The link is the proof, so the email at the provider may differ from the invited one. It works once and expires after `INVITE_TOKEN_EXPIRY_HOURS` (default 168). Invitations also work with `OIDC_AUTO_PROVISION=false`.
+
+If the instance is self-hosted and has no admin yet, the first person is let in and becomes the admin.
+
+`POST /api/invitation/peek` says whose invitation a link is, and `POST /api/oidc/invite/:slug` starts the sign-in; both take `{ token }` in the body. `sign_up` in `GET /api/oidc/providers` says whether signing in opens an account for someone new.
 
 #### Email verification
 
@@ -604,9 +619,9 @@ OIDC_AUTO_PROVISION=false
 ```
 
 When disabled:
-- Only users with pre-linked OIDC identities can log in
-- New SSO users are rejected with an error
-- Useful for invite-only deployments
+- Only users with pre-linked OIDC identities can log in, and people who open an invitation link
+- Everyone else is rejected with an error, also people with a password account who have not connected the provider
+- Not needed for an invite-only server: turning off **Let anyone create an account** is enough
 
 ### Admin Role Assignment
 
@@ -673,7 +688,7 @@ OIDC_PROVIDER_NAME=Your Provider
    - Registration link is hidden
 
 2. **Registration:**
-   - `/register` page shows "Password Registration Disabled" message
+   - `/register` offers the providers only, or says an invitation is needed while new accounts are off
    - Direct registration attempts return 403 Forbidden
    - New users must use SSO (auto-provisioning must be enabled)
 
@@ -786,9 +801,13 @@ ValidationError: The 'X-Forwarded-For' header is set but the Express 'trust prox
 
 **Cause:** `OIDC_REQUIRE_VERIFIED_EMAIL` is on for this provider and it did not report `email_verified: true`. See [Email verification](#email-verification).
 
-### "Auto-provisioning disabled" Error
+### "You need an invitation to join Tasks" Error
 
-**Cause:** User doesn't exist and `OIDC_AUTO_PROVISION=false`.
+**Cause:** New accounts are off and nobody invited this person. Invite them, or turn on **Let anyone create an account** in Admin > Sign-In.
+
+### "No Tasks account is connected to this sign-in" Error
+
+**Cause:** This sign-in is not linked to an account and `OIDC_AUTO_PROVISION=false`.
 
 **Solution:**
 - Enable auto-provisioning: `OIDC_AUTO_PROVISION=true`, OR

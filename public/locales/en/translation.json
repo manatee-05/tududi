@@ -1237,8 +1237,10 @@
     "registration_failed": "Registration failed. Try again.",
     "password_registration_disabled": "Password Registration Disabled",
     "password_registration_disabled_message": "New accounts can't use a password here. Sign in with your provider instead.",
-    "registration_closed_title": "Registration Closed",
-    "registration_closed_message": "New accounts are off. Ask your administrator for access.",
+    "registration_closed_title": "You Need an Invitation",
+    "registration_closed_message": "New accounts on this server are by invitation. If you have one, open the link in your invitation email. If not, ask the person who runs the server.",
+    "invitation_only": "New here? You need an invitation to join.",
+    "continue_with": "Continue with {{provider}}",
     "confirm_password": "Confirm Password",
     "already_have_account": "Already have an account?"
   },
@@ -3703,6 +3705,12 @@
     "handToHint": "They get one notice with the number of tasks. Done tasks stay as they are.",
     "removeTitle": "Remove {{name}}?"
   },
+  "invitation": {
+    "title": "Join Tasks",
+    "intro": "This invitation is for {{email}}. Choose how you want to sign in from now on.",
+    "invalid": "This invitation has expired or was already used. If you have joined, sign in. If not, ask the person who sent it for a new one.",
+    "failed": "Couldn't load your invitation. Check your connection and try again."
+  },
   "signInLink": {
     "action": "Sign-in link",
     "title": "Sign-in Link for {{name}}",
@@ -4907,8 +4915,8 @@
       "description": "Who can create an account, and how people sign in.",
       "accounts": "Accounts",
       "registration": "Let anyone create an account",
-      "registrationNoEmail": "New accounts confirm their address by email, and email is not set up, so nobody can finish.",
-      "registrationHint": "When off, accounts come from an admin or from single sign-on.",
+      "registrationNoEmail": "Email is not set up, so nobody can confirm their address after signing up with a password, and invitations can't be sent.",
+      "registrationHint": "When off, new people need an invitation, also with single sign-on. People who have an account keep signing in.",
       "passwords": "Password sign-in",
       "passwordsHint": "Set with PASSWORD_AUTH_ENABLED on the server.",
       "sso": "Single sign-on"

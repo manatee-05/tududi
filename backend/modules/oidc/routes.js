@@ -12,6 +12,8 @@ router.get('/providers', controller.listProviders);
 
 router.get('/auth/:slug', oidcLimiter, controller.initiateAuth);
 
+router.post('/invite/:slug', oidcLimiter, controller.initiateInvite);
+
 router.get('/callback/:slug', oidcLimiter, controller.handleCallback);
 
 router.post(

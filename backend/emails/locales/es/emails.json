@@ -43,6 +43,8 @@
         "intro": "Te han añadido a un espacio de trabajo de Tasks.",
         "action": "Elige una contraseña para activar tu cuenta e iniciar sesión:",
         "button": "Establecer tu contraseña",
+        "actionProvider": "Acepta la invitación e inicia sesión con {{provider}}:",
+        "buttonProvider": "Aceptar invitación",
         "expires_one": "El enlace caduca en {{count}} hora. Si no lo esperabas, puedes ignorar este correo.",
         "expires_many": "El enlace caduca en {{count}} horas. Si no lo esperabas, puedes ignorar este correo.",
         "expires_other": "El enlace caduca en {{count}} horas. Si no lo esperabas, puedes ignorar este correo."

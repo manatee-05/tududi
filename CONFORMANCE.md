@@ -73,7 +73,7 @@ The brand stays the product's own: the Tasks mark, the blue accent, Outfit and I
 | AUTH-1 | doesn't | `Login.tsx` | Email with password, single sign-on, and QR pairing for the Android app are all offered. The owner chose these before this check, so this needs a waiver or a new decision. |
 | AUTH-2 | partly | `Auth/AuthPageShell.tsx` | The pages have their own layout, not compared with the split layout in detail. |
 | AUTH-3, AUTH-4 | n.a. | | They depend on the method chosen under AUTH-1. |
-| AUTH-5 | partly | `Register.tsx` | One flow with single sign-on, two with a password. |
+| AUTH-5 | partly | `Register.tsx`, `Auth/Invitation.tsx` | One flow with single sign-on, two with a password. Sign-up and invitations lead with Manatee ID. |
 | AUTH-6 | partly | `Login.tsx` | Not checked for every link. |
 | AUTH-7 | n.a. | | Native apps. |
 | AUTH-8 | doesn't | `Auth/OIDCCallback.tsx` | No Manatee ID video. |

@@ -40,6 +40,8 @@
         "intro": "You have been added to a Tasks workspace.",
         "action": "Choose a password to activate your account and sign in:",
         "button": "Set Your Password",
+        "actionProvider": "Accept the invitation and sign in with {{provider}}:",
+        "buttonProvider": "Accept Invitation",
         "expires_one": "The link expires in {{count}} hour. If you were not expecting this, you can ignore this email.",
         "expires_other": "The link expires in {{count}} hours. If you were not expecting this, you can ignore this email."
     },

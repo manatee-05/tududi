@@ -12,7 +12,7 @@ bar, and every page has a link back to the app.
 | Users | `/admin/users` | Find, add and open accounts |
 | Account | `/admin/users/:id` | Everything about one account, and every action on it |
 | Groups, Roles | `/admin/groups`, `/admin/roles` | See [User Groups](18-user-groups.md) and [People and Roles](19-people-and-roles.md) |
-| Sign-In | `/admin/sign-in` | Registration switch and single sign-on providers |
+| Sign-In | `/admin/sign-in` | Registration switch (off means by invitation, also for single sign-on) and the providers |
 | Activity | `/admin/activity` | Sign-ins, failed sign-ins, security changes and admin actions |
 | System | `/admin/system` | Version, database, migrations, disk space, background jobs |
 | Email | `/admin/email` | Mail settings, a test email, and the emails that failed |
