@@ -7,6 +7,7 @@ import {
     KeyboardShortcutsConfig,
     ShortcutAction,
     SHORTCUT_LABELS,
+    CALENDAR_VIEW_KEYS,
     formatShortcutDisplay,
     validateShortcuts,
     getDefaultShortcuts,
@@ -322,6 +323,31 @@ const KeyboardShortcutsTab: React.FC<KeyboardShortcutsTabProps> = ({
                         </div>
                     );
                 })}
+            </div>
+
+            <h4 className="text-sm font-medium text-gray-900 dark:text-white">
+                {t('sidebar.calendar', 'Calendar')}
+            </h4>
+            <p className="mt-1 mb-3 text-xs text-gray-500 dark:text-gray-400">
+                {t(
+                    'profile.shortcuts.calendarKeys',
+                    'Press one of these keys on the Calendar page to change the view.'
+                )}
+            </p>
+            <div className="space-y-3">
+                {CALENDAR_VIEW_KEYS.map(({ view, key }) => (
+                    <div
+                        key={view}
+                        className="flex items-center justify-between py-3 px-4 bg-gray-50 dark:bg-gray-800 rounded-lg"
+                    >
+                        <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                            {t(`calendar.${view}`)}
+                        </span>
+                        <kbd className="px-3 py-1.5 text-sm font-mono bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded shadow-sm text-gray-700 dark:text-gray-300">
+                            {key.toUpperCase()}
+                        </kbd>
+                    </div>
+                ))}
             </div>
 
             <div className="mt-8">

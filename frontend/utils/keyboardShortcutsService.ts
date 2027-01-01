@@ -54,6 +54,16 @@ export const DEFAULT_SHORTCUTS: KeyboardShortcut[] = [
     },
 ];
 
+export type CalendarKeyView = 'month' | 'week' | 'day';
+
+// Single keys that only work on the Calendar page. They cannot clash with the
+// shortcuts people record, which always have a modifier.
+export const CALENDAR_VIEW_KEYS: { view: CalendarKeyView; key: string }[] = [
+    { view: 'month', key: 'm' },
+    { view: 'week', key: 'w' },
+    { view: 'day', key: 'd' },
+];
+
 export const SHORTCUT_LABELS: Record<
     ShortcutAction,
     { labelKey: string; defaultLabel: string }

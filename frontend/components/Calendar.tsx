@@ -80,6 +80,8 @@ import {
 import { WorkBlock } from '../utils/workTimeService';
 import { FORM } from '../constants/formClasses';
 import { formatClock } from '../utils/timeFormat';
+import { CALENDAR_VIEW_KEYS } from '../utils/keyboardShortcutsService';
+import { useCalendarViewShortcuts } from '../hooks/useCalendarViewShortcuts';
 
 const HOUR_MS = 60 * 60 * 1000;
 
@@ -202,6 +204,7 @@ const Calendar: React.FC = () => {
     const { showErrorToast } = useToast();
     const [currentDate, setCurrentDate] = useState(new Date());
     const [view, setView] = useState<CalendarViewType>('month');
+    const viewKeysOn = useCalendarViewShortcuts(setView);
     const [events, setEvents] = useState<CalendarEvent[]>([]);
     const [isLoadingTasks, setIsLoadingTasks] = useState(false);
     const [selectedTask, setSelectedTask] = useState<Task | null>(null);
@@ -880,21 +883,34 @@ const Calendar: React.FC = () => {
                     <div className="flex flex-wrap items-center gap-2">
                         {/* View selector */}
                         <div className="flex rounded-lg bg-gray-100 dark:bg-gray-800 p-0.5 border border-gray-200 dark:border-gray-600">
-                            {VIEWS.map((viewType) => (
-                                <button
-                                    key={viewType}
-                                    onClick={() => setView(viewType)}
-                                    className={`px-3 py-1.5 text-sm font-medium capitalize rounded-md transition-all duration-150 ${
-                                        view === viewType
-                                            ? 'bg-white dark:bg-gray-600 text-gray-900 dark:text-gray-100 shadow-sm'
-                                            : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200'
-                                    }`}
-                                >
-                                    {viewType === 'agenda'
+                            {VIEWS.map((viewType) => {
+                                const label =
+                                    viewType === 'agenda'
                                         ? t('calendar.agenda', 'Agenda')
-                                        : t(`calendar.${viewType}`)}
-                                </button>
-                            ))}
+                                        : t(`calendar.${viewType}`);
+                                const shortcut = viewKeysOn
+                                    ? CALENDAR_VIEW_KEYS.find(
+                                          ({ view }) => view === viewType
+                                      )?.key.toUpperCase()
+                                    : undefined;
+                                return (
+                                    <button
+                                        key={viewType}
+                                        onClick={() => setView(viewType)}
+                                        title={
+                                            shortcut && `${label} (${shortcut})`
+                                        }
+                                        aria-keyshortcuts={shortcut}
+                                        className={`px-3 py-1.5 text-sm font-medium capitalize rounded-md transition-all duration-150 ${
+                                            view === viewType
+                                                ? 'bg-white dark:bg-gray-600 text-gray-900 dark:text-gray-100 shadow-sm'
+                                                : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200'
+                                        }`}
+                                    >
+                                        {label}
+                                    </button>
+                                );
+                            })}
                         </div>
 
                         {/* Navigation */}

@@ -2,6 +2,7 @@ import { errorText } from './errorText';
 import { handleAuthResponse, getPostHeadersWithCsrf } from './authUtils';
 import { getApiPath } from '../config/paths';
 import type { EisenhowerSettings } from './eisenhower';
+import type { KeyboardShortcutsConfig } from './keyboardShortcutsService';
 
 interface Profile {
     id: number;
@@ -16,6 +17,7 @@ interface Profile {
     telegram_chat_id: string | null;
     task_summary_enabled: boolean;
     task_summary_frequency: string;
+    keyboard_shortcuts?: KeyboardShortcutsConfig | null;
     features?: {
         pomodoro_enabled?: boolean;
         eisenhower_enabled?: boolean;

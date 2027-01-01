@@ -33,6 +33,8 @@ Notable changes to tududi. Versions match the git tags and the
 
 ### Added
 
+- On the calendar, M, W and D switch to the month, week and day views. They are
+  listed in Account, Shortcuts.
 - On phones a bar at the bottom holds Today, Calendar, Browse and Account, with
   the button that adds things in the middle. Browse is the sidebar as a page.
 - The Eisenhower matrix has an Edit Categories button: rename the four
