@@ -35,7 +35,10 @@ import TelegramIcon from '../Shared/Icons/TelegramIcon';
 import { useToast } from '../Shared/ToastContext';
 import { dispatchTelegramStatusChange } from '../../contexts/TelegramStatusContext';
 import ConfirmDialog from '../Shared/ConfirmDialog';
-import { getLocaleFirstDayOfWeek } from '../../utils/profileService';
+import {
+    getLocaleFirstDayOfWeek,
+    invalidateProfileCache,
+} from '../../utils/profileService';
 import {
     getTimezonesByRegion,
     getRegionDisplayName,
@@ -1105,6 +1108,7 @@ const ProfileSettings: React.FC<ProfileSettingsProps> = ({
             }
 
             const updatedProfile: Profile = await response.json();
+            invalidateProfileCache();
 
             // Save ui_settings via the dedicated endpoint which does a guaranteed
             // deep-merge (bypasses any Sequelize JSON change-detection issues).

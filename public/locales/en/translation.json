@@ -531,6 +531,7 @@
       "duplicateWith": "Conflicts with {{action}}",
       "record": "Record Keys",
       "resetToDefaults": "Reset to Defaults",
+      "calendarKeys": "Press one of these keys on the Calendar page to change the view.",
       "info": "Choose \"Save Changes\" at the bottom of the page to keep your changes. Shortcuts are off while you type in a text field.",
       "actions": {
         "inbox": "Create new Inbox item",

@@ -21,6 +21,7 @@ A planned task with a start time is a block of work time. The week and day views
 - Drops land on the quarter hour. Two blocks cannot overlap, so a block dropped on another one starts right after it. Blocks may overlap events and due dates.
 - Clicking a block changes its start and length, or removes it. The month view does not show blocks.
 - The area menu narrows tasks, work time and the list to one area. Connected calendars stay visible. When a Focus is set the calendar follows it and the menu is hidden.
+- `M`, `W` and `D` switch to the month, week and day views. They do nothing while typing, while a dialog or menu is open, or with a modifier key held, and the switch in **Account > Shortcuts** turns them off with the rest.
 
 ---
 
