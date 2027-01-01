@@ -122,7 +122,7 @@ const SecurityTab: React.FC<SecurityTabProps> = ({
                                 />
                                 <button
                                     type="button"
-                                    className="absolute inset-y-0 right-0 pr-3 flex items-center"
+                                    className="hit-area absolute inset-y-0 right-0 pr-3 flex items-center"
                                     onClick={onToggleCurrentPassword}
                                 >
                                     {showCurrentPassword ? (
@@ -153,7 +153,7 @@ const SecurityTab: React.FC<SecurityTabProps> = ({
                             />
                             <button
                                 type="button"
-                                className="absolute inset-y-0 right-0 pr-3 flex items-center"
+                                className="hit-area absolute inset-y-0 right-0 pr-3 flex items-center"
                                 onClick={onToggleNewPassword}
                             >
                                 {showNewPassword ? (
@@ -186,7 +186,7 @@ const SecurityTab: React.FC<SecurityTabProps> = ({
                             />
                             <button
                                 type="button"
-                                className="absolute inset-y-0 right-0 pr-3 flex items-center"
+                                className="hit-area absolute inset-y-0 right-0 pr-3 flex items-center"
                                 onClick={onToggleConfirmPassword}
                             >
                                 {showConfirmPassword ? (

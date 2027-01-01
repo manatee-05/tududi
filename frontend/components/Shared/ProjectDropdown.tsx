@@ -191,7 +191,7 @@ const ProjectDropdown: React.FC<ProjectDropdownProps> = ({
                             <button
                                 type="button"
                                 onClick={onClearProject}
-                                className="ml-1.5 text-blue-600 dark:text-blue-300 hover:text-blue-800 dark:hover:text-blue-100 focus:outline-none"
+                                className="hit-area ml-1.5 text-blue-600 dark:text-blue-300 hover:text-blue-800 dark:hover:text-blue-100 focus:outline-none"
                                 aria-label={t(
                                     'actions.removeNamed',
                                     'Remove {{name}}',
@@ -226,7 +226,7 @@ const ProjectDropdown: React.FC<ProjectDropdownProps> = ({
                             type="button"
                             onClick={onShowAllProjects}
                             disabled={disabled}
-                            className="absolute inset-y-0 right-0 flex items-center pr-1 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors disabled:cursor-not-allowed disabled:opacity-50"
+                            className="hit-area absolute inset-y-0 right-0 flex items-center pr-1 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors disabled:cursor-not-allowed disabled:opacity-50"
                             aria-label={
                                 dropdownOpen
                                     ? t('project.hideList', 'Hide Projects')

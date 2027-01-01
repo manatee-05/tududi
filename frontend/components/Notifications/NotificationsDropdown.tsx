@@ -331,12 +331,12 @@ const NotificationsDropdown: React.FC<NotificationsDropdownProps> = ({
         <div className="relative" ref={dropdownRef}>
             <button
                 onClick={handleToggle}
-                className="relative flex items-center justify-center max-md:h-11 max-md:w-11 focus:outline-none"
+                className="relative flex h-9 w-9 items-center justify-center rounded-item transition-colors duration-fast hover:bg-gray-100 dark:hover:bg-gray-700 max-md:h-11 max-md:w-11 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
                 aria-label={t('profile.notifications')}
             >
                 <BellIcon className="h-6 w-6 text-gray-700 dark:text-gray-300" />
                 {unreadCount > 0 && (
-                    <span className="absolute -top-0.5 -right-0.5 bg-red-600 text-white text-[12px] rounded-full h-4 min-w-4 px-1 flex items-center justify-center font-medium">
+                    <span className="absolute right-0 top-0 bg-red-600 text-white text-[12px] rounded-full h-4 min-w-4 px-1 flex items-center justify-center font-medium">
                         {unreadCount > 99 ? '99+' : unreadCount}
                     </span>
                 )}
@@ -361,7 +361,7 @@ const NotificationsDropdown: React.FC<NotificationsDropdownProps> = ({
                         {unreadCount > 0 && (
                             <button
                                 onClick={handleMarkAllAsRead}
-                                className="text-xs text-blue-500 hover:text-blue-600 dark:text-blue-400 dark:hover:text-blue-300"
+                                className="hit-area-y text-xs text-blue-500 hover:text-blue-600 dark:text-blue-400 dark:hover:text-blue-300"
                             >
                                 {t(
                                     'notifications.markAllRead',
@@ -490,7 +490,7 @@ const NotificationsDropdown: React.FC<NotificationsDropdownProps> = ({
                                                         </p>
                                                     )}
                                                 </div>
-                                                <div className="flex items-center space-x-1 ml-2">
+                                                <div className="flex items-center space-x-2.5 ml-2">
                                                     {!notification.read_at && (
                                                         <button
                                                             onClick={(e) => {
@@ -499,7 +499,7 @@ const NotificationsDropdown: React.FC<NotificationsDropdownProps> = ({
                                                                     notification.uid
                                                                 );
                                                             }}
-                                                            className="p-1 hover:bg-gray-200 dark:hover:bg-gray-600 rounded"
+                                                            className="hit-area p-1 hover:bg-gray-200 dark:hover:bg-gray-600 rounded"
                                                             title={t(
                                                                 'notifications.markAsRead',
                                                                 'Mark as Read'
@@ -515,7 +515,7 @@ const NotificationsDropdown: React.FC<NotificationsDropdownProps> = ({
                                                                 notification.uid
                                                             );
                                                         }}
-                                                        className="p-1 hover:bg-gray-200 dark:hover:bg-gray-600 rounded"
+                                                        className="hit-area p-1 hover:bg-gray-200 dark:hover:bg-gray-600 rounded"
                                                         title={t(
                                                             'notifications.delete',
                                                             'Delete'

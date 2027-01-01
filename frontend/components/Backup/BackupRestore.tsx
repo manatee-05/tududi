@@ -433,7 +433,7 @@ const BackupRestore: React.FC<BackupRestoreProps> = ({
                                         <button
                                             onClick={loadBackups}
                                             disabled={isLoadingBackups}
-                                            className="text-sm text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 flex items-center"
+                                            className="hit-area-y text-sm text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 flex items-center"
                                         >
                                             <ArrowPathIcon
                                                 className={`h-4 w-4 mr-1 ${isLoadingBackups ? 'animate-spin' : ''}`}
@@ -566,14 +566,14 @@ const BackupRestore: React.FC<BackupRestoreProps> = ({
                                                                     </div>
                                                                 </td>
                                                                 <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
-                                                                    <div className="flex items-center justify-end space-x-2">
+                                                                    <div className="flex items-center justify-end space-x-4">
                                                                         <button
                                                                             onClick={() =>
                                                                                 handleRestoreBackup(
                                                                                     backup.uid
                                                                                 )
                                                                             }
-                                                                            className="text-blue-600 hover:text-blue-900 dark:text-blue-400 dark:hover:text-blue-300"
+                                                                            className="hit-area text-blue-600 hover:text-blue-900 dark:text-blue-400 dark:hover:text-blue-300"
                                                                             title={t(
                                                                                 'backup.restore',
                                                                                 'Restore'
@@ -587,7 +587,7 @@ const BackupRestore: React.FC<BackupRestoreProps> = ({
                                                                                     backup.uid
                                                                                 )
                                                                             }
-                                                                            className="text-green-600 hover:text-green-900 dark:text-green-400 dark:hover:text-green-300"
+                                                                            className="hit-area text-green-600 hover:text-green-900 dark:text-green-400 dark:hover:text-green-300"
                                                                             title={t(
                                                                                 'backup.download',
                                                                                 'Download'
@@ -601,7 +601,7 @@ const BackupRestore: React.FC<BackupRestoreProps> = ({
                                                                                     backup.uid
                                                                                 )
                                                                             }
-                                                                            className="text-red-600 hover:text-red-900 dark:text-red-400 dark:hover:text-red-300"
+                                                                            className="hit-area text-red-600 hover:text-red-900 dark:text-red-400 dark:hover:text-red-300"
                                                                             title={t(
                                                                                 'backup.delete',
                                                                                 'Delete'

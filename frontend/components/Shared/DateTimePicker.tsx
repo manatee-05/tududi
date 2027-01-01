@@ -361,7 +361,7 @@ const DateTimePicker: React.FC<DateTimePickerProps> = ({
                             type="button"
                             onClick={handleClear}
                             aria-label={t('datePicker.clear', 'Clear Date')}
-                            className="absolute right-8 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 text-xs w-4 h-4 flex items-center justify-center"
+                            className="hit-area-y absolute right-8 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 text-xs w-7 h-4 flex items-center justify-center"
                         >
                             <XMarkIcon className="h-3.5 w-3.5" />
                         </button>
@@ -410,7 +410,7 @@ const DateTimePicker: React.FC<DateTimePickerProps> = ({
                             <button
                                 type="button"
                                 onClick={() => navigateMonth('prev')}
-                                className="p-1 hover:bg-gray-100 dark:hover:bg-gray-600 rounded"
+                                className="hit-area p-1 hover:bg-gray-100 dark:hover:bg-gray-600 rounded"
                             >
                                 <ChevronLeftIcon className="w-5 h-5 text-gray-600 dark:text-gray-300" />
                             </button>
@@ -421,7 +421,7 @@ const DateTimePicker: React.FC<DateTimePickerProps> = ({
                             <button
                                 type="button"
                                 onClick={() => navigateMonth('next')}
-                                className="p-1 hover:bg-gray-100 dark:hover:bg-gray-600 rounded"
+                                className="hit-area p-1 hover:bg-gray-100 dark:hover:bg-gray-600 rounded"
                             >
                                 <ChevronRightIcon className="w-5 h-5 text-gray-600 dark:text-gray-300" />
                             </button>

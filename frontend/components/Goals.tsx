@@ -250,7 +250,7 @@ const Goals: React.FC = () => {
                         <div className="flex flex-wrap gap-2">
                             <button
                                 onClick={() => setSelectedAreaUid(null)}
-                                className={`px-3 py-1 rounded-full text-xs font-medium transition-colors ${
+                                className={`hit-area-y px-3 py-1 rounded-full text-xs font-medium transition-colors ${
                                     selectedAreaUid === null
                                         ? 'bg-gray-800 text-white dark:bg-gray-200 dark:text-gray-900'
                                         : 'bg-gray-100 text-gray-600 hover:bg-gray-200 dark:bg-gray-700 dark:text-gray-300 dark:hover:bg-gray-600'
@@ -268,7 +268,7 @@ const Goals: React.FC = () => {
                                                 : area.uid!
                                         )
                                     }
-                                    className={`px-3 py-1 rounded-full text-xs font-medium transition-colors ${
+                                    className={`hit-area-y px-3 py-1 rounded-full text-xs font-medium transition-colors ${
                                         selectedAreaUid === area.uid
                                             ? 'text-white'
                                             : 'bg-gray-100 text-gray-600 hover:bg-gray-200 dark:bg-gray-700 dark:text-gray-300 dark:hover:bg-gray-600'

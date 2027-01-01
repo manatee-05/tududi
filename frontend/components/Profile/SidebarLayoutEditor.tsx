@@ -203,7 +203,7 @@ const SortablePreviewRow: React.FC<
                     ref={setActivatorNodeRef}
                     aria-label={moveLabel}
                     title={moveLabel}
-                    className="cursor-grab touch-none rounded p-0.5 text-gray-300 hover:text-gray-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 active:cursor-grabbing dark:text-gray-600 dark:hover:text-gray-400"
+                    className="hit-area cursor-grab touch-none rounded p-0.5 text-gray-300 hover:text-gray-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 active:cursor-grabbing dark:text-gray-600 dark:hover:text-gray-400"
                     {...attributes}
                     {...listeners}
                 >

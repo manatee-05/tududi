@@ -133,6 +133,34 @@
     outline-offset: 2px;
 }
 
+/* Comfortable mouse and trackpad targets. A control that looks small keeps its
+   size and gets an invisible area around it that also takes the click, at least
+   32px across. Use hit-area on a control that stands alone, and hit-area-y on
+   controls that sit side by side, where growing sideways would cover the
+   neighbor. They need an element that does not clip its overflow. They are in
+   the components layer so that a position class such as absolute still wins. */
+@layer components {
+    .hit-area,
+    .hit-area-y {
+        position: relative;
+    }
+
+    .hit-area::after,
+    .hit-area-y::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 100%;
+        height: max(100%, 32px);
+        transform: translate(-50%, -50%);
+    }
+
+    .hit-area::after {
+        width: max(100%, 32px);
+    }
+}
+
 /* Hide scrollbar for mobile tab navigation */
 .scrollbar-hide {
     scrollbar-width: none; /* Firefox */

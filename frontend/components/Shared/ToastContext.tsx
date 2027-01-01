@@ -212,7 +212,7 @@ const ToastItem: React.FC<{
                     type="button"
                     onClick={close}
                     aria-label={t('common.close', 'Close')}
-                    className={`${TOAST_BUTTON} p-1.5 text-white/70 hover:text-white`}
+                    className={`hit-area ${TOAST_BUTTON} p-1.5 text-white/70 hover:text-white`}
                 >
                     <XMarkIcon className="h-5 w-5" />
                 </button>

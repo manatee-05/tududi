@@ -119,7 +119,7 @@ const TagRow: React.FC<TagRowProps> = ({ tag, onEdit, onDelete }) => {
                         e.stopPropagation();
                         setMenuOpen((open) => !open);
                     }}
-                    className="focus:outline-none opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 touch:opacity-100 transition-opacity duration-200 p-1 rounded text-gray-400 hover:text-gray-600 dark:text-gray-500 dark:hover:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-600"
+                    className="hit-area focus:outline-none opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 touch:opacity-100 transition-opacity duration-200 p-1 rounded text-gray-400 hover:text-gray-600 dark:text-gray-500 dark:hover:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-600"
                     aria-label={t('tags.toggleDropdownMenu', 'Open Menu')}
                     data-testid={`tag-dropdown-${tag.uid || tag.id}`}
                 >

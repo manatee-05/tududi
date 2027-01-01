@@ -270,7 +270,7 @@ const ProjectAIInsights = forwardRef<
                         onClick={dismiss}
                         disabled={isLoading}
                         title={t('common.close', 'Close')}
-                        className="p-1 rounded text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="hit-area p-1 rounded text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                         <XMarkIcon className="h-3.5 w-3.5" />
                     </button>

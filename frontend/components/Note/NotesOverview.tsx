@@ -330,7 +330,7 @@ const NotesOverview: React.FC<NotesOverviewProps> = ({ onNewNote }) => {
                     <button
                         type="button"
                         onClick={() => toggleSort(id)}
-                        className={`inline-flex max-w-full items-center gap-1 hover:text-black dark:hover:text-white ${
+                        className={`hit-area-y inline-flex max-w-full items-center gap-1 hover:text-black dark:hover:text-white ${
                             isSorted ? 'text-gray-900 dark:text-gray-100' : ''
                         }`}
                     >
@@ -359,7 +359,7 @@ const NotesOverview: React.FC<NotesOverviewProps> = ({ onNewNote }) => {
                         onDoubleClick={() => resetColumnWidth(id)}
                         onKeyDown={(event) => onHandleKeyDown(id, event)}
                         data-testid={`notes-resize-${id}`}
-                        className="absolute inset-y-1 right-0 w-2 cursor-col-resize rounded hover:bg-gray-300 focus:bg-gray-300 focus:outline-none dark:hover:bg-white/15 dark:focus:bg-white/15"
+                        className="absolute inset-y-1 right-0 w-3 cursor-col-resize rounded hover:bg-gray-300 focus:bg-gray-300 focus:outline-none dark:hover:bg-white/15 dark:focus:bg-white/15"
                     />
                 )}
             </th>
@@ -375,7 +375,11 @@ const NotesOverview: React.FC<NotesOverviewProps> = ({ onNewNote }) => {
                         key={id}
                         className="truncate px-3 py-2 font-medium text-gray-900 dark:text-gray-100"
                     >
-                        <Link to={`/notes/${note.uid}`} title={note.title}>
+                        <Link
+                            to={`/notes/${note.uid}`}
+                            title={note.title}
+                            className="-my-2 block truncate py-2"
+                        >
                             {note.title || t('notes.untitled', 'Untitled Note')}
                         </Link>
                     </td>
@@ -445,7 +449,7 @@ const NotesOverview: React.FC<NotesOverviewProps> = ({ onNewNote }) => {
                                 onClick={() =>
                                     setIsSearchExpanded(!isSearchExpanded)
                                 }
-                                className={`flex items-center transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-inset rounded-lg p-1.5 sm:p-2 ${
+                                className={`hit-area flex items-center transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-inset rounded-lg p-1.5 sm:p-2 ${
                                     isSearchExpanded
                                         ? 'bg-blue-50/70 dark:bg-blue-900/20'
                                         : 'bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700'

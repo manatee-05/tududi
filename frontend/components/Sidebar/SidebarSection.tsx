@@ -12,7 +12,7 @@ export const ROW_ACTIVE = 'text-gray-900 dark:text-gray-50 font-semibold';
 export const ICON_CLASS = 'h-[18px] w-[18px] shrink-0';
 
 const SMALL_BUTTON =
-    'flex h-6 w-6 max-phone:h-11 max-phone:w-9 items-center justify-center rounded-md text-gray-400 dark:text-gray-500 hover:text-gray-900 dark:hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500';
+    'hit-area flex h-6 w-6 max-phone:h-11 max-phone:w-9 items-center justify-center rounded-md text-gray-400 dark:text-gray-500 hover:text-gray-900 dark:hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500';
 
 interface SidebarRowProps {
     label: React.ReactNode;

@@ -139,7 +139,7 @@ const NotificationTypeRow: React.FC<NotificationTypeRowProps> = ({
             onClick={() => isAvailable && onToggle(channel, !isEnabled)}
             disabled={!isAvailable}
             className={`
-                relative inline-flex h-5 w-9 items-center rounded-full
+                hit-area inline-flex h-5 w-9 items-center rounded-full
                 transition-colors duration-200 ease-in-out
                 ${isAvailable ? 'focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2' : 'cursor-not-allowed opacity-50'}
                 ${isEnabled && isAvailable ? 'bg-blue-500' : 'bg-gray-300 dark:bg-gray-600'}

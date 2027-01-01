@@ -403,7 +403,7 @@ const TaskRowCollapsed: React.FC<TaskRowCollapsedProps> = ({
                                     ? t('tasks.hideSubtasks', 'Hide Subtasks')
                                     : t('tasks.showSubtasks', 'Show Subtasks')
                             }
-                            className={`ml-1 flex items-center gap-0.5 h-5 px-1.5 rounded-full border transition-colors flex-shrink-0 ${
+                            className={`hit-area ml-1 flex items-center gap-0.5 h-5 px-1.5 rounded-full border transition-colors flex-shrink-0 ${
                                 showSubtasks
                                     ? 'bg-blue-50 text-blue-600 border-blue-200 dark:bg-blue-900/40 dark:border-blue-700 dark:text-blue-100'
                                     : 'text-gray-400 border-transparent hover:border-gray-200 hover:text-gray-600 dark:hover:border-gray-600'
@@ -431,7 +431,7 @@ const TaskRowCollapsed: React.FC<TaskRowCollapsedProps> = ({
                                         stop(e);
                                         openTaskPanel(task.parent_task!.uid!);
                                     }}
-                                    className="hover:underline max-w-[12rem] truncate"
+                                    className="-my-1 max-w-[12rem] truncate py-1 hover:underline"
                                 >
                                     {task.parent_task.name}
                                 </button>
@@ -443,7 +443,7 @@ const TaskRowCollapsed: React.FC<TaskRowCollapsedProps> = ({
                                 <Link
                                     to={projectHref}
                                     onClick={stop}
-                                    className="hover:underline max-w-[12rem] truncate"
+                                    className="-my-1 max-w-[12rem] truncate py-1 hover:underline"
                                 >
                                     {project!.name}
                                 </Link>
@@ -459,7 +459,7 @@ const TaskRowCollapsed: React.FC<TaskRowCollapsedProps> = ({
                                     <Link
                                         to={`/area/${area!.uid}-${slug(area!.name)}`}
                                         onClick={stop}
-                                        className="hover:underline max-w-[12rem] truncate"
+                                        className="-my-1 max-w-[12rem] truncate py-1 hover:underline"
                                     >
                                         {area!.name}
                                     </Link>
@@ -477,7 +477,7 @@ const TaskRowCollapsed: React.FC<TaskRowCollapsedProps> = ({
                                         key={tag.uid || tag.name}
                                         to={`/tag/${tag.uid ? `${tag.uid}-` : ''}${slug(tag.name)}`}
                                         onClick={stop}
-                                        className="inline-flex items-center gap-1 px-2 py-px rounded-full text-[12px] font-medium bg-gray-100 dark:bg-gray-800 text-gray-500 dark:text-gray-400 [.task-sheet_&]:!bg-transparent [.task-sheet_&]:!px-0 [.task-sheet_&]:text-[12px] [.task-sheet_&]:font-normal [.task-sheet_&]:!text-gray-500 dark:[.task-sheet_&]:!text-gray-400"
+                                        className="relative after:absolute after:inset-x-0 after:-inset-y-1 after:content-[''] inline-flex items-center gap-1 px-2 py-px rounded-full text-[12px] font-medium bg-gray-100 dark:bg-gray-800 text-gray-500 dark:text-gray-400 [.task-sheet_&]:!bg-transparent [.task-sheet_&]:!px-0 [.task-sheet_&]:text-[12px] [.task-sheet_&]:font-normal [.task-sheet_&]:!text-gray-500 dark:[.task-sheet_&]:!text-gray-400"
                                         style={tagColorStyle(tag.color)}
                                     >
                                         <span
@@ -550,7 +550,7 @@ const TaskRowCollapsed: React.FC<TaskRowCollapsedProps> = ({
                         aria-label={t('common.moreActions', 'More Actions')}
                         title={t('common.moreActions', 'More Actions')}
                         data-testid="task-actions-menu-button"
-                        className={`p-1 rounded-md text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-opacity focus-visible:opacity-100 ${
+                        className={`hit-area p-1 rounded-md text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-opacity focus-visible:opacity-100 ${
                             isActionsMenuOpen
                                 ? 'opacity-100'
                                 : '[@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100'

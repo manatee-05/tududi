@@ -99,7 +99,7 @@ export const SortHeader: React.FC<SortHeaderProps> = ({
             <button
                 type="button"
                 onClick={() => onSort(column)}
-                className={`group inline-flex items-center gap-1 hover:text-gray-900 dark:hover:text-white ${
+                className={`hit-area group inline-flex items-center gap-1 hover:text-gray-900 dark:hover:text-white ${
                     align === 'right' ? 'flex-row-reverse' : ''
                 }`}
                 data-testid={`sort-${column}`}

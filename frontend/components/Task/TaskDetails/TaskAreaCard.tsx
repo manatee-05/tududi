@@ -97,7 +97,7 @@ const TaskAreaCard: React.FC<TaskAreaCardProps> = ({
                     {effectiveArea.uid && (
                         <Link
                             to={getAreaLink(effectiveArea)}
-                            className="p-1.5 rounded-full text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 hover:bg-blue-50 dark:hover:bg-blue-900/30 transition-colors flex-shrink-0"
+                            className="hit-area p-1.5 rounded-full text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 hover:bg-blue-50 dark:hover:bg-blue-900/30 transition-colors flex-shrink-0"
                             title={t('area.viewArea', 'Go to Area')}
                         >
                             <ArrowRightIcon className="h-4 w-4" />
@@ -192,7 +192,7 @@ const TaskAreaCard: React.FC<TaskAreaCardProps> = ({
                                 <Link
                                     to={getAreaLink(effectiveArea)}
                                     onClick={(e) => e.stopPropagation()}
-                                    className="p-1.5 rounded-full text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 hover:bg-blue-50 dark:hover:bg-blue-900/30 transition-colors"
+                                    className="hit-area p-1.5 rounded-full text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 hover:bg-blue-50 dark:hover:bg-blue-900/30 transition-colors"
                                     title={t('area.viewArea', 'Go to Area')}
                                 >
                                     <ArrowRightIcon className="h-4 w-4" />
@@ -200,7 +200,7 @@ const TaskAreaCard: React.FC<TaskAreaCardProps> = ({
                             )}
                             <button
                                 onClick={handleClear}
-                                className="p-1.5 rounded-full text-gray-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors"
+                                className="hit-area p-1.5 rounded-full text-gray-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors"
                                 title={t('area.clearArea', 'Remove Area')}
                             >
                                 <XMarkIcon className="h-4 w-4" />

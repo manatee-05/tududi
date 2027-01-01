@@ -275,7 +275,7 @@ const ProjectHero: React.FC<ProjectHeroProps> = ({
                                 <button
                                     type="button"
                                     onClick={() => setStatusOpen((v) => !v)}
-                                    className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 font-medium transition-opacity hover:opacity-80 ${getProjectStatusTint(project.status || 'not_started')}`}
+                                    className={`hit-area-y inline-flex items-center gap-1 rounded-md px-2 py-0.5 font-medium transition-opacity hover:opacity-80 ${getProjectStatusTint(project.status || 'not_started')}`}
                                     aria-haspopup="menu"
                                     aria-expanded={statusOpen}
                                     data-testid="project-status-trigger"

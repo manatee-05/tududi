@@ -301,7 +301,7 @@ const ConflictResolver: React.FC<ConflictResolverProps> = ({
                         type="button"
                         onClick={onClose}
                         disabled={isResolving}
-                        className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
+                        className="hit-area text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
                     >
                         <XMarkIcon className="w-6 h-6" />
                     </button>

@@ -900,7 +900,7 @@ const Calendar: React.FC = () => {
                         {/* Navigation */}
                         <button
                             onClick={() => navigateView('prev')}
-                            className="p-2 rounded-lg bg-white dark:bg-gray-700 border border-gray-200 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-600 hover:shadow-sm transition-all"
+                            className="hit-area p-2 rounded-lg bg-white dark:bg-gray-700 border border-gray-200 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-600 hover:shadow-sm transition-all"
                         >
                             <ChevronLeftIcon className="h-4 w-4 text-gray-600 dark:text-gray-300" />
                         </button>
@@ -914,7 +914,7 @@ const Calendar: React.FC = () => {
 
                         <button
                             onClick={() => navigateView('next')}
-                            className="p-2 rounded-lg bg-white dark:bg-gray-700 border border-gray-200 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-600 hover:shadow-sm transition-all"
+                            className="hit-area p-2 rounded-lg bg-white dark:bg-gray-700 border border-gray-200 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-600 hover:shadow-sm transition-all"
                         >
                             <ChevronRightIcon className="h-4 w-4 text-gray-600 dark:text-gray-300" />
                         </button>
@@ -1237,7 +1237,7 @@ const CalendarsModal: React.FC<CalendarsModalProps> = ({
                         type="button"
                         onClick={onClose}
                         aria-label={t('calendar.close', 'Close')}
-                        className="shrink-0 p-1 rounded-lg text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+                        className="hit-area shrink-0 p-1 rounded-lg text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
                     >
                         <XMarkIcon className="w-4 h-4" />
                     </button>
@@ -1364,7 +1364,7 @@ const TaskEventModal: React.FC<TaskEventModalProps> = ({
                     </div>
                     <button
                         onClick={onClose}
-                        className="shrink-0 p-1 rounded-lg text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+                        className="hit-area shrink-0 p-1 rounded-lg text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
                     >
                         <XMarkIcon className="w-4 h-4" />
                     </button>

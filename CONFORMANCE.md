@@ -128,6 +128,7 @@ The brand stays the product's own: the Tasks mark, the blue accent, Outfit and I
 
 - Where a version may be shown. The contract covers numbering only. The owner's decision for this app: people do not see it in the navigation, and admins find it in the admin area.
 - What a sidebar product does with search, notifications and quick capture, which now sit in the top bar.
+- The smallest click area for a mouse or trackpad. The standards give 48dp for touch on phones and 32px for sidebar rows, and nothing for the rest. This app uses 32px where there is room (`hit-area` and `hit-area-y` in `styles/tailwind.css`), and keeps the control itself the size it was.
 
 ## Waivers
 

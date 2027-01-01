@@ -212,7 +212,7 @@ const TaskRelationsCard: React.FC<TaskRelationsCardProps> = ({
                                         onClick={() =>
                                             void handleRemove(relation)
                                         }
-                                        className="ml-3 p-1 text-gray-400 hover:text-red-500 focus:outline-none"
+                                        className="hit-area ml-3 p-1 text-gray-400 hover:text-red-500 focus:outline-none"
                                         aria-label={t(
                                             'relations.remove',
                                             'Remove Relation'

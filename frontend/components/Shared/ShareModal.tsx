@@ -365,7 +365,7 @@ const ShareModal: React.FC<ShareModalProps> = ({
                         type="button"
                         onClick={onClose}
                         aria-label={t('common.close', 'Close')}
-                        className="-mr-2 p-1.5 rounded-md text-gray-400 hover:text-gray-600 hover:bg-gray-100 dark:hover:text-gray-200 dark:hover:bg-gray-700 transition-colors"
+                        className="hit-area -mr-2 p-1.5 rounded-md text-gray-400 hover:text-gray-600 hover:bg-gray-100 dark:hover:text-gray-200 dark:hover:bg-gray-700 transition-colors"
                     >
                         <XMarkIcon className="w-5 h-5" />
                     </button>

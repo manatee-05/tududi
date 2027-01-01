@@ -425,7 +425,7 @@ const ImportWizard: React.FC<ImportWizardProps> = ({
                         type="button"
                         onClick={close}
                         disabled={busy}
-                        className="rounded-lg p-1.5 text-gray-500 hover:bg-gray-200 dark:hover:bg-gray-700"
+                        className="hit-area rounded-lg p-1.5 text-gray-500 hover:bg-gray-200 dark:hover:bg-gray-700"
                         aria-label={t('common.close', 'Close')}
                     >
                         <XMarkIcon className="h-5 w-5" />

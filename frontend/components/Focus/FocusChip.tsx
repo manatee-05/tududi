@@ -74,7 +74,7 @@ const FocusChip: React.FC = () => {
                     onClick={() => void applyFocus(null).catch(() => undefined)}
                     aria-label={t('focus.clearFocus', 'Clear Focus')}
                     title={t('focus.clearFocus', 'Clear Focus')}
-                    className="ml-0.5 hidden h-7 w-7 items-center justify-center rounded-md text-blue-600 hover:bg-blue-100 dark:text-blue-300 dark:hover:bg-blue-900/50 sm:inline-flex"
+                    className="hit-area ml-0.5 hidden h-7 w-7 items-center justify-center rounded-md text-blue-600 hover:bg-blue-100 dark:text-blue-300 dark:hover:bg-blue-900/50 sm:inline-flex"
                     data-testid="focus-chip-clear"
                 >
                     <XMarkIcon className="h-4 w-4" />

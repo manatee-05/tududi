@@ -290,7 +290,7 @@ const EveryoneTimeline: React.FC<{ header: React.ReactNode }> = ({
                         type="button"
                         aria-label={t('everyoneTimeline.earlier', 'Earlier')}
                         onClick={() => setFirst((d) => d - 7)}
-                        className="rounded-lg bg-white p-1.5 text-gray-600 hover:bg-gray-100 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700"
+                        className="hit-area rounded-lg bg-white p-1.5 text-gray-600 hover:bg-gray-100 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700"
                     >
                         <ChevronLeftIcon className="h-4 w-4" />
                     </button>
@@ -305,7 +305,7 @@ const EveryoneTimeline: React.FC<{ header: React.ReactNode }> = ({
                         type="button"
                         aria-label={t('everyoneTimeline.later', 'Later')}
                         onClick={() => setFirst((d) => d + 7)}
-                        className="rounded-lg bg-white p-1.5 text-gray-600 hover:bg-gray-100 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700"
+                        className="hit-area rounded-lg bg-white p-1.5 text-gray-600 hover:bg-gray-100 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700"
                     >
                         <ChevronRightIcon className="h-4 w-4" />
                     </button>
@@ -325,7 +325,7 @@ const EveryoneTimeline: React.FC<{ header: React.ReactNode }> = ({
                         title={t('everyoneTimeline.zoomIn', 'Zoom In')}
                         disabled={spanIndex <= 0}
                         onClick={() => changeDays(SPANS[spanIndex - 1])}
-                        className="rounded-md p-1.5 text-gray-600 hover:bg-white disabled:opacity-40 disabled:hover:bg-transparent dark:text-gray-300 dark:hover:bg-gray-700"
+                        className="hit-area rounded-md p-1.5 text-gray-600 hover:bg-white disabled:opacity-40 disabled:hover:bg-transparent dark:text-gray-300 dark:hover:bg-gray-700"
                     >
                         <MagnifyingGlassPlusIcon className="h-4 w-4" />
                     </button>
@@ -341,7 +341,7 @@ const EveryoneTimeline: React.FC<{ header: React.ReactNode }> = ({
                         title={t('everyoneTimeline.zoomOut', 'Zoom Out')}
                         disabled={spanIndex >= SPANS.length - 1}
                         onClick={() => changeDays(SPANS[spanIndex + 1])}
-                        className="rounded-md p-1.5 text-gray-600 hover:bg-white disabled:opacity-40 disabled:hover:bg-transparent dark:text-gray-300 dark:hover:bg-gray-700"
+                        className="hit-area rounded-md p-1.5 text-gray-600 hover:bg-white disabled:opacity-40 disabled:hover:bg-transparent dark:text-gray-300 dark:hover:bg-gray-700"
                     >
                         <MagnifyingGlassMinusIcon className="h-4 w-4" />
                     </button>
@@ -627,13 +627,13 @@ const EveryoneTimeline: React.FC<{ header: React.ReactNode }> = ({
                                                     {startHandle && (
                                                         <span
                                                             data-edge="start"
-                                                            className="absolute inset-y-0 left-0 w-2 cursor-ew-resize rounded-l-md group-hover:bg-black/10 dark:group-hover:bg-white/20"
+                                                            className="absolute inset-y-0 left-0 w-[clamp(7px,30%,12px)] cursor-ew-resize rounded-l-md group-hover:bg-black/10 dark:group-hover:bg-white/20"
                                                         />
                                                     )}
                                                     {endHandle && (
                                                         <span
                                                             data-edge="end"
-                                                            className="absolute inset-y-0 right-0 w-2 cursor-ew-resize rounded-r-md group-hover:bg-black/10 dark:group-hover:bg-white/20"
+                                                            className="absolute inset-y-0 right-0 w-[clamp(7px,30%,12px)] cursor-ew-resize rounded-r-md group-hover:bg-black/10 dark:group-hover:bg-white/20"
                                                         />
                                                     )}
                                                     {item.kind === 'due' && (

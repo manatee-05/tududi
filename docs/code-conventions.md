@@ -183,6 +183,7 @@ import clsx from 'clsx';
 - **One palette.** Every user-chosen color (areas, projects, goals, tags, notes, people, calendars, habits) comes from `PALETTE` in `frontend/constants/colorPalette.ts`, through the shared `ColorPicker`. Automatic colors (comment avatars, template accents) use `hashColor(seed)` from the same palette. Do not add local color arrays.
 - Each palette color has a stored `value` (light-mode shade) and a lighter `dark` shade. To color a component with a user color, set `accentVars(resolveColor(value))` as its `style` and use the `ACCENT.*` classes (`ACCENT.bg`, `ACCENT.text`, `ACCENT.solid`, `ACCENT.surface`, ...), which switch shade in dark mode.
 - **Form controls** use the shared classes in `frontend/constants/formClasses.ts`: `FORM.select`, `FORM.input`, `FORM.textarea`, `FORM.label`, plus layout classes such as `w-full`. Base `select` styling (the arrow, dark native option lists) lives in `@layer base` in `frontend/styles/tailwind.css`, so utility classes always win over it.
+- **Click areas are at least 32px** for a mouse or trackpad. Give a small control the `hit-area` class (`frontend/styles/tailwind.css`): it keeps its size and takes clicks around it. Use `hit-area-y`, which only adds height, when another control sits right beside it. Neither works on an element that clips its overflow, such as one with `truncate`; give that one padding and an equal negative margin.
 
 ## Naming Conventions
 

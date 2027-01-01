@@ -770,7 +770,7 @@ const Projects: React.FC = () => {
         <button
             type="button"
             onClick={() => handleSortChange(value)}
-            className={`flex items-center gap-1 hover:text-gray-800 dark:hover:text-gray-200 transition-colors ${
+            className={`hit-area flex items-center gap-1 hover:text-gray-800 dark:hover:text-gray-200 transition-colors ${
                 orderBy === value ? 'text-gray-800 dark:text-gray-200' : ''
             }`}
             aria-pressed={orderBy === value}
@@ -831,7 +831,7 @@ const Projects: React.FC = () => {
                             onClick={() =>
                                 setIsSearchExpanded(!isSearchExpanded)
                             }
-                            className={`flex items-center transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-inset rounded-lg p-1.5 sm:p-2 ${
+                            className={`hit-area flex items-center transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-inset rounded-lg p-1.5 sm:p-2 ${
                                 isSearchExpanded
                                     ? 'bg-blue-50/70 dark:bg-blue-900/20'
                                     : 'bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700'
@@ -865,7 +865,7 @@ const Projects: React.FC = () => {
                                     key={mode}
                                     type="button"
                                     onClick={() => setViewMode(mode)}
-                                    className={`p-1 sm:p-1.5 rounded-md focus:outline-none transition-colors ${
+                                    className={`hit-area p-1 sm:p-1.5 rounded-md focus:outline-none transition-colors ${
                                         viewMode === mode
                                             ? 'bg-white dark:bg-gray-700 text-blue-600 dark:text-blue-400 shadow-sm'
                                             : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200'

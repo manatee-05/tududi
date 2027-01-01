@@ -78,7 +78,7 @@ const Notice: React.FC<NoticeProps> = ({
                             type="button"
                             onClick={onClose}
                             aria-label={t('common.close', 'Close')}
-                            className="shrink-0 rounded-item p-1 transition-colors hover:bg-black/5 dark:hover:bg-white/10"
+                            className="hit-area shrink-0 rounded-item p-1 transition-colors hover:bg-black/5 dark:hover:bg-white/10"
                         >
                             <XMarkIcon className="h-5 w-5" />
                         </button>

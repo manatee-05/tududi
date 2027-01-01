@@ -129,7 +129,7 @@ const BucketRow: React.FC<BucketRowProps> = ({
     } = useSortable({ id: bucket });
 
     const arrow =
-        'flex h-8 w-8 items-center justify-center rounded-md text-gray-500 hover:bg-gray-200 disabled:opacity-30 disabled:hover:bg-transparent dark:text-gray-400 dark:hover:bg-gray-700';
+        'hit-area-y flex h-8 w-8 items-center justify-center rounded-md text-gray-500 hover:bg-gray-200 disabled:opacity-30 disabled:hover:bg-transparent dark:text-gray-400 dark:hover:bg-gray-700';
 
     return (
         <li
@@ -142,7 +142,7 @@ const BucketRow: React.FC<BucketRowProps> = ({
         >
             <button
                 type="button"
-                className="flex h-8 w-8 shrink-0 cursor-grab items-center justify-center rounded-md text-gray-500 hover:bg-gray-200 active:cursor-grabbing dark:text-gray-400 dark:hover:bg-gray-700"
+                className="hit-area flex h-8 w-8 shrink-0 cursor-grab items-center justify-center rounded-md text-gray-500 hover:bg-gray-200 active:cursor-grabbing dark:text-gray-400 dark:hover:bg-gray-700"
                 aria-label={t('profile.planning.dragRow', 'Drag {{name}}', {
                     name: title,
                 })}
@@ -844,7 +844,7 @@ const PlanningTab: React.FC<PlanningTabProps> = ({ isActive }) => {
                                                     'Suggest {{name}} Again',
                                                     { name: project.name }
                                                 )}
-                                                className="flex h-5 w-5 items-center justify-center rounded-full text-gray-500 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-800"
+                                                className="hit-area flex h-5 w-5 items-center justify-center rounded-full text-gray-500 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-800"
                                             >
                                                 <XMarkIcon className="h-3.5 w-3.5" />
                                             </button>

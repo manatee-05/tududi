@@ -179,7 +179,7 @@ const CalendarFeedsManager: React.FC<CalendarFeedsManagerProps> = ({
                                 'Show on Calendar and Today'
                             )}
                             onClick={() => void handleToggle(feed)}
-                            className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 ${
+                            className={`hit-area inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 ${
                                 feed.show_on_calendar
                                     ? 'bg-blue-600 dark:bg-blue-500'
                                     : 'bg-gray-200 dark:bg-gray-600'

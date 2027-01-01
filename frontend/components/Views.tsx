@@ -138,7 +138,7 @@ const Views: React.FC = () => {
                             onClick={() =>
                                 setIsSearchExpanded(!isSearchExpanded)
                             }
-                            className={`flex items-center transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-inset rounded-lg p-2 ${
+                            className={`hit-area flex items-center transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-inset rounded-lg p-2 ${
                                 isSearchExpanded
                                     ? 'bg-blue-50/70 dark:bg-blue-900/20'
                                     : 'bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700'
