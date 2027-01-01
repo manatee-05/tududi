@@ -26,7 +26,7 @@ const ResizeHandle: React.FC<ResizeHandleProps> = ({
         <div
             aria-hidden="true"
             data-testid="resize-handle"
-            className="absolute inset-x-0 bottom-0 h-2 cursor-ns-resize touch:hidden"
+            className="absolute inset-x-0 bottom-0 h-[clamp(7px,30%,12px)] cursor-ns-resize touch:hidden"
             onClick={(e) => e.stopPropagation()}
             onPointerDown={(e) => {
                 // A press on the block itself would move it instead.
