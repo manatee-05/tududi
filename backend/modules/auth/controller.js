@@ -1,5 +1,6 @@
 'use strict';
 
+const invitationService = require('./invitationService');
 const authService = require('./service');
 const { logError } = require('../../services/logService');
 const { generateToken } = require('../../middleware/csrf');
@@ -207,6 +208,14 @@ const authController = {
                 metadata: { email: result.email },
             });
             res.json({ message: result.message });
+        } catch (error) {
+            next(error);
+        }
+    },
+
+    async peekInvitation(req, res, next) {
+        try {
+            res.json(await invitationService.peek(req.body?.token));
         } catch (error) {
             next(error);
         }

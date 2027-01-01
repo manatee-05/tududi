@@ -43,6 +43,8 @@
         "intro": "Ti hanno aggiunto a un'area di lavoro Tasks.",
         "action": "Scegli una password per attivare il tuo account e accedere:",
         "button": "Imposta la password",
+        "actionProvider": "Accetta l'invito e accedi con {{provider}}:",
+        "buttonProvider": "Accetta l'invito",
         "expires_one": "Il link scade tra {{count}} ora. Se non te lo aspettavi, puoi ignorare questa email.",
         "expires_many": "Il link scade tra {{count}} ore. Se non te lo aspettavi, puoi ignorare questa email.",
         "expires_other": "Il link scade tra {{count}} ore. Se non te lo aspettavi, puoi ignorare questa email."

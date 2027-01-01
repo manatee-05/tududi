@@ -40,6 +40,8 @@
         "intro": "Sie wurden zu einem Tasks-Arbeitsbereich hinzugefügt.",
         "action": "Legen Sie ein Passwort fest, um Ihr Konto zu aktivieren und sich anzumelden:",
         "button": "Passwort festlegen",
+        "actionProvider": "Nehmen Sie die Einladung an und melden Sie sich mit {{provider}} an:",
+        "buttonProvider": "Einladung annehmen",
         "expires_one": "Der Link läuft in {{count}} Stunde ab. Wenn Sie damit nicht gerechnet haben, können Sie diese E-Mail ignorieren.",
         "expires_other": "Der Link läuft in {{count}} Stunden ab. Wenn Sie damit nicht gerechnet haben, können Sie diese E-Mail ignorieren."
     },

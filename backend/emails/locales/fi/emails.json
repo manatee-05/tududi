@@ -40,6 +40,8 @@
         "intro": "Sinut on lisätty Tasks-työtilaan.",
         "action": "Valitse salasana, niin voit aktivoida tilisi ja kirjautua sisään:",
         "button": "Aseta salasana",
+        "actionProvider": "Hyväksy kutsu ja kirjaudu sisään palvelulla {{provider}}:",
+        "buttonProvider": "Hyväksy kutsu",
         "expires_one": "Linkki vanhenee {{count}} tunnissa. Jos et odottanut tätä viestiä, voit jättää sen huomiotta.",
         "expires_other": "Linkki vanhenee {{count}} tunnissa. Jos et odottanut tätä viestiä, voit jättää sen huomiotta."
     },

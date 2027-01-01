@@ -234,7 +234,7 @@ describe('OIDC Provisioning Service', () => {
 
             await expect(
                 provisioningService.provisionUser('test-provider', claims, {})
-            ).rejects.toThrow('Auto-provisioning is disabled');
+            ).rejects.toThrow('No Tasks account is connected');
         });
 
         describe('hosted mode', () => {
@@ -265,7 +265,7 @@ describe('OIDC Provisioning Service', () => {
                         },
                         {}
                     )
-                ).rejects.toThrow('Registration is not enabled');
+                ).rejects.toThrow('You need an invitation');
 
                 const user = await User.findOne({
                     where: { email: 'closed@example.com' },

@@ -46,6 +46,8 @@
         "intro": "Pridali vás do pracovného priestoru Tasks.",
         "action": "Zvoľte si heslo, aktivujte svoj účet a prihláste sa:",
         "button": "Nastaviť heslo",
+        "actionProvider": "Prijmite pozvánku a prihláste sa cez {{provider}}:",
+        "buttonProvider": "Prijať pozvánku",
         "expires_one": "Odkaz vyprší o {{count}} hodinu. Ak ste tento e-mail nečakali, môžete ho ignorovať.",
         "expires_few": "Odkaz vyprší o {{count}} hodiny. Ak ste tento e-mail nečakali, môžete ho ignorovať.",
         "expires_many": "Odkaz vyprší o {{count}} hodiny. Ak ste tento e-mail nečakali, môžete ho ignorovať.",

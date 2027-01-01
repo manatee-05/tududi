@@ -9,6 +9,8 @@ const { getSettings } = require('../connect/config');
 const issuerCache = new Map();
 let jwksCache = null;
 
+const INVITE_PREFIX = 'invite:';
+
 // Asymmetric algorithms only: the JWKS holds public keys, so an HMAC or
 // "none" token must never verify.
 const ACCESS_TOKEN_ALGORITHMS = [
@@ -74,7 +76,15 @@ function getRedirectUri(providerSlug, baseUrl) {
 // with the state so the callback can refuse to attach the identity to anyone
 // else. bindingToken must be handed to the browser as a cookie: the callback
 // only accepts the state from the browser that started the flow.
-async function initiateAuthFlow(providerSlug, linkMode = false, userId = null) {
+//
+// inviteTokenHash marks a sign-in started from an invitation link. It is kept
+// in redirect_uri, like link mode.
+async function initiateAuthFlow(
+    providerSlug,
+    linkMode = false,
+    userId = null,
+    inviteTokenHash = null
+) {
     const config = await providerConfig.getProvider(providerSlug);
     if (!config) {
         throw new Error(`OIDC provider not found: ${providerSlug}`);
@@ -91,9 +101,12 @@ async function initiateAuthFlow(providerSlug, linkMode = false, userId = null) {
 
     const codeVerifier = generators.codeVerifier();
 
+    const purpose = inviteTokenHash
+        ? `${INVITE_PREFIX}${inviteTokenHash}`
+        : null;
     const { state, nonce, bindingToken } = await stateManager.createState(
         providerSlug,
-        linkMode ? 'link' : null,
+        linkMode ? 'link' : purpose,
         { userId: linkMode ? userId : null, codeVerifier }
     );
 
@@ -177,6 +190,9 @@ async function handleCallback(providerSlug, callbackParams, bindingToken) {
         scope: tokenSet.scope,
         linkMode: stateData.redirectUri === 'link',
         linkUserId: stateData.userId,
+        inviteTokenHash: stateData.redirectUri?.startsWith(INVITE_PREFIX)
+            ? stateData.redirectUri.slice(INVITE_PREFIX.length)
+            : null,
     };
 }
 

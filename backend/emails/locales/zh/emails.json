@@ -37,6 +37,8 @@
         "intro": "您已被添加到一个 Tasks 工作区。",
         "action": "设置密码以激活账户并登录：",
         "button": "设置密码",
+        "actionProvider": "接受邀请并使用 {{provider}} 登录：",
+        "buttonProvider": "接受邀请",
         "expires_other": "该链接将在 {{count}} 小时后失效。如果您并未预期收到此邮件，可以忽略它。"
     },
     "trialReminder": {

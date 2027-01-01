@@ -40,6 +40,8 @@
         "intro": "Du er lagt til i et Tasks-arbeidsområde.",
         "action": "Velg et passord for å aktivere kontoen din og logge inn:",
         "button": "Angi passordet ditt",
+        "actionProvider": "Godta invitasjonen og logg inn med {{provider}}:",
+        "buttonProvider": "Godta invitasjonen",
         "expires_one": "Lenken utløper om {{count}} time. Hvis du ikke ventet dette, kan du se bort fra denne e-posten.",
         "expires_other": "Lenken utløper om {{count}} timer. Hvis du ikke ventet dette, kan du se bort fra denne e-posten."
     },

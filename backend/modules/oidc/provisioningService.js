@@ -7,7 +7,15 @@ const {
 const peopleService = require('../people/service');
 const { logError } = require('../../services/logService');
 const { getConfig } = require('../../config/config');
-const { OidcUserError } = require('./errors');
+const invitations = require('../auth/invitationService');
+const {
+    OidcUserError,
+    NEEDS_INVITATION,
+    NOT_CONNECTED,
+    USE_INVITATION_LINK,
+    INVITATION_INVALID,
+    IDENTITY_TAKEN,
+} = require('./errors');
 
 // A hosted instance has one superadmin, so an admin email domain never
 // makes a second one.
@@ -68,6 +76,78 @@ async function fillMissingName(user, claims, transaction) {
     await user.update({ name, surname }, { transaction });
 }
 
+// Whether someone without an account may open one by signing in. That is the
+// admin's "Let anyone create an account". A self-hosted instance that has no
+// admin yet lets the first person in, who becomes its admin.
+async function mayJoinUninvited(transaction) {
+    const { isRegistrationEnabled } = require('../auth/registrationService');
+    if (await isRegistrationEnabled()) return true;
+    if (getConfig().hosted?.enabled === true) return false;
+    const { Role } = require('../../models');
+    const admins = await Role.count({
+        where: { is_admin: true },
+        transaction,
+    });
+    return admins === 0;
+}
+
+function identityFields(providerSlug, claims) {
+    return {
+        provider_slug: providerSlug,
+        subject: claims.sub,
+        email: claims.email,
+        name: claims.name,
+        given_name: claims.given_name,
+        family_name: claims.family_name,
+        picture: claims.picture,
+        raw_claims: claims,
+        first_login_at: new Date(),
+        last_login_at: new Date(),
+    };
+}
+
+// Someone came from the link in their invitation email. Holding the link is
+// what proves the invitation is theirs, so the email at the provider does not
+// have to match the invited one and is not checked.
+async function acceptInvitation(providerSlug, claims, tokenHash) {
+    const config = await providerConfig.getProvider(providerSlug);
+    if (!config) {
+        throw new Error(`Provider not found: ${providerSlug}`);
+    }
+
+    const user = await sequelize.transaction(async (transaction) => {
+        const invited = await invitations.findByTokenHash(tokenHash, {
+            transaction,
+            lock: true,
+        });
+        if (!invited) throw new OidcUserError(INVITATION_INVALID);
+
+        const taken = await OIDCIdentity.findOne({
+            where: { provider_slug: providerSlug, subject: claims.sub },
+            transaction,
+        });
+        if (taken) throw new OidcUserError(IDENTITY_TAKEN);
+
+        await OIDCIdentity.create(
+            { user_id: invited.id, ...identityFields(providerSlug, claims) },
+            { transaction }
+        );
+        await invited.update(
+            {
+                email_verified: true,
+                password_reset_token_hash: null,
+                password_reset_token_expires_at: null,
+            },
+            { transaction }
+        );
+        await fillMissingName(invited, claims, transaction);
+        return invited;
+    });
+
+    await require('../../services/entitlementsService').startTrial(user.id);
+    return { user, isNewUser: false };
+}
+
 async function findOrCreateIdentity(providerSlug, claims) {
     const identity = await OIDCIdentity.findOne({
         where: {
@@ -117,9 +197,7 @@ async function provisionUser(providerSlug, claims, req) {
 
         if (!config.autoProvision) {
             await transaction.rollback();
-            throw new OidcUserError(
-                'Auto-provisioning is disabled for this provider'
-            );
+            throw new OidcUserError(NOT_CONNECTED);
         }
 
         if (!claims.email) {
@@ -145,21 +223,25 @@ async function provisionUser(providerSlug, claims, req) {
             transaction,
         });
 
+        // An invitation that is still waiting is claimed through its link, not
+        // by showing up with its address: the provider may let people type any
+        // address. One it has verified is as good as the link.
+        if (
+            user &&
+            !isEmailVerified(claims) &&
+            (await invitations.isPending(user, transaction)) &&
+            !(await mayJoinUninvited(transaction))
+        ) {
+            await transaction.rollback();
+            throw new OidcUserError(USE_INVITATION_LINK);
+        }
+
         let isNewUser = false;
 
         if (!user) {
-            // A self-hosted operator who turns on auto-provisioning wants
-            // everyone their IdP vouches for to get an account. On a hosted
-            // instance the IdP may be a public one (Google, GitHub), so the
-            // registration toggle still decides whether new accounts open.
-            if (getConfig().hosted?.enabled === true) {
-                const {
-                    isRegistrationEnabled,
-                } = require('../auth/registrationService');
-                if (!(await isRegistrationEnabled())) {
-                    await transaction.rollback();
-                    throw new OidcUserError('Registration is not enabled');
-                }
+            if (!(await mayJoinUninvited(transaction))) {
+                await transaction.rollback();
+                throw new OidcUserError(NEEDS_INVITATION);
             }
 
             const { isTakenMailbox } = require('../auth/registrationService');
@@ -199,16 +281,7 @@ async function provisionUser(providerSlug, claims, req) {
         identity = await OIDCIdentity.create(
             {
                 user_id: user.id,
-                provider_slug: providerSlug,
-                subject: claims.sub,
-                email: claims.email,
-                name: claims.name,
-                given_name: claims.given_name,
-                family_name: claims.family_name,
-                picture: claims.picture,
-                raw_claims: claims,
-                first_login_at: new Date(),
-                last_login_at: new Date(),
+                ...identityFields(providerSlug, claims),
             },
             { transaction }
         );
@@ -275,16 +348,7 @@ async function linkIdentityToUser(userId, providerSlug, claims) {
         const identity = await OIDCIdentity.create(
             {
                 user_id: userId,
-                provider_slug: providerSlug,
-                subject: claims.sub,
-                email: claims.email,
-                name: claims.name,
-                given_name: claims.given_name,
-                family_name: claims.family_name,
-                picture: claims.picture,
-                raw_claims: claims,
-                first_login_at: new Date(),
-                last_login_at: new Date(),
+                ...identityFields(providerSlug, claims),
             },
             { transaction }
         );
@@ -302,6 +366,7 @@ async function linkIdentityToUser(userId, providerSlug, claims) {
 
 module.exports = {
     provisionUser,
+    acceptInvitation,
     linkIdentityToUser,
     findOrCreateIdentity,
     nameFromClaims,

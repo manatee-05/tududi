@@ -2,14 +2,19 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { AUTH_PRIMARY, AUTH_SECONDARY } from './AuthField';
 
-interface OIDCProvider {
+export interface OIDCProvider {
     slug: string;
     name: string;
+    // Whether signing in with it opens an account for someone new.
+    sign_up?: boolean;
 }
 
 interface OIDCProviderButtonsProps {
     providers: OIDCProvider[];
-    mode?: 'signIn' | 'signUp';
+    mode?: 'signIn' | 'signUp' | 'continue';
+    // Instead of the plain sign-in, for a page that starts it another way.
+    onSelect?: (slug: string) => void;
+    disabled?: boolean;
 }
 
 // Google's sign-in branding asks for its own four-colour mark on the button.
@@ -78,10 +83,30 @@ const isManateeId = (provider: OIDCProvider) =>
 const OIDCProviderButtons: React.FC<OIDCProviderButtonsProps> = ({
     providers,
     mode = 'signIn',
+    onSelect,
+    disabled = false,
 }) => {
     const { t } = useTranslation();
 
+    const label = (provider: string) => {
+        if (mode === 'signUp')
+            return t('auth.sign_up_with', 'Sign Up with {{provider}}', {
+                provider,
+            });
+        if (mode === 'continue')
+            return t('auth.continue_with', 'Continue with {{provider}}', {
+                provider,
+            });
+        return t('auth.sign_in_with', 'Sign in with {{provider}}', {
+            provider,
+        });
+    };
+
     const handleProviderClick = (slug: string) => {
+        if (onSelect) {
+            onSelect(slug);
+            return;
+        }
         window.location.href = `/api/oidc/auth/${slug}`;
     };
 
@@ -101,29 +126,14 @@ const OIDCProviderButtons: React.FC<OIDCProviderButtonsProps> = ({
                             : AUTH_SECONDARY
                     }
                     type="button"
+                    disabled={disabled}
                     data-testid={`oidc-${provider.slug}`}
                 >
                     {provider.slug === 'google' && <GoogleMark />}
                     {isManateeId(provider) && (
                         <ManateeMark onBlue={index === 0} />
                     )}
-                    <span>
-                        {mode === 'signUp'
-                            ? t(
-                                  'auth.sign_up_with',
-                                  'Sign Up with {{provider}}',
-                                  {
-                                      provider: provider.name,
-                                  }
-                              )
-                            : t(
-                                  'auth.sign_in_with',
-                                  'Sign in with {{provider}}',
-                                  {
-                                      provider: provider.name,
-                                  }
-                              )}
-                    </span>
+                    <span>{label(provider.name)}</span>
                 </button>
             ))}
         </div>

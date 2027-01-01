@@ -37,6 +37,8 @@
         "intro": "Bạn đã được thêm vào một không gian làm việc Tasks.",
         "action": "Hãy chọn mật khẩu để kích hoạt tài khoản và đăng nhập:",
         "button": "Đặt mật khẩu",
+        "actionProvider": "Chấp nhận lời mời và đăng nhập bằng {{provider}}:",
+        "buttonProvider": "Chấp nhận lời mời",
         "expires_other": "Liên kết sẽ hết hạn sau {{count}} giờ. Nếu bạn không mong đợi email này, bạn có thể bỏ qua nó."
     },
     "trialReminder": {

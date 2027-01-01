@@ -40,6 +40,8 @@
         "intro": "Du har lagts till i en Tasks-arbetsyta.",
         "action": "Välj ett lösenord för att aktivera ditt konto och logga in:",
         "button": "Välj lösenord",
+        "actionProvider": "Acceptera inbjudan och logga in med {{provider}}:",
+        "buttonProvider": "Acceptera inbjudan",
         "expires_one": "Länken slutar gälla om {{count}} timme. Om du inte väntade dig detta kan du bortse från det här mejlet.",
         "expires_other": "Länken slutar gälla om {{count}} timmar. Om du inte väntade dig detta kan du bortse från det här mejlet."
     },

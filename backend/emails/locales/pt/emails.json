@@ -43,6 +43,8 @@
         "intro": "Você agora faz parte de um espaço de trabalho do Tasks.",
         "action": "Escolha uma senha para ativar sua conta e entrar:",
         "button": "Definir sua senha",
+        "actionProvider": "Aceite o convite e entre com {{provider}}:",
+        "buttonProvider": "Aceitar convite",
         "expires_one": "O link expira em {{count}} hora. Se você não esperava por isso, pode ignorar este e-mail.",
         "expires_many": "O link expira em {{count}} horas. Se você não esperava por isso, pode ignorar este e-mail.",
         "expires_other": "O link expira em {{count}} horas. Se você não esperava por isso, pode ignorar este e-mail."

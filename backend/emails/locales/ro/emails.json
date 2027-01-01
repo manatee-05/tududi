@@ -43,6 +43,8 @@
         "intro": "Ai fost adăugat într-un spațiu de lucru Tasks.",
         "action": "Alege o parolă pentru a-ți activa contul și a te conecta:",
         "button": "Setează parola",
+        "actionProvider": "Acceptă invitația și conectează-te cu {{provider}}:",
+        "buttonProvider": "Acceptă invitația",
         "expires_one": "Linkul expiră în {{count}} oră. Dacă nu te așteptai la acest mesaj, poți ignora acest e-mail.",
         "expires_few": "Linkul expiră în {{count}} ore. Dacă nu te așteptai la acest mesaj, poți ignora acest e-mail.",
         "expires_other": "Linkul expiră în {{count}} de ore. Dacă nu te așteptai la acest mesaj, poți ignora acest e-mail."

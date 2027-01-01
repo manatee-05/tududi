@@ -62,6 +62,13 @@ router.post(
     signInLinkLimiter,
     authController.redeemSignInLink
 );
+// What an invitation link opens: whose it is, before joining with single
+// sign-on (POST /api/oidc/invite/:slug) or a password (reset-password).
+router.post(
+    '/invitation/peek',
+    signInLinkLimiter,
+    authController.peekInvitation
+);
 router.get('/logout', authController.logout);
 
 module.exports = router;

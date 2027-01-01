@@ -46,6 +46,8 @@
         "intro": "Dodani ste bili v delovni prostor Tasks.",
         "action": "Izberite geslo, da aktivirate račun in se prijavite:",
         "button": "Nastavi geslo",
+        "actionProvider": "Sprejmite povabilo in se prijavite z {{provider}}:",
+        "buttonProvider": "Sprejmi povabilo",
         "expires_one": "Povezava poteče čez {{count}} uro. Če tega niste pričakovali, lahko to sporočilo prezrete.",
         "expires_two": "Povezava poteče čez {{count}} uri. Če tega niste pričakovali, lahko to sporočilo prezrete.",
         "expires_few": "Povezava poteče čez {{count}} ure. Če tega niste pričakovali, lahko to sporočilo prezrete.",

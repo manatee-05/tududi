@@ -37,6 +37,8 @@
         "intro": "Anda telah ditambahkan ke ruang kerja Tasks.",
         "action": "Pilih kata sandi untuk mengaktifkan akun Anda dan masuk:",
         "button": "Atur kata sandi Anda",
+        "actionProvider": "Terima undangan dan masuk dengan {{provider}}:",
+        "buttonProvider": "Terima undangan",
         "expires_other": "Tautan ini kedaluwarsa dalam {{count}} jam. Jika Anda tidak menantikan email ini, abaikan saja."
     },
     "trialReminder": {

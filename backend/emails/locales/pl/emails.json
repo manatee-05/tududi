@@ -46,6 +46,8 @@
         "intro": "Dodano Cię do obszaru roboczego Tasks.",
         "action": "Ustaw hasło, aby aktywować konto i się zalogować:",
         "button": "Ustaw hasło",
+        "actionProvider": "Przyjmij zaproszenie i zaloguj się przez {{provider}}:",
+        "buttonProvider": "Przyjmij zaproszenie",
         "expires_one": "Link wygaśnie za {{count}} godzinę. Jeśli się tego nie spodziewasz, możesz zignorować tę wiadomość.",
         "expires_few": "Link wygaśnie za {{count}} godziny. Jeśli się tego nie spodziewasz, możesz zignorować tę wiadomość.",
         "expires_many": "Link wygaśnie za {{count}} godzin. Jeśli się tego nie spodziewasz, możesz zignorować tę wiadomość.",
