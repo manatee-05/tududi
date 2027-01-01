@@ -27,14 +27,9 @@ const ResizeHandle: React.FC<ResizeHandleProps> = ({
             aria-hidden="true"
             data-testid="resize-handle"
             className="absolute inset-x-0 bottom-0 h-2 cursor-ns-resize touch:hidden"
-            // The block itself is draggable, which would move it instead.
-            draggable
-            onDragStart={(e) => {
-                e.preventDefault();
-                e.stopPropagation();
-            }}
             onClick={(e) => e.stopPropagation()}
             onPointerDown={(e) => {
+                // A press on the block itself would move it instead.
                 e.stopPropagation();
                 from.current = e.clientY;
                 e.currentTarget.setPointerCapture?.(e.pointerId);

@@ -158,6 +158,12 @@
     overflow: hidden !important;
 }
 
+html.calendar-dragging,
+html.calendar-dragging * {
+    cursor: grabbing !important;
+    user-select: none !important;
+}
+
 html.sidebar-resizing,
 html.sidebar-resizing * {
     transition: none !important;

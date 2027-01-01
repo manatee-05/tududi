@@ -1,4 +1,4 @@
-import React, { RefObject, useEffect } from 'react';
+import { RefObject, useEffect, useLayoutEffect, useRef } from 'react';
 import { format } from 'date-fns';
 import type { TFunction } from 'i18next';
 import { fetchDayHours } from '../../utils/dailyPlanService';
@@ -20,6 +20,8 @@ export interface CalendarEvent {
     done?: boolean;
     // An event of a linked calendar that may be changed from here.
     canEdit?: boolean;
+    // Being dragged, and held where it can't land.
+    faded?: boolean;
 }
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -79,21 +81,29 @@ export const timeToMinute = (time: string): number | null => {
     return hours * 60 + minutes;
 };
 
-const SLOT_MINUTES = 15;
+// A dragged item stands out in the slot it would land in, and fades in its old
+// place while it is held where it can't land.
+export const dragLook = (event: CalendarEvent, draggingId: string | null) => {
+    if (event.id !== draggingId) return '';
+    return event.faded
+        ? 'opacity-40'
+        : 'z-20 shadow-lg ring-2 ring-blue-500 dark:ring-blue-400';
+};
 
-// Where in the day a drop landed, to the quarter hour. `grabbedAt` is how
-// far below the top of the block the pointer took hold of it.
-export const dropMinute = (
-    e: React.DragEvent,
-    hour: number,
-    hourHeight: number,
-    grabbedAt: number
-): number => {
-    const top = e.currentTarget.getBoundingClientRect().top;
-    const offset = ((e.clientY || 0) - top - grabbedAt) / hourHeight;
-    const minute =
-        hour * 60 + Math.round((offset * 60) / SLOT_MINUTES) * SLOT_MINUTES;
-    return Math.max(0, Math.min(24 * 60 - SLOT_MINUTES, minute));
+// Dragging an item out of the "All day" row must not fold the row away and
+// shift the grid under the pointer, so its size holds until the drop.
+export const useSteadyAllDayRow = (shown: boolean, dragging: boolean) => {
+    const ref = useRef<HTMLDivElement>(null);
+    const before = useRef({ shown, height: 0 });
+    useLayoutEffect(() => {
+        if (dragging) return;
+        before.current = { shown, height: ref.current?.offsetHeight ?? 0 };
+    });
+    return {
+        ref,
+        shown: shown || (dragging && before.current.shown),
+        style: dragging ? { minHeight: before.current.height } : undefined,
+    };
 };
 
 // The project and due date of a task, for the line under its name.

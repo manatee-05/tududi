@@ -4,6 +4,7 @@ import '@testing-library/jest-dom';
 import { format } from 'date-fns';
 import { MemoryRouter } from 'react-router-dom';
 import Calendar from '../Calendar';
+import { dragTo, hold, letGo, pick, pointer } from './calendarDrag';
 import { createTask } from '../../utils/tasksService';
 import {
     fetchUnscheduledTasks,
@@ -24,8 +25,12 @@ jest.mock('react-i18next', () => {
 });
 jest.mock('../../i18n', () => ({ __esModule: true, default: {} }));
 const mockToast = jest.fn();
+const mockUndo = jest.fn();
 jest.mock('../Shared/ToastContext', () => ({
-    useToast: () => ({ showErrorToast: mockToast }),
+    useToast: () => ({
+        showErrorToast: mockToast,
+        showUndoToast: mockUndo,
+    }),
 }));
 jest.mock('../../utils/tasksService', () => ({
     createTask: jest.fn(),
@@ -102,8 +107,31 @@ describe('Work time on the calendar', () => {
         fireEvent.click(screen.getByText('calendar.week'));
     });
 
-    const drop = (id: string, hour: number | null, minute?: number) =>
-        act(async () => view.onEventDrop(id, new Date(), hour, minute));
+    const work = () => view.events.filter((e: any) => e.type === 'work');
+    const times = () =>
+        work().map(
+            (e: any) =>
+                `${e.title} ${format(e.start, 'HH:mm')}-${format(e.end, 'HH:mm')}`
+        );
+    const at = (time: string) => ({ day: new Date(), at: time });
+    const fromGrid = (e: any) => view.onDragStart(e, work()[0]);
+    const fromList = () => {
+        const row = screen.getByRole('button', { name: /Read chapter/ });
+        return act(async () => {
+            fireEvent(
+                row,
+                new MouseEvent('pointerdown', { bubbles: true, clientX: 500 })
+            );
+        });
+    };
+    const letGoAt = async (time: string) => {
+        await hold(at(time));
+        await letGo(at(time));
+    };
+    const list = () =>
+        screen
+            .getByRole('complementary', { name: 'No Work Time' })
+            .textContent?.replace(/^.*remove it\./, '');
 
     it('shows blocks in the week and lists the tasks without any', () => {
         const event = view.events.find((e: any) => e.type === 'work');
@@ -113,7 +141,8 @@ describe('Work time on the calendar', () => {
     });
 
     it('gives a dropped task work time, with its estimate as the length', async () => {
-        await drop('unscheduled-read', 14, 15);
+        await fromList();
+        await letGoAt('14:15');
         expect(saveWorkTime).toHaveBeenCalledWith(
             {
                 date: today,
@@ -126,16 +155,17 @@ describe('Work time on the calendar', () => {
     });
 
     it('starts after a block that is in the way', async () => {
-        await drop('unscheduled-read', 10, 30);
+        await fromList();
+        await letGoAt('10:30');
         expect((saveWorkTime as jest.Mock).mock.calls[0][0].start_minute).toBe(
             660
         );
     });
 
     it('moves a block and ignores the all-day row', async () => {
-        await drop(`work-${today}-essay`, null);
+        await dragTo(fromGrid, at('all-day'));
         expect(saveWorkTime).not.toHaveBeenCalled();
-        await drop(`work-${today}-essay`, 16);
+        await dragTo(fromGrid, at('16:00'));
         expect(saveWorkTime).toHaveBeenCalledWith(
             expect.objectContaining({
                 start_minute: 960,
@@ -179,6 +209,125 @@ describe('Work time on the calendar', () => {
             expect.objectContaining({ due_date: today, due_time: '13:00' })
         );
         expect(saveWorkTime).not.toHaveBeenCalled();
+    });
+
+    it('shows a task in each slot it is dragged over, before the drop', async () => {
+        await fromList();
+        await hold(at('14:15'));
+        expect(times()).toContain('Read chapter 14:15-15:00');
+        await hold(at('15:30'));
+        expect(times()).toContain('Read chapter 15:30-16:15');
+        // Another block is in the way, so it shows where it would really go.
+        await hold(at('10:30'));
+        expect(times()).toContain('Read chapter 11:00-11:45');
+        expect(saveWorkTime).not.toHaveBeenCalled();
+        await hold('list');
+        await letGo('list');
+        expect(times()).toEqual(['Write essay 10:00-11:00']);
+        expect(saveWorkTime).not.toHaveBeenCalled();
+    });
+
+    it('moves a planned block along with the pointer, and back on Escape', async () => {
+        await pick(fromGrid);
+        await hold(at('13:00'));
+        expect(times()).toEqual(['Write essay 13:00-14:00']);
+        await act(async () => {
+            fireEvent.keyDown(window, { key: 'Escape' });
+        });
+        await letGo(at('13:00'));
+        expect(times()).toEqual(['Write essay 10:00-11:00']);
+        expect(saveWorkTime).not.toHaveBeenCalled();
+    });
+
+    it('treats a press without moving as a click', async () => {
+        await pick(fromGrid);
+        await act(async () => {
+            fireEvent(
+                window,
+                new MouseEvent('pointerup', { clientX: 500, clientY: 0 })
+            );
+        });
+        fireEvent(window, pointer('pointermove', 200));
+        expect(view.draggingId).toBeNull();
+    });
+
+    it('keeps the drop in place while it saves, and undoes it when that fails', async () => {
+        let fail: (error: Error) => void = () => undefined;
+        (saveWorkTime as jest.Mock).mockReturnValue(
+            new Promise((_, reject) => (fail = reject))
+        );
+        await fromList();
+        await letGoAt('14:00');
+        expect(times()).toContain('Read chapter 14:00-14:45');
+        expect(list()).not.toContain('Read chapter');
+        await act(async () => fail(new Error('down')));
+        expect(times()).toEqual(['Write essay 10:00-11:00']);
+        expect(list()).toContain('Read chapter');
+        expect(mockToast).toHaveBeenCalledWith(
+            "Couldn't save the work time. Try again.",
+            expect.any(Error)
+        );
+    });
+
+    it('saves one change at a time', async () => {
+        let finish: (value: unknown) => void = () => undefined;
+        (saveWorkTime as jest.Mock).mockReturnValueOnce(
+            new Promise((resolve) => (finish = resolve))
+        );
+        await dragTo(fromGrid, at('13:00'));
+        await dragTo(fromGrid, at('15:00'));
+        expect(times()).toEqual(['Write essay 15:00-16:00']);
+        expect(saveWorkTime).toHaveBeenCalledTimes(1);
+        await act(async () => finish({}));
+        expect(saveWorkTime).toHaveBeenCalledTimes(2);
+    });
+
+    it('takes work time off when a block is dragged to the list, with Undo', async () => {
+        await pick(fromGrid);
+        await hold('list');
+        expect(list()).toContain('Write essay');
+        (fetchWorkTime as jest.Mock).mockResolvedValue({
+            blocks: [],
+            busy: [],
+        });
+        (fetchUnscheduledTasks as jest.Mock).mockResolvedValue([block.task]);
+        await letGo('list');
+        expect(removeWorkTime).toHaveBeenCalledWith(today, 'essay');
+        expect(times()).toEqual([]);
+        expect(list()).toContain('Write essay');
+
+        await act(async () => mockUndo.mock.calls[0][1]());
+        expect(saveWorkTime).toHaveBeenCalledWith(
+            {
+                date: today,
+                task_uid: 'essay',
+                start_minute: 600,
+                duration_minutes: 60,
+            },
+            undefined
+        );
+    });
+
+    it('stops a longer block at the next one', async () => {
+        const next = {
+            ...block,
+            task_uid: 'lab',
+            start_minute: 690,
+            task: task('lab', 'Lab'),
+        };
+        (fetchWorkTime as jest.Mock).mockResolvedValue({
+            blocks: [block, next],
+            busy: [block, next],
+        });
+        await dragTo(fromGrid, at('10:15'));
+        (saveWorkTime as jest.Mock).mockClear();
+        await act(async () => view.onEventResizePreview(work()[0].id, 120));
+        expect(times()[0]).toBe('Write essay 10:00-11:30');
+        await act(async () => view.onEventResize(work()[0].id, 120));
+        expect((saveWorkTime as jest.Mock).mock.calls[0][0]).toMatchObject({
+            start_minute: 600,
+            duration_minutes: 90,
+        });
     });
 
     it('removes a block', async () => {
