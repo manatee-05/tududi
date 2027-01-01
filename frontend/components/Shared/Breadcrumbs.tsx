@@ -191,7 +191,7 @@ const Breadcrumbs: React.FC = () => {
                             {crumb.to ? (
                                 <Link
                                     to={crumb.to}
-                                    className="hover:text-gray-800 dark:hover:text-gray-200 transition-colors"
+                                    className="hit-area-y hover:text-gray-800 dark:hover:text-gray-200 transition-colors"
                                 >
                                     {crumb.label}
                                 </Link>

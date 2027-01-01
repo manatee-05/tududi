@@ -469,7 +469,7 @@ const AdminBillingPage: React.FC = () => {
                                             )}
                                             onClick={() => openOverride(a)}
                                             disabled={busyUser === a.user_id}
-                                            className="p-1 rounded hover:bg-gray-100 dark:hover:bg-gray-700"
+                                            className="hit-area p-1 rounded hover:bg-gray-100 dark:hover:bg-gray-700"
                                             data-testid={`admin-billing-override-${a.user_id}`}
                                         >
                                             <GiftIcon className="w-5 h-5 text-blue-500" />
@@ -487,7 +487,7 @@ const AdminBillingPage: React.FC = () => {
                                                 disabled={
                                                     busyUser === a.user_id
                                                 }
-                                                className="p-1 rounded hover:bg-gray-100 dark:hover:bg-gray-700"
+                                                className="hit-area p-1 rounded hover:bg-gray-100 dark:hover:bg-gray-700"
                                             >
                                                 <XMarkIcon className="w-5 h-5 text-red-500" />
                                             </button>
@@ -504,7 +504,7 @@ const AdminBillingPage: React.FC = () => {
                                                 disabled={
                                                     busyUser === a.user_id
                                                 }
-                                                className="p-1 rounded hover:bg-gray-100 dark:hover:bg-gray-700"
+                                                className="hit-area p-1 rounded hover:bg-gray-100 dark:hover:bg-gray-700"
                                             >
                                                 <ArrowPathIcon className="w-5 h-5 text-gray-500" />
                                             </button>

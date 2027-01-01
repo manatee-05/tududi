@@ -200,7 +200,7 @@ const NoteCard: React.FC<NoteCardProps> = ({
                             e.stopPropagation();
                             setDropdownOpen(!dropdownOpen);
                         }}
-                        className="text-gray-500 hover:text-gray-700 dark:text-gray-300 dark:hover:text-gray-400 focus:outline-none transition-opacity duration-300 p-1"
+                        className="hit-area text-gray-500 hover:text-gray-700 dark:text-gray-300 dark:hover:text-gray-400 focus:outline-none transition-opacity duration-300 p-1"
                         aria-label={t('notes.toggleDropdownMenu')}
                         type="button"
                         data-testid={`note-dropdown-${noteIdentifier}`}

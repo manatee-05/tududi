@@ -172,7 +172,7 @@ const AdminSubscriptionsTable: React.FC = () => {
                             'admin.billing.subscriptions.refresh',
                             'Refresh'
                         )}
-                        className="p-1.5 rounded hover:bg-gray-100 dark:hover:bg-gray-700"
+                        className="hit-area p-1.5 rounded hover:bg-gray-100 dark:hover:bg-gray-700"
                     >
                         <ArrowPathIcon
                             className={`w-5 h-5 text-gray-500 ${loading ? 'animate-spin' : ''}`}

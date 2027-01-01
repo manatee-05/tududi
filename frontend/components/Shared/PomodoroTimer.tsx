@@ -213,7 +213,7 @@ const PomodoroTimer: React.FC<PomodoroTimerProps> = ({ className = '' }) => {
 
                 <button
                     onClick={handlePlayPause}
-                    className="flex items-center justify-center p-1 bg-blue-500 text-white rounded hover:bg-blue-600 transition-colors"
+                    className="hit-area flex items-center justify-center p-1 bg-blue-500 text-white rounded hover:bg-blue-600 transition-colors"
                     aria-label={
                         isRunning ? t('pomodoro.pause') : t('pomodoro.play')
                     }
@@ -227,7 +227,7 @@ const PomodoroTimer: React.FC<PomodoroTimerProps> = ({ className = '' }) => {
 
                 <button
                     onClick={handleReset}
-                    className="flex items-center justify-center p-1 bg-gray-500 text-white rounded hover:bg-gray-600 transition-colors"
+                    className="hit-area flex items-center justify-center p-1 bg-gray-500 text-white rounded hover:bg-gray-600 transition-colors"
                     aria-label={t('pomodoro.reset')}
                 >
                     <ArrowPathIcon className="h-3 w-3" />
@@ -235,7 +235,7 @@ const PomodoroTimer: React.FC<PomodoroTimerProps> = ({ className = '' }) => {
 
                 <button
                     onClick={handleClose}
-                    className="flex items-center justify-center p-1 bg-red-600 text-white rounded hover:bg-red-700 transition-colors"
+                    className="hit-area flex items-center justify-center p-1 bg-red-600 text-white rounded hover:bg-red-700 transition-colors"
                     aria-label={t('pomodoro.close')}
                 >
                     <XMarkIcon className="h-3 w-3" />

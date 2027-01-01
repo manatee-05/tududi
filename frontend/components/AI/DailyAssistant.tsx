@@ -259,7 +259,7 @@ const DailyAssistant: React.FC = () => {
                                                             (item.project_uid ? (
                                                                 <Link
                                                                     to={`/project/${item.project_uid}`}
-                                                                    className="inline-flex items-center gap-1 text-[12px] font-medium text-blue-600 dark:text-blue-400 hover:underline"
+                                                                    className="hit-area inline-flex items-center gap-1 text-[12px] font-medium text-blue-600 dark:text-blue-400 hover:underline"
                                                                 >
                                                                     <FolderIcon className="h-2.5 w-2.5" />
                                                                     {

@@ -102,7 +102,7 @@ const SidebarResizeHandle: React.FC = () => {
             aria-valuenow={percent}
             tabIndex={0}
             data-testid="sidebar-resize-handle"
-            className="hidden phone:block absolute top-0 right-0 h-full w-1.5 cursor-col-resize touch-none z-10 transition-colors duration-150 hover:bg-blue-500/30 focus-visible:bg-blue-500/40 active:bg-blue-500/50 focus:outline-none"
+            className="group/resize hidden phone:block absolute inset-y-0 -right-[6px] w-[14px] cursor-col-resize touch-none z-10 focus:outline-none"
             onPointerDown={handlePointerDown}
             onPointerMove={handlePointerMove}
             onPointerUp={endDrag}
@@ -110,7 +110,11 @@ const SidebarResizeHandle: React.FC = () => {
             onKeyDown={handleKeyDown}
             onKeyUp={handleKeyUp}
             onDoubleClick={handleDoubleClick}
-        />
+        >
+            {/* The mark is thinner than the area that takes the pointer, which
+                also covers the gap beside the sidebar. */}
+            <span className="absolute inset-y-0 right-[6px] w-1.5 rounded-full transition-colors duration-150 group-hover/resize:bg-blue-500/30 group-focus-visible/resize:bg-blue-500/40 group-active/resize:bg-blue-500/50" />
+        </div>
     );
 };
 

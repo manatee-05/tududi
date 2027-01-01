@@ -163,7 +163,7 @@ const TaskGoalCard: React.FC<TaskGoalCardProps> = ({
                                         title: selectedGoal.title,
                                     })}
                                     onClick={(e) => e.stopPropagation()}
-                                    className="p-1.5 rounded-full text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 hover:bg-blue-50 dark:hover:bg-blue-900/30 transition-colors"
+                                    className="hit-area p-1.5 rounded-full text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 hover:bg-blue-50 dark:hover:bg-blue-900/30 transition-colors"
                                     title={t('goals.viewGoal', 'Go to Goal')}
                                 >
                                     <ArrowRightIcon className="h-4 w-4" />
@@ -171,7 +171,7 @@ const TaskGoalCard: React.FC<TaskGoalCardProps> = ({
                             )}
                             <button
                                 onClick={handleClear}
-                                className="p-1.5 rounded-full text-gray-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors"
+                                className="hit-area p-1.5 rounded-full text-gray-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors"
                                 title={t('goals.clearGoal', 'Remove Goal')}
                             >
                                 <XMarkIcon className="h-4 w-4" />

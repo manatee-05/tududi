@@ -334,7 +334,7 @@ const ProjectItem: React.FC<ProjectItemProps> = ({
     const actionsMenu = (
         <div className="relative dropdown-container">
             <button
-                className="p-1 rounded-md text-gray-400 hover:text-gray-700 hover:bg-gray-200 dark:hover:text-gray-200 dark:hover:bg-gray-800 opacity-60 group-hover:opacity-100 focus:opacity-100 focus:outline-none transition"
+                className="hit-area p-1 rounded-md text-gray-400 hover:text-gray-700 hover:bg-gray-200 dark:hover:text-gray-200 dark:hover:bg-gray-800 opacity-60 group-hover:opacity-100 focus:opacity-100 focus:outline-none transition"
                 onClick={toggleActions}
                 aria-label={t('projectItem.toggleDropdownMenu')}
                 data-testid={`project-dropdown-${project.id}`}
@@ -562,7 +562,7 @@ const ProjectItem: React.FC<ProjectItemProps> = ({
                                 <StatusIcon className="h-3.5 w-3.5" />
                                 <span>{getStatusLabel(project.status, t)}</span>
                             </>,
-                            'flex items-center gap-1 rounded px-1 py-0.5 hover:bg-gray-200 hover:text-gray-700 dark:hover:bg-gray-800 dark:hover:text-gray-200 transition-colors',
+                            'hit-area-y flex items-center gap-1 rounded px-1 py-0.5 hover:bg-gray-200 hover:text-gray-700 dark:hover:bg-gray-800 dark:hover:text-gray-200 transition-colors',
                             'right-0 bottom-full mb-1'
                         )}
                     </>

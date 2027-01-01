@@ -167,7 +167,7 @@ const NoteEditorView: React.FC<NoteEditorViewProps> = ({
                             <button
                                 type="button"
                                 onClick={toggleProjectPicker}
-                                className="flex items-center hover:underline text-left"
+                                className="hit-area-y flex items-center hover:underline text-left"
                                 title={
                                     note.project
                                         ? t(
@@ -195,7 +195,7 @@ const NoteEditorView: React.FC<NoteEditorViewProps> = ({
                             <button
                                 type="button"
                                 onClick={toggleTagsInput}
-                                className="flex items-center hover:underline text-left"
+                                className="hit-area-y flex items-center hover:underline text-left"
                                 title={
                                     note.tags && note.tags.length > 0
                                         ? t('notes.changeTags', 'Change Tags')

@@ -634,7 +634,7 @@ const Tasks: React.FC = () => {
                         {tag && (
                             <div className="ml-4 flex items-center space-x-2">
                                 <button
-                                    className="flex items-center space-x-1 px-2 py-1 bg-gray-100 dark:bg-gray-700 rounded-lg cursor-pointer hover:bg-gray-200 dark:hover:bg-gray-600"
+                                    className="hit-area flex items-center space-x-1 px-2 py-1 bg-gray-100 dark:bg-gray-700 rounded-lg cursor-pointer hover:bg-gray-200 dark:hover:bg-gray-600"
                                     onClick={handleRemoveTag}
                                 >
                                     <TagIcon className="h-4 w-4 text-gray-500 dark:text-gray-300" />
@@ -656,7 +656,7 @@ const Tasks: React.FC = () => {
                     >
                         <button
                             onClick={() => setIsInfoExpanded((v) => !v)}
-                            className={`flex items-center hover:bg-blue-100/50 dark:hover:bg-blue-800/20 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-inset rounded-lg${isInfoExpanded ? ' bg-blue-50/70 dark:bg-blue-900/20' : ''} p-2`}
+                            className={`hit-area flex items-center hover:bg-blue-100/50 dark:hover:bg-blue-800/20 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-inset rounded-lg${isInfoExpanded ? ' bg-blue-50/70 dark:bg-blue-900/20' : ''} p-2`}
                             aria-expanded={isInfoExpanded}
                             aria-label={
                                 isInfoExpanded
@@ -679,7 +679,7 @@ const Tasks: React.FC = () => {
                         {!isUpcomingView && (
                             <button
                                 onClick={() => setIsSearchExpanded((v) => !v)}
-                                className={`flex items-center transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-inset rounded-lg p-2 ${
+                                className={`hit-area flex items-center transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-inset rounded-lg p-2 ${
                                     isSearchExpanded
                                         ? 'bg-blue-50/70 dark:bg-blue-900/20'
                                         : 'bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700'

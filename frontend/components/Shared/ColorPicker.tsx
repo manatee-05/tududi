@@ -51,7 +51,7 @@ const ColorPicker: React.FC<ColorPickerProps> = ({
                         title={label}
                         disabled={disabled}
                         onClick={() => onChange(color.value)}
-                        className={`w-7 h-7 rounded-full transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-900 disabled:opacity-50 ${
+                        className={`hit-area w-7 h-7 rounded-full transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-900 disabled:opacity-50 ${
                             isSelected
                                 ? 'ring-2 ring-offset-2 ring-gray-900 dark:ring-white ring-offset-white dark:ring-offset-gray-900 scale-110'
                                 : 'hover:scale-110'

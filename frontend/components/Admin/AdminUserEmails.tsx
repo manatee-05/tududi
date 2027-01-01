@@ -188,7 +188,7 @@ const AdminUserEmails: React.FC<AdminUserEmailsProps> = ({
                     <button
                         type="button"
                         onClick={onClose}
-                        className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200"
+                        className="hit-area text-gray-400 hover:text-gray-600 dark:hover:text-gray-200"
                         aria-label={t('common.close', 'Close')}
                     >
                         <XMarkIcon className="h-5 w-5" />

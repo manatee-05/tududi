@@ -106,7 +106,7 @@ const SidebarCreateMenu: React.FC<ReturnType<typeof useCreateActions>> = ({
                 aria-expanded={isOpen}
                 aria-label={t('sidebar.createNew', 'Create New')}
                 title={t('sidebar.createNew', 'Create New')}
-                className="flex h-8 w-8 items-center justify-center rounded-item text-gray-500 transition-colors duration-fast hover:bg-gray-100 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+                className="hit-area flex h-8 w-8 items-center justify-center rounded-item text-gray-500 transition-colors duration-fast hover:bg-gray-100 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
             >
                 <PlusIcon className="h-[18px] w-[18px]" />
             </button>

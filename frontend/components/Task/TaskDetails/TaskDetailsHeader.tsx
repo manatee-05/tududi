@@ -214,11 +214,11 @@ const TaskDetailsHeader: React.FC<TaskDetailsHeaderProps> = ({
         const priority = task.priority;
 
         if (priority === null || priority === undefined) {
-            return 'px-2 sm:px-2.5 py-1 rounded-md text-xs font-medium transition-colors flex items-center gap-1 sm:gap-2 sm:ml-1 border border-gray-300 text-gray-600 dark:border-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800/60';
+            return 'hit-area-y px-2 sm:px-2.5 py-1 rounded-md text-xs font-medium transition-colors flex items-center gap-1 sm:gap-2 sm:ml-1 border border-gray-300 text-gray-600 dark:border-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800/60';
         }
 
         const baseClass =
-            'px-2 sm:px-2.5 py-1 rounded-md text-xs font-medium transition-colors flex items-center gap-1 sm:gap-2 sm:ml-1 border';
+            'hit-area-y px-2 sm:px-2.5 py-1 rounded-md text-xs font-medium transition-colors flex items-center gap-1 sm:gap-2 sm:ml-1 border';
 
         if (priority === 'low' || priority === 0) {
             return `${baseClass} border-blue-500 text-blue-600 dark:border-blue-400 dark:text-blue-300 hover:bg-blue-50 dark:hover:bg-blue-900/30`;
@@ -551,7 +551,7 @@ const TaskDetailsHeader: React.FC<TaskDetailsHeaderProps> = ({
                                                           )
                                                         : '#'
                                                 }
-                                                className="flex items-center gap-1 hover:text-gray-900 dark:hover:text-gray-200 hover:underline transition-colors"
+                                                className="hit-area flex items-center gap-1 hover:text-gray-900 dark:hover:text-gray-200 hover:underline transition-colors"
                                                 onClick={(e) =>
                                                     e.stopPropagation()
                                                 }
@@ -763,7 +763,7 @@ const TaskDetailsHeader: React.FC<TaskDetailsHeaderProps> = ({
                                                 e.stopPropagation();
                                                 onOverdueIconClick?.();
                                             }}
-                                            className={`flex items-center justify-center w-8 h-8 rounded-full border text-xs transition-colors ${
+                                            className={`hit-area flex items-center justify-center w-8 h-8 rounded-full border text-xs transition-colors ${
                                                 isOverdueAlertVisible
                                                     ? 'border-amber-500 bg-amber-50 text-amber-700 dark:border-amber-400 dark:bg-amber-900/30 dark:text-amber-300'
                                                     : 'border-amber-200 text-amber-600 hover:bg-amber-50 dark:border-amber-500/40 dark:text-amber-300 dark:hover:bg-amber-900/40'
@@ -791,7 +791,7 @@ const TaskDetailsHeader: React.FC<TaskDetailsHeaderProps> = ({
                                                             e.stopPropagation();
                                                             onDismissOverdueAlert?.();
                                                         }}
-                                                        className="absolute top-2 right-2 text-amber-600 dark:text-amber-300 hover:text-amber-800 dark:hover:text-amber-100 transition-colors"
+                                                        className="hit-area absolute top-2 right-2 text-amber-600 dark:text-amber-300 hover:text-amber-800 dark:hover:text-amber-100 transition-colors"
                                                         aria-label={t(
                                                             'common.close',
                                                             'Close'

@@ -108,13 +108,13 @@ const EditableRow: React.FC<{
     <div className="group py-2 text-sm">
         <div className="flex items-center justify-between gap-3">
             <dt className="text-gray-500 dark:text-gray-400">{label}</dt>
-            <dd className="flex min-w-0 flex-wrap items-center justify-end gap-1.5 text-right text-gray-800 dark:text-gray-200">
+            <dd className="flex min-w-0 flex-wrap items-center justify-end gap-2.5 text-right text-gray-800 dark:text-gray-200">
                 {hasValue ? (
                     <>
                         <button
                             type="button"
                             onClick={onStartEdit}
-                            className="rounded p-0.5 text-gray-400 opacity-0 transition-opacity hover:text-gray-700 focus-visible:opacity-100 group-hover:opacity-100 dark:hover:text-gray-200 [@media(hover:none)]:opacity-100"
+                            className="hit-area rounded p-0.5 text-gray-400 opacity-0 transition-opacity hover:text-gray-700 focus-visible:opacity-100 group-hover:opacity-100 dark:hover:text-gray-200 [@media(hover:none)]:opacity-100"
                             aria-label={editLabel}
                         >
                             <PencilIcon className="h-3.5 w-3.5" />
@@ -125,7 +125,7 @@ const EditableRow: React.FC<{
                     <button
                         type="button"
                         onClick={onStartEdit}
-                        className="text-gray-400 hover:text-gray-700 hover:underline dark:text-gray-500 dark:hover:text-gray-200"
+                        className="hit-area-y text-gray-400 hover:text-gray-700 hover:underline dark:text-gray-500 dark:hover:text-gray-200"
                     >
                         {empty}
                     </button>
@@ -272,7 +272,7 @@ const ProjectOverviewRail: React.FC<ProjectOverviewRailProps> = ({
                     <button
                         type="button"
                         onClick={onShareClick}
-                        className="rounded-md p-1 text-gray-400 hover:bg-gray-100 hover:text-gray-700 dark:hover:bg-gray-800 dark:hover:text-gray-200"
+                        className="hit-area rounded-md p-1 text-gray-400 hover:bg-gray-100 hover:text-gray-700 dark:hover:bg-gray-800 dark:hover:text-gray-200"
                         aria-label={t('projectItem.share', 'Share Project')}
                     >
                         <PlusIcon className="h-4 w-4" />
@@ -566,7 +566,7 @@ const ProjectOverviewRail: React.FC<ProjectOverviewRailProps> = ({
                     <button
                         type="button"
                         onClick={onCreateNote}
-                        className="rounded-md p-1 text-gray-400 hover:bg-gray-100 hover:text-gray-700 dark:hover:bg-gray-800 dark:hover:text-gray-200"
+                        className="hit-area rounded-md p-1 text-gray-400 hover:bg-gray-100 hover:text-gray-700 dark:hover:bg-gray-800 dark:hover:text-gray-200"
                         aria-label={t('project.addNote', 'Add Note')}
                     >
                         <PlusIcon className="h-4 w-4" />

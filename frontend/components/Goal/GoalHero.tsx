@@ -130,7 +130,7 @@ const GoalHero: React.FC<GoalHeroProps> = ({
                                 <button
                                     type="button"
                                     onClick={() => setStatusOpen((v) => !v)}
-                                    className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 font-medium transition-opacity hover:opacity-80 ${GOAL_STATUS_TINT[goal.status]}`}
+                                    className={`hit-area-y inline-flex items-center gap-1 rounded-md px-2 py-0.5 font-medium transition-opacity hover:opacity-80 ${GOAL_STATUS_TINT[goal.status]}`}
                                     aria-haspopup="menu"
                                     aria-expanded={statusOpen}
                                 >

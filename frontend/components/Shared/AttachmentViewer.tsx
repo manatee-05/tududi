@@ -195,7 +195,7 @@ const AttachmentViewer: React.FC<AttachmentViewerProps> = ({
                         <button
                             type="button"
                             onClick={() => setConfirmingDelete(true)}
-                            className="rounded-lg p-1.5 text-gray-300 transition-colors hover:bg-white/10 hover:text-red-400"
+                            className="hit-area rounded-lg p-1.5 text-gray-300 transition-colors hover:bg-white/10 hover:text-red-400"
                             aria-label={t('confirm.deleteFile', 'Delete File')}
                             title={t('confirm.deleteFile', 'Delete File')}
                         >
@@ -205,7 +205,7 @@ const AttachmentViewer: React.FC<AttachmentViewerProps> = ({
                 <button
                     type="button"
                     onClick={onClose}
-                    className="rounded-lg p-1.5 text-gray-300 transition-colors hover:bg-white/10 hover:text-white"
+                    className="hit-area rounded-lg p-1.5 text-gray-300 transition-colors hover:bg-white/10 hover:text-white"
                     aria-label={t('common.close', 'Close')}
                 >
                     <XMarkIcon className="h-5 w-5" />

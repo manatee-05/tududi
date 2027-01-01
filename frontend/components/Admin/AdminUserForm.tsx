@@ -351,7 +351,7 @@ const AdminUserForm: React.FC<{
                                     autoComplete="new-password"
                                     data-testid="admin-user-password"
                                 />
-                                <div className="absolute inset-y-0 right-2 flex items-center gap-1">
+                                <div className="absolute inset-y-0 right-2 flex items-center gap-2">
                                     <button
                                         type="button"
                                         onClick={() =>
@@ -370,7 +370,7 @@ const AdminUserForm: React.FC<{
                                         }
                                         aria-pressed={showPassword}
                                         data-testid="toggle-password-visibility"
-                                        className="p-1 text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 focus:outline-none"
+                                        className="hit-area p-1 text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 focus:outline-none"
                                     >
                                         {showPassword ? (
                                             <EyeSlashIcon className="h-4 w-4" />
@@ -387,7 +387,7 @@ const AdminUserForm: React.FC<{
                                             'Copy Password'
                                         )}
                                         data-testid="copy-password"
-                                        className="p-1 text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 focus:outline-none disabled:opacity-40 disabled:cursor-not-allowed"
+                                        className="hit-area p-1 text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 focus:outline-none disabled:opacity-40 disabled:cursor-not-allowed"
                                     >
                                         {passwordCopied ? (
                                             <CheckIcon className="h-4 w-4 text-green-600 dark:text-green-400" />

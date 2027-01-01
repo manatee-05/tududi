@@ -274,7 +274,7 @@ const CommentRow: React.FC<CommentRowProps> = ({
                         <button
                             type="button"
                             onClick={() => onReact('like')}
-                            className={`flex items-center gap-1 text-xs font-medium ${
+                            className={`hit-area flex items-center gap-1 text-xs font-medium ${
                                 comment.my_reaction === 'like'
                                     ? 'text-blue-600 dark:text-blue-400'
                                     : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200'
@@ -292,7 +292,7 @@ const CommentRow: React.FC<CommentRowProps> = ({
                         <button
                             type="button"
                             onClick={() => onReact('dislike')}
-                            className={`flex items-center gap-1 text-xs font-medium ${
+                            className={`hit-area flex items-center gap-1 text-xs font-medium ${
                                 comment.my_reaction === 'dislike'
                                     ? 'text-red-600 dark:text-red-400'
                                     : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200'
@@ -452,7 +452,7 @@ const TaskComments: React.FC<TaskCommentsProps> = ({
     return (
         <div className="w-full">
             {comments.length > 0 && (
-                <div className="space-y-6 mb-6 max-h-[32rem] overflow-y-auto pr-2">
+                <div className="space-y-6 mb-6 max-h-[32rem] overflow-y-auto pb-2 pr-2">
                     {comments.map((comment) => (
                         <div key={comment.uid}>
                             <CommentRow

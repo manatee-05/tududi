@@ -186,7 +186,7 @@ const HabitDayPanel: React.FC<HabitDayPanelProps> = ({
                             <button
                                 type="button"
                                 onClick={() => guard(() => onDelete(entry))}
-                                className="shrink-0 p-1 rounded text-gray-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-950/40"
+                                className="hit-area shrink-0 p-1 rounded text-gray-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-950/40"
                                 title={t('habits.removeEntry', 'Remove')}
                                 aria-label={t('habits.removeEntry', 'Remove')}
                             >

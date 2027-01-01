@@ -62,7 +62,7 @@ const CaptureFiles: React.FC<CaptureFilesProps> = ({
                         aria-label={t('capture.removeFile', 'Remove {{name}}', {
                             name: file.name,
                         })}
-                        className="flex-shrink-0 rounded p-1 text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 hover:bg-black/[0.06] dark:hover:bg-white/[0.08] focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+                        className="hit-area flex-shrink-0 rounded p-1 text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 hover:bg-black/[0.06] dark:hover:bg-white/[0.08] focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
                     >
                         <XMarkIcon className="h-4 w-4" aria-hidden="true" />
                     </button>

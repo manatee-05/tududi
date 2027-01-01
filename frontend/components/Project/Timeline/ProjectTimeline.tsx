@@ -747,7 +747,7 @@ const ProjectTimeline: React.FC<ProjectTimelineProps> = ({
                                                 onPointerUp={() =>
                                                     handlePointerUp(item)
                                                 }
-                                                className="h-full w-2 flex-shrink-0 cursor-ew-resize"
+                                                className="h-full w-[clamp(7px,30%,12px)] flex-shrink-0 cursor-ew-resize"
                                             />
                                         )}
                                         <button
@@ -787,7 +787,7 @@ const ProjectTimeline: React.FC<ProjectTimelineProps> = ({
                                                 onPointerUp={() =>
                                                     handlePointerUp(item)
                                                 }
-                                                className="h-full w-2 flex-shrink-0 cursor-ew-resize"
+                                                className="h-full w-[clamp(7px,30%,12px)] flex-shrink-0 cursor-ew-resize"
                                             />
                                         )}
                                     </div>

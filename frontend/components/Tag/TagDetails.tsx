@@ -995,10 +995,10 @@ const TagDetails: React.FC = () => {
                                             </div>
                                         )}
                                     </div>
-                                    <div className="flex space-x-2 pt-1">
+                                    <div className="flex space-x-4 pt-1">
                                         <button
                                             onClick={() => handleEditNote(note)}
-                                            className={`text-gray-500 hover:text-blue-700 dark:hover:text-blue-300 focus:outline-none transition-opacity focus-visible:opacity-100 touch:opacity-100 ${hoveredNoteId === note.uid ? 'opacity-100' : 'opacity-0'}`}
+                                            className={`hit-area text-gray-500 hover:text-blue-700 dark:hover:text-blue-300 focus:outline-none transition-opacity focus-visible:opacity-100 touch:opacity-100 ${hoveredNoteId === note.uid ? 'opacity-100' : 'opacity-0'}`}
                                             aria-label={t(
                                                 'actions.editNamed',
                                                 'Edit {{name}}',
@@ -1016,7 +1016,7 @@ const TagDetails: React.FC = () => {
                                             onClick={() =>
                                                 handleDeleteNoteClick(note)
                                             }
-                                            className={`text-gray-500 hover:text-red-700 dark:hover:text-red-300 focus:outline-none transition-opacity focus-visible:opacity-100 touch:opacity-100 ${hoveredNoteId === note.uid ? 'opacity-100' : 'opacity-0'}`}
+                                            className={`hit-area text-gray-500 hover:text-red-700 dark:hover:text-red-300 focus:outline-none transition-opacity focus-visible:opacity-100 touch:opacity-100 ${hoveredNoteId === note.uid ? 'opacity-100' : 'opacity-0'}`}
                                             aria-label={t(
                                                 'actions.deleteNamed',
                                                 'Delete {{name}}',

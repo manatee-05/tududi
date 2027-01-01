@@ -216,7 +216,7 @@ const SidebarBookmarks: React.FC<SidebarBookmarksProps> = ({
                         <button
                             type="button"
                             onClick={(e) => unpinProject(project, e)}
-                            className="flex h-6 w-6 max-phone:h-11 items-center justify-center rounded-md opacity-0 transition-opacity duration-fast group-hover:opacity-100 group-focus-within:opacity-100 touch:opacity-100 text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+                            className="hit-area flex h-6 w-6 max-phone:h-11 items-center justify-center rounded-md opacity-0 transition-opacity duration-fast group-hover:opacity-100 group-focus-within:opacity-100 touch:opacity-100 text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
                             aria-label={t(
                                 'actions.unpinNamed',
                                 'Unpin {{name}}',
@@ -252,7 +252,7 @@ const SidebarBookmarks: React.FC<SidebarBookmarksProps> = ({
                         <button
                             type="button"
                             onClick={(e) => unpinNote(note, e)}
-                            className="flex h-6 w-6 max-phone:h-11 items-center justify-center rounded-md opacity-0 transition-opacity duration-fast group-hover:opacity-100 group-focus-within:opacity-100 touch:opacity-100 text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+                            className="hit-area flex h-6 w-6 max-phone:h-11 items-center justify-center rounded-md opacity-0 transition-opacity duration-fast group-hover:opacity-100 group-focus-within:opacity-100 touch:opacity-100 text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
                             aria-label={t(
                                 'actions.unpinNamed',
                                 'Unpin {{name}}',
@@ -288,7 +288,7 @@ const SidebarBookmarks: React.FC<SidebarBookmarksProps> = ({
                         <button
                             type="button"
                             onClick={(e) => unpinTag(tag, e)}
-                            className="flex h-6 w-6 max-phone:h-11 items-center justify-center rounded-md opacity-0 transition-opacity duration-fast group-hover:opacity-100 group-focus-within:opacity-100 touch:opacity-100 text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+                            className="hit-area flex h-6 w-6 max-phone:h-11 items-center justify-center rounded-md opacity-0 transition-opacity duration-fast group-hover:opacity-100 group-focus-within:opacity-100 touch:opacity-100 text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
                             aria-label={t(
                                 'actions.unpinNamed',
                                 'Unpin {{name}}',

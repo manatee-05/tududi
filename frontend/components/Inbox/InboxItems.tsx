@@ -501,7 +501,7 @@ const InboxItems: React.FC = () => {
                     </h1>
                     <button
                         onClick={() => setIsInfoExpanded(!isInfoExpanded)}
-                        className={`flex items-center justify-center w-8 h-8 rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500/40 ${
+                        className={`hit-area flex items-center justify-center w-8 h-8 rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500/40 ${
                             isInfoExpanded
                                 ? 'text-blue-500 bg-blue-50 dark:bg-blue-900/20'
                                 : 'text-gray-400 dark:text-gray-500 hover:text-blue-400 hover:bg-gray-100 dark:hover:bg-white/[0.06]'

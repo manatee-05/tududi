@@ -92,7 +92,7 @@ const CalendarAgendaView: React.FC<CalendarAgendaViewProps> = ({
                                     'Add on {{day}}',
                                     { day: dayLabel(day) }
                                 )}
-                                className="rounded-lg p-1 text-gray-500 hover:bg-gray-100 hover:text-gray-700 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-gray-200"
+                                className="hit-area rounded-lg p-1 text-gray-500 hover:bg-gray-100 hover:text-gray-700 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-gray-200"
                             >
                                 <PlusIcon className="h-4 w-4" />
                             </button>

@@ -822,7 +822,7 @@ const ProjectDetails: React.FC = () => {
                                         onClick={() =>
                                             aiInsightsRef.current?.activate()
                                         }
-                                        className={`flex items-center transition-all duration-300 focus:outline-none focus:ring-0 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-inset rounded-lg p-1.5 sm:p-2 ${
+                                        className={`hit-area flex items-center transition-all duration-300 focus:outline-none focus:ring-0 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-inset rounded-lg p-1.5 sm:p-2 ${
                                             aiInsightsActive
                                                 ? 'bg-gray-50 dark:bg-gray-800/60'
                                                 : 'bg-gray-100 dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-blue-900/30'
@@ -849,7 +849,7 @@ const ProjectDetails: React.FC = () => {
                                         onClick={() =>
                                             setIsSearchExpanded((v) => !v)
                                         }
-                                        className={`flex items-center transition-all duration-300 focus:outline-none focus:ring-0 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-inset rounded-lg p-1.5 sm:p-2 ${
+                                        className={`hit-area flex items-center transition-all duration-300 focus:outline-none focus:ring-0 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-inset rounded-lg p-1.5 sm:p-2 ${
                                             isSearchExpanded
                                                 ? 'bg-blue-50/70 dark:bg-blue-900/20'
                                                 : 'bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700'

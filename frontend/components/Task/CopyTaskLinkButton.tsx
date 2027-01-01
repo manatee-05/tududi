@@ -36,7 +36,7 @@ const CopyTaskLinkButton: React.FC<CopyTaskLinkButtonProps> = ({
             href={link}
             onClick={handleClick}
             onKeyDown={(e) => e.stopPropagation()}
-            className={`flex-shrink-0 p-1 rounded text-gray-300 hover:text-gray-600 hover:bg-gray-100 dark:text-gray-600 dark:hover:text-gray-300 dark:hover:bg-gray-800 transition-colors ${className}`}
+            className={`hit-area flex-shrink-0 p-1 rounded text-gray-300 hover:text-gray-600 hover:bg-gray-100 dark:text-gray-600 dark:hover:text-gray-300 dark:hover:bg-gray-800 transition-colors ${className}`}
             title={
                 copied
                     ? t('task.linkCopied', 'Link Copied')

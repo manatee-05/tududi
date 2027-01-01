@@ -513,11 +513,11 @@ const TaskModal: React.FC<TaskModalProps> = ({
                 htmlFor="taskNote"
             >
                 <div className="relative">
-                    <div className="absolute top-2 right-2 z-10 flex space-x-1">
+                    <div className="absolute top-2 right-2 z-10 flex space-x-2">
                         <button
                             type="button"
                             onClick={() => setNoteTab('edit')}
-                            className={`p-1.5 rounded-md transition-colors ${
+                            className={`hit-area p-1.5 rounded-md transition-colors ${
                                 noteTab === 'edit'
                                     ? 'bg-blue-600 text-white'
                                     : 'bg-gray-200 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-300 dark:hover:bg-gray-700'
@@ -531,7 +531,7 @@ const TaskModal: React.FC<TaskModalProps> = ({
                         <button
                             type="button"
                             onClick={() => setNoteTab('preview')}
-                            className={`p-1.5 rounded-md transition-colors ${
+                            className={`hit-area p-1.5 rounded-md transition-colors ${
                                 noteTab === 'preview'
                                     ? 'bg-blue-600 text-white'
                                     : 'bg-gray-200 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-300 dark:hover:bg-gray-700'

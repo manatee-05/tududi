@@ -204,7 +204,7 @@ const HabitCheckIn: React.FC<HabitCheckInProps> = ({
                 if (!done) run();
             }}
             disabled={busy}
-            className={`shrink-0 p-1 rounded-full transition-colors ${
+            className={`hit-area shrink-0 p-1 rounded-full transition-colors ${
                 done
                     ? `${ACCENT.text} cursor-default`
                     : `${ACCENT.text} opacity-60 hover:opacity-100 ${ACCENT.hoverSoftBg}`

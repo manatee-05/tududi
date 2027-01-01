@@ -227,7 +227,7 @@ const RoadmapChart: React.FC<RoadmapChartProps> = ({ areaUid }) => {
         const to = !uid
             ? null
             : `/${isArea ? 'area' : 'project'}/${createUidSlug(uid, name)}`;
-        const nameClass = `truncate text-sm text-gray-900 dark:text-gray-100 ${
+        const nameClass = `-my-1.5 truncate py-1.5 text-sm text-gray-900 dark:text-gray-100 ${
             isArea ? 'font-semibold' : 'font-medium'
         }`;
         return (

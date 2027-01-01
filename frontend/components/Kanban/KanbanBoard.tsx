@@ -359,7 +359,7 @@ const KanbanBoard: React.FC = () => {
                 <div className="relative" ref={settingsRef}>
                     <button
                         onClick={() => setSettingsOpen((o) => !o)}
-                        className="p-1.5 rounded-lg text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+                        className="hit-area p-1.5 rounded-lg text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
                         title={t(
                             'tasks.kanban.customizeColumns',
                             'Customize Columns'
