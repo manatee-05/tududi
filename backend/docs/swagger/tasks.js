@@ -145,6 +145,68 @@
 
 /**
  * @swagger
+ * /api/tasks/repeats:
+ *   get:
+ *     summary: Get the later days repeating tasks fall on
+ *     description: The days after each open repeating task's current due date, from today on, worked out from its repeat rule. Nothing is created.
+ *     tags: [Tasks]
+ *     security:
+ *       - cookieAuth: []
+ *       - BearerAuth: []
+ *     parameters:
+ *       - in: query
+ *         name: from
+ *         required: true
+ *         schema:
+ *           type: string
+ *           format: date
+ *       - in: query
+ *         name: to
+ *         required: true
+ *         description: At most 100 days after from
+ *         schema:
+ *           type: string
+ *           format: date
+ *       - in: query
+ *         name: area_uid
+ *         schema:
+ *           type: string
+ *       - in: query
+ *         name: project_uid
+ *         schema:
+ *           type: string
+ *       - in: query
+ *         name: tags
+ *         schema:
+ *           type: string
+ *     responses:
+ *       200:
+ *         description: Days by task
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 repeats:
+ *                   type: array
+ *                   items:
+ *                     type: object
+ *                     properties:
+ *                       task_uid:
+ *                         type: string
+ *                       dates:
+ *                         type: array
+ *                         items:
+ *                           type: string
+ *                           format: date
+ *       400:
+ *         description: from or to is missing or the range is too long
+ *       401:
+ *         description: Unauthorized
+ */
+
+/**
+ * @swagger
  * /api/tasks/metrics:
  *   get:
  *     summary: Get task metrics and dashboard statistics (counts only)

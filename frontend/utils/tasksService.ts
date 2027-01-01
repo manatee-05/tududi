@@ -6,6 +6,7 @@ import {
     getPostHeadersWithCsrf,
 } from './authUtils';
 import { getApiPath } from '../config/paths';
+import type { FocusScopeParams } from './focus';
 import { isTaskDone, TASK_STATUS } from '../constants/taskStatus';
 import { refreshTagCountsIfTagsChanged } from './tagsService';
 
@@ -211,6 +212,29 @@ export const fetchRecurringHistory = async (
 
     await handleAuthResponse(response, "Couldn't load history. Try again.");
     return await response.json();
+};
+
+export interface TaskRepeats {
+    task_uid: string;
+    dates: string[];
+}
+
+// The later days repeating tasks fall on between two dates, by task.
+export const fetchTaskRepeats = async (
+    from: string,
+    to: string,
+    scope: FocusScopeParams = {}
+): Promise<TaskRepeats[]> => {
+    const params = new URLSearchParams({ from, to, ...scope });
+    const response = await fetch(getApiPath(`tasks/repeats?${params}`), {
+        credentials: 'include',
+        headers: getDefaultHeaders(),
+    });
+    await handleAuthResponse(
+        response,
+        "Couldn't load repeating tasks. Try again."
+    );
+    return (await response.json()).repeats ?? [];
 };
 
 export const fetchTaskOrder = async (

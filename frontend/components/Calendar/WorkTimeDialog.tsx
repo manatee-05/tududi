@@ -7,7 +7,7 @@ import DurationChips from '../DailyPlan/DurationChips';
 import Button from '../Shared/Button';
 import Dialog from '../Shared/Dialog';
 import TimeInput from '../Shared/TimeInput';
-import { minuteToTime, timeToMinute } from './calendarLayout';
+import { minuteToTime, taskDetails, timeToMinute } from './calendarLayout';
 
 interface WorkTimeDialogProps {
     block: WorkBlock;
@@ -24,7 +24,7 @@ const WorkTimeDialog: React.FC<WorkTimeDialogProps> = ({
     onOpenTask,
     onClose,
 }) => {
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
     const [time, setTime] = useState(minuteToTime(block.start_minute));
     const [duration, setDuration] = useState(block.duration_minutes);
     const [busy, setBusy] = useState(false);
@@ -44,10 +44,8 @@ const WorkTimeDialog: React.FC<WorkTimeDialogProps> = ({
                 t('calendar.workTimeOn', 'Work time on {{date}}', {
                     date: formatDate(day, 'long'),
                 }),
-                block.task.project?.name,
-            ]
-                .filter(Boolean)
-                .join(', ')}
+                ...taskDetails(block.task, t, i18n?.language),
+            ].join(', ')}
             onClose={onClose}
             size="sm"
             showClose

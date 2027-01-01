@@ -1,13 +1,9 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Task } from '../entities/Task';
 import { Area } from '../entities/Area';
 import { Project } from '../entities/Project';
-import {
-    createTask,
-    toggleTaskCompletion,
-    updateTask,
-} from '../utils/tasksService';
+import { createTask, updateTask } from '../utils/tasksService';
 import { fetchAreas } from '../utils/areasService';
 import { focusKey, focusScopeParams, useFocus } from '../utils/focus';
 import {
@@ -37,8 +33,8 @@ import {
     XMarkIcon,
     Cog6ToothIcon,
     ArrowTopRightOnSquareIcon,
-    CalendarDaysIcon,
-    ClockIcon,
+    ArrowPathIcon,
+    PauseCircleIcon,
     FolderIcon,
     TagIcon,
 } from '@heroicons/react/24/outline';
@@ -66,8 +62,25 @@ import UnscheduledTasks, {
     UNSCHEDULED_PREFIX,
 } from './Calendar/UnscheduledTasks';
 import WorkTimeDialog from './Calendar/WorkTimeDialog';
-import { useWorkTime } from './Calendar/useWorkTime';
-import { CalendarEvent, minuteToTime } from './Calendar/calendarLayout';
+import { useWorkTime, withUnscheduled } from './Calendar/useWorkTime';
+import { useRepeats } from './Calendar/useRepeats';
+import { useCompleteTask } from './Task/useCompleteTask';
+import { CalendarKey, KindIcon } from './Calendar/CalendarItemLabel';
+import {
+    CalendarEvent,
+    DEFERRED_COLOR,
+    DUE_COLOR,
+    isAllDay,
+    isDraggable,
+    minuteToTime,
+} from './Calendar/calendarLayout';
+import {
+    DragItem,
+    DropSpot,
+    useCalendarDrag,
+} from './Calendar/useCalendarDrag';
+import { DEFAULT_DURATION } from './DailyPlan/planUtils';
+import { OfflineQueuedError } from '../utils/authUtils';
 import { getApiPath } from '../config/paths';
 import { Link, useNavigate } from 'react-router-dom';
 import { parseDateString, formatDate } from '../utils/dateUtils';
@@ -82,12 +95,14 @@ import { FORM } from '../constants/formClasses';
 import { formatClock } from '../utils/timeFormat';
 
 const HOUR_MS = 60 * 60 * 1000;
+// A due time is a moment, so it is drawn short: one line on the hour grid.
+const DUE_MS = HOUR_MS / 2;
 
 const isMidnight = (date: Date) =>
     date.getHours() === 0 && date.getMinutes() === 0;
 
-// A task due at a set time takes an hour on the grid; one due any time that
-// day is an all-day item.
+// A task due at a set time sits at that time on the grid; one due any time
+// that day is an all-day item.
 const dueSpan = (dueDate: string, dueTime?: string | null) => {
     const day = parseDateString(dueDate);
     if (!day) return null;
@@ -99,10 +114,18 @@ const dueSpan = (dueDate: string, dueTime?: string | null) => {
     start.setHours(hours, minutes, 0, 0);
     return {
         start,
-        end: new Date(start.getTime() + HOUR_MS),
+        end: new Date(start.getTime() + DUE_MS),
         allDay: false,
     };
 };
+
+const taskName = (task: any): string =>
+    task.original_name || task.name || task.title || `Task ${task.id}`;
+
+const isRepeating = (task: any) =>
+    !!task.recurrence_type && task.recurrence_type !== 'none';
+
+const repeatId = (task: any, day: string) => `repeat-${task.id}-${day}`;
 
 const deferSpan = (start: Date) => {
     const allDay = isMidnight(start);
@@ -117,6 +140,11 @@ const localDate = (day: string, minute = 0) => {
     const [year, month, date] = day.split('-').map(Number);
     return new Date(year, month - 1, date, 0, minute);
 };
+
+type Span = Pick<CalendarEvent, 'start' | 'end' | 'allDay'>;
+
+const MIN_DURATION = 15;
+const MINUTES_PER_DAY = 24 * 60;
 
 const feedEventId = (event: CalendarRangeEvent) =>
     `feed-${event.feed_uid}-${event.uid}-${event.date}-${event.start_minute ?? 'all-day'}`;
@@ -149,6 +177,8 @@ const workBlockToCalendarEvent = (block: WorkBlock): CalendarEvent => ({
     type: 'work',
     allDay: false,
     done: block.done,
+    dueDate: block.task.due_date,
+    taskUid: block.task_uid,
 });
 
 // Google is asked for news when the page opens and this often after.
@@ -205,6 +235,8 @@ const Calendar: React.FC = () => {
     const [events, setEvents] = useState<CalendarEvent[]>([]);
     const [isLoadingTasks, setIsLoadingTasks] = useState(false);
     const [selectedTask, setSelectedTask] = useState<Task | null>(null);
+    // The day of the later repeat that was opened, if it was one.
+    const [selectedRepeat, setSelectedRepeat] = useState<string | null>(null);
     const [allTasks, setAllTasks] = useState<any[]>([]);
     const [projects, setProjects] = useState<Project[]>([]);
     const [isEventDetailModalOpen, setIsEventDetailModalOpen] = useState(false);
@@ -226,6 +258,7 @@ const Calendar: React.FC = () => {
         day: Date;
         minute: number | null;
     } | null>(null);
+    const [completing, setCompleting] = useState<string[]>([]);
     const [openBlock, setOpenBlock] = useState<WorkBlock | null>(null);
 
     const [google, setGoogle] = useState<GoogleOverview>(NO_GOOGLE);
@@ -237,6 +270,16 @@ const Calendar: React.FC = () => {
         event: CalendarRangeEvent;
         times: EventTimes;
     } | null>(null);
+    // Moved Google events stay where they were put while Google saves them.
+    const [heldEvents, setHeldEvents] = useState<Record<string, Span>>({});
+    const savedEvents = useRef(new Set<string>());
+    const releaseEvents = (ids: string[]) =>
+        setHeldEvents((held) =>
+            Object.fromEntries(
+                Object.entries(held).filter(([id]) => !ids.includes(id))
+            )
+        );
+    const [stretch, setStretch] = useState({ id: '', minutes: 0 });
 
     // A Focus already narrows the whole app, so the area menu steps aside.
     const focus = useFocus();
@@ -252,11 +295,20 @@ const Calendar: React.FC = () => {
     const rangeEnd = addDays(endOfMonth(monthStart), AGENDA_DAYS);
     const {
         blocks,
+        busy,
         unscheduled,
+        freeStart,
         place,
         remove,
         reload: reloadWorkTime,
     } = useWorkTime(
+        format(subDays(monthStart, 7), 'yyyy-MM-dd'),
+        format(rangeEnd, 'yyyy-MM-dd'),
+        scope,
+        scopeKey
+    );
+
+    const { repeats, reload: reloadRepeats } = useRepeats(
         format(subDays(monthStart, 7), 'yyyy-MM-dd'),
         format(rangeEnd, 'yyyy-MM-dd'),
         scope,
@@ -279,6 +331,7 @@ const Calendar: React.FC = () => {
         const refresh = () => {
             void loadTasks();
             void reloadWorkTime();
+            void reloadRepeats();
         };
         window.addEventListener(TASK_PANEL_SAVED_EVENT, refresh);
         window.addEventListener(TASK_PANEL_DELETED_EVENT, refresh);
@@ -286,7 +339,7 @@ const Calendar: React.FC = () => {
             window.removeEventListener(TASK_PANEL_SAVED_EVENT, refresh);
             window.removeEventListener(TASK_PANEL_DELETED_EVENT, refresh);
         };
-    }, [scopeKey, reloadWorkTime]);
+    }, [scopeKey, reloadWorkTime, reloadRepeats]);
 
     const toggleUnscheduled = () => {
         localStorage.setItem(SHOW_UNSCHEDULED_KEY, String(!showUnscheduled));
@@ -353,6 +406,7 @@ const Calendar: React.FC = () => {
     useEffect(() => {
         if (feedsLoading) return;
         let cancelled = false;
+        const savedBefore = [...savedEvents.current];
         fetchCalendarEventsRange(
             format(subDays(monthStart, 7), 'yyyy-MM-dd'),
             format(rangeEnd, 'yyyy-MM-dd')
@@ -360,11 +414,14 @@ const Calendar: React.FC = () => {
             .then((data) => {
                 if (cancelled) return;
                 setFeedEvents(data.events);
+                savedBefore.forEach((id) => savedEvents.current.delete(id));
+                releaseEvents(savedBefore);
                 setFeedErrors(data.errors.map((error) => error.feed_uid));
             })
             .catch(() => {
                 if (cancelled) return;
                 setFeedEvents([]);
+                setHeldEvents({});
                 setFeedErrors(feedUidsKey.split(',').filter(Boolean));
             });
         return () => {
@@ -380,19 +437,69 @@ const Calendar: React.FC = () => {
     );
     // The views with an hour grid to drop tasks on.
     const onGrid = view === 'week' || view === 'day';
-    const calendarEvents = [
+    const repeatEvents = repeats.flatMap(({ task_uid, dates }) => {
+        const task = allTasks.find((t) => t.uid === task_uid);
+        if (!task) return [];
+        return dates.flatMap((day): CalendarEvent[] => {
+            const span = dueSpan(day, task.due_time);
+            // The task itself already stands on the day it is due.
+            if (!span || day === task.due_date) return [];
+            return [
+                {
+                    id: repeatId(task, day),
+                    title: taskName(task),
+                    ...span,
+                    type: 'task',
+                    color: DUE_COLOR,
+                    repeats: true,
+                    repeat: true,
+                    canToggle: false,
+                },
+            ];
+        });
+    });
+
+    // Ticking a block completes the turn the task is due on now. Work time
+    // after that belongs to a later turn, unless the task is late and the
+    // next one has not come yet.
+    const canToggleBlock = (block: WorkBlock): boolean | undefined => {
+        const task = allTasks.find((t) => t.uid === block.task_uid);
+        if (task?.habit_mode) return undefined;
+        if (!task || !isRepeating(task)) return true;
+        if (block.done) return false;
+        const today = format(new Date(), 'yyyy-MM-dd');
+        if (block.date <= today || !task.due_date) return true;
+        if (block.date <= task.due_date) return true;
+        if (task.due_date >= today) return false;
+        const next = repeats.find((r) => r.task_uid === task.uid)?.dates[0];
+        return !next || block.date < next;
+    };
+    const allEvents: CalendarEvent[] = [
         ...events,
-        // The month view keeps to due dates and events; there is no room in
-        // it for the hours.
-        ...(view === 'month' ? [] : blocks.map(workBlockToCalendarEvent)),
+        ...repeatEvents,
+        ...blocks.map((block) => ({
+            ...workBlockToCalendarEvent(block),
+            canToggle: canToggleBlock(block),
+        })),
         ...feedEvents
             .filter((event) =>
                 event.source === 'birthday'
                     ? showBirthdays
                     : shownFeedUids.has(event.feed_uid)
             )
-            .map(feedEventToCalendarEvent),
+            .map(feedEventToCalendarEvent)
+            .map((event) =>
+                heldEvents[event.id]
+                    ? { ...event, ...heldEvents[event.id], canEdit: false }
+                    : event
+            ),
     ];
+    // Shown as done at once, on every item of the task, while it saves.
+    const calendarEvents = allEvents.map((event) =>
+        event.canToggle && event.taskUid && completing.includes(event.taskUid)
+            ? { ...event, done: !event.done }
+            : event
+    );
     const birthday = feedEvents.find((event) => event.source === 'birthday');
     const failedFeedNames = connectedCalendars
         .filter(
@@ -471,8 +578,10 @@ const Calendar: React.FC = () => {
                 scope,
                 notifyGuests
             );
+            savedEvents.current.add(feedEventId(event));
             reloadEvents();
         } catch (error) {
+            releaseEvents([feedEventId(event)]);
             showEventError(error);
         }
     };
@@ -493,9 +602,11 @@ const Calendar: React.FC = () => {
 
     const changeEventTimes = async (
         event: CalendarRangeEvent,
-        times: EventTimes | null
+        times: EventTimes | null,
+        span: Span
     ) => {
         if (!times) return;
+        setHeldEvents((held) => ({ ...held, [feedEventId(event)]: span }));
         if (event.series_id || event.has_guests) {
             setPendingMove({ event, times });
         } else {
@@ -545,11 +656,7 @@ const Calendar: React.FC = () => {
         if (!Array.isArray(tasks)) return [];
 
         tasks.forEach((task) => {
-            const name =
-                task.original_name ||
-                task.name ||
-                task.title ||
-                `Task ${task.id}`;
+            const name = taskName(task);
 
             if (task.defer_until) {
                 taskEvents.push({
@@ -557,7 +664,10 @@ const Calendar: React.FC = () => {
                     title: name,
                     ...deferSpan(new Date(task.defer_until)),
                     type: 'task',
-                    color: task.completed_at ? '#15803d' : '#b45309',
+                    taskUid: task.uid,
+                    canToggle: task.habit_mode ? undefined : true,
+                    deferred: true,
+                    color: task.completed_at ? '#15803d' : DEFERRED_COLOR,
                 });
             }
 
@@ -569,7 +679,10 @@ const Calendar: React.FC = () => {
                         title: name,
                         ...span,
                         type: 'task',
-                        color: task.completed_at ? '#15803d' : '#1f58e6',
+                        taskUid: task.uid,
+                        canToggle: task.habit_mode ? undefined : true,
+                        repeats: isRepeating(task),
+                        color: task.completed_at ? '#15803d' : DUE_COLOR,
                     });
                 }
             }
@@ -631,6 +744,7 @@ const Calendar: React.FC = () => {
             return;
         }
         if (event.type === 'event') {
+            if (heldEvents[event.id]) return;
             const clicked =
                 feedEvents.find((e) => feedEventId(e) === event.id) ?? null;
             if (clicked?.source === 'birthday') {
@@ -645,15 +759,19 @@ const Calendar: React.FC = () => {
                 /^task(-defer|-created|-fallback)?-/,
                 ''
             );
-            const task = allTasks.find((t) => t.id.toString() === taskId);
+            const repeat = event.repeat
+                ? format(event.start, 'yyyy-MM-dd')
+                : null;
+            const task = allTasks.find((t) =>
+                repeat
+                    ? repeatId(t, repeat) === event.id
+                    : t.id.toString() === taskId
+            );
             if (task) {
+                setSelectedRepeat(repeat);
                 const taskEntity: Task = {
                     ...task,
-                    name:
-                        task.original_name ||
-                        task.name ||
-                        task.title ||
-                        `Task ${task.id}`,
+                    name: taskName(task),
                     priority: task.priority || 'low',
                     status: task.status || 'not_started',
                     tags: task.tags || [],
@@ -713,24 +831,22 @@ const Calendar: React.FC = () => {
         }
     };
 
-    const taskOf = (event: CalendarEvent) =>
-        allTasks.find((task) => event.id === `task-${task.id}`);
+    const saveCompletion = useCompleteTask(async () => {
+        await Promise.all([loadTasks(), reloadWorkTime(), reloadRepeats()]);
+    });
 
-    const completeTask = async (event: CalendarEvent) => {
-        const task = taskOf(event);
-        if (!task?.uid) return;
-        try {
-            await toggleTaskCompletion(task.uid, task);
-        } catch {
-            showErrorToast(
-                t(
-                    'calendar.completeError',
-                    "Couldn't complete the task. Try again."
-                )
-            );
-        }
-        await loadTasks();
-        void reloadWorkTime();
+    const completeTask = async (uid: string) => {
+        if (completing.includes(uid)) return;
+        setCompleting((current) => [...current, uid]);
+        await saveCompletion(
+            uid,
+            allTasks.find((task) => task.uid === uid)
+        );
+        setCompleting((current) => current.filter((other) => other !== uid));
+    };
+
+    const completeEvent = (event: CalendarEvent) => {
+        if (event.canToggle && event.taskUid) void completeTask(event.taskUid);
     };
 
     const handleEditTask = () => {
@@ -742,101 +858,168 @@ const Calendar: React.FC = () => {
         }
     };
 
-    // An hour sets the time, null (the "All day" row) clears it, and
-    // undefined (the month view) moves the day and keeps the time.
-    const handleEventDrop = async (
-        eventId: string,
-        newDate: Date,
-        newHour?: number | null,
-        newMinute = 0
+    const workBlock = (id: string) =>
+        blocks.find((block) => workBlockId(block) === id);
+
+    const taskOfDate = (id: string) => {
+        const taskId = id.replace(/^task(-defer|-created|-fallback)?-/, '');
+        return allTasks.find((task) => String(task.id) === taskId);
+    };
+
+    // What a due or deferred task changes to in a spot. An hour sets the
+    // time, the "All day" row clears it, and a day of the month view keeps it.
+    const movedTask = (
+        id: string,
+        spot: DropSpot
+    ): { changes: Partial<Task>; span: Span } | null => {
+        const task = taskOfDate(id);
+        if (!task?.uid || spot.zone === 'list') return null;
+        if (id.startsWith('task-defer-')) {
+            const current = new Date(task.defer_until);
+            const minute =
+                spot.zone === 'time'
+                    ? spot.minute
+                    : spot.zone === 'day'
+                      ? current.getHours() * 60 + current.getMinutes()
+                      : 0;
+            const start = localDate(spot.date, minute);
+            return {
+                changes: { defer_until: start.toISOString() },
+                span: deferSpan(start),
+            };
+        }
+        const dueTime: string | null =
+            spot.zone === 'time'
+                ? minuteToTime(spot.minute)
+                : spot.zone === 'day'
+                  ? (task.due_time ?? null)
+                  : null;
+        const span = dueSpan(spot.date, dueTime);
+        return (
+            span && {
+                // The server drops the time unless it is sent with the date.
+                changes: { due_date: spot.date, due_time: dueTime },
+                span,
+            }
+        );
+    };
+
+    const movedEvent = (
+        event: CalendarRangeEvent,
+        spot: DropSpot
+    ): { times: EventTimes; span: Span } | null => {
+        if (spot.zone === 'list') return null;
+        const minute =
+            spot.zone === 'time'
+                ? spot.minute
+                : spot.zone === 'all-day'
+                  ? null
+                  : undefined;
+        const times = movedTimes(event, localDate(spot.date), minute);
+        if (!times) return null;
+        if (event.all_day) {
+            return {
+                times,
+                span: {
+                    start: localDate(spot.date),
+                    end: localDate(spot.date, MINUTES_PER_DAY),
+                    allDay: true,
+                },
+            };
+        }
+        const from = event.start_minute ?? 0;
+        const start = minute ?? from;
+        return {
+            times,
+            span: {
+                start: localDate(spot.date, start),
+                end: localDate(
+                    spot.date,
+                    start + (event.end_minute ?? from) - from
+                ),
+                allDay: false,
+            },
+        };
+    };
+
+    // The work time a spot stands for: the length that was planned or
+    // estimated, and a start that keeps it inside the day.
+    const movedWork = (id: string, spot: DropSpot) => {
+        if (spot.zone !== 'time' && spot.zone !== 'day') return null;
+        const block = workBlock(id);
+        const taskUid =
+            block?.task_uid ??
+            (id.startsWith(UNSCHEDULED_PREFIX)
+                ? id.slice(UNSCHEDULED_PREFIX.length)
+                : null);
+        if (!taskUid) return null;
+        const duration =
+            block?.duration_minutes ??
+            (unscheduled.find((task) => task.uid === taskUid)
+                ?.estimated_minutes ||
+                DEFAULT_DURATION);
+        const wanted = spot.zone === 'time' ? spot.minute : block?.start_minute;
+        if (wanted === undefined) return null;
+        return {
+            taskUid,
+            date: spot.date,
+            minute: Math.max(0, Math.min(wanted, MINUTES_PER_DAY - duration)),
+            duration,
+            fromDate: block?.date,
+        };
+    };
+
+    // Where an item would be if it were let go here, or null when it can't.
+    const landing = (id: string, spot: DropSpot): Span | null => {
+        if (id.startsWith('feed-')) {
+            const event = feedEvents.find((e) => feedEventId(e) === id);
+            return (event && movedEvent(event, spot)?.span) ?? null;
+        }
+        if (id.startsWith('task-')) return movedTask(id, spot)?.span ?? null;
+        const work = movedWork(id, spot);
+        if (!work) return null;
+        const start = freeStart(
+            work.taskUid,
+            work.date,
+            work.minute,
+            work.duration
+        );
+        return start === null
+            ? null
+            : {
+                  start: localDate(work.date, start),
+                  end: localDate(work.date, start + work.duration),
+                  allDay: false,
+              };
+    };
+
+    const saveMovedTask = async (
+        id: string,
+        { changes, span }: { changes: Partial<Task>; span: Span }
     ) => {
-        if (eventId.startsWith('feed-')) {
-            const event = feedEvents.find((e) => feedEventId(e) === eventId);
-            if (!event?.can_edit) return;
-            await changeEventTimes(
-                event,
-                movedTimes(
-                    event,
-                    newDate,
-                    typeof newHour === 'number'
-                        ? newHour * 60 + newMinute
-                        : newHour
+        const before = taskOfDate(id);
+        const shownBefore = events.find((event) => event.id === id);
+        const show = (task: any, event?: Partial<CalendarEvent>) => {
+            setAllTasks((all) =>
+                all.map((item) => (item.id === before.id ? task(item) : item))
+            );
+            setEvents((all) =>
+                all.map((item) =>
+                    item.id === id ? { ...item, ...event } : item
                 )
             );
-            return;
-        }
-        if (eventId.startsWith(UNSCHEDULED_PREFIX)) {
-            if (typeof newHour !== 'number') return;
-            const taskUid = eventId.slice(UNSCHEDULED_PREFIX.length);
-            await place({
-                taskUid,
-                date: format(newDate, 'yyyy-MM-dd'),
-                minute: newHour * 60 + newMinute,
-                duration: unscheduled.find((task) => task.uid === taskUid)
-                    ?.estimated_minutes,
-            });
-            return;
-        }
-        if (eventId.startsWith('work-')) {
-            const block = blocks.find((b) => workBlockId(b) === eventId);
-            if (!block || typeof newHour !== 'number') return;
-            await place({
-                taskUid: block.task_uid,
-                date: format(newDate, 'yyyy-MM-dd'),
-                minute: newHour * 60 + newMinute,
-                duration: block.duration_minutes,
-                fromDate: block.date,
-            });
-            return;
-        }
-
-        const taskId = eventId.replace(
-            /^task(-defer|-created|-fallback)?-/,
-            ''
-        );
-        const task = allTasks.find((t) => t.id.toString() === taskId);
-        if (!task?.uid) return;
-
-        let changes: Partial<Task>;
-        let span;
-        if (eventId.startsWith('task-defer-')) {
-            const start = new Date(newDate);
-            if (newHour === undefined) {
-                const current = new Date(task.defer_until);
-                start.setHours(current.getHours(), current.getMinutes(), 0, 0);
-            } else {
-                start.setHours(newHour ?? 0, newMinute, 0, 0);
-            }
-            changes = { defer_until: start.toISOString() };
-            span = deferSpan(start);
-        } else {
-            const dueDate = format(newDate, 'yyyy-MM-dd');
-            let dueTime: string | null = task.due_time ?? null;
-            if (newHour === null) dueTime = null;
-            else if (newHour !== undefined) {
-                dueTime = minuteToTime(newHour * 60 + newMinute);
-            }
-            // The server drops the time unless it is sent with the date.
-            changes = { due_date: dueDate, due_time: dueTime };
-            span = dueSpan(dueDate, dueTime);
-        }
-        if (!span) return;
-
-        const movedTo = span;
-        setAllTasks((prev) =>
-            prev.map((t) => (t.id === task.id ? { ...t, ...changes } : t))
-        );
-        setEvents((prevEvents) =>
-            prevEvents.map((event) =>
-                event.id === eventId ? { ...event, ...movedTo } : event
-            )
-        );
-
+        };
+        show((task: any) => ({ ...task, ...changes }), span);
         try {
-            await updateTask(task.uid, changes);
+            await updateTask(before.uid, changes);
+            // Later repeats count from the due date that just moved.
+            if (isRepeating(before)) void reloadRepeats();
         } catch (error) {
-            console.error('Error updating task:', error);
-            await loadTasks();
+            // Offline, the change is kept on this device and sent later.
+            if (!(error instanceof OfflineQueuedError)) {
+                show(() => before, shownBefore);
+                void loadTasks();
+            }
             showErrorToast(
                 t(
                     'errors.changeNotSaved',
@@ -847,20 +1030,133 @@ const Calendar: React.FC = () => {
         }
     };
 
-    const handleEventResize = async (eventId: string, minutes: number) => {
-        const block = blocks.find((b) => workBlockId(b) === eventId);
+    const handleDrop = ({ id }: DragItem, spot: DropSpot) => {
+        const block = workBlock(id);
+        if (spot.zone === 'list') {
+            if (block && !block.done) void remove(block.date, block.task_uid);
+            return;
+        }
+        // Let go where it already was.
+        const shown = calendarEvents.find((event) => event.id === id);
+        const span = landing(id, spot);
+        if (
+            shown &&
+            span &&
+            isAllDay(shown) === !!span.allDay &&
+            shown.start.getTime() === span.start.getTime()
+        ) {
+            return;
+        }
+        if (id.startsWith('feed-')) {
+            const event = feedEvents.find((e) => feedEventId(e) === id);
+            const moved = event && movedEvent(event, spot);
+            if (moved) void changeEventTimes(event, moved.times, moved.span);
+            return;
+        }
+        if (id.startsWith('task-')) {
+            const moved = movedTask(id, spot);
+            if (moved) void saveMovedTask(id, moved);
+            return;
+        }
+        const work = movedWork(id, spot);
+        if (work) void place(work);
+    };
+
+    const { drag, startDrag, placeChip } = useCalendarDrag(handleDrop);
+
+    const handleDragStart = (e: React.PointerEvent, event: CalendarEvent) => {
+        if (!isDraggable(event)) return;
+        startDrag(
+            e,
+            { id: event.id, title: event.title },
+            isAllDay(event)
+                ? 0
+                : e.clientY - e.currentTarget.getBoundingClientRect().top
+        );
+    };
+
+    // Where a resized block or event ends: never shorter than a quarter hour,
+    // and work time stops at the next block.
+    const resizedEnd = (event: CalendarEvent, minutes: number): Date => {
+        const block = workBlock(event.id);
+        const length = (event.end.getTime() - event.start.getTime()) / 60000;
+        let wanted = Math.max(MIN_DURATION, length + minutes);
         if (block) {
-            await place({
+            const next = Math.min(
+                MINUTES_PER_DAY,
+                ...busy
+                    .filter(
+                        (taken) =>
+                            taken.date === block.date &&
+                            taken.start_minute > block.start_minute
+                    )
+                    .map((taken) => taken.start_minute)
+            );
+            wanted = Math.min(wanted, next - block.start_minute);
+        }
+        return new Date(event.start.getTime() + wanted * 60000);
+    };
+
+    const handleEventResize = (eventId: string, minutes: number) => {
+        const shown = calendarEvents.find((event) => event.id === eventId);
+        if (!shown) return;
+        const end = resizedEnd(shown, minutes);
+        const change = (end.getTime() - shown.end.getTime()) / 60000;
+        if (change === 0) return;
+        const block = workBlock(eventId);
+        if (block) {
+            void place({
                 taskUid: block.task_uid,
                 date: block.date,
                 minute: block.start_minute,
-                duration: Math.max(15, block.duration_minutes + minutes),
+                duration: block.duration_minutes + change,
                 fromDate: block.date,
             });
             return;
         }
         const event = feedEvents.find((e) => feedEventId(e) === eventId);
-        if (event) await changeEventTimes(event, resizedTimes(event, minutes));
+        if (event) {
+            void changeEventTimes(event, resizedTimes(event, change), {
+                start: shown.start,
+                end,
+                allDay: false,
+            });
+        }
+    };
+
+    const draggingId = drag?.item.id ?? null;
+    const preview = drag?.spot ? landing(drag.item.id, drag.spot) : null;
+    // A planned task held over the list shows where it would go in it.
+    const heldBlock =
+        drag?.spot?.zone === 'list' ? workBlock(drag.item.id) : undefined;
+    const incoming = heldBlock && !heldBlock.done ? heldBlock.task : null;
+    const draggedFromList = !!draggingId?.startsWith(UNSCHEDULED_PREFIX);
+
+    // What the views draw: everything where it is, except that what is being
+    // dragged or resized is already where it would end up.
+    const shownEvents = calendarEvents.map((event) => {
+        if (event.id === draggingId)
+            return { ...event, ...(preview ?? { faded: true }) };
+        if (stretch.minutes !== 0 && event.id === stretch.id) {
+            return { ...event, end: resizedEnd(event, stretch.minutes) };
+        }
+        return event;
+    });
+    if (drag && preview && draggedFromList) {
+        shownEvents.push({ ...drag.item, ...preview, type: 'work' });
+    }
+    const dragProps = {
+        draggingId,
+        onDragStart: handleDragStart,
+    };
+    const resizeProps = {
+        onEventResize: handleEventResize,
+        onEventResizePreview: (id: string, minutes: number) =>
+            setStretch((current) =>
+                current.id === id && current.minutes === minutes
+                    ? current
+                    : { id, minutes }
+            ),
     };
 
     return (
@@ -972,6 +1268,9 @@ const Calendar: React.FC = () => {
                         <Cog6ToothIcon className="h-4 w-4" />
                         {t('calendar.manageCalendars', 'Calendars')}
                     </button>
+                    {view !== 'agenda' && (
+                        <CalendarKey events={calendarEvents} />
+                    )}
                     {onGrid && (
                         <button
                             type="button"
@@ -1031,51 +1330,87 @@ const Calendar: React.FC = () => {
                         {view === 'month' && (
                             <CalendarMonthView
                                 currentDate={currentDate}
-                                events={calendarEvents}
+                                events={shownEvents}
                                 onDateClick={handleDateClick}
                                 onEventClick={handleEventClick}
-                                onEventDrop={handleEventDrop}
+                                onComplete={completeEvent}
+                                onShowDay={(day) => {
+                                    setCurrentDate(day);
+                                    setView('day');
+                                }}
+                                {...dragProps}
                             />
                         )}
                         {view === 'week' && (
                             <CalendarWeekView
                                 currentDate={currentDate}
-                                events={calendarEvents}
+                                events={shownEvents}
                                 onDateClick={handleDateClick}
                                 onEventClick={handleEventClick}
+                                onComplete={completeEvent}
                                 onTimeSlotClick={handleTimeSlotClick}
-                                onEventDrop={handleEventDrop}
-                                onEventResize={handleEventResize}
+                                {...dragProps}
+                                {...resizeProps}
                             />
                         )}
                         {view === 'day' && (
                             <CalendarDayView
                                 currentDate={currentDate}
-                                events={calendarEvents}
+                                events={shownEvents}
                                 onEventClick={handleEventClick}
+                                onComplete={completeEvent}
                                 onTimeSlotClick={handleTimeSlotClick}
-                                onEventDrop={handleEventDrop}
-                                onEventResize={handleEventResize}
+                                {...dragProps}
+                                {...resizeProps}
                             />
                         )}
                         {view === 'agenda' && (
                             <CalendarAgendaView
                                 currentDate={currentDate}
-                                events={calendarEvents}
+                                events={shownEvents}
                                 onEventClick={handleEventClick}
                                 onDateClick={handleDateClick}
-                                onComplete={completeTask}
-                                canComplete={(event) => !!taskOf(event)}
+                                onComplete={completeEvent}
                             />
                         )}
                     </div>
                     {onGrid && showUnscheduled && (
                         <UnscheduledTasks
-                            tasks={unscheduled}
+                            tasks={
+                                incoming
+                                    ? withUnscheduled(unscheduled, incoming)
+                                    : unscheduled
+                            }
+                            draggingUid={
+                                draggedFromList && draggingId
+                                    ? draggingId.slice(
+                                          UNSCHEDULED_PREFIX.length
+                                      )
+                                    : null
+                            }
+                            incomingUid={incoming?.uid ?? null}
+                            onDragStart={(e, task) =>
+                                startDrag(e, {
+                                    id: `${UNSCHEDULED_PREFIX}${task.uid}`,
+                                    title: task.name,
+                                })
+                            }
                             onOpen={openTaskPanel}
+                            onComplete={(uid) => void completeTask(uid)}
                         />
                     )}
                 </div>
+
+                {/* Away from any slot, the name follows the pointer. */}
+                {drag && !preview && (
+                    <div
+                        ref={placeChip}
+                        aria-hidden="true"
+                        className="pointer-events-none fixed left-0 top-0 z-50 max-w-[14rem] truncate rounded-lg border border-blue-300 bg-blue-50 px-2 py-1 text-xs font-medium text-blue-900 shadow-lg dark:border-blue-500/60 dark:bg-blue-950 dark:text-blue-100"
+                    >
+                        {drag.item.title}
+                    </div>
+                )}
 
                 {slot && (
                     <AddToCalendarDialog
@@ -1128,7 +1463,10 @@ const Calendar: React.FC = () => {
                             );
                             setPendingMove(null);
                         }}
-                        onClose={() => setPendingMove(null)}
+                        onClose={() => {
+                            releaseEvents([feedEventId(pendingMove.event)]);
+                            setPendingMove(null);
+                        }}
                     />
                 )}
 
@@ -1174,6 +1512,12 @@ const Calendar: React.FC = () => {
                             setSelectedTask(null);
                         }}
                         task={selectedTask}
+                        repeatDay={selectedRepeat}
+                        workTime={blocks.filter(
+                            (block) =>
+                                block.task_uid === selectedTask.uid &&
+                                !block.done
+                        )}
                         onEditTask={handleEditTask}
                     />
                 )}
@@ -1266,6 +1610,10 @@ const CalendarsModal: React.FC<CalendarsModalProps> = ({
 interface TaskEventModalProps {
     isOpen: boolean;
     task: Task;
+    // Set when a later repeat was clicked, not the task itself.
+    repeatDay: string | null;
+    // The work time set aside for the task around the dates in view.
+    workTime: WorkBlock[];
     onClose: () => void;
     onEditTask: () => void;
 }
@@ -1273,10 +1621,13 @@ interface TaskEventModalProps {
 const TaskEventModal: React.FC<TaskEventModalProps> = ({
     isOpen,
     task,
+    repeatDay,
+    workTime,
     onClose,
     onEditTask,
 }) => {
     const { t } = useTranslation();
+    const dueDay = repeatDay ?? task.due_date;
 
     if (!isOpen) return null;
 
@@ -1393,23 +1744,64 @@ const TaskEventModal: React.FC<TaskEventModalProps> = ({
 
                     {/* Metadata */}
                     <div className="px-5 pb-4 space-y-3">
-                        {task.due_date && parseDateString(task.due_date) && (
+                        {dueDay && parseDateString(dueDay) && (
                             <div className="flex items-center gap-2.5 text-sm text-gray-600 dark:text-gray-300">
-                                <CalendarDaysIcon className="w-4 h-4 text-gray-400 dark:text-gray-500 shrink-0" />
+                                <KindIcon
+                                    kind="due"
+                                    className="w-4 h-4 text-gray-400 dark:text-gray-500"
+                                />
                                 <span>
-                                    {formatDate(
-                                        parseDateString(task.due_date) as Date,
-                                        'medium'
-                                    )}
+                                    {t('calendar.dueOn', 'Due {{date}}', {
+                                        date: formatDate(
+                                            parseDateString(dueDay) as Date,
+                                            'medium'
+                                        ),
+                                    })}
                                     {task.due_time &&
                                         `, ${formatClock(task.due_time)}`}
                                 </span>
                             </div>
                         )}
+                        {workTime.map((block) => (
+                            <div
+                                key={block.date}
+                                className="flex items-center gap-2.5 text-sm text-gray-600 dark:text-gray-300"
+                            >
+                                <KindIcon
+                                    kind="work"
+                                    className="w-4 h-4 text-gray-400 dark:text-gray-500"
+                                />
+                                <span>
+                                    {t(
+                                        'calendar.workTimeOn',
+                                        'Work time on {{date}}',
+                                        {
+                                            date: formatDate(
+                                                localDate(block.date),
+                                                'medium'
+                                            ),
+                                        }
+                                    )}
+                                    {`, ${formatClock(minuteToTime(block.start_minute))}`}
+                                </span>
+                            </div>
+                        ))}
+                        {repeatDay && (
+                            <div className="flex items-start gap-2.5 text-sm text-gray-600 dark:text-gray-300">
+                                <ArrowPathIcon className="w-4 h-4 mt-0.5 text-gray-400 dark:text-gray-500 shrink-0" />
+                                <span>
+                                    {t(
+                                        'calendar.repeatNote',
+                                        'This is a later repeat. The task moves on to its next date each time you complete it, and changes to it apply to every repeat.'
+                                    )}
+                                </span>
+                            </div>
+                        )}
                         {task.defer_until && (
                             <div className="flex items-center gap-2.5 text-sm text-gray-600 dark:text-gray-300">
-                                <ClockIcon className="w-4 h-4 text-gray-400 dark:text-gray-500 shrink-0" />
+                                <PauseCircleIcon className="w-4 h-4 text-gray-400 dark:text-gray-500 shrink-0" />
                                 <span>
+                                    {t('calendar.deferred', 'Deferred until')}{' '}
                                     {formatDate(
                                         new Date(task.defer_until),
                                         'medium'

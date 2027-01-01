@@ -85,6 +85,7 @@ const {
     getRecurringHistory,
 } = require('./operations/recurring');
 
+const { parseRange, repeatDays, repeats } = require('./operations/repeats');
 const { getTaskMetrics } = require('./queries/metrics-computation');
 const scopeService = require('../../services/scopeService');
 const dailyPlanService = require('../daily-plan/service');
@@ -110,6 +111,7 @@ function expandRecurringTasks(
     const expandedTasks = [];
     const moment = require('moment-timezone');
     const now = moment.tz(userTimezone).startOf('day').toDate();
+    const habitToday = moment.tz(userTimezone).format('YYYY-MM-DD');
 
     tasks.forEach((task) => {
         const isRecurring =
@@ -126,6 +128,7 @@ function expandRecurringTasks(
                     is_virtual_occurrence: true,
                     occurrence_index: index,
                     virtual_id: `${task.id}_occurrence_${index}`,
+                    later_occurrence: day > habitToday,
                 });
             });
             return;
@@ -173,6 +176,12 @@ function expandRecurringTasks(
             userTimezone
         );
 
+        // Completing acts on the occurrence the task is due on now, so the
+        // ones after it must not offer it.
+        const startsAtDue =
+            !task.due_date ||
+            startFrom.getTime() === new Date(task.due_date).getTime();
+
         occurrences.forEach((occurrence, index) => {
             const virtualTask = {
                 ...(task.toJSON ? task.toJSON() : task),
@@ -180,6 +189,7 @@ function expandRecurringTasks(
                 is_virtual_occurrence: true,
                 occurrence_index: index,
                 virtual_id: `${task.id}_occurrence_${index}`,
+                later_occurrence: index > 0 || !startsAtDue,
             };
             expandedTasks.push(virtualTask);
         });
@@ -399,6 +409,45 @@ router.get('/tasks', async (req, res) => {
         if (error.message === 'Invalid order column specified.') {
             return res.status(400).json({ error: error.message });
         }
+        res.status(500).json({ error: 'Internal server error' });
+    }
+});
+
+// The later days repeating tasks fall on, for the calendar. Nothing is
+// created: a repeat becomes the task itself once the one before is done.
+router.get('/tasks/repeats', async (req, res) => {
+    try {
+        const range = parseRange(req.query);
+        if (!range) {
+            return res.status(400).json({
+                error: 'from and to must be dates at most 100 days apart.',
+            });
+        }
+        const { id: userId, timezone } = req.currentUser;
+        const safeTimezone = getSafeTimezone(timezone);
+        const { area_uid, project_uid, tags } = req.query;
+        const tasks = await filterTasksByParams(
+            { type: 'calendar' },
+            userId,
+            timezone,
+            null,
+            null,
+            await scopeService.resolveScope(
+                { area_uid, project_uid, tags },
+                userId
+            )
+        );
+        res.json({
+            repeats: tasks
+                .filter(repeats)
+                .map((task) => ({
+                    task_uid: task.uid,
+                    dates: repeatDays(task, range, safeTimezone),
+                }))
+                .filter(({ dates }) => dates.length > 0),
+        });
+    } catch (error) {
+        logError('Error fetching task repeats:', error);
         res.status(500).json({ error: 'Internal server error' });
     }
 });

@@ -403,7 +403,12 @@ const TaskRow: React.FC<TaskRowProps> = ({
         await performToggleCompletion();
     };
 
+    // A second press while the first is saving would complete a repeating
+    // task's next occurrence too.
+    const togglingRef = useRef(false);
     const performToggleCompletion = async () => {
+        if (togglingRef.current) return;
+        togglingRef.current = true;
         try {
             const isCompletingTask =
                 task.status !== 'done' &&
@@ -495,6 +500,8 @@ const TaskRow: React.FC<TaskRowProps> = ({
                 ),
                 error
             );
+        } finally {
+            togglingRef.current = false;
         }
     };
 

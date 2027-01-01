@@ -4,6 +4,7 @@ import '@testing-library/jest-dom';
 import { addDays, format } from 'date-fns';
 import { MemoryRouter } from 'react-router-dom';
 import Calendar from '../Calendar';
+import { dragTo } from './calendarDrag';
 import { fetchCalendarEventsRange } from '../../utils/calendarFeedsService';
 import {
     createGoogleEvent,
@@ -142,6 +143,8 @@ const open = async (events: unknown[], overview: unknown = linked) => {
 };
 
 const block = () => view.events.find((e: any) => e.type === 'event');
+const drop = (day: Date, at: string) =>
+    dragTo((e) => view.onDragStart(e, block()), { day, at });
 const press = (name: string) =>
     act(async () => {
         fireEvent.click(screen.getByRole('button', { name }));
@@ -150,9 +153,7 @@ const press = (name: string) =>
 describe('Google events on the calendar', () => {
     it('moves an event and loads the events again', async () => {
         await open([event()]);
-        await act(async () =>
-            view.onEventDrop(block().id, addDays(new Date(), 1), 9, 15)
-        );
+        await drop(addDays(new Date(), 1), '09:15');
         expect(updateGoogleEvent).toHaveBeenCalledWith(
             expect.objectContaining({ event_id: 'dentist', etag: '"1"' }),
             {
@@ -174,16 +175,47 @@ describe('Google events on the calendar', () => {
         );
     });
 
-    it('does not shrink an event to nothing or drop it on the all-day row', async () => {
+    it('keeps a quarter hour when an event is shrunk past its start', async () => {
         await open([event()]);
-        await act(async () => view.onEventResize(block().id, -60));
-        await act(async () => view.onEventDrop(block().id, new Date(), null));
+        await act(async () => view.onEventResize(block().id, -90));
+        expect((updateGoogleEvent as jest.Mock).mock.calls[0][1].end).toBe(
+            `${today}T14:15`
+        );
+    });
+
+    it('stays where it was dropped while Google saves it', async () => {
+        await open([event()]);
+        let answer: (value: null) => void = () => undefined;
+        (updateGoogleEvent as jest.Mock).mockReturnValue(
+            new Promise((resolve) => (answer = resolve))
+        );
+        await drop(new Date(), '09:00');
+        expect(format(block().start, 'HH:mm')).toBe('09:00');
+        expect(format(block().end, 'HH:mm')).toBe('10:00');
+        (fetchCalendarEventsRange as jest.Mock).mockResolvedValue({
+            events: [event({ start_minute: 540, end_minute: 600 })],
+            errors: [],
+        });
+        await act(async () => answer(null));
+        expect(format(block().start, 'HH:mm')).toBe('09:00');
+    });
+
+    it('goes back when Google refuses the change', async () => {
+        await open([event()]);
+        (updateGoogleEvent as jest.Mock).mockRejectedValue(new Error('No'));
+        await drop(new Date(), '09:00');
+        expect(format(block().start, 'HH:mm')).toBe('14:00');
+    });
+
+    it('does not drop a timed event on the all-day row', async () => {
+        await open([event()]);
+        await drop(new Date(), 'all-day');
         expect(updateGoogleEvent).not.toHaveBeenCalled();
     });
 
     it('asks which events of a series move and whether to email guests', async () => {
         await open([event({ series_id: 'weekly', has_guests: true })]);
-        await act(async () => view.onEventDrop(block().id, new Date(), 16, 0));
+        await drop(new Date(), '16:00');
         expect(updateGoogleEvent).not.toHaveBeenCalled();
         fireEvent.click(screen.getByLabelText('Every event in the series'));
         fireEvent.click(
@@ -245,7 +277,7 @@ describe('Google events on the calendar', () => {
         expect(
             screen.queryByRole('button', { name: 'Save Changes' })
         ).toBeNull();
-        await act(async () => view.onEventDrop(block().id, new Date(), 9, 0));
+        await drop(new Date(), '09:00');
         expect(updateGoogleEvent).not.toHaveBeenCalled();
     });
 

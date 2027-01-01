@@ -1,10 +1,10 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { CheckCircleIcon } from '@heroicons/react/24/solid';
 import { Task } from '../../entities/Task';
 import { Project } from '../../entities/Project';
 import { DailyPlanItem } from '../../utils/dailyPlanService';
 import TaskRow from '../Task/TaskRow';
+import TaskCheckbox from '../Task/TaskCheckbox';
 import { TASK_SHEET_CLASS } from '../Task/taskSheet';
 import { intlLocale } from './planUtils';
 
@@ -44,16 +44,18 @@ const PlannedTask: React.FC<PlannedTaskProps> = ({
     }
 
     // The task itself is open again for its next due date, so it is shown as
-    // done here without a checkbox that would complete the next occurrence
-    // too.
+    // done here with a locked checkbox: unlocked, it would complete the next
+    // occurrence too.
     return (
         <div
-            className="flex items-center gap-3 rounded-2xl bg-white px-4 py-3 dark:bg-gray-900"
+            className="flex items-center gap-1.5 rounded-2xl bg-white px-4 py-3 dark:bg-gray-900"
             data-testid={`occurrence-done-${item.task_uid}`}
         >
-            <CheckCircleIcon
-                className="h-5 w-5 shrink-0 text-green-500"
-                aria-label={t('dailyPlan.doneForToday', 'Done for today')}
+            <TaskCheckbox
+                name={item.task.name}
+                checked
+                lockedReason={t('dailyPlan.doneForToday', 'Done for today')}
+                onToggle={() => undefined}
             />
             <span className="min-w-0 flex-1 truncate text-[15px] font-medium tracking-tight text-gray-400 line-through dark:text-gray-500">
                 {item.task.name}

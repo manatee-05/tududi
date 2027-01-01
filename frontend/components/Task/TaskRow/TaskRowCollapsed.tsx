@@ -33,6 +33,7 @@ import {
     getIntlLocale,
 } from '../../../utils/dateUtils';
 import TaskStatusControl from '../TaskStatusControl';
+import TaskCheckbox from '../TaskCheckbox';
 import CopyTaskLinkButton from '../CopyTaskLinkButton';
 import QuickCaptureInput, {
     QuickCaptureInputHandle,
@@ -269,6 +270,11 @@ const TaskRowCollapsed: React.FC<TaskRowCollapsedProps> = ({
 
     const stop = (e: React.MouseEvent) => e.stopPropagation();
 
+    // Completing always acts on the occurrence the task is due on now.
+    const laterTurn = task.later_occurrence
+        ? t('calendar.laterTurn', 'Complete the earlier one first.')
+        : undefined;
+
     return (
         <div
             className={`group flex items-center px-4 ${
@@ -287,252 +293,282 @@ const TaskRowCollapsed: React.FC<TaskRowCollapsedProps> = ({
             }}
         >
             <div
-                className={`flex flex-1 min-w-0 flex-col ${
+                className={`flex flex-1 min-w-0 items-start gap-1.5 ${
                     condenseStatusControl ? 'basis-full' : ''
                 }`}
             >
-                <div className="flex items-center gap-1.5 min-w-0">
-                    {task.habit_mode && (
-                        <FireIcon
-                            className="h-4 w-4 text-orange-500 flex-shrink-0"
-                            title={t('tasks.habit', 'Habit')}
-                        />
-                    )}
-                    {editable && onSaveTitle ? (
-                        <div
-                            className="flex-1 min-w-0 text-[15px] font-normal tracking-tight"
-                            onClick={stop}
-                            onMouseDownCapture={() => {
-                                pressingInsideTitleRef.current = true;
-                                document.addEventListener(
-                                    'mouseup',
-                                    () => {
-                                        pressingInsideTitleRef.current = false;
-                                    },
-                                    { once: true }
-                                );
-                            }}
-                            onBlur={() => {
-                                if (!pressingInsideTitleRef.current)
-                                    commitTitle();
-                            }}
-                            onKeyDown={(e) => e.stopPropagation()}
-                        >
-                            <QuickCaptureInput
-                                ref={titleInputRef}
-                                mode="edit"
-                                bare
-                                multiline={false}
-                                hidePrimaryButton
-                                initialValue={currentName}
-                                projects={projects}
-                                onTextChange={setDraftName}
-                                onSubmitOverride={async (text) => {
-                                    commitTitle(text);
-                                }}
-                                onEscape={() => {
-                                    setDraftName(currentName);
-                                    onEscape?.();
-                                }}
+                {!task.habit_mode && onToggleCompletion && (
+                    <TaskCheckbox
+                        name={currentName}
+                        checked={isTaskCompleted(task.status)}
+                        lockedReason={laterTurn}
+                        onToggle={onToggleCompletion}
+                    />
+                )}
+                <div className="flex flex-1 min-w-0 flex-col">
+                    <div className="flex items-center gap-1.5 min-w-0">
+                        {task.habit_mode && (
+                            <FireIcon
+                                className="h-4 w-4 text-orange-500 flex-shrink-0"
+                                title={t('tasks.habit', 'Habit')}
                             />
-                        </div>
-                    ) : (
-                        <span
-                            className={`text-[15px] font-normal tracking-tight ${
-                                condenseStatusControl
-                                    ? 'line-clamp-3 break-words leading-snug'
-                                    : 'max-sm:line-clamp-2 max-sm:break-words sm:truncate'
-                            } ${
-                                isTaskCompleted(task.status)
-                                    ? 'text-gray-400 dark:text-gray-500 line-through'
-                                    : 'text-gray-900 dark:text-gray-200'
-                            } ${sheetTitleWeightClass(
-                                toPriorityLevel(task.priority),
-                                isTaskCompleted(task.status)
-                            )}`}
-                        >
-                            {currentName}
-                        </span>
-                    )}
-                    {!editable && task.uid && !task.is_virtual_occurrence && (
-                        <CopyTaskLinkButton
-                            path={`/${task.habit_mode ? 'habit' : 'task'}/${encodeURIComponent(task.uid)}`}
-                            className="hidden [@media(hover:hover)]:block opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 touch:opacity-100 focus-visible:opacity-100"
-                            iconClassName="h-3.5 w-3.5"
-                        />
-                    )}
-                    {task.is_blocked && !isTaskCompleted(task.status) && (
-                        <span
-                            className="ml-1 flex items-center gap-0.5 h-5 px-1.5 rounded-full bg-orange-50 dark:bg-orange-900/30 text-orange-600 dark:text-orange-400 flex-shrink-0"
-                            title={t(
-                                'relations.blockedTooltip',
-                                'Blocked by {{count}} open tasks',
-                                { count: task.blocked_by_count || 1 }
-                            )}
-                            data-testid="task-blocked-badge"
-                        >
-                            <NoSymbolIcon className="h-3.5 w-3.5" />
-                            <span className="text-[12px] font-medium">
-                                {t('relations.blocked', 'Blocked')}
-                            </span>
-                        </span>
-                    )}
-                    {!editable && commentCount > 0 && (
-                        <span
-                            className="ml-1 flex items-center gap-0.5 h-5 px-1.5 rounded-full text-gray-400 dark:text-gray-500 flex-shrink-0"
-                            title={t('comments.count', '{{count}} comments', {
-                                count: commentCount,
-                            })}
-                        >
-                            <ChatBubbleLeftIcon className="h-3.5 w-3.5" />
-                            <span className="text-[12px] font-medium">
-                                {commentCount}
-                            </span>
-                        </span>
-                    )}
-                    {!editable && hasSubtasks && onSubtasksToggle && (
-                        <button
-                            type="button"
-                            onClick={(e) => {
-                                e.stopPropagation();
-                                onSubtasksToggle(e);
-                            }}
-                            aria-pressed={!!showSubtasks}
-                            title={
-                                showSubtasks
-                                    ? t('tasks.hideSubtasks', 'Hide Subtasks')
-                                    : t('tasks.showSubtasks', 'Show Subtasks')
-                            }
-                            className={`ml-1 flex items-center gap-0.5 h-5 px-1.5 rounded-full border transition-colors flex-shrink-0 ${
-                                showSubtasks
-                                    ? 'bg-blue-50 text-blue-600 border-blue-200 dark:bg-blue-900/40 dark:border-blue-700 dark:text-blue-100'
-                                    : 'text-gray-400 border-transparent hover:border-gray-200 hover:text-gray-600 dark:hover:border-gray-600'
-                            }`}
-                        >
-                            <ListBulletIcon className="h-3.5 w-3.5" />
-                            <ChevronDownIcon
-                                className={`h-3 w-3 transition-transform ${
-                                    showSubtasks ? 'rotate-180' : ''
-                                }`}
-                            />
-                        </button>
-                    )}
-                </div>
-
-                {hasMeta && (
-                    <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-gray-500 dark:text-gray-400">
-                        <PriorityBadge priority={task.priority} />
-                        {task.parent_task && (
-                            <span className="flex items-center">
-                                <ArrowUpIcon className="h-3 w-3 mr-1 flex-shrink-0" />
-                                <button
-                                    type="button"
-                                    onClick={(e) => {
-                                        stop(e);
-                                        openTaskPanel(task.parent_task!.uid!);
-                                    }}
-                                    className="hover:underline max-w-[12rem] truncate"
-                                >
-                                    {task.parent_task.name}
-                                </button>
-                            </span>
                         )}
-                        {showProject && (
-                            <span className="flex items-center">
-                                <FolderIcon className="h-3 w-3 mr-1" />
-                                <Link
-                                    to={projectHref}
-                                    onClick={stop}
-                                    className="hover:underline max-w-[12rem] truncate"
-                                >
-                                    {project!.name}
-                                </Link>
-                            </span>
-                        )}
-                        {showArea && (
-                            <span
-                                className="flex items-center"
-                                data-testid="task-row-area"
+                        {editable && onSaveTitle ? (
+                            <div
+                                className="flex-1 min-w-0 text-[15px] font-normal tracking-tight"
+                                onClick={stop}
+                                onMouseDownCapture={() => {
+                                    pressingInsideTitleRef.current = true;
+                                    document.addEventListener(
+                                        'mouseup',
+                                        () => {
+                                            pressingInsideTitleRef.current = false;
+                                        },
+                                        { once: true }
+                                    );
+                                }}
+                                onBlur={() => {
+                                    if (!pressingInsideTitleRef.current)
+                                        commitTitle();
+                                }}
+                                onKeyDown={(e) => e.stopPropagation()}
                             >
-                                <Squares2X2Icon className="h-3 w-3 mr-1" />
-                                {area!.uid ? (
+                                <QuickCaptureInput
+                                    ref={titleInputRef}
+                                    mode="edit"
+                                    bare
+                                    multiline={false}
+                                    hidePrimaryButton
+                                    initialValue={currentName}
+                                    projects={projects}
+                                    onTextChange={setDraftName}
+                                    onSubmitOverride={async (text) => {
+                                        commitTitle(text);
+                                    }}
+                                    onEscape={() => {
+                                        setDraftName(currentName);
+                                        onEscape?.();
+                                    }}
+                                />
+                            </div>
+                        ) : (
+                            <span
+                                className={`text-[15px] font-normal tracking-tight ${
+                                    condenseStatusControl
+                                        ? 'line-clamp-3 break-words leading-snug'
+                                        : 'max-sm:line-clamp-2 max-sm:break-words sm:truncate'
+                                } ${
+                                    isTaskCompleted(task.status)
+                                        ? 'text-gray-400 dark:text-gray-500 line-through'
+                                        : 'text-gray-900 dark:text-gray-200'
+                                } ${sheetTitleWeightClass(
+                                    toPriorityLevel(task.priority),
+                                    isTaskCompleted(task.status)
+                                )}`}
+                            >
+                                {currentName}
+                            </span>
+                        )}
+                        {!editable &&
+                            task.uid &&
+                            !task.is_virtual_occurrence && (
+                                <CopyTaskLinkButton
+                                    path={`/${task.habit_mode ? 'habit' : 'task'}/${encodeURIComponent(task.uid)}`}
+                                    className="hidden [@media(hover:hover)]:block opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 touch:opacity-100 focus-visible:opacity-100"
+                                    iconClassName="h-3.5 w-3.5"
+                                />
+                            )}
+                        {task.is_blocked && !isTaskCompleted(task.status) && (
+                            <span
+                                className="ml-1 flex items-center gap-0.5 h-5 px-1.5 rounded-full bg-orange-50 dark:bg-orange-900/30 text-orange-600 dark:text-orange-400 flex-shrink-0"
+                                title={t(
+                                    'relations.blockedTooltip',
+                                    'Blocked by {{count}} open tasks',
+                                    { count: task.blocked_by_count || 1 }
+                                )}
+                                data-testid="task-blocked-badge"
+                            >
+                                <NoSymbolIcon className="h-3.5 w-3.5" />
+                                <span className="text-[12px] font-medium">
+                                    {t('relations.blocked', 'Blocked')}
+                                </span>
+                            </span>
+                        )}
+                        {!editable && commentCount > 0 && (
+                            <span
+                                className="ml-1 flex items-center gap-0.5 h-5 px-1.5 rounded-full text-gray-400 dark:text-gray-500 flex-shrink-0"
+                                title={t(
+                                    'comments.count',
+                                    '{{count}} comments',
+                                    {
+                                        count: commentCount,
+                                    }
+                                )}
+                            >
+                                <ChatBubbleLeftIcon className="h-3.5 w-3.5" />
+                                <span className="text-[12px] font-medium">
+                                    {commentCount}
+                                </span>
+                            </span>
+                        )}
+                        {!editable && hasSubtasks && onSubtasksToggle && (
+                            <button
+                                type="button"
+                                onClick={(e) => {
+                                    e.stopPropagation();
+                                    onSubtasksToggle(e);
+                                }}
+                                aria-pressed={!!showSubtasks}
+                                title={
+                                    showSubtasks
+                                        ? t(
+                                              'tasks.hideSubtasks',
+                                              'Hide Subtasks'
+                                          )
+                                        : t(
+                                              'tasks.showSubtasks',
+                                              'Show Subtasks'
+                                          )
+                                }
+                                className={`ml-1 flex items-center gap-0.5 h-5 px-1.5 rounded-full border transition-colors flex-shrink-0 ${
+                                    showSubtasks
+                                        ? 'bg-blue-50 text-blue-600 border-blue-200 dark:bg-blue-900/40 dark:border-blue-700 dark:text-blue-100'
+                                        : 'text-gray-400 border-transparent hover:border-gray-200 hover:text-gray-600 dark:hover:border-gray-600'
+                                }`}
+                            >
+                                <ListBulletIcon className="h-3.5 w-3.5" />
+                                <ChevronDownIcon
+                                    className={`h-3 w-3 transition-transform ${
+                                        showSubtasks ? 'rotate-180' : ''
+                                    }`}
+                                />
+                            </button>
+                        )}
+                    </div>
+
+                    {hasMeta && (
+                        <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-gray-500 dark:text-gray-400">
+                            <PriorityBadge priority={task.priority} />
+                            {task.parent_task && (
+                                <span className="flex items-center">
+                                    <ArrowUpIcon className="h-3 w-3 mr-1 flex-shrink-0" />
+                                    <button
+                                        type="button"
+                                        onClick={(e) => {
+                                            stop(e);
+                                            openTaskPanel(
+                                                task.parent_task!.uid!
+                                            );
+                                        }}
+                                        className="hover:underline max-w-[12rem] truncate"
+                                    >
+                                        {task.parent_task.name}
+                                    </button>
+                                </span>
+                            )}
+                            {showProject && (
+                                <span className="flex items-center">
+                                    <FolderIcon className="h-3 w-3 mr-1" />
                                     <Link
-                                        to={`/area/${area!.uid}-${slug(area!.name)}`}
+                                        to={projectHref}
                                         onClick={stop}
                                         className="hover:underline max-w-[12rem] truncate"
                                     >
-                                        {area!.name}
+                                        {project!.name}
                                     </Link>
-                                ) : (
-                                    <span className="max-w-[12rem] truncate">
-                                        {area!.name}
-                                    </span>
-                                )}
-                            </span>
-                        )}
-                        {shownTags.length > 0 && (
-                            <span className="flex flex-wrap items-center gap-1.5">
-                                {shownTags.map((tag) => (
-                                    <Link
-                                        key={tag.uid || tag.name}
-                                        to={`/tag/${tag.uid ? `${tag.uid}-` : ''}${slug(tag.name)}`}
-                                        onClick={stop}
-                                        className="inline-flex items-center gap-1 px-2 py-px rounded-full text-[12px] font-medium bg-gray-100 dark:bg-gray-800 text-gray-500 dark:text-gray-400 [.task-sheet_&]:!bg-transparent [.task-sheet_&]:!px-0 [.task-sheet_&]:text-[12px] [.task-sheet_&]:font-normal [.task-sheet_&]:!text-gray-500 dark:[.task-sheet_&]:!text-gray-400"
-                                        style={tagColorStyle(tag.color)}
-                                    >
-                                        <span
-                                            aria-hidden="true"
-                                            className="hidden [.task-sheet_&]:inline-block h-1.5 w-1.5 rounded-full bg-gray-400"
-                                            style={
-                                                tag.color
-                                                    ? {
-                                                          backgroundColor:
-                                                              tag.color,
-                                                      }
-                                                    : undefined
-                                            }
-                                        />
-                                        {tag.name}
-                                    </Link>
-                                ))}
-                            </span>
-                        )}
-                        {task.due_date && (
-                            <span className="flex items-center whitespace-nowrap">
-                                <CalendarIcon className="h-3 w-3 mr-1" />
-                                {formatDue(task.due_date)}
-                                {task.due_has_time &&
-                                    task.due_time &&
-                                    ` ${formatClock(task.due_time)}`}
-                            </span>
-                        )}
-                        {isTaskCompleted(task.status) && task.completed_at && (
-                            <span className="flex items-center whitespace-nowrap">
-                                <CheckIcon className="h-3 w-3 mr-1" />
-                                {formatDue(task.completed_at.split('T')[0])}
-                            </span>
-                        )}
-                        {task.recurrence_type &&
-                            task.recurrence_type !== 'none' && (
-                                <span className="flex items-center">
-                                    <ArrowPathIcon className="h-3 w-3 mr-1" />
-                                    {formatRecurrence(task.recurrence_type)}
                                 </span>
                             )}
-                        {task.recurring_parent_id && (
-                            <span className="flex items-center">
-                                <ArrowPathIcon className="h-3 w-3 mr-1" />
-                                {t('recurrence.instance', 'Recurring instance')}
-                            </span>
-                        )}
-                        {deferText && (
-                            <span className="flex items-center whitespace-nowrap">
-                                <CalendarDaysIcon className="h-3 w-3 mr-1" />
-                                {deferText}
-                            </span>
-                        )}
-                    </div>
-                )}
+                            {showArea && (
+                                <span
+                                    className="flex items-center"
+                                    data-testid="task-row-area"
+                                >
+                                    <Squares2X2Icon className="h-3 w-3 mr-1" />
+                                    {area!.uid ? (
+                                        <Link
+                                            to={`/area/${area!.uid}-${slug(area!.name)}`}
+                                            onClick={stop}
+                                            className="hover:underline max-w-[12rem] truncate"
+                                        >
+                                            {area!.name}
+                                        </Link>
+                                    ) : (
+                                        <span className="max-w-[12rem] truncate">
+                                            {area!.name}
+                                        </span>
+                                    )}
+                                </span>
+                            )}
+                            {shownTags.length > 0 && (
+                                <span className="flex flex-wrap items-center gap-1.5">
+                                    {shownTags.map((tag) => (
+                                        <Link
+                                            key={tag.uid || tag.name}
+                                            to={`/tag/${tag.uid ? `${tag.uid}-` : ''}${slug(tag.name)}`}
+                                            onClick={stop}
+                                            className="inline-flex items-center gap-1 px-2 py-px rounded-full text-[12px] font-medium bg-gray-100 dark:bg-gray-800 text-gray-500 dark:text-gray-400 [.task-sheet_&]:!bg-transparent [.task-sheet_&]:!px-0 [.task-sheet_&]:text-[12px] [.task-sheet_&]:font-normal [.task-sheet_&]:!text-gray-500 dark:[.task-sheet_&]:!text-gray-400"
+                                            style={tagColorStyle(tag.color)}
+                                        >
+                                            <span
+                                                aria-hidden="true"
+                                                className="hidden [.task-sheet_&]:inline-block h-1.5 w-1.5 rounded-full bg-gray-400"
+                                                style={
+                                                    tag.color
+                                                        ? {
+                                                              backgroundColor:
+                                                                  tag.color,
+                                                          }
+                                                        : undefined
+                                                }
+                                            />
+                                            {tag.name}
+                                        </Link>
+                                    ))}
+                                </span>
+                            )}
+                            {task.due_date && (
+                                <span className="flex items-center whitespace-nowrap">
+                                    <CalendarIcon className="h-3 w-3 mr-1" />
+                                    {formatDue(task.due_date)}
+                                    {task.due_has_time &&
+                                        task.due_time &&
+                                        ` ${formatClock(task.due_time)}`}
+                                </span>
+                            )}
+                            {isTaskCompleted(task.status) &&
+                                task.completed_at && (
+                                    <span className="flex items-center whitespace-nowrap">
+                                        <CheckIcon className="h-3 w-3 mr-1" />
+                                        {formatDue(
+                                            task.completed_at.split('T')[0]
+                                        )}
+                                    </span>
+                                )}
+                            {task.recurrence_type &&
+                                task.recurrence_type !== 'none' && (
+                                    <span className="flex items-center">
+                                        <ArrowPathIcon className="h-3 w-3 mr-1" />
+                                        {formatRecurrence(task.recurrence_type)}
+                                    </span>
+                                )}
+                            {task.recurring_parent_id && (
+                                <span className="flex items-center">
+                                    <ArrowPathIcon className="h-3 w-3 mr-1" />
+                                    {t(
+                                        'recurrence.instance',
+                                        'Recurring instance'
+                                    )}
+                                </span>
+                            )}
+                            {deferText && (
+                                <span className="flex items-center whitespace-nowrap">
+                                    <CalendarDaysIcon className="h-3 w-3 mr-1" />
+                                    {deferText}
+                                </span>
+                            )}
+                        </div>
+                    )}
+                </div>
             </div>
 
             {!editable && (onEdit || onDelete) && (
@@ -623,7 +659,11 @@ const TaskRowCollapsed: React.FC<TaskRowCollapsedProps> = ({
                 <div className="flex-shrink-0" onClick={stop}>
                     <TaskStatusControl
                         task={task}
-                        onToggleCompletion={onToggleCompletion}
+                        onToggleCompletion={
+                            laterTurn ? undefined : onToggleCompletion
+                        }
+                        canComplete={!laterTurn}
+                        showQuickComplete={false}
                         onTaskUpdate={onTaskUpdate}
                         showMobileVariant={false}
                         onMenuOpenChange={onMenuOpenChange}

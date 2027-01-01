@@ -1,11 +1,17 @@
 import React from 'react';
 import { addDays, format, isSameDay, isToday } from 'date-fns';
+import TaskCheckbox from '../Task/TaskCheckbox';
 import { formatDate } from '../../utils/dateUtils';
 import { useTranslation } from 'react-i18next';
 import { PlusIcon } from '@heroicons/react/24/outline';
 import { SURFACE } from '../../constants/colorPalette';
-import { formatTimeOfDay } from '../../utils/timeFormat';
-import { CalendarEvent, isAllDay, isOnDay } from './calendarLayout';
+import { CalendarEvent, isAllDay, isOnDay, itemKind } from './calendarLayout';
+import {
+    KindIcon,
+    itemTime,
+    kindLabel,
+    lockedReason,
+} from './CalendarItemLabel';
 
 export const AGENDA_DAYS = 14;
 
@@ -15,7 +21,6 @@ interface CalendarAgendaViewProps {
     onEventClick: (event: CalendarEvent) => void;
     onDateClick: (day: Date) => void;
     onComplete: (event: CalendarEvent) => void;
-    canComplete: (event: CalendarEvent) => boolean;
 }
 
 const byTime = (a: CalendarEvent, b: CalendarEvent) =>
@@ -29,7 +34,6 @@ const CalendarAgendaView: React.FC<CalendarAgendaViewProps> = ({
     onEventClick,
     onDateClick,
     onComplete,
-    canComplete,
 }) => {
     const { t } = useTranslation();
     const days = Array.from({ length: AGENDA_DAYS }, (_, index) =>
@@ -50,13 +54,13 @@ const CalendarAgendaView: React.FC<CalendarAgendaViewProps> = ({
         return date;
     };
 
-    const detail = (event: CalendarEvent, tickable: boolean) => {
-        if (event.type === 'work') return t('calendar.workTime', 'Work time');
-        if (event.type === 'event') return null;
-        return tickable
-            ? t('calendar.due', 'Due')
-            : t('calendar.deferred', 'Deferred until');
-    };
+    const detail = (event: CalendarEvent) =>
+        [
+            kindLabel(itemKind(event), t),
+            event.repeats ? t('calendar.repeats', 'Repeats') : '',
+        ]
+            .filter(Boolean)
+            .join(', ');
 
     return (
         <div className="h-full overflow-y-auto pb-8" data-testid="agenda-view">
@@ -106,7 +110,6 @@ const CalendarAgendaView: React.FC<CalendarAgendaViewProps> = ({
                                 className={`divide-y divide-gray-100 overflow-hidden rounded-xl dark:divide-gray-600/40 ${SURFACE.card}`}
                             >
                                 {items.map((event) => {
-                                    const tickable = canComplete(event);
                                     return (
                                         <li
                                             key={event.id}
@@ -118,37 +121,33 @@ const CalendarAgendaView: React.FC<CalendarAgendaViewProps> = ({
                                                           'calendar.allDay',
                                                           'All day'
                                                       )
-                                                    : event.type === 'task'
-                                                      ? formatTimeOfDay(
-                                                            event.start
-                                                        )
-                                                      : `${formatTimeOfDay(event.start)} – ${formatTimeOfDay(event.end)}`}
+                                                    : itemTime(event)}
                                             </span>
-                                            {tickable ? (
-                                                <input
-                                                    type="checkbox"
-                                                    checked={false}
-                                                    onChange={() =>
+                                            {event.canToggle !== undefined ? (
+                                                <TaskCheckbox
+                                                    name={event.title}
+                                                    checked={!!event.done}
+                                                    lockedReason={lockedReason(
+                                                        event,
+                                                        t
+                                                    )}
+                                                    onToggle={() =>
                                                         onComplete(event)
                                                     }
-                                                    aria-label={t(
-                                                        'calendar.complete',
-                                                        'Complete {{name}}',
-                                                        { name: event.title }
-                                                    )}
-                                                    className="h-4 w-4 shrink-0 rounded border-gray-400 text-blue-600 focus:ring-blue-500 dark:[color-scheme:dark]"
                                                 />
                                             ) : (
-                                                <span className="flex w-4 shrink-0 justify-center">
-                                                    <span
-                                                        aria-hidden="true"
-                                                        className="h-2.5 w-2.5 rounded-full"
-                                                        style={{
-                                                            backgroundColor:
-                                                                event.color ||
-                                                                '#6b9bff',
-                                                        }}
-                                                    />
+                                                <span className="flex w-5 shrink-0 justify-center">
+                                                    {event.type === 'event' && (
+                                                        <span
+                                                            aria-hidden="true"
+                                                            className="h-2.5 w-2.5 rounded-full"
+                                                            style={{
+                                                                backgroundColor:
+                                                                    event.color ||
+                                                                    '#6b9bff',
+                                                            }}
+                                                        />
+                                                    )}
                                                 </span>
                                             )}
                                             <button
@@ -164,8 +163,11 @@ const CalendarAgendaView: React.FC<CalendarAgendaViewProps> = ({
                                             >
                                                 {event.title}
                                             </button>
-                                            <span className="shrink-0 text-xs text-gray-600 dark:text-gray-400">
-                                                {detail(event, tickable)}
+                                            <span className="flex shrink-0 items-center gap-1 text-xs text-gray-600 dark:text-gray-400">
+                                                <KindIcon
+                                                    kind={itemKind(event)}
+                                                />
+                                                {detail(event)}
                                             </span>
                                         </li>
                                     );

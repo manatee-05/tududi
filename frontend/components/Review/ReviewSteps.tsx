@@ -8,6 +8,8 @@ import { getIntlLocale, parseDateString } from '../../utils/dateUtils';
 import { ReviewTask, WeeklyReview } from '../../utils/weeklyReviewService';
 import { formatMinute } from '../DailyPlan/planUtils';
 import Button from '../Shared/Button';
+import TaskCheckbox from '../Task/TaskCheckbox';
+import { useCompleteTask } from '../Task/useCompleteTask';
 
 interface StepProps {
     review: WeeklyReview;
@@ -29,18 +31,38 @@ const Heading: React.FC<{ children: React.ReactNode }> = ({ children }) => (
     </h3>
 );
 
-const TaskName: React.FC<{ task: ReviewTask }> = ({ task }) => (
-    <>
-        <button
-            type="button"
-            onClick={() => openTaskPanel(task.uid)}
-            className="min-w-0 text-left hover:underline"
-        >
-            {task.name}
-        </button>
-        {task.project && <span className={NOTE}>{task.project.name}</span>}
-    </>
-);
+const TaskName: React.FC<{ task: ReviewTask }> = ({ task }) => {
+    const { t } = useTranslation();
+    const [done, setDone] = useState(false);
+    const [saving, setSaving] = useState(false);
+    // The review keeps the list it opened with, so a completed task stays in
+    // place, ticked, until an undo.
+    const completeTask = useCompleteTask(() => setDone((was) => !was));
+    const complete = async () => {
+        if (saving) return;
+        setSaving(true);
+        await completeTask(task.uid);
+        setSaving(false);
+    };
+    return (
+        <>
+            <TaskCheckbox
+                name={task.name}
+                checked={done || saving}
+                lockedReason={done ? t('tasks.done', 'Done') : undefined}
+                onToggle={() => void complete()}
+            />
+            <button
+                type="button"
+                onClick={() => openTaskPanel(task.uid)}
+                className={`min-w-0 text-left hover:underline ${done ? 'line-through opacity-60' : ''}`}
+            >
+                {task.name}
+            </button>
+            {task.project && <span className={NOTE}>{task.project.name}</span>}
+        </>
+    );
+};
 
 const formatDay = (date: string, options: Intl.DateTimeFormatOptions) =>
     (parseDateString(date) as Date).toLocaleDateString(

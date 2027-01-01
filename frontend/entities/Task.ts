@@ -73,6 +73,8 @@ export interface Task {
     is_virtual_occurrence?: boolean;
     virtual_id?: string;
     occurrence_index?: number;
+    // An occurrence after the one the task is due on now.
+    later_occurrence?: boolean;
     completed_at: string | null;
     parent_task_id?: number;
     parent_task?: { id: number; uid: string; name: string } | null;
