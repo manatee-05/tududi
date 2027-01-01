@@ -327,7 +327,7 @@ const SlashCommandMenu: React.FC<SlashCommandMenuProps> = ({
     return ReactDOM.createPortal(
         <div
             ref={listRef}
-            className="fixed animate-menu-in z-[300] bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-xl overflow-y-auto"
+            className="menu-surface fixed animate-menu-in z-[300] bg-white border border-gray-200 rounded-lg shadow-xl overflow-y-auto"
             style={{
                 left: x,
                 top,

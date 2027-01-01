@@ -438,7 +438,7 @@ const AdminUserForm: React.FC<{
                             />
                         </button>
                         {isRoleDropdownOpen && !roleLocked && (
-                            <div className="absolute animate-menu-in mt-1 w-full rounded-md shadow-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 focus:outline-none z-50">
+                            <div className="menu-surface absolute animate-menu-in mt-1 w-full rounded-md shadow-lg bg-white border border-gray-200 focus:outline-none z-50">
                                 <div className="p-1">
                                     {roleOptions.map((id) => (
                                         <button

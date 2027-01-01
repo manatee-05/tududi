@@ -197,7 +197,7 @@ const AdminUserFilter: React.FC<AdminUserFilterProps> = ({
             </button>
             {open && (
                 <div
-                    className="absolute animate-menu-in right-0 z-50 mt-1 w-56 rounded-lg bg-white p-1 shadow-lg dark:bg-gray-800"
+                    className="menu-surface absolute animate-menu-in right-0 z-50 mt-1 w-56 rounded-lg bg-white p-1 shadow-lg"
                     role="menu"
                     data-testid="admin-user-filter-menu"
                 >

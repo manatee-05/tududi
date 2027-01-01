@@ -110,7 +110,7 @@ const FirstDayOfWeekDropdown: React.FC<FirstDayOfWeekDropdownProps> = ({
 
             {isOpen && (
                 <div
-                    className="absolute animate-menu-in z-50 mt-1 w-full bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-md shadow-lg max-h-60 overflow-auto"
+                    className="menu-surface absolute animate-menu-in z-50 mt-1 w-full bg-white border border-gray-300 rounded-md shadow-lg max-h-60 overflow-auto"
                     role="listbox"
                 >
                     {weekdays.map((weekday) => (

@@ -277,7 +277,7 @@ const AreaModal: React.FC<AreaModalProps> = ({
                         </button>
 
                         {isGoalDropdownOpen && (
-                            <div className="absolute animate-menu-in left-0 right-0 top-full z-50 mt-1 max-h-52 overflow-y-auto rounded-md bg-white shadow-lg dark:bg-gray-800">
+                            <div className="menu-surface absolute animate-menu-in left-0 right-0 top-full z-50 mt-1 max-h-52 overflow-y-auto rounded-md bg-white shadow-lg">
                                 {availableGoals.length === 0 ? (
                                     <p className="px-3 py-2.5 text-sm text-gray-400 dark:text-gray-500">
                                         {t(

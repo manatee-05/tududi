@@ -304,7 +304,7 @@ const NoteEditorView: React.FC<NoteEditorViewProps> = ({
                             <EllipsisVerticalIcon className="h-5 w-5" />
                         </button>
                         {showOptions && (
-                            <div className="absolute animate-menu-in right-0 mt-1 w-56 bg-white dark:bg-gray-800 rounded-md shadow-lg border border-gray-200 dark:border-gray-700 z-50">
+                            <div className="menu-surface absolute animate-menu-in right-0 mt-1 w-56 bg-white rounded-md shadow-lg border border-gray-200 z-50">
                                 <div className="px-3 py-3 border-b border-gray-200 dark:border-gray-700">
                                     <div className="text-xs font-semibold text-gray-500 dark:text-gray-400 mb-2">
                                         {t(

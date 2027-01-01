@@ -288,7 +288,7 @@ const ProjectHero: React.FC<ProjectHeroProps> = ({
                                 {statusOpen && (
                                     <div
                                         role="menu"
-                                        className="absolute animate-menu-in left-0 top-full z-30 mt-1 w-44 overflow-hidden rounded-md bg-white py-1 shadow-lg dark:bg-gray-800"
+                                        className="menu-surface absolute animate-menu-in left-0 top-full z-30 mt-1 w-44 overflow-hidden rounded-md bg-white py-1 shadow-lg"
                                     >
                                         {PROJECT_STATUSES.map((status) => (
                                             <button
@@ -533,7 +533,7 @@ const ProjectHero: React.FC<ProjectHeroProps> = ({
                                 <EllipsisHorizontalIcon className="h-5 w-5" />
                             </button>
                             {menuOpen && (
-                                <div className="absolute animate-menu-in right-0 top-full z-30 mt-1 w-52 overflow-hidden rounded-md bg-white py-1 shadow-lg dark:bg-gray-800">
+                                <div className="menu-surface absolute animate-menu-in right-0 top-full z-30 mt-1 w-52 overflow-hidden rounded-md bg-white py-1 shadow-lg">
                                     {onEditClick && (
                                         <button
                                             type="button"

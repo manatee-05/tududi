@@ -124,7 +124,7 @@ const TimezoneDropdown: React.FC<TimezoneDropdownProps> = ({
 
             {/* Dropdown menu */}
             {isOpen && (
-                <div className="absolute animate-menu-in z-50 mt-1 w-full bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-md shadow-lg max-h-96 overflow-hidden">
+                <div className="menu-surface absolute animate-menu-in z-50 mt-1 w-full bg-white border border-gray-300 rounded-md shadow-lg max-h-96 overflow-hidden">
                     {/* Search input */}
                     <div className="sticky top-0 p-2 bg-white dark:bg-gray-700 border-b border-gray-200 dark:border-gray-600">
                         <input
@@ -147,7 +147,7 @@ const TimezoneDropdown: React.FC<TimezoneDropdownProps> = ({
                                 onClick={() => handleSelect('UTC')}
                                 className={`w-full text-left px-3 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 ${
                                     value === 'UTC'
-                                        ? 'bg-blue-50 dark:bg-blue-900 text-blue-600 dark:text-blue-300'
+                                        ? 'bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-300'
                                         : 'text-gray-900 dark:text-gray-100'
                                 }`}
                             >
@@ -173,7 +173,7 @@ const TimezoneDropdown: React.FC<TimezoneDropdownProps> = ({
                                                 }
                                                 className={`w-full text-left px-3 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 ${
                                                     value === tz.value
-                                                        ? 'bg-blue-50 dark:bg-blue-900 text-blue-600 dark:text-blue-300'
+                                                        ? 'bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-300'
                                                         : 'text-gray-900 dark:text-gray-100'
                                                 }`}
                                             >

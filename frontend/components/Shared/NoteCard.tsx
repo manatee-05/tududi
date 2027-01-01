@@ -209,7 +209,7 @@ const NoteCard: React.FC<NoteCardProps> = ({
                     </button>
 
                     {dropdownOpen && (
-                        <div className="absolute animate-menu-in right-0 top-full mt-1 w-40 bg-white dark:bg-gray-700 shadow-lg rounded-md z-[9999]">
+                        <div className="menu-surface absolute animate-menu-in right-0 top-full mt-1 w-40 bg-white shadow-lg rounded-md z-[9999]">
                             {onTogglePin && (
                                 <button
                                     onClick={(e) => {

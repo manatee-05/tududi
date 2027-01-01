@@ -111,7 +111,7 @@ const SidebarCreateMenu: React.FC<ReturnType<typeof useCreateActions>> = ({
                 <PlusIcon className="h-[18px] w-[18px]" />
             </button>
             {isOpen && (
-                <div className="absolute right-0 top-full z-50 mt-1 w-52 animate-dialog-in rounded-nav border border-gray-200 bg-white p-1.5 shadow-lg dark:border-gray-700 dark:bg-gray-900">
+                <div className="menu-surface absolute right-0 top-full z-50 mt-1 w-52 animate-dialog-in rounded-nav border border-gray-200 bg-white p-1.5 shadow-lg">
                     {ITEMS.map(({ action, label, Icon }) => {
                         const shortcut = getShortcutByAction(shortcuts, action);
                         return (

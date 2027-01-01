@@ -183,6 +183,7 @@ import clsx from 'clsx';
 - **One palette.** Every user-chosen color (areas, projects, goals, tags, notes, people, calendars, habits) comes from `PALETTE` in `frontend/constants/colorPalette.ts`, through the shared `ColorPicker`. Automatic colors (comment avatars, template accents) use `hashColor(seed)` from the same palette. Do not add local color arrays.
 - Each palette color has a stored `value` (light-mode shade) and a lighter `dark` shade. To color a component with a user color, set `accentVars(resolveColor(value))` as its `style` and use the `ACCENT.*` classes (`ACCENT.bg`, `ACCENT.text`, `ACCENT.solid`, `ACCENT.surface`, ...), which switch shade in dark mode.
 - **Form controls** use the shared classes in `frontend/constants/formClasses.ts`: `FORM.select`, `FORM.input`, `FORM.textarea`, `FORM.label`, plus layout classes such as `w-full`. Base `select` styling (the arrow, dark native option lists) lives in `@layer base` in `frontend/styles/tailwind.css`, so utility classes always win over it.
+- **Menus, pickers and suggestion lists** put `menu-surface` on the panel that opens, next to the light classes (`bg-white`, `border-gray-200`, `shadow-lg`). In dark mode it sets the panel color, edge and shadow, so leave out `dark:bg-*` and `dark:border-*` on the panel. Rows keep their own classes, such as `hover:bg-gray-100 dark:hover:bg-gray-700`, and selected rows use `dark:bg-blue-900/30`.
 
 ## Naming Conventions
 

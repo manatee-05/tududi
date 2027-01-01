@@ -561,7 +561,7 @@ const TaskRowCollapsed: React.FC<TaskRowCollapsedProps> = ({
                     {isActionsMenuOpen && (
                         <div
                             role="menu"
-                            className="absolute animate-menu-in right-0 top-full mt-1 w-52 py-1 bg-white dark:bg-gray-800 rounded-lg shadow-lg z-50 overflow-hidden"
+                            className="menu-surface absolute animate-menu-in right-0 top-full mt-1 w-52 py-1 bg-white rounded-lg shadow-lg z-50 overflow-hidden"
                         >
                             {onEdit && (
                                 <button

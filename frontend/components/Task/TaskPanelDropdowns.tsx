@@ -64,7 +64,7 @@ const usePortalMenu = () => {
 };
 
 const menuClass =
-    'fixed animate-menu-in z-[10050] max-h-64 overflow-y-auto rounded-lg bg-white py-1 shadow-lg ring-1 ring-black/5 dark:bg-gray-800 dark:ring-white/10';
+    'menu-surface fixed animate-menu-in z-[10050] max-h-64 overflow-y-auto rounded-lg bg-white py-1 shadow-lg ring-1 ring-black/5';
 
 type StatusOption = {
     value: number;
@@ -362,7 +362,7 @@ const PickerMenu: React.FC<PickerMenuProps> = ({
                                 onClick={() => pick(null)}
                                 className={optionClass(selected.length === 0)}
                             >
-                                <Icon className="h-4 w-4 text-gray-300 dark:text-gray-600" />
+                                <Icon className="h-4 w-4 text-gray-300 dark:text-gray-500" />
                                 {emptyLabel}
                             </button>
                             {choices.map((option) => {
@@ -383,7 +383,7 @@ const PickerMenu: React.FC<PickerMenuProps> = ({
                                                 mutedValues.includes(
                                                     option.value
                                                 )
-                                                    ? 'text-gray-300 dark:text-gray-600'
+                                                    ? 'text-gray-300 dark:text-gray-500'
                                                     : 'text-blue-500 dark:text-blue-400'
                                             }`}
                                         />
