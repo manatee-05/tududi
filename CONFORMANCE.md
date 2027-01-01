@@ -15,7 +15,7 @@ The brand stays the product's own: the Tasks mark, the blue accent, Outfit and I
 | QUAL-3 | meets | whole app | No gradients as decoration, glow, glass on panels or colored edge stripes. An area, tag, goal or person shows its color as a dot (`Shared/ColorDot.tsx`), and the color is the one people picked. |
 | QUAL-4 | meets | `Shared/Skeleton.tsx`, `Shared/BlankSlate.tsx` | Content loads as skeletons and spinners are only in buttons. Empty pages say what goes there and offer the action that adds it. Actions that appear on hover also appear on keyboard focus and on touch screens. |
 | QUAL-5 | meets | `tailwind.config.js` | Transitions use the 150, 250 and 350 ms tokens. Dialogs, menus, toasts and notices animate in. Reduced motion is respected everywhere. |
-| QUAL-6 | meets | `styles/tailwind.css`, `Shared/LoadError.tsx`, `Shared/OfflineNotice.tsx` | Loading, empty, error and offline states are shared pieces. Every control shows keyboard focus. |
+| QUAL-6 | meets | `styles/tailwind.css`, `Shared/LoadError.tsx`, `Shared/OfflineNotice.tsx` | Loading, empty, error and offline states are shared pieces. Every control shows keyboard focus. The tabs on an area page can be moved with the mouse, by touch and with the keyboard (`Area/AreaTabs.tsx`). |
 | QUAL-7 | meets | app screens | No made-up figures or quotes. |
 | QUAL-8 | waiting | | The rule asks for a person. The owner runs the tell test on this version before it ships. |
 

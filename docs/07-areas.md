@@ -326,6 +326,16 @@ No Area
 
 ---
 
+## Tabs
+
+The area page has four tabs: **Projects**, **Goals**, **Tasks** and **Timeline**.
+
+- **An area always opens on its first tab.** That also holds when going from one area straight to another.
+- **Drag a tab to move it.** On touch, press and hold first. With the keyboard, focus a tab, press Space to pick it up, move it with the arrow keys, and press Space again to drop it or Escape to cancel. Enter opens a tab.
+- **One order applies to every area.** It is saved to your account (`ui_settings.area.tab_order`, through `PUT /api/profile/ui-settings`), so it is the same on every device. People you share an area with keep their own order.
+- Moving a tab does not change which tab is open. The new first tab opens the next time you go to an area.
+- Tabs missing from the saved order follow in the default order.
+
 ## Timeline tab
 
 The area page has a **Timeline** tab: the [Roadmap](31-roadmap.md) chart for this area only, with its projects, tasks and goals over a quarter.
@@ -801,6 +811,7 @@ For full Goals behavior, see [Goals System](12-goals-system.md).
 - Frontend components: [/frontend/components/Area/](../frontend/components/Area/)
 - Areas list page: [/frontend/components/Areas.tsx](../frontend/components/Areas.tsx)
 - Area detail page: [/frontend/components/Area/AreaDetails.tsx](../frontend/components/Area/AreaDetails.tsx)
+- Area tabs: [/frontend/components/Area/AreaTabs.tsx](../frontend/components/Area/AreaTabs.tsx)
 - Area modal: [/frontend/components/Area/AreaModal.tsx](../frontend/components/Area/AreaModal.tsx)
 - Areas API client: [/frontend/utils/areasService.ts](../frontend/utils/areasService.ts)
 - Integration tests: [/backend/tests/integration/areas.test.js](../backend/tests/integration/areas.test.js)

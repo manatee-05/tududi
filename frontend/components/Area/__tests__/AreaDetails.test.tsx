@@ -1,7 +1,13 @@
 import React from 'react';
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import {
+    act,
+    fireEvent,
+    render,
+    screen,
+    waitFor,
+} from '@testing-library/react';
 import '@testing-library/jest-dom';
-import { MemoryRouter, Route, Routes } from 'react-router-dom';
+import { Link, MemoryRouter, Route, Routes } from 'react-router-dom';
 import AreaDetails from '../AreaDetails';
 import { ToastProvider } from '../../Shared/ToastContext';
 
@@ -23,6 +29,8 @@ const area: Record<string, unknown> = {
     description: '',
     color: null,
 };
+
+const otherArea = { ...area, id: 2, uid: 'areauid2', name: 'Home' };
 
 const mockLeaveShare = jest.fn<Promise<void>, unknown[]>(() =>
     Promise.resolve()
@@ -94,10 +102,38 @@ jest.mock('../../../utils/projectsService', () => ({
     fetchProjects: (...args: unknown[]) => mockFetchProjects(...(args as [])),
 }));
 
+const mockUpdateUiSettings = jest.fn<Promise<unknown>, unknown[]>(() =>
+    Promise.resolve({})
+);
+
+jest.mock('../../../utils/profileService', () => ({
+    updateUiSettings: (...args: unknown[]) => mockUpdateUiSettings(...args),
+}));
+
+// Dragging needs real layout, so the tests hand over the new order directly
+let mockReorder: (order: string[]) => void;
+jest.mock('../AreaTabs', () => {
+    const Actual = jest.requireActual('../AreaTabs').default;
+    return {
+        __esModule: true,
+        default: (props: any) => {
+            mockReorder = props.onReorder;
+            return <Actual {...props} />;
+        },
+    };
+});
+
+const mockSettings = {
+    areaTabOrder: ['projects', 'goals', 'tasks', 'timeline'],
+    setAreaTabOrder: (order: string[]) => {
+        mockSettings.areaTabOrder = order;
+    },
+};
+
 jest.mock('../../../store/useStore', () => {
     const buildState = () => ({
         areasStore: {
-            areas: [area],
+            areas: [area, otherArea],
             isLoading: false,
             loadAreas: jest.fn(),
             setAreas: mockSetAreas,
@@ -120,6 +156,7 @@ jest.mock('../../../store/useStore', () => {
             loadGoals: mockLoadGoals,
             setGoals: jest.fn(),
         },
+        userSettingsStore: mockSettings,
     });
     let state: ReturnType<typeof buildState> | undefined;
     const getState = () => (state ??= buildState());
@@ -132,6 +169,7 @@ const renderPage = () =>
     render(
         <ToastProvider>
             <MemoryRouter initialEntries={['/area/areauid1-work']}>
+                <Link to="/area/areauid2-home">Go home</Link>
                 <Routes>
                     <Route path="/area/:uidSlug" element={<AreaDetails />} />
                 </Routes>
@@ -245,5 +283,75 @@ describe('AreaDetails refreshing', () => {
 
         await waitFor(() => expect(mockFetchProjects).toHaveBeenCalled());
         expect(mockLoadGoals).toHaveBeenCalledWith(true);
+    });
+});
+
+describe('AreaDetails tabs', () => {
+    const defaultOrder = ['projects', 'goals', 'tasks', 'timeline'];
+    const tabs = () =>
+        screen
+            .getAllByTestId(/^area-tab-/)
+            .map((tab) => tab.dataset.testid?.replace('area-tab-', ''));
+    const openTab = () =>
+        screen
+            .getAllByTestId(/^area-tab-/)
+            .find((tab) => tab.getAttribute('aria-pressed') === 'true')?.dataset
+            .testid;
+
+    beforeEach(() => {
+        mockSettings.areaTabOrder = defaultOrder;
+        mockUpdateUiSettings.mockReset().mockResolvedValue({});
+    });
+    afterAll(() => {
+        mockSettings.areaTabOrder = defaultOrder;
+    });
+
+    it('opens on the first tab of the saved order', async () => {
+        mockSettings.areaTabOrder = ['tasks', 'projects', 'goals', 'timeline'];
+        renderPage();
+
+        await screen.findByText('3 tasks');
+        expect(tabs()).toEqual(['tasks', 'projects', 'goals', 'timeline']);
+        expect(openTab()).toBe('area-tab-tasks');
+    });
+
+    it('opens the next area on the first tab too', async () => {
+        renderPage();
+        fireEvent.click(await screen.findByTestId('area-tab-goals'));
+        expect(openTab()).toBe('area-tab-goals');
+
+        fireEvent.click(screen.getByText('Go home'));
+
+        await waitFor(() => expect(openTab()).toBe('area-tab-projects'));
+    });
+
+    it('saves a new order and leaves the open tab open', async () => {
+        renderPage();
+        await screen.findByText('3 tasks');
+
+        const order = ['tasks', 'projects', 'goals', 'timeline'];
+        await act(async () => mockReorder(order));
+
+        expect(mockUpdateUiSettings).toHaveBeenCalledWith({
+            area: { tab_order: order },
+        });
+        expect(tabs()).toEqual(order);
+        expect(openTab()).toBe('area-tab-projects');
+    });
+
+    it('puts the old order back when saving fails', async () => {
+        jest.spyOn(console, 'error').mockImplementation(() => undefined);
+        mockUpdateUiSettings.mockRejectedValue(new Error('offline'));
+        renderPage();
+        await screen.findByText('3 tasks');
+
+        await act(async () =>
+            mockReorder(['tasks', 'projects', 'goals', 'timeline'])
+        );
+
+        expect(
+            await screen.findByText("Couldn't save your change. Try again.")
+        ).toBeInTheDocument();
+        expect(mockSettings.areaTabOrder).toEqual(defaultOrder);
     });
 });

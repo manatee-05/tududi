@@ -17,9 +17,11 @@ import { fetchTasks } from '../../utils/tasksService';
 import { createProject, fetchProjects } from '../../utils/projectsService';
 import { updateArea } from '../../utils/areasService';
 import { updateGoal } from '../../utils/goalsService';
+import { saveAreaTabOrder, type AreaTab } from '../../utils/areaTabs';
 import RoadmapChart from '../Roadmap/RoadmapChart';
 import AreaModal from './AreaModal';
 import AreaHero from './AreaHero';
+import AreaTabs from './AreaTabs';
 import GoalRow from '../Goal/GoalRow';
 import TaskList from '../Task/TaskList';
 import ProjectItem from '../Project/ProjectItem';
@@ -29,8 +31,6 @@ import ConfirmDialog from '../Shared/ConfirmDialog';
 import { useToast } from '../Shared/ToastContext';
 import { leaveShare } from '../../utils/sharesService';
 import { TASK_SHEET_CLASS } from '../Task/taskSheet';
-
-type AreaTab = 'projects' | 'goals' | 'tasks' | 'timeline';
 
 const AreaDetails: React.FC = () => {
     const { t } = useTranslation();
@@ -53,10 +53,37 @@ const AreaDetails: React.FC = () => {
     const [isEditModalOpen, setIsEditModalOpen] = useState(false);
     const [isShareModalOpen, setIsShareModalOpen] = useState(false);
     const [isLeaveConfirmOpen, setIsLeaveConfirmOpen] = useState(false);
-    const [activeTab, setActiveTab] = useState<AreaTab>('projects');
     const [showFinished, setShowFinished] = useState(false);
 
     const areaUid = uidSlug?.split('-')[0] || '';
+
+    // An area opens on the first tab. A tab picked by hand counts only for
+    // the area it was picked in, since this page stays mounted when going
+    // from one area straight to another.
+    const tabOrder = useStore((state) => state.userSettingsStore.areaTabOrder);
+    const [pickedTab, setPickedTab] = useState<{
+        areaUid: string;
+        tab: AreaTab;
+    } | null>(null);
+    const activeTab =
+        pickedTab?.areaUid === areaUid ? pickedTab.tab : tabOrder[0];
+    const selectTab = (tab: AreaTab) => setPickedTab({ areaUid, tab });
+
+    useEffect(() => setPickedTab(null), [areaUid]);
+
+    const handleReorderTabs = (order: AreaTab[]) => {
+        // Moving tabs must not swap the content that is being looked at
+        selectTab(activeTab);
+        saveAreaTabOrder(order).catch((error) =>
+            showErrorToast(
+                t(
+                    'errors.changeNotSaved',
+                    "Couldn't save your change. Try again."
+                ),
+                error
+            )
+        );
+    };
 
     useEffect(() => {
         if (!areasStore.isLoading && areasStore.areas.length === 0) {
@@ -317,12 +344,12 @@ const AreaDetails: React.FC = () => {
         (t) => t.status === 'done' || t.status === 2
     );
 
-    const tabClass = (tab: AreaTab) =>
-        `relative flex items-center self-stretch py-2.5 text-sm font-medium transition-colors ${
-            activeTab === tab
-                ? 'text-gray-900 dark:text-gray-100 after:absolute after:bottom-0 after:left-px after:right-px after:h-0.5 after:rounded-full after:bg-gray-900 dark:after:bg-gray-100'
-                : 'text-gray-500 hover:text-gray-800 dark:text-gray-400 dark:hover:text-gray-200'
-        }`;
+    const tabLabels: Record<AreaTab, string> = {
+        projects: `${t('projects.title', 'Projects')} (${areaProjects.length})`,
+        goals: `${t('goals.title', 'Goals')} (${areaGoals.length})`,
+        tasks: `${t('areas.tasksInArea', 'Tasks')} (${areaTasks.length})`,
+        timeline: t('projectTimeline.title', 'Timeline'),
+    };
 
     return (
         <div className="w-full px-2 sm:px-4 lg:px-6 pt-4 pb-12">
@@ -341,42 +368,13 @@ const AreaDetails: React.FC = () => {
 
             <div className="mb-4">
                 <div className="flex items-center min-h-[2.5rem]">
-                    <div className="flex items-center gap-4 sm:gap-6 self-stretch pl-2 sm:pl-3">
-                        <button
-                            type="button"
-                            onClick={() => setActiveTab('projects')}
-                            className={tabClass('projects')}
-                            aria-pressed={activeTab === 'projects'}
-                        >
-                            {t('projects.title', 'Projects')} (
-                            {areaProjects.length})
-                        </button>
-                        <button
-                            type="button"
-                            onClick={() => setActiveTab('goals')}
-                            className={tabClass('goals')}
-                            aria-pressed={activeTab === 'goals'}
-                        >
-                            {t('goals.title', 'Goals')} ({areaGoals.length})
-                        </button>
-                        <button
-                            type="button"
-                            onClick={() => setActiveTab('tasks')}
-                            className={tabClass('tasks')}
-                            aria-pressed={activeTab === 'tasks'}
-                        >
-                            {t('areas.tasksInArea', 'Tasks')} (
-                            {areaTasks.length})
-                        </button>
-                        <button
-                            type="button"
-                            onClick={() => setActiveTab('timeline')}
-                            className={tabClass('timeline')}
-                            aria-pressed={activeTab === 'timeline'}
-                        >
-                            {t('projectTimeline.title', 'Timeline')}
-                        </button>
-                    </div>
+                    <AreaTabs
+                        order={tabOrder}
+                        labels={tabLabels}
+                        activeTab={activeTab}
+                        onSelect={selectTab}
+                        onReorder={handleReorderTabs}
+                    />
                 </div>
             </div>
 
