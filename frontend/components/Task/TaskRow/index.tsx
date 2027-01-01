@@ -20,6 +20,7 @@ import { Task } from '../../../entities/Task';
 import { Project } from '../../../entities/Project';
 import { isSomeday, toggledSomedayTags } from '../../../utils/someday';
 import { useToast } from '../../Shared/ToastContext';
+import { useCreateTaskFromText } from '../../../hooks/useCreateTaskFromText';
 import ConfirmDialog from '../../Shared/ConfirmDialog';
 import { isTaskCompleted, isTaskDone } from '../../../constants/taskStatus';
 import {
@@ -27,7 +28,6 @@ import {
     updateTask,
     fetchSubtasks,
     deleteTask,
-    createTask,
     fetchTaskByUid,
     TASK_RELATIONS_CHANGED_EVENT,
     TaskRelationsChangedDetail,
@@ -89,6 +89,7 @@ const TaskRow: React.FC<TaskRowProps> = ({
     const location = useLocation();
     const { t } = useTranslation();
     const { showErrorToast, showUndoToast } = useToast();
+    const createTaskFromText = useCreateTaskFromText();
 
     const [projectList, setProjectList] = useState<Project[]>(projects);
     const [isConfirmDialogOpen, setIsConfirmDialogOpen] = useState(false);
@@ -299,16 +300,22 @@ const TaskRow: React.FC<TaskRowProps> = ({
         async (name: string) => {
             if (!task.id || !task.uid) return;
             try {
-                await createTask({
-                    name,
-                    status: 'not_started',
-                    completed_at: null,
-                    parent_task_id: task.id,
-                } as Task);
-                const fresh = await fetchSubtasks(task.uid);
-                setSubtasks(fresh);
+                const reload = async () => {
+                    const fresh = await fetchSubtasks(task.uid!);
+                    setSubtasks(fresh);
+                    await onTaskUpdate({ ...task, subtasks: fresh });
+                };
+                await createTaskFromText(
+                    {
+                        name,
+                        status: 'not_started',
+                        completed_at: null,
+                        parent_task_id: task.id,
+                    } as Task,
+                    reload
+                );
+                await reload();
                 setShowSubtasks(true);
-                await onTaskUpdate({ ...task, subtasks: fresh });
             } catch (error) {
                 console.error('Failed to add subtask:', error);
                 showErrorToast(
@@ -319,7 +326,7 @@ const TaskRow: React.FC<TaskRowProps> = ({
                 );
             }
         },
-        [task, onTaskUpdate, showErrorToast, t]
+        [task, onTaskUpdate, createTaskFromText, showErrorToast, t]
     );
 
     const handleToggleSomeday = async () => {

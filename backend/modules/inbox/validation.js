@@ -75,7 +75,23 @@ function validateReferenceDate(value) {
     return date > now ? now : date;
 }
 
+// Date words the person wants left in the text
+function validateIgnoredPhrases(value) {
+    if (value === undefined || value === null) return [];
+    if (
+        !Array.isArray(value) ||
+        value.length > 20 ||
+        value.some(
+            (phrase) => typeof phrase !== 'string' || phrase.length > 200
+        )
+    ) {
+        throw new ValidationError('Invalid ignore_date_phrases');
+    }
+    return value;
+}
+
 module.exports = {
+    validateIgnoredPhrases,
     validateContent,
     validateReferenceDate,
     validateUid,

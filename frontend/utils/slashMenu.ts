@@ -1,4 +1,5 @@
 import type { CaptureTarget } from './captureText';
+import { rankMatches } from './rankMatches';
 
 // The "/" menu of the capture box: typing "/" at the start of a word lists
 // the tokens the box understands (#tag, +project, @person, ~area, a due
@@ -66,20 +67,17 @@ const TAG_NAME = /^[A-Za-z0-9_-]+$/;
 // Where a "/" typed at the cursor starts a menu: at the very start of the
 // text or after whitespace, so URLs, "and/or" and "1/2" are left alone.
 // A "~" there opens the area list straight away, the way "#" and "+" do
-// for tags and projects.
+// for tags and projects, and does so again when the caret returns to ~name.
 export const slashTriggerAt = (
     text: string,
     cursor: number
 ): SlashMenuState | null => {
-    const char = text.charAt(cursor - 1);
-    if (cursor < 1 || (char !== '/' && char !== '~')) return null;
-    const before = cursor - 2;
-    if (before >= 0 && !/\s/.test(text.charAt(before))) return null;
-    return {
-        start: cursor - 1,
-        stage: char === '/' ? 'root' : 'area',
-        trigger: char,
-    };
+    const match = /(?:^|\s)(\/|~[^\s~"]*)$/.exec(text.slice(0, cursor));
+    if (!match) return null;
+    const start = cursor - match[1].length;
+    return match[1] === '/'
+        ? { start, stage: 'root', trigger: '/' }
+        : { start, stage: 'area', trigger: '~' };
 };
 
 // The text typed after the "/", or null when the menu no longer applies
@@ -121,17 +119,17 @@ const valueItems = (
 ): SlashItem[] => {
     const usable =
         stage === 'tag' ? names.filter((n) => TAG_NAME.test(n)) : names;
-    const items: SlashItem[] = [...usable]
-        .sort((a, b) => a.localeCompare(b, undefined, { sensitivity: 'base' }))
-        .filter((name) => matches(name, query))
-        .slice(0, MAX_ITEMS)
-        .map((name) => ({
-            key: `${stage}:${name}`,
-            label: name,
-            icon: stage,
-            insert: `${prefix}${stage === 'tag' ? name : quoted(name)}`,
-            pick: pickOf(stage, name),
-        }));
+    const items: SlashItem[] = rankMatches(
+        usable.map((name) => ({ name })),
+        query.trim(),
+        MAX_ITEMS
+    ).map(({ name }) => ({
+        key: `${stage}:${name}`,
+        label: name,
+        icon: stage,
+        insert: `${prefix}${stage === 'tag' ? name : quoted(name)}`,
+        pick: pickOf(stage, name),
+    }));
 
     const wanted = query.trim();
     const exists = usable.some(

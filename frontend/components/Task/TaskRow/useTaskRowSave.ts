@@ -4,7 +4,13 @@ import { Task, PriorityType } from '../../../entities/Task';
 import { updateTask } from '../../../utils/tasksService';
 import { useToast } from '../../Shared/ToastContext';
 import { useStore } from '../../../store/useStore';
-import { resolveTaskTokens, tokenChanges } from '../../../utils/taskTokens';
+import {
+    canRepeat,
+    detectedDatesMessage,
+    resolveTaskTokens,
+    tokenChanges,
+    undoDates,
+} from '../../../utils/taskTokens';
 import { isStartAfterDue } from '../../../utils/dueDateTime';
 
 type RecurrencePayload = Partial<
@@ -43,7 +49,7 @@ export const useTaskRowSave = (
     onTaskUpdate: (task: Task) => Promise<void>
 ): TaskRowSetters => {
     const { t } = useTranslation();
-    const { showErrorToast } = useToast();
+    const { showErrorToast, showUndoToast } = useToast();
 
     const save = useCallback(
         async (partial: Partial<Task>, errorKey: string, fallback: string) => {
@@ -73,7 +79,11 @@ export const useTaskRowSave = (
                 title.trim(),
                 state.projectsStore?.projects ?? [],
                 state.areasStore?.areas ?? [],
-                currentTags
+                currentTags,
+                {
+                    previousName: task.original_name || task.name,
+                    allowRecurrence: canRepeat(task),
+                }
             );
             const { changes, newTags } = tokenChanges(
                 title.trim(),
@@ -84,11 +94,20 @@ export const useTaskRowSave = (
                 state.tagsStore?.tags?.map((tag: any) => tag.name) ?? [];
             const created = newTags.filter((name) => !known.includes(name));
             if (created.length > 0) state.tagsStore?.addNewTags?.(created);
-            await save(
-                changes as Partial<Task>,
-                'task.titleUpdateError',
-                "Couldn't update task. Try again."
-            );
+            const saveTitle = (partial: Partial<Task>) =>
+                save(
+                    partial,
+                    'task.titleUpdateError',
+                    "Couldn't update task. Try again."
+                );
+            await saveTitle(changes as Partial<Task>);
+            if (resolved?.dueDate) {
+                showUndoToast(detectedDatesMessage(resolved, t), () => {
+                    undoDates(title.trim(), resolved, task)
+                        .then(saveTitle)
+                        .catch(() => undefined);
+                });
+            }
         },
         setNote: (note) =>
             save(

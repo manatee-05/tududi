@@ -13,6 +13,7 @@ import { Project } from '../../../entities/Project';
 import { useReducedMotion } from '../../../hooks/useReducedMotion';
 import { useStore } from '../../../store/useStore';
 import TagInput from '../../Tag/TagInput';
+import TaskQuickAddInput from '../TaskQuickAddInput';
 import TaskAttachmentsCard from '../TaskDetails/TaskAttachmentsCard';
 import TaskRelationsCard from '../TaskDetails/TaskRelationsCard';
 import {
@@ -94,7 +95,6 @@ const TaskRowExpanded: React.FC<TaskRowExpandedProps> = ({
     );
     const [note, setNote] = useState(task.note || '');
     const [projectQuery, setProjectQuery] = useState('');
-    const [newSubtask, setNewSubtask] = useState('');
     const [recurrenceForm, setRecurrenceForm] = useState<RecurrenceFormState>(
         () => recurrenceFormFromTask(task)
     );
@@ -492,23 +492,16 @@ const TaskRowExpanded: React.FC<TaskRowExpandedProps> = ({
                 {openSection === 'subtasks' && (
                     <div className="mt-2 flex items-center gap-2 rounded-md border border-gray-200 dark:border-gray-700 px-2 py-1.5">
                         <PlusCircleIcon className="h-4 w-4 flex-shrink-0 text-gray-400" />
-                        <input
-                            autoFocus
-                            value={newSubtask}
-                            onChange={(e) => setNewSubtask(e.target.value)}
-                            onKeyDown={(e) => {
-                                if (e.key === 'Enter' && newSubtask.trim()) {
-                                    e.preventDefault();
-                                    onAddSubtask(newSubtask.trim());
-                                    setNewSubtask('');
-                                }
-                            }}
-                            placeholder={t(
-                                'subtasks.placeholder',
-                                'Add a subtask'
-                            )}
-                            className="w-full bg-transparent text-sm text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-0"
-                        />
+                        <div className="min-w-0 flex-1 text-sm">
+                            <TaskQuickAddInput
+                                autoFocus
+                                placeholder={t(
+                                    'subtasks.placeholder',
+                                    'Add a subtask'
+                                )}
+                                onAdd={onAddSubtask}
+                            />
+                        </div>
                     </div>
                 )}
 

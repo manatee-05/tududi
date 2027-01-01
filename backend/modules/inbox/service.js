@@ -154,13 +154,9 @@ class InboxService {
         return _.pick(item, PUBLIC_ATTRIBUTES);
     }
 
-    async analyzeText(
-        userId,
-        content,
-        { referenceDate, timezone, language, parseDates = true } = {}
-    ) {
+    // options are the ones processInboxItem takes for dates
+    async analyzeText(userId, content, options = {}) {
         validateContent(content);
-        const options = { referenceDate, timezone, language, parseDates };
         const result = processInboxItem(content, options);
 
         const assignee = result.parsed_person

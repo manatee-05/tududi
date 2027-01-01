@@ -7,6 +7,8 @@ import { handleAuthResponse, getPostHeadersWithCsrf } from './authUtils';
 import { getApiPath } from '../config/paths';
 import { getCsrfToken } from './csrfService';
 import { createArea } from './areasService';
+import { isDayFirst } from './dateUtils';
+import { getTimeFormat } from './timeFormat';
 
 export interface InboxRecurrence {
     recurrence_type: RecurrenceType;
@@ -25,6 +27,8 @@ export interface InboxAnalysis {
     parsed_due_time: string | null;
     parsed_reminder_at: string | null;
     parsed_date_text: string | null;
+    // Each piece of the text that was read as the date, time or repeat
+    parsed_date_phrases?: string[];
     parsed_recurrence: InboxRecurrence | null;
     parsed_person: string | null;
     parsed_assignee: { uid: string; name: string } | null;
@@ -39,7 +43,12 @@ export interface InboxAnalysis {
 // referenceDate, so pass the item's created_at when converting it.
 export const analyzeInboxText = async (
     content: string,
-    options: { referenceDate?: string; parseDates?: boolean } = {}
+    options: {
+        referenceDate?: string;
+        parseDates?: boolean;
+        // Date words to leave in the text
+        ignoreDatePhrases?: string[];
+    } = {}
 ): Promise<InboxAnalysis> => {
     const response = await fetch(getApiPath('inbox/analyze-text'), {
         method: 'POST',
@@ -49,6 +58,11 @@ export const analyzeInboxText = async (
             content,
             reference_date: options.referenceDate,
             parse_dates: options.parseDates,
+            ignore_date_phrases: options.ignoreDatePhrases?.length
+                ? options.ignoreDatePhrases
+                : undefined,
+            time_format: getTimeFormat(),
+            day_first: isDayFirst(),
         }),
     });
     await handleAuthResponse(response, "Couldn't analyze text. Try again.");

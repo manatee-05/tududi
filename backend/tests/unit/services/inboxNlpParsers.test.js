@@ -32,7 +32,7 @@ describe('inbox natural-language parsing', () => {
         ])('parses "%s"', (text, date, phrase) => {
             const result = parseDueDate(text, options);
             expect(result).toMatchObject({ date, text: phrase });
-            expect(result.removable).toBe(true);
+            expect(result.cuts).toHaveLength(1);
         });
 
         it.each([
@@ -48,11 +48,14 @@ describe('inbox natural-language parsing', () => {
             expect(parseDueDate(text, options)).toBeNull();
         });
 
-        it('parses the time but keeps a phrase with a time in the title', () => {
-            const result = parseDueDate('Dentist tomorrow at 3pm', options);
-            expect(result.date).toBe('2026-09-26');
-            expect(result.time).toBe('15:00');
-            expect(result.removable).toBe(false);
+        it('takes the time with the phrase', () => {
+            expect(
+                parseDueDate('Dentist tomorrow at 3pm', options)
+            ).toMatchObject({
+                date: '2026-09-26',
+                time: '15:00',
+                text: 'tomorrow at 3pm',
+            });
         });
 
         it.each([
@@ -66,12 +69,12 @@ describe('inbox natural-language parsing', () => {
             expect(text.slice(result.index)).toBe(phrase);
         });
 
-        it('leaves the lead word when the phrase has a time', () => {
+        it('takes the lead word with a phrase that has a time', () => {
             const result = parseDueDate(
                 'Call back by tomorrow at 3pm',
                 options
             );
-            expect(result.text).toBe('tomorrow at 3pm');
+            expect(result.text).toBe('by tomorrow at 3pm');
         });
 
         it('returns no time for a date-only phrase', () => {
@@ -103,6 +106,111 @@ describe('inbox natural-language parsing', () => {
                     timezone: 'UTC',
                 }).date
             ).toBe('2026-09-21');
+        });
+    });
+
+    describe('dates and times leave the title', () => {
+        const read = (text, extra) => {
+            const result = processInboxItem(text, { ...options, ...extra });
+            return [
+                result.cleaned_content,
+                result.parsed_due_date,
+                result.parsed_due_time,
+            ];
+        };
+
+        it.each([
+            [
+                'Call the dentist tomorrow at 3pm',
+                'Call the dentist',
+                '2026-09-26',
+                '15:00',
+            ],
+            // The time may sit apart from the date
+            ['tomorrow call mom at 3pm', 'call mom', '2026-09-26', '15:00'],
+            ['standup tomorrow @ 9:15', 'standup', '2026-09-26', '09:15'],
+            // A time alone is the next time the clock shows it (now: 13:00)
+            ['Call mom at 3pm', 'Call mom', '2026-09-25', '15:00'],
+            ['Call mom at 9am', 'Call mom', '2026-09-26', '09:00'],
+            ['Check oven in 2 hours', 'Check oven', '2026-09-25', '15:00'],
+            ['Lunch at noon friday', 'Lunch', '2026-10-02', '12:00'],
+            // Bare hours on a 12-hour clock
+            ['Pick up kids at 3', 'Pick up kids', '2026-09-25', '15:00'],
+            ['friday at 5 pay bill', 'pay bill', '2026-09-25', '17:00'],
+            ['Gym today at 8', 'Gym', '2026-09-25', '20:00'],
+            ['Gym tomorrow at 8', 'Gym', '2026-09-26', '08:00'],
+            ['Gym tomorrow morning at 6', 'Gym', '2026-09-26', '06:00'],
+            // What the phrase leaves behind goes too
+            ['Call mom (tomorrow at 3pm)', 'Call mom', '2026-09-26', '15:00'],
+            ['Call mom, tomorrow at 3pm', 'Call mom', '2026-09-26', '15:00'],
+            ['Call mom tomorrow at 3pm.', 'Call mom.', '2026-09-26', '15:00'],
+            ['tomorrow: call mom', 'call mom', '2026-09-26', null],
+            ['Book a table for friday', 'Book a table', '2026-10-02', null],
+            // A due date has no end, so a range stays
+            ['Meeting 3-4pm tomorrow', 'Meeting 3-4pm', '2026-09-26', '15:00'],
+            ['Oct 5 to 7 trip', 'Oct 5 to 7 trip', '2026-10-05', null],
+        ])('reads "%s"', (text, title, date, time) => {
+            expect(read(text)).toEqual([title, date, time]);
+        });
+
+        it.each([
+            'Look at 5 apartments',
+            'Fix 5 min timer',
+            'Write 3 days report',
+            'Read Midnight Library',
+            "Prepare tomorrow's agenda",
+            'Do it now',
+        ])('leaves "%s" alone', (text) => {
+            expect(read(text)).toEqual([text, null, null]);
+        });
+
+        it('keeps numbers that are not times next to a date', () => {
+            expect(read('Look at 5 apartments tomorrow')).toEqual([
+                'Look at 5 apartments',
+                '2026-09-26',
+                null,
+            ]);
+        });
+
+        it('reads a bare hour as written on a 24-hour clock', () => {
+            expect(read('Call tomorrow at 3', { timeFormat: '24' })).toEqual([
+                'Call',
+                '2026-09-26',
+                '03:00',
+            ]);
+        });
+
+        it('reads 12/10 in the order the user writes dates', () => {
+            expect(read('Pay 12/10')[1]).toBe('2026-12-10');
+            expect(read('Pay 12/10', { dayFirst: true })[1]).toBe('2026-10-12');
+        });
+
+        it('leaves ignored phrases in the title and still reads the rest', () => {
+            expect(
+                read('Plan Sunday dinner tomorrow at 6pm', {
+                    ignoreDatePhrases: ['sunday'],
+                })
+            ).toEqual(['Plan Sunday dinner', '2026-09-26', '18:00']);
+        });
+
+        it('reports each phrase it found', () => {
+            expect(
+                processInboxItem('tomorrow call mom at 3pm', options)
+                    .parsed_date_phrases
+            ).toEqual(['tomorrow', 'at 3pm']);
+        });
+
+        it.each([
+            ['Gym every monday at 7am', 'Gym', '2026-09-28', '07:00'],
+            ['Journal daily at 6pm', 'Journal', '2026-09-25', '18:00'],
+            // 9:00 has passed today
+            ['Journal every day at 9am', 'Journal', '2026-09-26', '09:00'],
+            ['Review every friday at 9am', 'Review', '2026-10-02', '09:00'],
+        ])('reads the time of the repeat "%s"', (text, title, date, time) => {
+            expect(read(text)).toEqual([title, date, time]);
+            expect(
+                processInboxItem(text, options).parsed_recurrence
+            ).not.toBeNull();
         });
     });
 

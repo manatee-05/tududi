@@ -21,6 +21,7 @@ import TaskStatusControl from '../TaskStatusControl';
 import { getStatusValue } from '../../../constants/taskStatus';
 import QuickCaptureInput from '../../Inbox/QuickCaptureInput';
 import CopyTaskLinkButton from '../CopyTaskLinkButton';
+import { useStore } from '../../../store/useStore';
 import { openTaskPanel } from '../../../store/taskPanelStore';
 
 import { isSomeday } from '../../../utils/someday';
@@ -79,6 +80,7 @@ const TaskDetailsHeader: React.FC<TaskDetailsHeaderProps> = ({
     ancestorChain = [],
 }) => {
     const { t } = useTranslation();
+    const projects = useStore((state) => state.projectsStore?.projects);
     const [isEditingTitle, setIsEditingTitle] = useState(autoEditTitle);
     const [editedTitle, setEditedTitle] = useState(task.name);
     const [actionsMenuOpen, setActionsMenuOpen] = useState(false);
@@ -300,6 +302,7 @@ const TaskDetailsHeader: React.FC<TaskDetailsHeaderProps> = ({
                                         multiline={false}
                                         hidePrimaryButton
                                         initialValue={task.name}
+                                        projects={projects ?? []}
                                         onTextChange={setEditedTitle}
                                         onSubmitOverride={(text) =>
                                             handleSaveTitle(text)

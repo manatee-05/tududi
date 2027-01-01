@@ -8,7 +8,7 @@ describe('inbox "remind me" phrases', () => {
         timezone: 'Europe/Athens',
     };
 
-    it('sets reminder_at from the date and time and keeps the title', () => {
+    it('sets reminder_at from the date and time and keeps a title that is only the phrase', () => {
         const result = processInboxItem('remind me tomorrow at 5pm', options);
         expect(result.parsed_due_date).toBe('2026-10-16');
         expect(result.parsed_due_time).toBe('17:00');
@@ -24,6 +24,6 @@ describe('inbox "remind me" phrases', () => {
     it('does not create a reminder without "remind me"', () => {
         const result = processInboxItem('Call mom tomorrow at 5pm', options);
         expect(result.parsed_reminder_at).toBeNull();
-        expect(result.cleaned_content).toBe('Call mom tomorrow at 5pm');
+        expect(result.cleaned_content).toBe('Call mom');
     });
 });

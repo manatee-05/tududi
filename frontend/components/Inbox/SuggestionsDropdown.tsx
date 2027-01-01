@@ -43,7 +43,7 @@ const SuggestionsDropdown = <T,>({
                 ...(rich ? { maxHeight: '352px' } : {}),
             }}
             // Keep the caret in the text box while picking with the mouse
-            onMouseDown={rich ? (e) => e.preventDefault() : undefined}
+            onMouseDown={(e) => e.preventDefault()}
         >
             {items.map((item, index) => (
                 <button

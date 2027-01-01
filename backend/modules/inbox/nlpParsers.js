@@ -5,19 +5,17 @@
 // Positions are always reported against the original text so callers can
 // cut the matched phrase out of the title.
 
-const chrono = require('chrono-node');
 const moment = require('moment-timezone');
+const { QUOTED_NAME_NONEMPTY, readTokenName } = require('./quotedName');
+const { recurrenceRulesFor } = require('./nlpLocales');
 const {
-    QUOTED_NAME,
-    QUOTED_NAME_NONEMPTY,
-    readTokenName,
-} = require('./quotedName');
-const {
-    dateParserFor,
-    dateLeadPatternFor,
-    isLocalizedDateNoise,
-    recurrenceRulesFor,
-} = require('./nlpLocales');
+    maskTokens,
+    maskForDates,
+    maskSpan,
+    parseDueDate,
+    parseLoneTime,
+    withCuts,
+} = require('./dueDateParser');
 
 const WEEKDAYS = {
     sunday: 0,
@@ -51,28 +49,8 @@ const ORDINALS = {
     last: 5,
 };
 
-// Bare words chrono reads as dates but that are usually just words.
-const AMBIGUOUS_DATE_WORDS = new Set(['sun', 'sat', 'wed', 'mar', 'may']);
-
-// Words that only introduce a due date ("until next thursday", "due by fri")
-const DATE_LEAD_PATTERN =
-    /(^|\s)((?:due\s+(?:by|on|before)|due|until|till|by|before)\s+)$/i;
-
 const WEEKDAY_PATTERN =
     '(?:sunday|monday|tuesday|wednesday|thursday|friday|saturday|sun|mon|tues|tue|wed|thurs|thur|thu|fri|sat)';
-
-// Replace #tags, +projects, @people, ~areas and URLs with spaces of equal
-// length so the date parsers never match inside them and indexes stay aligned.
-const TOKEN_PATTERN = new RegExp(
-    `https?:\\/\\/\\S+|(^|\\s)([#+@~](?:${QUOTED_NAME}|\\S+))`,
-    'g'
-);
-const maskTokens = (text) =>
-    text.replace(TOKEN_PATTERN, (match, lead = '') =>
-        match.startsWith('http')
-            ? ' '.repeat(match.length)
-            : lead + ' '.repeat(match.length - lead.length)
-    );
 
 const todayInTimezone = (timezone) => moment.tz(timezone).format('YYYY-MM-DD');
 
@@ -223,100 +201,68 @@ const RECURRENCE_RULES = [
     },
 ];
 
-// The user's language is tried first, then English.
-const parseRecurrence = (text, { timezone = 'UTC', language = null } = {}) => {
-    const masked = maskTokens(text);
+const matchRecurrence = (masked, language) => {
     const rules = [...recurrenceRulesFor(language), ...RECURRENCE_RULES];
     for (const rule of rules) {
         const match = rule.pattern.exec(masked);
-        if (!match) continue;
-        const recurrence = rule.build(match);
-        if (!recurrence) continue;
-        return {
-            recurrence,
-            date: firstOccurrence(recurrence, timezone),
-            text: text.substr(match.index, match[0].length),
-            index: match.index,
-            removable: true,
-        };
+        const recurrence = match && rule.build(match);
+        if (recurrence) {
+            // Some rules take in the spaces around the words
+            const words = match[0].trim();
+            return {
+                recurrence,
+                index: match.index + match[0].indexOf(words),
+                length: words.length,
+            };
+        }
     }
     return null;
 };
 
-const isDayResult = (result) =>
-    result.start.isCertain('day') || result.start.isCertain('weekday');
-
-const findDateResults = (masked, reference, language) => {
-    const options = { forwardDate: true };
-    const localized = dateParserFor(language);
-    if (localized) {
-        const results = localized
-            .parse(masked, reference, options)
-            .filter(
-                (result) =>
-                    isDayResult(result) &&
-                    !isLocalizedDateNoise(language, masked, result)
-            );
-        if (results.length > 0) {
-            return { results, leadPattern: dateLeadPatternFor(language) };
-        }
+// A first day of today is no use once its time has passed, so "every day at
+// 9am" typed in the afternoon starts tomorrow.
+const skipPastTime = (recurrence, date, time, timezone) => {
+    const now = moment.tz(timezone);
+    if (!time || `${date} ${time}` > now.format('YYYY-MM-DD HH:mm')) {
+        return date;
     }
-    const results = chrono.casual
-        .parse(masked, reference, options)
-        .filter(
-            (result) =>
-                isDayResult(result) &&
-                !AMBIGUOUS_DATE_WORDS.has(result.text.trim().toLowerCase())
-        );
-    return { results, leadPattern: null };
+    const next = moment.utc(date).add(1, 'day');
+    if (recurrence.recurrence_type === 'daily') {
+        return next.format('YYYY-MM-DD');
+    }
+    const weekdays = recurrence.recurrence_weekdays;
+    if (!weekdays?.length) return date;
+    while (!weekdays.includes(next.day())) next.add(1, 'day');
+    return next.format('YYYY-MM-DD');
 };
 
-// Dates are read in the user's language first, then in English.
-const parseDueDate = (
-    text,
-    { referenceDate = new Date(), timezone = 'UTC', language = null } = {}
-) => {
-    const masked = maskTokens(text);
-    const reference = {
-        instant: referenceDate,
-        timezone: moment.tz(referenceDate, timezone).utcOffset(),
+// The user's language is tried first, then English. A time in the text is the
+// time of every repeat ("every monday at 9am").
+const parseRecurrence = (text, options = {}) => {
+    const { timezone = 'UTC', language = null, ignorePhrases } = options;
+    const masked = maskForDates(text, ignorePhrases);
+
+    let found = matchRecurrence(masked, language);
+    let time = null;
+    if (!found) {
+        // "Journal daily at 9am": "daily" only counts as the last word
+        time = parseLoneTime(text, masked, options);
+        found = time && matchRecurrence(maskSpan(masked, time.span), language);
+        if (!found) return null;
+    }
+    const span = {
+        index: found.index,
+        text: text.substr(found.index, found.length),
     };
-    const { results, leadPattern } = findDateResults(
-        masked,
-        reference,
-        language
-    );
-    if (results.length === 0) return null;
+    time = time || parseLoneTime(text, maskSpan(masked, span), options);
 
-    const result = results[results.length - 1];
-    const date = [
-        String(result.start.get('year')).padStart(4, '0'),
-        String(result.start.get('month')).padStart(2, '0'),
-        String(result.start.get('day')).padStart(2, '0'),
-    ].join('-');
-
-    const time = result.start.isCertain('hour')
-        ? [
-              String(result.start.get('hour')).padStart(2, '0'),
-              String(result.start.get('minute') ?? 0).padStart(2, '0'),
-          ].join(':')
-        : null;
-
-    const removable = !result.start.isCertain('hour');
-    // "until", "by" or "due" right before a cut phrase goes with it, so the
-    // title does not end in "pay the bill until".
-    const lead = removable
-        ? (leadPattern || DATE_LEAD_PATTERN).exec(masked.slice(0, result.index))
-        : null;
-    const index = lead ? lead.index + lead[1].length : result.index;
-
+    const { recurrence } = found;
+    const first = firstOccurrence(recurrence, timezone);
     return {
-        date,
-        time,
-        text: text.slice(index, result.index + result.text.length),
-        index,
-        // The time is attached to the item, so the phrase stays in the title.
-        removable,
+        recurrence,
+        date: skipPastTime(recurrence, first, time?.time, timezone),
+        time: time?.time ?? null,
+        ...withCuts(text, masked, [{ span }, ...(time ? [time] : [])]),
     };
 };
 
@@ -375,13 +321,14 @@ const removeSpans = (text, spans) =>
     spans
         .filter(Boolean)
         .sort((a, b) => b.index - a.index)
-        .reduce(
-            (result, span) =>
-                result.slice(0, span.index) +
-                ' ' +
-                result.slice(span.index + span.text.length),
-            text
-        )
+        .reduce((result, span) => {
+            const before = result.slice(0, span.index);
+            const after = result.slice(span.index + span.text.length);
+            // "Call mom tomorrow." keeps its full stop next to "mom"
+            return /^\s*[.,;!?]/.test(after)
+                ? before.trimEnd() + after.trimStart()
+                : `${before} ${after}`;
+        }, text)
         .replace(/[ \t]{2,}/g, ' ')
         .replace(/ +\n/g, '\n')
         .replace(/\n +/g, '\n')

@@ -348,6 +348,9 @@ const generateSuggestion = (
 // - referenceDate: what "today" means for relative dates (defaults to now)
 // - timezone: the user's timezone
 // - language: the user's language, so dates and repeats are also read in it
+// - timeFormat: '12' or '24'. On a 12-hour clock "at 3" means 3 PM
+// - dayFirst: true reads 12/10 as 12 October
+// - ignoreDatePhrases: date words to leave in the text
 // - parseDates: false skips date and recurrence parsing
 // - personResolved: true when the @person matched someone, so it is cut
 //   from the title and counts as a task signal
@@ -358,6 +361,9 @@ const processInboxItem = (content, options = {}) => {
         referenceDate = new Date(),
         timezone = 'UTC',
         language = null,
+        timeFormat = '12',
+        dayFirst = false,
+        ignoreDatePhrases = [],
         parseDates = true,
         personResolved = false,
         areaName = null,
@@ -366,13 +372,20 @@ const processInboxItem = (content, options = {}) => {
     const tags = parseHashtags(content);
     const projects = parseProjectRefs(content);
 
+    const dateOptions = {
+        referenceDate,
+        timezone,
+        language,
+        timeFormat,
+        dayFirst,
+        ignorePhrases: ignoreDatePhrases,
+    };
     const recurrence = parseDates
-        ? parseRecurrence(content, { timezone, language })
+        ? parseRecurrence(content, dateOptions)
         : null;
     const dueDate =
-        parseDates && !recurrence
-            ? parseDueDate(content, { referenceDate, timezone, language })
-            : null;
+        parseDates && !recurrence ? parseDueDate(content, dateOptions) : null;
+    const schedule = recurrence || dueDate;
     const person = parsePersonRef(content);
     const area = areaName
         ? parseAreaRefs(content).find(
@@ -380,22 +393,28 @@ const processInboxItem = (content, options = {}) => {
           ) || null
         : null;
 
-    const withoutParsedPhrases = removeSpans(content, [
-        recurrence,
-        dueDate && dueDate.removable ? dueDate : null,
-        person && personResolved ? person : null,
-        area,
-    ]);
+    const clean = (dateCuts) => {
+        return cleanTextFromTagsAndProjects(
+            removeSpans(content, [
+                ...dateCuts,
+                person && personResolved ? person : null,
+                area,
+            ])
+        );
+    };
     // "remind me ..." also sets reminder_at from the parsed date and time
-    // (09:00 when no time is given). The title keeps every word.
+    // (09:00 when no time is given).
     const remindMe = parseDates && /\bremind me\b/i.test(content);
     const reminderAt =
         remindMe && dueDate && !recurrence
             ? dueDateTimeToUTC(dueDate.date, dueDate.time || '09:00', timezone)
             : null;
-    const cleanedContent = cleanTextFromTagsAndProjects(withoutParsedPhrases);
+    let cleanedContent = clean(schedule?.cuts ?? []);
+    // "remind me tomorrow at 5pm" says nothing without its date
+    if (/^remind me(?: to)?[.!]?$/i.test(cleanedContent)) {
+        cleanedContent = clean([]);
+    }
 
-    const schedule = recurrence || dueDate;
     const suggestion = generateSuggestion(
         content,
         tags,
@@ -412,9 +431,10 @@ const processInboxItem = (content, options = {}) => {
         parsed_projects: projects,
         cleaned_content: cleanedContent,
         parsed_due_date: schedule ? schedule.date : null,
-        parsed_due_time: dueDate?.time ?? null,
+        parsed_due_time: schedule?.time ?? null,
         parsed_reminder_at: reminderAt ? reminderAt.toISOString() : null,
         parsed_date_text: schedule ? schedule.text : null,
+        parsed_date_phrases: schedule ? schedule.phrases : [],
         parsed_recurrence: recurrence ? recurrence.recurrence : null,
         parsed_person: person ? person.name : null,
         suggested_type: suggestion.type,

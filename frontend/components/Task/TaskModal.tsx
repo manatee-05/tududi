@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useCallback } from 'react';
+import React, { useEffect, useRef, useState, useCallback } from 'react';
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import { EyeIcon, PencilIcon } from '@heroicons/react/24/outline';
@@ -18,7 +18,15 @@ import { useStore } from '../../store/useStore';
 import { useToast } from '../Shared/ToastContext';
 import TagInput from '../Tag/TagInput';
 import QuickCaptureInput from '../Inbox/QuickCaptureInput';
-import { resolveTaskTokens } from '../../utils/taskTokens';
+import {
+    canRepeat,
+    detectedDatesMessage,
+    nameWithDates,
+    resolveTaskTokens,
+    TokenResolved,
+    undoDates,
+} from '../../utils/taskTokens';
+import { useCreateTaskFromText } from '../../hooks/useCreateTaskFromText';
 import PriorityDropdown from '../Shared/PriorityDropdown';
 import AreaDropdown from '../Shared/AreaDropdown';
 import { resolveTaskArea } from '../../utils/taskArea';
@@ -156,7 +164,8 @@ const TaskModal: React.FC<TaskModalProps> = ({
     onSaved,
 }) => {
     const { t } = useTranslation();
-    const { showSuccessToast, showErrorToast } = useToast();
+    const { showSuccessToast, showErrorToast, showUndoToast } = useToast();
+    const createTaskFromText = useCreateTaskFromText();
     const projects = useStore(
         (state: any) => state.projectsStore.projects
     ) as any[];
@@ -168,6 +177,8 @@ const TaskModal: React.FC<TaskModalProps> = ({
     // typed #tags, +project, ~area and dates are moved into their fields.
     const [nameSeed, setNameSeed] = useState(task.name ?? '');
     const [saving, setSaving] = useState(false);
+    // Date words put back with Undo, which stay in the name from then on
+    const keptDatePhrases = useRef<string[]>([]);
     // Like the task page: a written note opens rendered, an empty one opens
     // ready to type.
     const [noteTab, setNoteTab] = useState<'edit' | 'preview'>(
@@ -193,6 +204,7 @@ const TaskModal: React.FC<TaskModalProps> = ({
         if (!isOpen) return;
         setForm(toFormState(task));
         setNameSeed(task.name ?? '');
+        keptDatePhrases.current = [];
         setNoteTab(task.note ? 'preview' : 'edit');
         setError(null);
         setConfirmDelete(false);
@@ -237,27 +249,60 @@ const TaskModal: React.FC<TaskModalProps> = ({
     // name and land in the tags, project, area and due date fields.
     const resolveTokens = async (
         current: TaskFormState
-    ): Promise<TaskFormState> => {
+    ): Promise<{ form: TaskFormState; dates: TokenResolved | null }> => {
         const text = current.name.trim();
-        if (!text || text === original.name) return current;
+        const unchanged = { form: current, dates: null };
+        if (!text || text === original.name) return unchanged;
         const resolved = await resolveTaskTokens(
             text,
             projects,
             areas,
-            current.tags
+            current.tags,
+            {
+                previousName: original.name,
+                ignorePhrases: keptDatePhrases.current,
+                allowRecurrence: canRepeat(task),
+            }
         );
-        if (!resolved) return current;
+        if (!resolved) return unchanged;
         const next = { ...current, name: resolved.name, tags: resolved.tags };
         if (resolved.projectId !== null) next.projectId = resolved.projectId;
         if (resolved.areaId !== null) next.areaId = resolved.areaId;
-        if (resolved.dueDate) next.dueDate = resolved.dueDate;
-        return next;
+        if (resolved.assigneeUid) next.assignedTo = resolved.assigneeUid;
+        if (resolved.dueDate) {
+            next.dueDate = resolved.dueDate;
+            next.dueTime = resolved.dueTime ?? '';
+        }
+        if (resolved.recurrence) {
+            next.recurrence = {
+                ...toFormState(resolved.recurrence as unknown as Task)
+                    .recurrence,
+                recurrence_end_date: current.recurrence.recurrence_end_date,
+                completion_based: current.recurrence.completion_based,
+            };
+        }
+        return { form: next, dates: resolved.dueDate ? resolved : null };
     };
 
     const applyTokens = async (text: string) => {
+        const before = form;
         const resolved = await resolveTokens({ ...form, name: text });
-        setForm(resolved);
-        setNameSeed(resolved.name);
+        setForm(resolved.form);
+        setNameSeed(resolved.form.name);
+        const { dates } = resolved;
+        if (!dates) return;
+        showUndoToast(detectedDatesMessage(dates, t), async () => {
+            keptDatePhrases.current.push(...dates.datePhrases);
+            const name = await nameWithDates(text, dates);
+            setForm((current) => ({
+                ...current,
+                name,
+                dueDate: before.dueDate,
+                dueTime: before.dueTime,
+                recurrence: before.recurrence,
+            }));
+            setNameSeed(name);
+        });
     };
 
     // Only the fields that changed are sent, so recurring tasks and other
@@ -347,7 +392,8 @@ const TaskModal: React.FC<TaskModalProps> = ({
             }
         }
         setSaving(true);
-        const changes = buildChanges(await resolveTokens(form));
+        const resolved = await resolveTokens(form);
+        const changes = buildChanges(resolved.form);
         if (Object.keys(changes).length === 0) {
             setSaving(false);
             onClose();
@@ -356,12 +402,38 @@ const TaskModal: React.FC<TaskModalProps> = ({
 
         setError(null);
         try {
-            await updateTask(task.uid!, changes as Partial<Task>);
-            const fresh = await fetchTaskByUid(task.uid!);
-            useStore.getState().tasksStore.updateTaskInStore(fresh);
-            notifyTaskSaved(fresh);
-            onSaved?.(fresh);
-            showSuccessToast(t('success.taskUpdated', 'Task updated'));
+            const saveAndShare = async (partial: Partial<Task>) => {
+                await updateTask(task.uid!, partial);
+                const fresh = await fetchTaskByUid(task.uid!);
+                useStore.getState().tasksStore.updateTaskInStore(fresh);
+                notifyTaskSaved(fresh);
+                onSaved?.(fresh);
+            };
+            await saveAndShare(changes as Partial<Task>);
+            const { dates } = resolved;
+            if (dates) {
+                showUndoToast(detectedDatesMessage(dates, t), () => {
+                    undoDates(form.name.trim(), dates, {
+                        ...task,
+                        due_date: form.dueDate || undefined,
+                        due_time: form.dueTime || undefined,
+                        due_has_time: !!form.dueTime,
+                        ...form.recurrence,
+                    } as Task)
+                        .then(saveAndShare)
+                        .catch((err) =>
+                            showErrorToast(
+                                t(
+                                    'errors.failedToSaveTask',
+                                    "Couldn't save task. Try again."
+                                ),
+                                err
+                            )
+                        );
+                });
+            } else {
+                showSuccessToast(t('success.taskUpdated', 'Task updated'));
+            }
             onClose();
         } catch (err) {
             setError(err instanceof Error ? err.message : String(err));
@@ -417,21 +489,22 @@ const TaskModal: React.FC<TaskModalProps> = ({
 
     const handleQuickAddSubtask = async (name: string) => {
         if (!task.uid || !task.id) return;
-        const newSubtask = {
-            name,
-            status: 'not_started',
-            today: false,
-            parent_task_id: task.id,
-            _isNew: true,
-            isNew: true,
-            completed_at: null,
-        } as unknown as Task;
-        try {
-            await updateTask(task.uid, {
-                subtasks: [...subtasks, newSubtask],
-            } as Partial<Task>);
-            setSubtasks(await fetchSubtasks(task.uid));
+        const parentUid = task.uid;
+        const reload = async () => {
+            setSubtasks(await fetchSubtasks(parentUid));
             void refreshParent();
+        };
+        try {
+            await createTaskFromText(
+                {
+                    name,
+                    status: 'not_started',
+                    completed_at: null,
+                    parent_task_id: task.id,
+                } as Task,
+                reload
+            );
+            await reload();
         } catch {
             showErrorToast(
                 t('errors.failedToSaveTask', "Couldn't save task. Try again.")

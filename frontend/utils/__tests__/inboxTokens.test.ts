@@ -1,5 +1,6 @@
 import {
     formatTokenName,
+    markDatePhrases,
     PROJECT_QUERY_PATTERN,
     readTokenName,
     splitInboxTokens,
@@ -151,5 +152,20 @@ describe('formatTokenName for areas and people', () => {
         expect(formatTokenName('Mom\'s "big" move')).toBe(
             '"Mom\'s \\"big\\" move"'
         );
+    });
+});
+
+describe('markDatePhrases', () => {
+    it('marks the last match on the first line, outside tokens', () => {
+        const segments = splitInboxTokens(
+            'friday call #friday friday\nnotes friday'
+        );
+        expect(markDatePhrases(segments, ['friday'])).toEqual([
+            { text: 'friday call ' },
+            { text: '#friday', kind: 'tag' },
+            { text: ' ' },
+            { text: 'friday', kind: 'date' },
+            { text: '\nnotes friday' },
+        ]);
     });
 });

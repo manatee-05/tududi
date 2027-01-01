@@ -5,6 +5,7 @@ import { XMarkIcon } from '@heroicons/react/24/outline';
 import { Task } from '../../entities/Task';
 import { Project } from '../../entities/Project';
 import { Note } from '../../entities/Note';
+import { analyzeProjectText } from '../../utils/inboxDates';
 import ConfirmDialog from '../Shared/ConfirmDialog';
 import InboxItemAttachments from './InboxItemAttachments';
 import { useStore } from '../../store/useStore';
@@ -116,7 +117,8 @@ const InboxItemDetail: React.FC<InboxItemDetailProps> = ({
         };
 
         const handleKeyDown = (event: KeyboardEvent) => {
-            if (event.key === 'Escape') {
+            // The box used it to close its suggestions
+            if (event.key === 'Escape' && !event.defaultPrevented) {
                 event.preventDefault();
                 setIsEditing(false);
             }
@@ -439,15 +441,13 @@ const InboxItemDetail: React.FC<InboxItemDetailProps> = ({
             context?.cleanedText
         );
         // Re-analyze against the capture time so "tomorrow" means the day
-        // after the item was added. A date dismissed in the composer stays
-        // dismissed: its live analysis then has no date.
+        // after the item was added. Date words kept as text in the composer
+        // stay in the name.
         let analysis: InboxAnalysis | null = null;
         try {
             analysis = await analyzeInboxText(payload.sourceText, {
                 referenceDate: item.created_at,
-                parseDates: context?.analysis
-                    ? !!context.analysis.parsed_due_date
-                    : true,
+                ignoreDatePhrases: context?.keptDatePhrases,
             });
             analysis = await ensureAnalysisArea(analysis);
         } catch (error) {
@@ -491,16 +491,31 @@ const InboxItemDetail: React.FC<InboxItemDetailProps> = ({
         void openTaskModal(newTask, item.uid);
     };
 
-    const handleConvertToProject = (context?: InboxComposerFooterContext) => {
+    const handleConvertToProject = async (
+        context?: InboxComposerFooterContext
+    ) => {
         const payload = buildConversionPayload(
             context?.text,
             context?.hashtags,
             context?.projectRefs,
             context?.cleanedText
         );
+        let analysis: InboxAnalysis | null = null;
+        try {
+            analysis = await analyzeProjectText(payload.sourceText, {
+                referenceDate: item.created_at,
+                ignoreDatePhrases: context?.keptDatePhrases,
+            });
+        } catch (error) {
+            console.error('Failed to analyze inbox item:', error);
+        }
         const newProject: Project = {
-            name: payload.cleanedContent || displayText,
+            name:
+                analysis?.cleaned_content ||
+                payload.cleanedContent ||
+                displayText,
             description: '',
+            due_date_at: analysis?.parsed_due_date ?? undefined,
             status: 'planned',
             tags: payload.tagObjects,
         };

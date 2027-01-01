@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { FORM } from '../../constants/formClasses';
@@ -7,7 +7,9 @@ import { openTaskPanel } from '../../store/taskPanelStore';
 import { getIntlLocale, parseDateString } from '../../utils/dateUtils';
 import { ReviewTask, WeeklyReview } from '../../utils/weeklyReviewService';
 import { formatMinute } from '../DailyPlan/planUtils';
+import type { QuickCaptureInputHandle } from '../Inbox/QuickCaptureInput';
 import Button from '../Shared/Button';
+import TaskQuickAddInput from '../Task/TaskQuickAddInput';
 
 interface StepProps {
     review: WeeklyReview;
@@ -93,41 +95,40 @@ const NextTask: React.FC<{
     onAdd: (name: string) => Promise<boolean>;
 }> = ({ projectName, onAdd }) => {
     const { t } = useTranslation();
+    const inputRef = useRef<QuickCaptureInputHandle>(null);
     const [name, setName] = useState('');
     const [saving, setSaving] = useState(false);
     return (
-        <form
-            className="mt-1 flex w-full gap-2"
-            onSubmit={async (event) => {
-                event.preventDefault();
-                if (!name.trim()) return;
-                setSaving(true);
-                if (await onAdd(name.trim())) setName('');
-                setSaving(false);
-            }}
-        >
-            <input
-                value={name}
-                onChange={(event) => setName(event.target.value)}
-                placeholder={t(
-                    'weeklyReview.stalled.nextTask',
-                    'Add the next task'
-                )}
-                aria-label={t(
-                    'weeklyReview.stalled.nextTaskFor',
-                    'Next Task for {{name}}',
-                    { name: projectName }
-                )}
-                className={`${FORM.input} min-w-0 flex-1`}
-            />
+        <div className="mt-1 flex w-full gap-2">
+            <div className={`${FORM.input} min-w-0 flex-1`}>
+                <TaskQuickAddInput
+                    ref={inputRef}
+                    placeholder={t(
+                        'weeklyReview.stalled.nextTask',
+                        'Add the next task'
+                    )}
+                    ariaLabel={t(
+                        'weeklyReview.stalled.nextTaskFor',
+                        'Next Task for {{name}}',
+                        { name: projectName }
+                    )}
+                    onTextChange={setName}
+                    onAdd={async (text) => {
+                        setSaving(true);
+                        const added = await onAdd(text);
+                        setSaving(false);
+                        return added;
+                    }}
+                />
+            </div>
             <Button
-                type="submit"
                 variant="secondary"
                 disabled={saving || !name.trim()}
+                onClick={() => void inputRef.current?.submit()}
             >
                 {t('weeklyReview.stalled.add', 'Add Task')}
             </Button>
-        </form>
+        </div>
     );
 };
 

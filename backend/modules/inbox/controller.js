@@ -1,7 +1,10 @@
 'use strict';
 
 const inboxService = require('./service');
-const { validateReferenceDate } = require('./validation');
+const {
+    validateReferenceDate,
+    validateIgnoredPhrases,
+} = require('./validation');
 const { UnauthorizedError } = require('../../shared/errors');
 const { getAuthenticatedUserId } = require('../../utils/request-utils');
 
@@ -99,12 +102,24 @@ const inboxController = {
     async analyzeText(req, res, next) {
         try {
             const userId = requireUserId(req);
-            const { content, reference_date, parse_dates } = req.body;
+            const {
+                content,
+                reference_date,
+                parse_dates,
+                ignore_date_phrases,
+                time_format,
+                day_first,
+            } = req.body;
+            const savedFormat = req.currentUser?.time_format;
             const result = await inboxService.analyzeText(userId, content, {
                 referenceDate: validateReferenceDate(reference_date),
                 timezone: req.currentUser?.timezone || 'UTC',
                 language: req.currentUser?.language || null,
                 parseDates: parse_dates !== false,
+                ignoreDatePhrases: validateIgnoredPhrases(ignore_date_phrases),
+                // Without a saved choice, the client knows its device's clock
+                timeFormat: (savedFormat || time_format) === '24' ? '24' : '12',
+                dayFirst: day_first === true,
             });
             res.json(result);
         } catch (error) {
