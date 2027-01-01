@@ -75,6 +75,7 @@ import type { StarterResult } from './utils/onboardingService';
 import { getApiPath, getLocalesPath } from './config/paths';
 import { useStore } from './store/useStore';
 import { sanitizeFocus } from './utils/focus';
+import { sanitizeAreaTabOrder } from './utils/areaTabs';
 import { invalidateProfileCache } from './utils/profileService';
 import { notifySwSession, notifySwClearCache } from './utils/swUtils';
 import { resyncPush } from './utils/pushService';
@@ -264,6 +265,13 @@ const App: React.FC = () => {
                     .getState()
                     .userSettingsStore.setFocus(
                         sanitizeFocus(data.user.ui_settings?.focus)
+                    );
+                useStore
+                    .getState()
+                    .userSettingsStore.setAreaTabOrder(
+                        sanitizeAreaTabOrder(
+                            data.user.ui_settings?.area?.tab_order
+                        )
                     );
             } else {
                 setCurrentUser(null);

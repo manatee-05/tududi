@@ -88,6 +88,40 @@ describe('PUT /api/profile/ui-settings', () => {
         ]);
     });
 
+    it('saves the area tab order, without repeats or unknown tabs', async () => {
+        const res = await agent.put('/api/profile/ui-settings').send({
+            area: { tab_order: ['tasks', 'notes', 'projects', 'tasks', 7] },
+        });
+        expect(res.status).toBe(200);
+
+        const user = await agent.get('/api/current_user');
+        expect(user.body.user.ui_settings.area).toEqual({
+            tab_order: ['tasks', 'projects'],
+        });
+    });
+
+    it('rejects an area tab order that is not a list', async () => {
+        const res = await agent
+            .put('/api/profile/ui-settings')
+            .send({ area: { tab_order: 'tasks' } });
+        expect(res.status).toBe(400);
+    });
+
+    it('keeps the area tab order on a full profile save', async () => {
+        await agent
+            .put('/api/profile/ui-settings')
+            .send({ area: { tab_order: ['tasks', 'projects'] } });
+        await agent
+            .patch('/api/profile')
+            .send({ ui_settings: { project: { details: {} } } });
+
+        const profile = await agent.get('/api/profile');
+        expect(profile.body.ui_settings.area.tab_order).toEqual([
+            'tasks',
+            'projects',
+        ]);
+    });
+
     describe('Eisenhower categories', () => {
         const settings = {
             quadrants: { do_now: { name: 'Today', color: '#15803d' } },

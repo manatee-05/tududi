@@ -43,6 +43,9 @@ interface Profile {
             column_order?: string[];
         };
         eisenhower?: EisenhowerSettings | null;
+        area?: {
+            tab_order?: string[];
+        };
     };
 }
 

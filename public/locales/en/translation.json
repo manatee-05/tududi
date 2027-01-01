@@ -1265,7 +1265,8 @@
     "project": "sortable project",
     "task": "sortable task",
     "area": "sortable area",
-    "goal": "sortable goal"
+    "goal": "sortable goal",
+    "tab": "sortable tab"
   },
   "priority": {
     "none": "None",
@@ -1965,7 +1966,8 @@
     "edit": "Edit Area",
     "delete": "Delete Area",
     "toggleDropdownMenu": "Open Menu",
-    "goalRemoved": "Goal removed from the area"
+    "goalRemoved": "Goal removed from the area",
+    "moveTabHint": "Drag to move, or press Space and use the arrow keys"
   },
   "notes": {
     "addNote": "Add Note",

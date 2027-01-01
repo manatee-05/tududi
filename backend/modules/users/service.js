@@ -165,6 +165,25 @@ function sanitizeEveryone(everyone) {
     return { column_order: order };
 }
 
+const AREA_TABS = ['projects', 'goals', 'tasks', 'timeline'];
+
+// The order of the tabs on area pages, one for all areas. Tabs not in the
+// list follow in the default order.
+function sanitizeAreaSettings(area) {
+    if (!area || typeof area !== 'object' || Array.isArray(area)) {
+        throw new ValidationError('Area settings must be an object.');
+    }
+    const rawOrder = area.tab_order ?? [];
+    if (!Array.isArray(rawOrder)) {
+        throw new ValidationError('The tab order must be a list.');
+    }
+    return {
+        tab_order: [
+            ...new Set(rawOrder.filter((tab) => AREA_TABS.includes(tab))),
+        ],
+    };
+}
+
 class UsersService {
     // The user directory is an admin view. Regular users share by typing an
     // exact email, so they never need (and must not get) the full list.
@@ -341,6 +360,7 @@ class UsersService {
             if (current?.focus !== undefined) kept.focus = current.focus;
             if (current?.everyone) kept.everyone = current.everyone;
             if (current?.eisenhower) kept.eisenhower = current.eisenhower;
+            if (current?.area) kept.area = current.area;
             allowedUpdates.ui_settings =
                 ui_settings && Object.keys(kept).length > 0
                     ? { ...ui_settings, ...kept }
@@ -793,8 +813,15 @@ class UsersService {
             throw new NotFoundError('User not found.');
         }
 
-        const { project, appearance, inbox, focus, everyone, eisenhower } =
-            data;
+        const {
+            project,
+            appearance,
+            inbox,
+            focus,
+            everyone,
+            eisenhower,
+            area,
+        } = data;
 
         const currentSettings =
             user.ui_settings && typeof user.ui_settings === 'object'
@@ -845,6 +872,10 @@ class UsersService {
 
         if (eisenhower !== undefined) {
             newSettings.eisenhower = sanitizeEisenhower(eisenhower);
+        }
+
+        if (area !== undefined) {
+            newSettings.area = sanitizeAreaSettings(area);
         }
 
         await usersRepository.update(user, { ui_settings: newSettings });
