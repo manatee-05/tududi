@@ -189,6 +189,7 @@
     "hideCompleted": "Hide Completed Tasks"
   },
   "tasks": {
+    "reopenNamed": "Reopen {{name}}",
     "title": "Tasks",
     "reorderError": "Couldn't save task order. Try again.",
     "today": "Today",
@@ -2407,6 +2408,13 @@
     "dueTime": "Due time",
     "dueOn": "Due {{date}}",
     "workTimeOn": "Work time on {{date}}",
+    "repeats": "Repeats",
+    "repeatNote": "This is a later repeat. The task moves on to its next date each time you complete it, and changes to it apply to every repeat.",
+    "repeatsLoadError": "Couldn't load repeating tasks. Try again.",
+    "showAllOn": "Show all {{count}} on {{day}}",
+    "key": "What the items mean",
+    "doneTurn": "Done. The task has moved to its next date.",
+    "laterTurn": "Complete the earlier one first.",
     "removeWorkTime": "Remove Work Time",
     "workTimeLoadError": "Couldn't load your work time. Try again.",
     "workTimeSaveError": "Couldn't save the work time. Try again.",

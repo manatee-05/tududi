@@ -33,6 +33,7 @@ const events: CalendarEvent[] = [
         end: at(9),
         allDay: true,
         type: 'task',
+        canToggle: true,
     },
     {
         id: 'task-8',
@@ -41,6 +42,7 @@ const events: CalendarEvent[] = [
         end: at(31),
         allDay: true,
         type: 'task',
+        canToggle: true,
     },
 ];
 
@@ -54,7 +56,6 @@ describe('CalendarAgendaView', () => {
                 onEventClick={jest.fn()}
                 onDateClick={jest.fn()}
                 onComplete={onComplete}
-                canComplete={(event) => event.type === 'task'}
             />
         );
 

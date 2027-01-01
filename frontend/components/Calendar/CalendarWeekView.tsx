@@ -23,14 +23,16 @@ import {
     overlapColumns,
     useScrollToDayStart,
 } from './calendarLayout';
+import CalendarItemLabel, { itemTooltip } from './CalendarItemLabel';
 import ResizeHandle from './ResizeHandle';
-import { formatHour, formatTimeOfDay } from '../../utils/timeFormat';
+import { formatHour } from '../../utils/timeFormat';
 
 interface CalendarWeekViewProps {
     currentDate: Date;
     events: CalendarEvent[];
     onDateClick?: (date: Date) => void;
     onEventClick?: (event: CalendarEvent) => void;
+    onComplete?: (event: CalendarEvent) => void;
     onTimeSlotClick?: (date: Date, hour: number) => void;
     onEventDrop?: (
         eventId: string,
@@ -47,11 +49,12 @@ const CalendarWeekView: React.FC<CalendarWeekViewProps> = ({
     currentDate,
     events,
     onEventClick,
+    onComplete,
     onTimeSlotClick,
     onEventDrop,
     onEventResize,
 }) => {
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
     const gridRef = useRef<HTMLDivElement>(null);
     useScrollToDayStart(gridRef, WEEK_HOUR_HEIGHT);
     const [firstDayOfWeek, setFirstDayOfWeek] = useState(1);
@@ -203,9 +206,16 @@ const CalendarWeekView: React.FC<CalendarWeekViewProps> = ({
                                             backgroundColor:
                                                 eventLook(event).color,
                                         }}
-                                        title={event.title}
+                                        title={itemTooltip(
+                                            event,
+                                            t,
+                                            i18n?.language
+                                        )}
                                     >
-                                        {event.title}
+                                        <CalendarItemLabel
+                                            event={event}
+                                            onComplete={onComplete}
+                                        />
                                     </div>
                                 ))}
                         </div>
@@ -289,20 +299,17 @@ const CalendarWeekView: React.FC<CalendarWeekViewProps> = ({
                                                     top: `calc(0.25rem + ${(event.start.getMinutes() / 60) * WEEK_HOUR_HEIGHT}px)`,
                                                     height,
                                                 }}
-                                                title={`${event.title}, ${formatTimeOfDay(event.start)}`}
-                                            >
-                                                <div
-                                                    className={`leading-tight ${height < 60 ? 'line-clamp-1' : 'line-clamp-2'}`}
-                                                >
-                                                    {event.title}
-                                                </div>
-                                                {height >= 44 && (
-                                                    <div className="text-[12px] mt-0.5">
-                                                        {formatTimeOfDay(
-                                                            event.start
-                                                        )}
-                                                    </div>
+                                                title={itemTooltip(
+                                                    event,
+                                                    t,
+                                                    i18n?.language
                                                 )}
+                                            >
+                                                <CalendarItemLabel
+                                                    event={event}
+                                                    onComplete={onComplete}
+                                                    height={height}
+                                                />
                                                 {onEventResize &&
                                                     isResizable(event) && (
                                                         <ResizeHandle

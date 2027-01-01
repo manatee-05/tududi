@@ -20,24 +20,38 @@ import {
     isOnDay,
     eventLook,
     isDraggable,
+    itemKind,
 } from './calendarLayout';
+import CalendarItemLabel, { itemTooltip } from './CalendarItemLabel';
+import { formatDate } from '../../utils/dateUtils';
 
 interface CalendarMonthViewProps {
     currentDate: Date;
     events: CalendarEvent[];
     onDateClick?: (date: Date) => void;
     onEventClick?: (event: CalendarEvent) => void;
+    onComplete?: (event: CalendarEvent) => void;
     onEventDrop?: (eventId: string, newDate: Date) => void;
+    // Opens a day that has more than fits in its cell.
+    onShowDay?: (date: Date) => void;
 }
+
+// Due dates come first, so work time and meetings never push one out of sight.
+const rank = (event: CalendarEvent) => {
+    if (itemKind(event) === 'due') return 0;
+    return isAllDay(event) ? 1 : 2;
+};
 
 const CalendarMonthView: React.FC<CalendarMonthViewProps> = ({
     currentDate,
     events,
     onDateClick,
     onEventClick,
+    onComplete,
     onEventDrop,
+    onShowDay,
 }) => {
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
     const [firstDayOfWeek, setFirstDayOfWeek] = useState(1);
     const [draggedEventId, setDraggedEventId] = useState<string | null>(null);
 
@@ -123,7 +137,7 @@ const CalendarMonthView: React.FC<CalendarMonthViewProps> = ({
                         .filter((event) => isOnDay(event, day))
                         .sort(
                             (a, b) =>
-                                Number(isAllDay(b)) - Number(isAllDay(a)) ||
+                                rank(a) - rank(b) ||
                                 a.start.getTime() - b.start.getTime()
                         );
                     const isCurrentMonth = isSameMonth(day, currentDate);
@@ -183,15 +197,40 @@ const CalendarMonthView: React.FC<CalendarMonthViewProps> = ({
                                             backgroundColor:
                                                 eventLook(event).color,
                                         }}
-                                        title={event.title}
+                                        title={itemTooltip(
+                                            event,
+                                            t,
+                                            i18n?.language
+                                        )}
                                     >
-                                        {event.title}
+                                        <CalendarItemLabel
+                                            event={event}
+                                            onComplete={onComplete}
+                                        />
                                     </div>
                                 ))}
                                 {dayEvents.length > 3 && (
-                                    <div className="text-xs text-gray-400 dark:text-gray-500 px-1 font-medium">
+                                    <button
+                                        type="button"
+                                        onClick={(e) => {
+                                            e.stopPropagation();
+                                            onShowDay?.(day);
+                                        }}
+                                        aria-label={t(
+                                            'calendar.showAllOn',
+                                            'Show all {{count}} on {{day}}',
+                                            {
+                                                count: dayEvents.length,
+                                                day: formatDate(
+                                                    day,
+                                                    'weekdayLong'
+                                                ),
+                                            }
+                                        )}
+                                        className="rounded px-1 text-xs font-medium text-gray-600 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:text-gray-300"
+                                    >
                                         +{dayEvents.length - 3}
-                                    </div>
+                                    </button>
                                 )}
                             </div>
                         </div>

@@ -36,6 +36,11 @@ interface TaskStatusControlProps {
     className?: string;
     variant?: 'pill' | 'square';
     showQuickActions?: boolean;
+    // Off where the task has its own checkbox.
+    showQuickComplete?: boolean;
+    // False for a later occurrence of a repeating task, where Done would
+    // complete an earlier one.
+    canComplete?: boolean;
     onMenuOpenChange?: (isOpen: boolean) => void;
     // Hide the text label on the main button, showing only the status icon.
     // Used in tight layouts (e.g. the Upcoming board's day columns) where the
@@ -59,6 +64,8 @@ const TaskStatusControl: React.FC<TaskStatusControlProps> = ({
     className = '',
     variant = 'square',
     showQuickActions = true,
+    showQuickComplete = true,
+    canComplete = true,
     onMenuOpenChange,
     hideLabel = false,
 }) => {
@@ -177,7 +184,10 @@ const TaskStatusControl: React.FC<TaskStatusControlProps> = ({
     const showQuickStartButton =
         showQuickActions && quickStartStatuses.has(currentStatusString);
     const showQuickCompleteButton =
-        showQuickActions && currentStatusString !== 'done';
+        showQuickActions &&
+        showQuickComplete &&
+        canComplete &&
+        currentStatusString !== 'done';
 
     const handleCompletionClick = async (e: React.MouseEvent) => {
         e.preventDefault();
@@ -296,12 +306,15 @@ const TaskStatusControl: React.FC<TaskStatusControlProps> = ({
 
         const currentStatus = getStatusString(task.status);
 
-        return options.map((option, index) => {
+        const shown = options.filter(
+            (option) => !option.completion || canComplete
+        );
+        return shown.map((option, index) => {
             const isActive = currentStatus === option.value;
             const roundedClass =
                 index === 0
                     ? 'rounded-t-lg'
-                    : index === options.length - 1
+                    : index === shown.length - 1
                       ? 'rounded-b-lg'
                       : '';
             const iconClass = isActive

@@ -3,11 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Task } from '../entities/Task';
 import { Area } from '../entities/Area';
 import { Project } from '../entities/Project';
-import {
-    createTask,
-    toggleTaskCompletion,
-    updateTask,
-} from '../utils/tasksService';
+import { createTask, updateTask } from '../utils/tasksService';
 import { fetchAreas } from '../utils/areasService';
 import { focusKey, focusScopeParams, useFocus } from '../utils/focus';
 import {
@@ -37,8 +33,8 @@ import {
     XMarkIcon,
     Cog6ToothIcon,
     ArrowTopRightOnSquareIcon,
-    CalendarDaysIcon,
-    ClockIcon,
+    ArrowPathIcon,
+    PauseCircleIcon,
     FolderIcon,
     TagIcon,
 } from '@heroicons/react/24/outline';
@@ -67,7 +63,15 @@ import UnscheduledTasks, {
 } from './Calendar/UnscheduledTasks';
 import WorkTimeDialog from './Calendar/WorkTimeDialog';
 import { useWorkTime } from './Calendar/useWorkTime';
-import { CalendarEvent, minuteToTime } from './Calendar/calendarLayout';
+import { useRepeats } from './Calendar/useRepeats';
+import { useCompleteTask } from './Task/useCompleteTask';
+import { CalendarKey, KindIcon } from './Calendar/CalendarItemLabel';
+import {
+    CalendarEvent,
+    DEFERRED_COLOR,
+    DUE_COLOR,
+    minuteToTime,
+} from './Calendar/calendarLayout';
 import { getApiPath } from '../config/paths';
 import { Link, useNavigate } from 'react-router-dom';
 import { parseDateString, formatDate } from '../utils/dateUtils';
@@ -82,12 +86,14 @@ import { FORM } from '../constants/formClasses';
 import { formatClock } from '../utils/timeFormat';
 
 const HOUR_MS = 60 * 60 * 1000;
+// A due time is a moment, so it is drawn short: one line on the hour grid.
+const DUE_MS = HOUR_MS / 2;
 
 const isMidnight = (date: Date) =>
     date.getHours() === 0 && date.getMinutes() === 0;
 
-// A task due at a set time takes an hour on the grid; one due any time that
-// day is an all-day item.
+// A task due at a set time sits at that time on the grid; one due any time
+// that day is an all-day item.
 const dueSpan = (dueDate: string, dueTime?: string | null) => {
     const day = parseDateString(dueDate);
     if (!day) return null;
@@ -99,10 +105,18 @@ const dueSpan = (dueDate: string, dueTime?: string | null) => {
     start.setHours(hours, minutes, 0, 0);
     return {
         start,
-        end: new Date(start.getTime() + HOUR_MS),
+        end: new Date(start.getTime() + DUE_MS),
         allDay: false,
     };
 };
+
+const taskName = (task: any): string =>
+    task.original_name || task.name || task.title || `Task ${task.id}`;
+
+const isRepeating = (task: any) =>
+    !!task.recurrence_type && task.recurrence_type !== 'none';
+
+const repeatId = (task: any, day: string) => `repeat-${task.id}-${day}`;
 
 const deferSpan = (start: Date) => {
     const allDay = isMidnight(start);
@@ -149,6 +163,8 @@ const workBlockToCalendarEvent = (block: WorkBlock): CalendarEvent => ({
     type: 'work',
     allDay: false,
     done: block.done,
+    dueDate: block.task.due_date,
+    taskUid: block.task_uid,
 });
 
 // Google is asked for news when the page opens and this often after.
@@ -205,6 +221,8 @@ const Calendar: React.FC = () => {
     const [events, setEvents] = useState<CalendarEvent[]>([]);
     const [isLoadingTasks, setIsLoadingTasks] = useState(false);
     const [selectedTask, setSelectedTask] = useState<Task | null>(null);
+    // The day of the later repeat that was opened, if it was one.
+    const [selectedRepeat, setSelectedRepeat] = useState<string | null>(null);
     const [allTasks, setAllTasks] = useState<any[]>([]);
     const [projects, setProjects] = useState<Project[]>([]);
     const [isEventDetailModalOpen, setIsEventDetailModalOpen] = useState(false);
@@ -226,6 +244,7 @@ const Calendar: React.FC = () => {
         day: Date;
         minute: number | null;
     } | null>(null);
+    const [completing, setCompleting] = useState<string[]>([]);
     const [openBlock, setOpenBlock] = useState<WorkBlock | null>(null);
 
     const [google, setGoogle] = useState<GoogleOverview>(NO_GOOGLE);
@@ -263,6 +282,13 @@ const Calendar: React.FC = () => {
         scopeKey
     );
 
+    const { repeats, reload: reloadRepeats } = useRepeats(
+        format(subDays(monthStart, 7), 'yyyy-MM-dd'),
+        format(rangeEnd, 'yyyy-MM-dd'),
+        scope,
+        scopeKey
+    );
+
     useEffect(() => {
         loadProjects();
         fetchAreas()
@@ -279,6 +305,7 @@ const Calendar: React.FC = () => {
         const refresh = () => {
             void loadTasks();
             void reloadWorkTime();
+            void reloadRepeats();
         };
         window.addEventListener(TASK_PANEL_SAVED_EVENT, refresh);
         window.addEventListener(TASK_PANEL_DELETED_EVENT, refresh);
@@ -286,7 +313,7 @@ const Calendar: React.FC = () => {
             window.removeEventListener(TASK_PANEL_SAVED_EVENT, refresh);
             window.removeEventListener(TASK_PANEL_DELETED_EVENT, refresh);
         };
-    }, [scopeKey, reloadWorkTime]);
+    }, [scopeKey, reloadWorkTime, reloadRepeats]);
 
     const toggleUnscheduled = () => {
         localStorage.setItem(SHOW_UNSCHEDULED_KEY, String(!showUnscheduled));
@@ -380,11 +407,50 @@ const Calendar: React.FC = () => {
     );
     // The views with an hour grid to drop tasks on.
     const onGrid = view === 'week' || view === 'day';
-    const calendarEvents = [
+    const repeatEvents = repeats.flatMap(({ task_uid, dates }) => {
+        const task = allTasks.find((t) => t.uid === task_uid);
+        if (!task) return [];
+        return dates.flatMap((day): CalendarEvent[] => {
+            const span = dueSpan(day, task.due_time);
+            // The task itself already stands on the day it is due.
+            if (!span || day === task.due_date) return [];
+            return [
+                {
+                    id: repeatId(task, day),
+                    title: taskName(task),
+                    ...span,
+                    type: 'task',
+                    color: DUE_COLOR,
+                    repeats: true,
+                    repeat: true,
+                    canToggle: false,
+                },
+            ];
+        });
+    });
+
+    // Ticking a block completes the turn the task is due on now. Work time
+    // after that belongs to a later turn, unless the task is late and the
+    // next one has not come yet.
+    const canToggleBlock = (block: WorkBlock): boolean | undefined => {
+        const task = allTasks.find((t) => t.uid === block.task_uid);
+        if (task?.habit_mode) return undefined;
+        if (!task || !isRepeating(task)) return true;
+        if (block.done) return false;
+        const today = format(new Date(), 'yyyy-MM-dd');
+        if (block.date <= today || !task.due_date) return true;
+        if (block.date <= task.due_date) return true;
+        if (task.due_date >= today) return false;
+        const next = repeats.find((r) => r.task_uid === task.uid)?.dates[0];
+        return !next || block.date < next;
+    };
+    const allEvents: CalendarEvent[] = [
         ...events,
-        // The month view keeps to due dates and events; there is no room in
-        // it for the hours.
-        ...(view === 'month' ? [] : blocks.map(workBlockToCalendarEvent)),
+        ...repeatEvents,
+        ...blocks.map((block) => ({
+            ...workBlockToCalendarEvent(block),
+            canToggle: canToggleBlock(block),
+        })),
         ...feedEvents
             .filter((event) =>
                 event.source === 'birthday'
@@ -393,6 +459,12 @@ const Calendar: React.FC = () => {
             )
             .map(feedEventToCalendarEvent),
     ];
+    // Shown as done at once, on every item of the task, while it saves.
+    const calendarEvents = allEvents.map((event) =>
+        event.canToggle && event.taskUid && completing.includes(event.taskUid)
+            ? { ...event, done: !event.done }
+            : event
+    );
     const birthday = feedEvents.find((event) => event.source === 'birthday');
     const failedFeedNames = connectedCalendars
         .filter(
@@ -545,11 +617,7 @@ const Calendar: React.FC = () => {
         if (!Array.isArray(tasks)) return [];
 
         tasks.forEach((task) => {
-            const name =
-                task.original_name ||
-                task.name ||
-                task.title ||
-                `Task ${task.id}`;
+            const name = taskName(task);
 
             if (task.defer_until) {
                 taskEvents.push({
@@ -557,7 +625,10 @@ const Calendar: React.FC = () => {
                     title: name,
                     ...deferSpan(new Date(task.defer_until)),
                     type: 'task',
-                    color: task.completed_at ? '#15803d' : '#b45309',
+                    taskUid: task.uid,
+                    canToggle: task.habit_mode ? undefined : true,
+                    deferred: true,
+                    color: task.completed_at ? '#15803d' : DEFERRED_COLOR,
                 });
             }
 
@@ -569,7 +640,10 @@ const Calendar: React.FC = () => {
                         title: name,
                         ...span,
                         type: 'task',
-                        color: task.completed_at ? '#15803d' : '#1f58e6',
+                        taskUid: task.uid,
+                        canToggle: task.habit_mode ? undefined : true,
+                        repeats: isRepeating(task),
+                        color: task.completed_at ? '#15803d' : DUE_COLOR,
                     });
                 }
             }
@@ -645,15 +719,19 @@ const Calendar: React.FC = () => {
                 /^task(-defer|-created|-fallback)?-/,
                 ''
             );
-            const task = allTasks.find((t) => t.id.toString() === taskId);
+            const repeat = event.repeat
+                ? format(event.start, 'yyyy-MM-dd')
+                : null;
+            const task = allTasks.find((t) =>
+                repeat
+                    ? repeatId(t, repeat) === event.id
+                    : t.id.toString() === taskId
+            );
             if (task) {
+                setSelectedRepeat(repeat);
                 const taskEntity: Task = {
                     ...task,
-                    name:
-                        task.original_name ||
-                        task.name ||
-                        task.title ||
-                        `Task ${task.id}`,
+                    name: taskName(task),
                     priority: task.priority || 'low',
                     status: task.status || 'not_started',
                     tags: task.tags || [],
@@ -713,24 +791,22 @@ const Calendar: React.FC = () => {
         }
     };
 
-    const taskOf = (event: CalendarEvent) =>
-        allTasks.find((task) => event.id === `task-${task.id}`);
+    const saveCompletion = useCompleteTask(async () => {
+        await Promise.all([loadTasks(), reloadWorkTime(), reloadRepeats()]);
+    });
 
-    const completeTask = async (event: CalendarEvent) => {
-        const task = taskOf(event);
-        if (!task?.uid) return;
-        try {
-            await toggleTaskCompletion(task.uid, task);
-        } catch {
-            showErrorToast(
-                t(
-                    'calendar.completeError',
-                    "Couldn't complete the task. Try again."
-                )
-            );
-        }
-        await loadTasks();
-        void reloadWorkTime();
+    const completeTask = async (uid: string) => {
+        if (completing.includes(uid)) return;
+        setCompleting((current) => [...current, uid]);
+        await saveCompletion(
+            uid,
+            allTasks.find((task) => task.uid === uid)
+        );
+        setCompleting((current) => current.filter((other) => other !== uid));
+    };
+
+    const completeEvent = (event: CalendarEvent) => {
+        if (event.canToggle && event.taskUid) void completeTask(event.taskUid);
     };
 
     const handleEditTask = () => {
@@ -834,6 +910,8 @@ const Calendar: React.FC = () => {
 
         try {
             await updateTask(task.uid, changes);
+            // Later repeats count from the due date that just moved.
+            if (isRepeating(task)) void reloadRepeats();
         } catch (error) {
             console.error('Error updating task:', error);
             await loadTasks();
@@ -972,6 +1050,9 @@ const Calendar: React.FC = () => {
                         <Cog6ToothIcon className="h-4 w-4" />
                         {t('calendar.manageCalendars', 'Calendars')}
                     </button>
+                    {view !== 'agenda' && (
+                        <CalendarKey events={calendarEvents} />
+                    )}
                     {onGrid && (
                         <button
                             type="button"
@@ -1034,7 +1115,12 @@ const Calendar: React.FC = () => {
                                 events={calendarEvents}
                                 onDateClick={handleDateClick}
                                 onEventClick={handleEventClick}
+                                onComplete={completeEvent}
                                 onEventDrop={handleEventDrop}
+                                onShowDay={(day) => {
+                                    setCurrentDate(day);
+                                    setView('day');
+                                }}
                             />
                         )}
                         {view === 'week' && (
@@ -1043,6 +1129,7 @@ const Calendar: React.FC = () => {
                                 events={calendarEvents}
                                 onDateClick={handleDateClick}
                                 onEventClick={handleEventClick}
+                                onComplete={completeEvent}
                                 onTimeSlotClick={handleTimeSlotClick}
                                 onEventDrop={handleEventDrop}
                                 onEventResize={handleEventResize}
@@ -1053,6 +1140,7 @@ const Calendar: React.FC = () => {
                                 currentDate={currentDate}
                                 events={calendarEvents}
                                 onEventClick={handleEventClick}
+                                onComplete={completeEvent}
                                 onTimeSlotClick={handleTimeSlotClick}
                                 onEventDrop={handleEventDrop}
                                 onEventResize={handleEventResize}
@@ -1064,8 +1152,7 @@ const Calendar: React.FC = () => {
                                 events={calendarEvents}
                                 onEventClick={handleEventClick}
                                 onDateClick={handleDateClick}
-                                onComplete={completeTask}
-                                canComplete={(event) => !!taskOf(event)}
+                                onComplete={completeEvent}
                             />
                         )}
                     </div>
@@ -1073,6 +1160,7 @@ const Calendar: React.FC = () => {
                         <UnscheduledTasks
                             tasks={unscheduled}
                             onOpen={openTaskPanel}
+                            onComplete={(uid) => void completeTask(uid)}
                         />
                     )}
                 </div>
@@ -1174,6 +1262,12 @@ const Calendar: React.FC = () => {
                             setSelectedTask(null);
                         }}
                         task={selectedTask}
+                        repeatDay={selectedRepeat}
+                        workTime={blocks.filter(
+                            (block) =>
+                                block.task_uid === selectedTask.uid &&
+                                !block.done
+                        )}
                         onEditTask={handleEditTask}
                     />
                 )}
@@ -1266,6 +1360,10 @@ const CalendarsModal: React.FC<CalendarsModalProps> = ({
 interface TaskEventModalProps {
     isOpen: boolean;
     task: Task;
+    // Set when a later repeat was clicked, not the task itself.
+    repeatDay: string | null;
+    // The work time set aside for the task around the dates in view.
+    workTime: WorkBlock[];
     onClose: () => void;
     onEditTask: () => void;
 }
@@ -1273,10 +1371,13 @@ interface TaskEventModalProps {
 const TaskEventModal: React.FC<TaskEventModalProps> = ({
     isOpen,
     task,
+    repeatDay,
+    workTime,
     onClose,
     onEditTask,
 }) => {
     const { t } = useTranslation();
+    const dueDay = repeatDay ?? task.due_date;
 
     if (!isOpen) return null;
 
@@ -1393,23 +1494,64 @@ const TaskEventModal: React.FC<TaskEventModalProps> = ({
 
                     {/* Metadata */}
                     <div className="px-5 pb-4 space-y-3">
-                        {task.due_date && parseDateString(task.due_date) && (
+                        {dueDay && parseDateString(dueDay) && (
                             <div className="flex items-center gap-2.5 text-sm text-gray-600 dark:text-gray-300">
-                                <CalendarDaysIcon className="w-4 h-4 text-gray-400 dark:text-gray-500 shrink-0" />
+                                <KindIcon
+                                    kind="due"
+                                    className="w-4 h-4 text-gray-400 dark:text-gray-500"
+                                />
                                 <span>
-                                    {formatDate(
-                                        parseDateString(task.due_date) as Date,
-                                        'medium'
-                                    )}
+                                    {t('calendar.dueOn', 'Due {{date}}', {
+                                        date: formatDate(
+                                            parseDateString(dueDay) as Date,
+                                            'medium'
+                                        ),
+                                    })}
                                     {task.due_time &&
                                         `, ${formatClock(task.due_time)}`}
                                 </span>
                             </div>
                         )}
+                        {workTime.map((block) => (
+                            <div
+                                key={block.date}
+                                className="flex items-center gap-2.5 text-sm text-gray-600 dark:text-gray-300"
+                            >
+                                <KindIcon
+                                    kind="work"
+                                    className="w-4 h-4 text-gray-400 dark:text-gray-500"
+                                />
+                                <span>
+                                    {t(
+                                        'calendar.workTimeOn',
+                                        'Work time on {{date}}',
+                                        {
+                                            date: formatDate(
+                                                localDate(block.date),
+                                                'medium'
+                                            ),
+                                        }
+                                    )}
+                                    {`, ${formatClock(minuteToTime(block.start_minute))}`}
+                                </span>
+                            </div>
+                        ))}
+                        {repeatDay && (
+                            <div className="flex items-start gap-2.5 text-sm text-gray-600 dark:text-gray-300">
+                                <ArrowPathIcon className="w-4 h-4 mt-0.5 text-gray-400 dark:text-gray-500 shrink-0" />
+                                <span>
+                                    {t(
+                                        'calendar.repeatNote',
+                                        'This is a later repeat. The task moves on to its next date each time you complete it, and changes to it apply to every repeat.'
+                                    )}
+                                </span>
+                            </div>
+                        )}
                         {task.defer_until && (
                             <div className="flex items-center gap-2.5 text-sm text-gray-600 dark:text-gray-300">
-                                <ClockIcon className="w-4 h-4 text-gray-400 dark:text-gray-500 shrink-0" />
+                                <PauseCircleIcon className="w-4 h-4 text-gray-400 dark:text-gray-500 shrink-0" />
                                 <span>
+                                    {t('calendar.deferred', 'Deferred until')}{' '}
                                     {formatDate(
                                         new Date(task.defer_until),
                                         'medium'

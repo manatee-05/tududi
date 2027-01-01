@@ -13,13 +13,15 @@ import {
     overlapColumns,
     useScrollToDayStart,
 } from './calendarLayout';
+import CalendarItemLabel, { itemTooltip } from './CalendarItemLabel';
 import ResizeHandle from './ResizeHandle';
-import { formatHour, formatTimeOfDay } from '../../utils/timeFormat';
+import { formatHour } from '../../utils/timeFormat';
 
 interface CalendarDayViewProps {
     currentDate: Date;
     events: CalendarEvent[];
     onEventClick?: (event: CalendarEvent) => void;
+    onComplete?: (event: CalendarEvent) => void;
     onTimeSlotClick?: (date: Date, hour: number) => void;
     onEventDrop?: (
         eventId: string,
@@ -36,11 +38,12 @@ const CalendarDayView: React.FC<CalendarDayViewProps> = ({
     currentDate,
     events,
     onEventClick,
+    onComplete,
     onTimeSlotClick,
     onEventDrop,
     onEventResize,
 }) => {
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
     const gridRef = React.useRef<HTMLDivElement>(null);
     useScrollToDayStart(gridRef, HOUR_HEIGHT);
     const hours = Array.from({ length: 24 }, (_, i) => i);
@@ -181,9 +184,12 @@ const CalendarDayView: React.FC<CalendarDayViewProps> = ({
                                 style={{
                                     backgroundColor: eventLook(event).color,
                                 }}
-                                title={event.title}
+                                title={itemTooltip(event, t, i18n?.language)}
                             >
-                                {event.title}
+                                <CalendarItemLabel
+                                    event={event}
+                                    onComplete={onComplete}
+                                />
                             </div>
                         ))}
                     </div>
@@ -229,7 +235,7 @@ const CalendarDayView: React.FC<CalendarDayViewProps> = ({
                                         e.stopPropagation();
                                         onEventClick?.(event);
                                     }}
-                                    className={`absolute text-xs px-2.5 py-1.5 rounded-lg ${eventLook(event).className} z-10 font-medium overflow-hidden cursor-pointer hover:opacity-90 transition-opacity pointer-events-auto ${
+                                    className={`absolute text-xs px-2.5 ${layout.height < 44 ? 'py-0.5' : 'py-1.5'} rounded-lg ${eventLook(event).className} z-10 font-medium overflow-hidden cursor-pointer hover:opacity-90 transition-opacity pointer-events-auto ${
                                         isDraggable(event) ? 'cursor-move' : ''
                                     } ${draggedEventId === event.id ? 'opacity-40' : ''}`}
                                     style={{
@@ -239,15 +245,19 @@ const CalendarDayView: React.FC<CalendarDayViewProps> = ({
                                         left: layout.left,
                                         width: layout.width,
                                     }}
-                                    title={`${event.title} - ${formatTimeOfDay(event.start)} – ${formatTimeOfDay(event.end)}`}
+                                    title={itemTooltip(
+                                        event,
+                                        t,
+                                        i18n?.language
+                                    )}
                                 >
-                                    <div className="font-semibold truncate">
-                                        {event.title}
-                                    </div>
-                                    <div className="text-[12px] mt-0.5">
-                                        {formatTimeOfDay(event.start)} –{' '}
-                                        {formatTimeOfDay(event.end)}
-                                    </div>
+                                    <CalendarItemLabel
+                                        event={event}
+                                        onComplete={onComplete}
+                                        height={layout.height}
+                                        showTime
+                                        wide
+                                    />
                                     {onEventResize && isResizable(event) && (
                                         <ResizeHandle
                                             hourHeight={HOUR_HEIGHT}

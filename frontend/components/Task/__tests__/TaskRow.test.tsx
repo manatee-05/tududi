@@ -294,7 +294,7 @@ describe('TaskRow', () => {
         renderRow(baseTask({ note: '- [ ] milk' }));
         fireEvent.click(screen.getByText('Buy tickets'));
 
-        fireEvent.click(screen.getByRole('checkbox'));
+        fireEvent.click(screen.getByRole('checkbox', { name: '' }));
 
         await waitFor(() =>
             expect(updateTaskMock).toHaveBeenCalledWith('task-1', {

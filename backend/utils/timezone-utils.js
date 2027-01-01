@@ -168,6 +168,10 @@ function processDueDateForStorage(dueDateString, userTimezone) {
  * @returns {string|null} Date string (YYYY-MM-DD) or null
  */
 function processDueDateForResponse(utcDueDate, userTimezone) {
+    // A day already worked out in the user's timezone, as the repeats of a
+    // task are, must not be read as midnight UTC: west of it that is the day
+    // before.
+    if (/^\d{4}-\d{2}-\d{2}$/.test(utcDueDate)) return utcDueDate;
     if (!utcDueDate) return null;
 
     return utcToUserDateString(utcDueDate, userTimezone);

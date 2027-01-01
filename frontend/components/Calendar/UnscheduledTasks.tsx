@@ -2,6 +2,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { CalendarTask } from '../../utils/workTimeService';
 import { formatDuration } from '../DailyPlan/planUtils';
+import TaskCheckbox from '../Task/TaskCheckbox';
 import { taskDetails } from './calendarLayout';
 
 export const UNSCHEDULED_PREFIX = 'unscheduled-';
@@ -9,6 +10,7 @@ export const UNSCHEDULED_PREFIX = 'unscheduled-';
 interface UnscheduledTasksProps {
     tasks: CalendarTask[];
     onOpen: (taskUid: string) => void;
+    onComplete: (taskUid: string) => void;
 }
 
 // Tasks without work time, beside the week and day views. Dragging one onto
@@ -16,6 +18,7 @@ interface UnscheduledTasksProps {
 const UnscheduledTasks: React.FC<UnscheduledTasksProps> = ({
     tasks,
     onOpen,
+    onComplete,
 }) => {
     const { t, i18n } = useTranslation();
 
@@ -47,7 +50,13 @@ const UnscheduledTasks: React.FC<UnscheduledTasksProps> = ({
                             : '',
                     ].filter(Boolean);
                     return (
-                        <li key={task.uid}>
+                        <li key={task.uid} className="flex items-start pl-2">
+                            <TaskCheckbox
+                                name={task.name}
+                                checked={false}
+                                onToggle={() => onComplete(task.uid)}
+                                className="mt-0.5"
+                            />
                             <button
                                 type="button"
                                 draggable
@@ -59,7 +68,7 @@ const UnscheduledTasks: React.FC<UnscheduledTasksProps> = ({
                                     );
                                 }}
                                 onClick={() => onOpen(task.uid)}
-                                className="block w-full cursor-grab rounded-lg px-2 py-2 text-left hover:bg-gray-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 active:cursor-grabbing dark:hover:bg-gray-700"
+                                className="block min-w-0 flex-1 cursor-grab rounded-lg px-2 py-2 text-left hover:bg-gray-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 active:cursor-grabbing dark:hover:bg-gray-700"
                             >
                                 <span className="line-clamp-2 break-words text-sm text-gray-900 dark:text-gray-100">
                                     {task.name}

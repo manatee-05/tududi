@@ -1,16 +1,13 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useDraggable } from '@dnd-kit/core';
-import {
-    ArrowPathIcon,
-    CheckIcon,
-    FireIcon,
-} from '@heroicons/react/24/outline';
+import { ArrowPathIcon, FireIcon } from '@heroicons/react/24/outline';
 import { Task } from '../../entities/Task';
 import { toggleTaskCompletion } from '../../utils/tasksService';
 import { getIntlLocale, parseDateString } from '../../utils/dateUtils';
 import { toPriorityLevel } from '../Shared/PriorityBadge';
 import { isTaskInProgress, isTaskWaiting } from '../../constants/taskStatus';
+import TaskCheckbox from '../Task/TaskCheckbox';
 import { openTaskPanel } from '../../store/taskPanelStore';
 
 // "Oct 26", with the year only when it isn't this year.
@@ -33,7 +30,7 @@ interface BoardTaskRowProps {
     overlay?: boolean;
 }
 
-// A slim row for the narrow person columns: a done circle, the title, and
+// A slim row for the narrow person columns: a checkbox, the title, and
 // one quiet line with the project and date. Everything else is a click away
 // on the task page.
 const BoardTaskRow: React.FC<BoardTaskRowProps> = ({
@@ -65,8 +62,7 @@ const BoardTaskRow: React.FC<BoardTaskRowProps> = ({
         openTaskPanel(task.uid);
     };
 
-    const complete = async (e: React.MouseEvent) => {
-        e.stopPropagation();
+    const complete = async () => {
         if (!task.uid || busy) return;
         setBusy(true);
         try {
@@ -81,7 +77,7 @@ const BoardTaskRow: React.FC<BoardTaskRowProps> = ({
             ref={overlay ? undefined : setNodeRef}
             {...(overlay ? {} : attributes)}
             {...(overlay ? {} : listeners)}
-            className={`group flex items-start gap-2.5 rounded-lg px-2.5 py-2 cursor-pointer touch-manipulation ${
+            className={`group flex items-start gap-1.5 rounded-lg px-2.5 py-2 cursor-pointer touch-manipulation ${
                 overlay
                     ? 'bg-white shadow-lg cursor-grabbing dark:bg-gray-800'
                     : 'hover:bg-gray-50 dark:hover:bg-gray-800'
@@ -89,16 +85,12 @@ const BoardTaskRow: React.FC<BoardTaskRowProps> = ({
             onClick={open}
             data-testid={overlay ? undefined : 'board-task-row'}
         >
-            <button
-                type="button"
-                onClick={complete}
-                disabled={busy}
-                aria-label={t('tasks.markAsDone', 'Mark as Done')}
-                title={t('tasks.markAsDone', 'Mark as Done')}
-                className="group/check mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full ring-1 ring-inset ring-gray-300 transition-colors hover:bg-green-50 hover:ring-green-500 dark:ring-gray-600 dark:hover:bg-green-900/30"
-            >
-                <CheckIcon className="h-2.5 w-2.5 text-green-600 opacity-0 group-hover/check:opacity-100 group-focus-visible/check:opacity-100" />
-            </button>
+            <TaskCheckbox
+                name={task.name}
+                checked={busy}
+                onToggle={() => void complete()}
+                className="-mt-1.5"
+            />
             <div className="min-w-0 flex-1">
                 <p className="line-clamp-2 text-sm leading-snug text-gray-900 dark:text-gray-100">
                     {priority === 'high' && (
