@@ -35,6 +35,9 @@
         --blue-500: 44 99 234;
         --blue-600: 31 88 230;
         --blue-700: 24 70 189;
+        --blue-900: 30 58 138;
+        --red-400: 248 113 113;
+        --red-500: 239 68 68;
         --blue-text: 31 88 230;
     }
 
@@ -55,7 +58,36 @@
         --blue-500: 52 103 228;
         --blue-600: 47 98 224;
         --blue-700: 40 83 196;
+        --blue-900: 30 58 138;
+        --red-400: 248 113 113;
+        --red-500: 239 68 68;
         --blue-text: 127 163 255;
+        /* Open menus sit above the cards, so they are lighter than both the
+           cards and the page. */
+        --menu: 44 49 60;
+        --menu-border: 86 94 114;
+    }
+}
+
+/* Every open menu, picker and suggestion list. Light mode keeps the classes on
+   the element. Dark mode sets a lighter panel with a visible edge, and shifts
+   the shades used inside it, so row hovers, dividers, selected rows and quiet
+   text stay readable on that panel whichever shade they ask for. */
+@layer components {
+    .dark .menu-surface {
+        --gray-400: 190 197 210;
+        --gray-500: 176 183 198;
+        --gray-600: 60 66 81;
+        --gray-700: 60 66 81;
+        --gray-800: 60 66 81;
+        --blue-900: 48 90 190;
+        --red-400: 252 150 150;
+        --red-500: 252 150 150;
+        background-color: rgb(var(--menu));
+        border-color: transparent;
+        box-shadow:
+            0 0 0 1px rgb(var(--menu-border)),
+            0 12px 32px rgb(0 0 0 / 0.45);
     }
 }
 
@@ -112,6 +144,17 @@
         /* Native option lists follow the theme. */
         color-scheme: dark;
         background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%23abb2c1' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
+    }
+
+    /* The open list matches the app's own menus, whatever the field's fill. */
+    .dark select option,
+    .dark select optgroup {
+        background-color: rgb(var(--menu));
+        color: rgb(var(--gray-100));
+    }
+
+    .dark select option:disabled {
+        color: rgb(var(--gray-500));
     }
 }
 

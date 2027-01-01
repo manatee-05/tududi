@@ -477,7 +477,7 @@ const TaskStatusControl: React.FC<TaskStatusControlProps> = ({
             </div>
             {completionMenuOpen === 'desktop' && (
                 <div
-                    className={`absolute animate-menu-in ${menuPlacementClass} max-h-[70vh] w-48 overflow-y-auto bg-white dark:bg-gray-900 border ${statusBorderColorClass} rounded-lg shadow-lg z-[9999] opacity-100`}
+                    className={`menu-surface absolute animate-menu-in ${menuPlacementClass} max-h-[70vh] w-48 overflow-y-auto bg-white border ${statusBorderColorClass} rounded-lg shadow-lg z-[9999] opacity-100`}
                 >
                     {renderStatusMenuOptions('desktop')}
                 </div>
@@ -565,7 +565,7 @@ const TaskStatusControl: React.FC<TaskStatusControlProps> = ({
                     </div>
                     {completionMenuOpen === 'mobile' && (
                         <div
-                            className={`absolute animate-menu-in ${menuPlacementClass} max-h-[70vh] w-48 overflow-y-auto bg-white dark:bg-gray-900 border ${statusBorderColorClass} rounded-lg shadow-lg z-[9999] opacity-100`}
+                            className={`menu-surface absolute animate-menu-in ${menuPlacementClass} max-h-[70vh] w-48 overflow-y-auto bg-white border ${statusBorderColorClass} rounded-lg shadow-lg z-[9999] opacity-100`}
                         >
                             {renderStatusMenuOptions('mobile')}
                         </div>

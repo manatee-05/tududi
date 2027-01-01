@@ -93,9 +93,7 @@ const SelectMenu: React.FC<SelectMenuProps> = ({
                 onKeyDown={onKeyDown}
                 className={`${FORM.input} w-full flex items-center justify-between gap-2 text-left`}
             >
-                <span
-                    className={`truncate ${selected ? '' : 'text-gray-400 dark:text-gray-500'}`}
-                >
+                <span className={`truncate ${selected ? '' : 'text-gray-400'}`}>
                     {selected ? selected.label : placeholder}
                 </span>
                 <ChevronDownIcon
@@ -106,7 +104,7 @@ const SelectMenu: React.FC<SelectMenuProps> = ({
                 <ul
                     role="listbox"
                     aria-labelledby={id}
-                    className="absolute animate-menu-in z-20 mt-1 w-full max-h-60 overflow-auto rounded-lg bg-white dark:bg-gray-700 shadow-lg py-1"
+                    className="menu-surface absolute animate-menu-in z-20 mt-1 w-full max-h-60 overflow-auto rounded-lg bg-white shadow-lg py-1"
                 >
                     {options.map((option, index) => {
                         const isSelected = option.value === value;

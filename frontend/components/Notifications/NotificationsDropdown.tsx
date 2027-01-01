@@ -344,11 +344,9 @@ const NotificationsDropdown: React.FC<NotificationsDropdownProps> = ({
 
             {isOpen && (
                 <div
-                    className={`absolute animate-menu-in right-0 mt-2 w-96 max-md:fixed max-md:left-2 max-md:right-2 max-md:w-auto rounded-lg shadow-lg z-50 ${
-                        isDarkMode ? 'bg-gray-800' : 'bg-white'
-                    } border ${
-                        isDarkMode ? 'border-gray-700' : 'border-gray-200'
-                    }`}
+                    className={`menu-surface absolute animate-menu-in right-0 mt-2 w-96 max-md:fixed max-md:left-2 max-md:right-2 max-md:w-auto rounded-lg shadow-lg z-50 ${
+                        isDarkMode ? '' : 'bg-white border-gray-200'
+                    } border`}
                 >
                     <div
                         className={`p-4 border-b flex items-center justify-between ${

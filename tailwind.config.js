@@ -33,7 +33,8 @@ module.exports = {
                     'gray',
                     [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950]
                 ),
-                blue: scale('blue', [400, 500, 600, 700]),
+                blue: scale('blue', [400, 500, 600, 700, 900]),
+                red: scale('red', [400, 500]),
                 // The dot in the Tasks mark.
                 brand: themeColor('brand'),
             },

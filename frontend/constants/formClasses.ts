@@ -2,7 +2,7 @@
 // the app looks the same. The fills are translucent tints rather than borders,
 // which keeps them visible on any surface (page, card or modal) in both modes.
 const control =
-    'rounded-lg bg-black/[0.04] dark:bg-white/[0.07] text-sm text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 transition-colors hover:bg-black/[0.06] dark:hover:bg-white/[0.1] focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed';
+    'rounded-lg bg-black/[0.04] dark:bg-white/[0.1] text-sm text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-400 transition-colors hover:bg-black/[0.06] dark:hover:bg-white/[0.14] focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed';
 
 export const FORM = {
     input: `${control} px-3 py-2`,

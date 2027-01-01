@@ -143,7 +143,7 @@ const GoalHero: React.FC<GoalHeroProps> = ({
                                 {statusOpen && (
                                     <div
                                         role="menu"
-                                        className="absolute animate-menu-in left-0 top-full z-30 mt-1 w-44 overflow-hidden rounded-md bg-white py-1 shadow-lg dark:bg-gray-800"
+                                        className="menu-surface absolute animate-menu-in left-0 top-full z-30 mt-1 w-44 overflow-hidden rounded-md bg-white py-1 shadow-lg"
                                     >
                                         {GOAL_STATUSES.map((status) => (
                                             <button
@@ -247,7 +247,7 @@ const GoalHero: React.FC<GoalHeroProps> = ({
                                 <EllipsisHorizontalIcon className="h-5 w-5" />
                             </button>
                             {menuOpen && (
-                                <div className="absolute animate-menu-in right-0 top-full z-30 mt-1 w-52 overflow-hidden rounded-md bg-white py-1 shadow-lg dark:bg-gray-800">
+                                <div className="menu-surface absolute animate-menu-in right-0 top-full z-30 mt-1 w-52 overflow-hidden rounded-md bg-white py-1 shadow-lg">
                                     <button
                                         type="button"
                                         className="block w-full px-4 py-2 text-left text-sm text-red-500 hover:bg-gray-100 dark:text-red-400 dark:hover:bg-gray-700"

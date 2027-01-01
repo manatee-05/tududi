@@ -204,7 +204,7 @@ const ProjectStateDropdown: React.FC<ProjectStateDropdownProps> = ({
             </button>
 
             {isOpen && (
-                <div className="absolute animate-menu-in z-10 mt-2 w-full bg-white dark:bg-gray-700 shadow-lg rounded-md border border-gray-200 dark:border-gray-600">
+                <div className="menu-surface absolute animate-menu-in z-10 mt-2 w-full bg-white shadow-lg rounded-md border border-gray-200">
                     {states.map((state) => (
                         <button
                             key={state.value}

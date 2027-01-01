@@ -55,7 +55,7 @@ const MissingNotePrompt: React.FC<MissingNotePromptProps> = ({
             ref={promptRef}
             role="dialog"
             data-testid="missing-note-prompt"
-            className="fixed animate-menu-in z-[300] bg-white dark:bg-gray-800 rounded-lg shadow-xl px-3 py-2.5"
+            className="menu-surface fixed animate-menu-in z-[300] bg-white rounded-lg shadow-xl px-3 py-2.5"
             style={{ left: x, top, minWidth: 220, maxWidth: 320 }}
             onMouseDown={(e) => e.preventDefault()}
         >

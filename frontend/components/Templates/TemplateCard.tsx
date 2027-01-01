@@ -90,7 +90,7 @@ const TemplateCard: React.FC<TemplateCardProps> = ({
                     </button>
 
                     {dropdownOpen && (
-                        <div className="absolute animate-menu-in right-0 top-full mt-1 w-36 bg-white dark:bg-gray-700 shadow-lg rounded-lg border border-gray-100 dark:border-gray-600 z-[60] py-1">
+                        <div className="menu-surface absolute animate-menu-in right-0 top-full mt-1 w-36 bg-white shadow-lg rounded-lg border border-gray-100 z-[60] py-1">
                             <button
                                 onClick={(e) => {
                                     e.stopPropagation();

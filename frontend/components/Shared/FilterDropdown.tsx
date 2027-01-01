@@ -146,7 +146,7 @@ const FilterDropdown: React.FC<FilterDropdownProps> = ({
             </button>
             {isOpen && (
                 <div
-                    className={`origin-top-right absolute animate-menu-in right-0 mt-1 ${fill ? 'min-w-full' : ''} ${fullWidth ? 'left-0 w-full' : !autoWidth ? (isMobile ? 'w-36' : 'w-40') : ''} rounded-md shadow-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 focus:outline-none z-50`}
+                    className={`origin-top-right menu-surface absolute animate-menu-in right-0 mt-1 ${fill ? 'min-w-full' : ''} ${fullWidth ? 'left-0 w-full' : !autoWidth ? (isMobile ? 'w-36' : 'w-40') : ''} rounded-md shadow-lg bg-white border border-gray-200 focus:outline-none z-50`}
                     style={autoWidth && !fullWidth ? dynamicStyles : {}}
                 >
                     {searchable && (

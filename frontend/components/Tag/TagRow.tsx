@@ -126,7 +126,7 @@ const TagRow: React.FC<TagRowProps> = ({ tag, onEdit, onDelete }) => {
                     <EllipsisVerticalIcon className="h-4 w-4" />
                 </button>
                 {menuOpen && (
-                    <div className="absolute animate-menu-in right-0 top-full mt-1 w-28 bg-white dark:bg-gray-700 shadow-lg rounded-md z-[60] overflow-hidden">
+                    <div className="menu-surface absolute animate-menu-in right-0 top-full mt-1 w-28 bg-white shadow-lg rounded-md z-[60] overflow-hidden">
                         <button
                             type="button"
                             onClick={(e) => {

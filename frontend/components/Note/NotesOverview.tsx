@@ -484,7 +484,7 @@ const NotesOverview: React.FC<NotesOverviewProps> = ({ onNewNote }) => {
                                 {isColumnsMenuOpen && (
                                     <div
                                         role="menu"
-                                        className="absolute animate-menu-in left-0 z-30 mt-1 w-48 rounded-lg bg-white py-1 shadow-lg ring-1 ring-black/5 dark:bg-gray-800 dark:ring-white/10"
+                                        className="menu-surface absolute animate-menu-in left-0 z-30 mt-1 w-48 rounded-lg bg-white py-1 shadow-lg ring-1 ring-black/5"
                                     >
                                         {HIDEABLE_COLUMNS.map((id) => {
                                             const [key, fallback] =

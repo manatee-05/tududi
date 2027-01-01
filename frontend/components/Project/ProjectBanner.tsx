@@ -262,7 +262,7 @@ const ProjectBanner: React.FC<ProjectBannerProps> = ({
                             <EllipsisVerticalIcon className="h-5 w-5" />
                         </button>
                         {dropdownOpen && (
-                            <div className="absolute animate-menu-in right-0 bottom-full mb-2 w-48 bg-white dark:bg-gray-800 shadow-lg rounded-md z-30">
+                            <div className="menu-surface absolute animate-menu-in right-0 bottom-full mb-2 w-48 bg-white shadow-lg rounded-md z-30">
                                 <button
                                     onClick={(e) => {
                                         e.preventDefault();

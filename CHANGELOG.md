@@ -16,6 +16,8 @@ Notable changes to tududi. Versions match the git tags and the
 
 ### Changed
 
+- In dark mode, open menus, pickers and lists are lighter than the page and the
+  cards and have a visible edge. Form fields are a little lighter too.
 - All English texts, emails and notifications follow the Manatee Labs copy
   rules: short, no exclamation marks, Title Case on buttons and titles, and
   errors that say what to do next. The other languages were cleaned the same

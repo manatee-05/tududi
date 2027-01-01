@@ -158,7 +158,7 @@ const SidebarFooter: React.FC<SidebarFooterProps> = ({
                             role="dialog"
                             aria-label={t('navigation.account', 'Account')}
                             style={{ left: menuLeft }}
-                            className="fixed bottom-[6px] z-[10050] w-60 animate-dialog-in rounded-nav border border-gray-200 bg-white p-1.5 shadow-lg dark:border-gray-700 dark:bg-gray-900"
+                            className="menu-surface fixed bottom-[6px] z-[10050] w-60 animate-dialog-in rounded-nav border border-gray-200 bg-white p-1.5 shadow-lg"
                         >
                             {links}
                         </div>

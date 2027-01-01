@@ -328,7 +328,7 @@ const DatePicker: React.FC<DatePickerProps> = ({
                     <div
                         ref={menuRef}
                         data-portal-menu
-                        className="fixed animate-menu-in z-[10050] bg-white dark:bg-gray-700 shadow-lg rounded-md border border-gray-200 dark:border-gray-600 date-picker-menu"
+                        className="menu-surface fixed animate-menu-in z-[10050] bg-white shadow-lg rounded-md border border-gray-200 date-picker-menu"
                         style={{
                             top: `${position.top}px`,
                             left: `${position.left}px`,
