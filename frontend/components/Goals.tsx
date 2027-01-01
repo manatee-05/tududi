@@ -373,6 +373,13 @@ const Goals: React.FC = () => {
             <GoalModal
                 isOpen={isCreateOpen}
                 onClose={() => setIsCreateOpen(false)}
+                defaultAreaId={
+                    areas.find(
+                        (area) =>
+                            area.uid === selectedAreaUid &&
+                            area.can_edit !== false
+                    )?.id
+                }
             />
 
             {isConfirmDialogOpen && goalToDelete && (

@@ -5,6 +5,8 @@ import { formatTokenName } from '../../utils/inboxTokens';
 import ProjectModal from '../Project/ProjectModal';
 import GoalModal from '../Goal/GoalModal';
 import { Skeleton } from '../Shared/Skeleton';
+import TabRow from '../Shared/TabRow';
+import { useCan } from '../../hooks/useCan';
 import { ChevronRightIcon, PlusIcon } from '@heroicons/react/24/outline';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -57,6 +59,7 @@ const AreaDetails: React.FC = () => {
     const [showFinished, setShowFinished] = useState(false);
 
     const areaUid = uidSlug?.split('-')[0] || '';
+    const canCreateProjects = useCan('create_projects');
 
     useEffect(() => {
         if (!areasStore.isLoading && areasStore.areas.length === 0) {
@@ -121,20 +124,9 @@ const AreaDetails: React.FC = () => {
     );
 
     const handleCreateProject = async (project: Project) => {
-        try {
-            await createProject(project);
-            await refreshProjects();
-            setIsNewProjectOpen(false);
-        } catch (error) {
-            console.error('Error creating project:', error);
-            showErrorToast(
-                t(
-                    'errors.changeNotSaved',
-                    "Couldn't save your change. Try again."
-                ),
-                error
-            );
-        }
+        // The form shows the error and stays open when this fails
+        await createProject(project);
+        refreshProjects().catch(() => undefined);
     };
 
     // Reloads the full project list and keeps the global store in step.
@@ -317,6 +309,42 @@ const AreaDetails: React.FC = () => {
         (t) => t.status === 'done' || t.status === 2
     );
 
+    // What the open tab lists can be added from the end of the tab row, and
+    // from the tab itself while it is empty. Someone who can only view the
+    // area gets neither.
+    const canEdit = area.can_edit !== false;
+    const addActions: Partial<
+        Record<AreaTab, { label: string; onClick: () => void }>
+    > = {
+        ...(canEdit && canCreateProjects
+            ? {
+                  projects: {
+                      label: t('projects.newProject', 'New Project'),
+                      onClick: () => setIsNewProjectOpen(true),
+                  },
+                  goals: {
+                      label: t('goals.newGoal', 'New Goal'),
+                      onClick: () => setIsNewGoalOpen(true),
+                  },
+              }
+            : {}),
+        ...(canEdit
+            ? {
+                  tasks: {
+                      label: t('tasks.addTask', 'Add Task'),
+                      onClick: () =>
+                          openCapture(
+                              'task',
+                              null,
+                              `~${formatTokenName(area.name)} `
+                          ),
+                  },
+              }
+            : {}),
+    };
+    const addAction = addActions[activeTab];
+    const emptyActions = addAction ? [{ ...addAction, icon: PlusIcon }] : [];
+
     const tabClass = (tab: AreaTab) =>
         `relative flex items-center self-stretch py-2.5 text-sm font-medium transition-colors ${
             activeTab === tab
@@ -339,46 +367,43 @@ const AreaDetails: React.FC = () => {
                 onLeaveClick={() => setIsLeaveConfirmOpen(true)}
             />
 
-            <div className="mb-4">
-                <div className="flex items-center min-h-[2.5rem]">
-                    <div className="flex items-center gap-4 sm:gap-6 self-stretch pl-2 sm:pl-3">
-                        <button
-                            type="button"
-                            onClick={() => setActiveTab('projects')}
-                            className={tabClass('projects')}
-                            aria-pressed={activeTab === 'projects'}
-                        >
-                            {t('projects.title', 'Projects')} (
-                            {areaProjects.length})
-                        </button>
-                        <button
-                            type="button"
-                            onClick={() => setActiveTab('goals')}
-                            className={tabClass('goals')}
-                            aria-pressed={activeTab === 'goals'}
-                        >
-                            {t('goals.title', 'Goals')} ({areaGoals.length})
-                        </button>
-                        <button
-                            type="button"
-                            onClick={() => setActiveTab('tasks')}
-                            className={tabClass('tasks')}
-                            aria-pressed={activeTab === 'tasks'}
-                        >
-                            {t('areas.tasksInArea', 'Tasks')} (
-                            {areaTasks.length})
-                        </button>
-                        <button
-                            type="button"
-                            onClick={() => setActiveTab('timeline')}
-                            className={tabClass('timeline')}
-                            aria-pressed={activeTab === 'timeline'}
-                        >
-                            {t('projectTimeline.title', 'Timeline')}
-                        </button>
-                    </div>
+            <TabRow add={addAction} testId="area-add">
+                <div className="flex items-center gap-4 sm:gap-6 self-stretch pl-2 sm:pl-3">
+                    <button
+                        type="button"
+                        onClick={() => setActiveTab('projects')}
+                        className={tabClass('projects')}
+                        aria-pressed={activeTab === 'projects'}
+                    >
+                        {t('projects.title', 'Projects')} ({areaProjects.length}
+                        )
+                    </button>
+                    <button
+                        type="button"
+                        onClick={() => setActiveTab('goals')}
+                        className={tabClass('goals')}
+                        aria-pressed={activeTab === 'goals'}
+                    >
+                        {t('goals.title', 'Goals')} ({areaGoals.length})
+                    </button>
+                    <button
+                        type="button"
+                        onClick={() => setActiveTab('tasks')}
+                        className={tabClass('tasks')}
+                        aria-pressed={activeTab === 'tasks'}
+                    >
+                        {t('areas.tasksInArea', 'Tasks')} ({areaTasks.length})
+                    </button>
+                    <button
+                        type="button"
+                        onClick={() => setActiveTab('timeline')}
+                        className={tabClass('timeline')}
+                        aria-pressed={activeTab === 'timeline'}
+                    >
+                        {t('projectTimeline.title', 'Timeline')}
+                    </button>
                 </div>
-            </div>
+            </TabRow>
 
             {activeTab === 'timeline' && <RoadmapChart areaUid={area.uid} />}
 
@@ -394,13 +419,7 @@ const AreaDetails: React.FC = () => {
                             'areas.noProjectsHint',
                             'Projects you put in this area show here with their progress.'
                         )}
-                        actions={[
-                            {
-                                label: t('projects.newProject', 'New Project'),
-                                icon: PlusIcon,
-                                onClick: () => setIsNewProjectOpen(true),
-                            },
-                        ]}
+                        actions={emptyActions}
                     />
                 ) : (
                     <div className="space-y-6">
@@ -453,13 +472,7 @@ const AreaDetails: React.FC = () => {
                             'goals.noGoalsInAreaHint',
                             'Goals you link to this area show here.'
                         )}
-                        actions={[
-                            {
-                                label: t('goals.newGoal', 'New Goal'),
-                                icon: PlusIcon,
-                                onClick: () => setIsNewGoalOpen(true),
-                            },
-                        ]}
+                        actions={emptyActions}
                     />
                 ) : (
                     <div
@@ -487,18 +500,7 @@ const AreaDetails: React.FC = () => {
                             'areas.noTasksHint',
                             'Tasks with this area show here, whether or not they have a project.'
                         )}
-                        actions={[
-                            {
-                                label: t('tasks.addTask', 'Add Task'),
-                                icon: PlusIcon,
-                                onClick: () =>
-                                    openCapture(
-                                        'task',
-                                        null,
-                                        `~${formatTokenName(area.name)} `
-                                    ),
-                            },
-                        ]}
+                        actions={emptyActions}
                     />
                 ) : (
                     <div className="space-y-6">
@@ -547,6 +549,7 @@ const AreaDetails: React.FC = () => {
                     isOpen={isNewGoalOpen}
                     onClose={() => setIsNewGoalOpen(false)}
                     defaultAreaId={area.id}
+                    onCreated={() => undefined}
                 />
             )}
 

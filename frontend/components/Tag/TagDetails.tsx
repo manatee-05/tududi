@@ -19,7 +19,6 @@ import { FolderIcon as FolderOutlineIcon } from '@heroicons/react/24/outline';
 import { Task } from '../../entities/Task';
 import { Note } from '../../entities/Note';
 import { Project, ProjectStatus } from '../../entities/Project';
-import { updateProject } from '../../utils/projectsService';
 import TaskList from '../Task/TaskList';
 import GroupedTaskList from '../Task/GroupedTaskList';
 import ProjectItem from '../Project/ProjectItem';
@@ -38,6 +37,14 @@ import { isSomedayName } from '../../utils/someday';
 import { getCsrfToken } from '../../utils/csrfService';
 import { SortOption } from '../Shared/SortFilterButton';
 import IconSortDropdown from '../Shared/IconSortDropdown';
+import TabRow from '../Shared/TabRow';
+import ProjectModal from '../Project/ProjectModal';
+import {
+    createProject,
+    fetchProjects,
+    updateProject,
+} from '../../utils/projectsService';
+import { useCan } from '../../hooks/useCan';
 
 const TagDetails: React.FC = () => {
     const { t } = useTranslation();
@@ -53,6 +60,9 @@ const TagDetails: React.FC = () => {
     const setStoreTags = useStore((state) => state.tagsStore.setTags);
     const [loading, setLoading] = useState(true);
     const [reloadKey, setReloadKey] = useState(0);
+    const areas = useStore((state) => state.areasStore.areas);
+    const canCreateProjects = useCan('create_projects');
+    const [isNewProjectOpen, setIsNewProjectOpen] = useState(false);
     const [error, setError] = useState<string | null>(null);
 
     // Search, filter, and sort state
@@ -548,6 +558,34 @@ const TagDetails: React.FC = () => {
         );
     }
 
+    const handleCreateProject = async (project: Project) => {
+        // The form shows the error and stays open when this fails
+        await createProject(project);
+        fetchProjects('all', '')
+            .then(setProjects)
+            .catch(() => undefined);
+    };
+
+    // What the open tab lists, added with this tag already on it
+    const tagText = `#${formatTokenName(tag.name)} `;
+    const addActions = {
+        tasks: {
+            label: t('tasks.addTask', 'Add Task'),
+            onClick: () => openCapture('task', null, tagText),
+        },
+        notes: {
+            label: t('notes.new', 'New Note'),
+            onClick: () => openCapture('note', null, tagText),
+        },
+        projects: canCreateProjects
+            ? {
+                  label: t('projects.newProject', 'New Project'),
+                  onClick: () => setIsNewProjectOpen(true),
+              }
+            : null,
+    };
+    const addAction = addActions[activeTab];
+
     return (
         <div className="w-full px-2 sm:px-4 lg:px-6 pt-4 pb-12">
             {/* Tag header, same card as goal and area details */}
@@ -593,45 +631,39 @@ const TagDetails: React.FC = () => {
             </div>
 
             {/* Tabs */}
-            <div className="mb-4">
-                <div className="flex items-center min-h-[2.5rem]">
-                    <div className="flex items-center gap-4 sm:gap-6 self-stretch pl-2 sm:pl-3">
-                        {(
+            <TabRow add={addAction} testId="tag-add">
+                <div className="flex items-center gap-4 sm:gap-6 self-stretch pl-2 sm:pl-3">
+                    {(
+                        [
                             [
-                                [
-                                    'tasks',
-                                    t('tasks.title', 'Tasks'),
-                                    displayTasks.length,
-                                ],
-                                [
-                                    'notes',
-                                    t('notes.title', 'Notes'),
-                                    notes.length,
-                                ],
-                                [
-                                    'projects',
-                                    t('projects.title', 'Projects'),
-                                    projects.length,
-                                ],
-                            ] as const
-                        ).map(([tab, label, count]) => (
-                            <button
-                                key={tab}
-                                type="button"
-                                onClick={() => setActiveTab(tab)}
-                                className={`relative flex items-center self-stretch py-2.5 text-sm font-medium transition-colors ${
-                                    activeTab === tab
-                                        ? 'text-gray-900 dark:text-gray-100 after:absolute after:bottom-0 after:left-px after:right-px after:h-0.5 after:rounded-full after:bg-gray-900 dark:after:bg-gray-100'
-                                        : 'text-gray-500 hover:text-gray-800 dark:text-gray-400 dark:hover:text-gray-200'
-                                }`}
-                                aria-pressed={activeTab === tab}
-                            >
-                                {label} ({count})
-                            </button>
-                        ))}
-                    </div>
+                                'tasks',
+                                t('tasks.title', 'Tasks'),
+                                displayTasks.length,
+                            ],
+                            ['notes', t('notes.title', 'Notes'), notes.length],
+                            [
+                                'projects',
+                                t('projects.title', 'Projects'),
+                                projects.length,
+                            ],
+                        ] as const
+                    ).map(([tab, label, count]) => (
+                        <button
+                            key={tab}
+                            type="button"
+                            onClick={() => setActiveTab(tab)}
+                            className={`relative flex items-center self-stretch py-2.5 text-sm font-medium transition-colors ${
+                                activeTab === tab
+                                    ? 'text-gray-900 dark:text-gray-100 after:absolute after:bottom-0 after:left-px after:right-px after:h-0.5 after:rounded-full after:bg-gray-900 dark:after:bg-gray-100'
+                                    : 'text-gray-500 hover:text-gray-800 dark:text-gray-400 dark:hover:text-gray-200'
+                            }`}
+                            aria-pressed={activeTab === tab}
+                        >
+                            {label} ({count})
+                        </button>
+                    ))}
                 </div>
-            </div>
+            </TabRow>
 
             {/* Tasks Section */}
             {activeTab === 'tasks' && (
@@ -852,18 +884,7 @@ const TagDetails: React.FC = () => {
                                 'tags.noTasksHint',
                                 'Add this tag to a task, a note or a project to see it here.'
                             )}
-                            actions={[
-                                {
-                                    label: t('tasks.addTask', 'Add Task'),
-                                    icon: PlusIcon,
-                                    onClick: () =>
-                                        openCapture(
-                                            'task',
-                                            null,
-                                            `#${formatTokenName(tag.name)} `
-                                        ),
-                                },
-                            ]}
+                            actions={[{ ...addActions.tasks, icon: PlusIcon }]}
                         />
                     )}
                 </div>
@@ -1038,7 +1059,37 @@ const TagDetails: React.FC = () => {
                 </div>
             )}
 
+            {activeTab === 'notes' && notes.length === 0 && (
+                <BlankSlate
+                    section
+                    title={t('tags.noNotesTitle', 'No Notes With This Tag')}
+                    hint={t(
+                        'tags.noNotesHint',
+                        'Notes with this tag show here.'
+                    )}
+                    actions={[{ ...addActions.notes, icon: PlusIcon }]}
+                />
+            )}
+
             {/* Projects Section */}
+            {activeTab === 'projects' && projects.length === 0 && (
+                <BlankSlate
+                    section
+                    title={t(
+                        'tags.noProjectsTitle',
+                        'No Projects With This Tag'
+                    )}
+                    hint={t(
+                        'tags.noProjectsHint',
+                        'Projects with this tag show here.'
+                    )}
+                    actions={
+                        addActions.projects
+                            ? [{ ...addActions.projects, icon: PlusIcon }]
+                            : []
+                    }
+                />
+            )}
             {activeTab === 'projects' && projects.length > 0 && (
                 <div className="mb-8">
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -1070,6 +1121,16 @@ const TagDetails: React.FC = () => {
                         })}
                     </div>
                 </div>
+            )}
+
+            {isNewProjectOpen && (
+                <ProjectModal
+                    isOpen={isNewProjectOpen}
+                    onClose={() => setIsNewProjectOpen(false)}
+                    onSave={handleCreateProject}
+                    areas={areas}
+                    defaultTags={[tag.name]}
+                />
             )}
 
             {/* Tag Modal */}

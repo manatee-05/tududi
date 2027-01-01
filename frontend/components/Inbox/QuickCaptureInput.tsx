@@ -164,6 +164,8 @@ interface QuickCaptureInputProps {
     // The project the box was opened from. A task or note with no +project,
     // or with this project's name, is linked to it by uid.
     defaultProject?: CaptureProject | null;
+    // The goal the box was opened from. Every task is linked to it.
+    defaultGoalId?: number | null;
     compact?: boolean;
     onClose?: () => void;
     onCaptured?: (items: CapturedItem[]) => void;
@@ -269,6 +271,7 @@ const QuickCaptureInput = React.forwardRef<
             resetKey,
             prefillText,
             defaultProject = null,
+            defaultGoalId = null,
             compact = false,
             onClose,
             onCaptured,
@@ -427,6 +430,7 @@ const QuickCaptureInput = React.forwardRef<
         const urlPreviewRequestIdRef = useRef(0);
         const dismissedPreviewUrlRef = useRef<string | null>(null);
         const lastAnalyzedTextRef = useRef<string>('');
+        const lastPrefillRef = useRef<string>('');
 
         const isEditMode = mode === 'edit';
 
@@ -439,7 +443,15 @@ const QuickCaptureInput = React.forwardRef<
 
         useEffect(() => {
             setTarget(defaultTarget);
-            if (prefillText) setInputText(prefillText);
+            // Opening text that nobody added to goes away when the box opens
+            // somewhere else, or an item would land in the last place.
+            const untouched = lastPrefillRef.current;
+            lastPrefillRef.current = prefillText || '';
+            if (prefillText) {
+                setInputText(prefillText);
+            } else if (untouched) {
+                setInputText((text) => (text === untouched ? '' : text));
+            }
         }, [resetKey, defaultTarget, prefillText]);
 
         useEffect(() => {
@@ -1924,6 +1936,7 @@ const QuickCaptureInput = React.forwardRef<
                             projectUid,
                             useStore.getState().areasStore?.areas ?? []
                         ),
+                        ...(defaultGoalId ? { goal_id: defaultGoalId } : {}),
                         completed_at: null,
                     },
                     analysis
@@ -2164,6 +2177,9 @@ const QuickCaptureInput = React.forwardRef<
             const raw =
                 inputText.trim() || (withFiles ? titleFromFiles(files) : '');
             if (!raw || isSaving || isPreparingFiles) return;
+            // Only the text the box opened with, such as +"Project": there is
+            // nothing to add yet, and a second Enter would save it as an item
+            if (!withFiles && prefillText && raw === prefillText.trim()) return;
 
             const texts = splitCaptureText(raw, captureSettings.oneItemPerLine);
             const captured: CapturedItem[] = [];

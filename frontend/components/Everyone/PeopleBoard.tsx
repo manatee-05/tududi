@@ -30,6 +30,9 @@ import { fetchProfile, updateUiSettings } from '../../utils/profileService';
 import BoardTaskRow from './BoardTaskRow';
 import { isTaskCompleted } from '../../constants/taskStatus';
 import { useToast } from '../Shared/ToastContext';
+import NewItemButton from '../Shared/NewItemButton';
+import { onCaptureSaved, openCapture } from '../../utils/captureUi';
+import { formatTokenName } from '../../utils/inboxTokens';
 import {
     mergeVisibleOrder,
     resetSortableCursor,
@@ -289,6 +292,27 @@ const PersonColumn: React.FC<PersonColumnProps> = ({
                     })
                 )}
             </div>
+            <div className="shrink-0 px-3 pb-3">
+                <NewItemButton
+                    quiet
+                    label={t('tasks.addTask', 'Add Task')}
+                    ariaLabel={t(
+                        'everyone.addTaskFor',
+                        'Add Task for {{name}}',
+                        {
+                            name: col.person.name,
+                        }
+                    )}
+                    onClick={() =>
+                        openCapture(
+                            'task',
+                            null,
+                            `@${formatTokenName(col.person.name)} `
+                        )
+                    }
+                    testId={`person-column-add-${col.person.uid}`}
+                />
+            </div>
         </section>
     );
 };
@@ -358,6 +382,8 @@ function PeopleBoard<T extends EveryoneResponse>({
 
     useEffect(() => {
         load();
+        // A task added with the capture box shows up without a reload
+        return onCaptureSaved(() => void load());
     }, [load]);
 
     const removeLocally = useCallback((taskUid: string) => {

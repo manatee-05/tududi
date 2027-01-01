@@ -22,6 +22,8 @@ interface GoalModalProps {
     onSaved?: (goal: Goal) => void;
     // Pre-selected area for a new goal
     defaultAreaId?: number | null;
+    // Called with a new goal, which then does not open its own page
+    onCreated?: (goal: Goal) => void;
 }
 
 const emptyGoal = (): Partial<Goal> => ({
@@ -51,13 +53,14 @@ const toFormData = (
         : { ...emptyGoal(), area_id: defaultAreaId ?? null };
 
 // Creates a goal, or edits one, in the side panel. A new goal opens its page
-// once saved, the same as before the panel existed.
+// once saved, unless the page it was added from takes it with onCreated.
 const GoalModal: React.FC<GoalModalProps> = ({
     isOpen,
     onClose,
     goal,
     onSaved,
     defaultAreaId,
+    onCreated,
 }) => {
     const { t } = useTranslation();
     const navigate = useNavigate();
@@ -133,6 +136,12 @@ const GoalModal: React.FC<GoalModalProps> = ({
                     .goalsStore.setGoals([...current, result.goal]);
                 showSuccessToast(t('success.goalCreated', 'Goal created'));
                 onClose();
+                if (onCreated) {
+                    // The list answer has the area and the counts
+                    loadGoals(true);
+                    onCreated(result.goal);
+                    return;
+                }
                 navigate(
                     createGoalUrl({
                         uid: result.goal.uid!,

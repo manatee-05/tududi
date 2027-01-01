@@ -109,6 +109,21 @@ async function findLeavableUids(userId, resourceType, resourceUids) {
     return new Set(rows.map((r) => r.resource_uid));
 }
 
+// Uids of the given resources shared with the user with read and write access.
+async function findWritableUids(userId, resourceType, resourceUids) {
+    if (resourceUids.length === 0) return new Set();
+    const rows = await findAccepted(
+        {
+            user_id: userId,
+            resource_type: resourceType,
+            resource_uid: resourceUids,
+            access_level: 'rw',
+        },
+        ['resource_uid']
+    );
+    return new Set(rows.map((r) => r.resource_uid));
+}
+
 module.exports = {
     findAccepted,
     countAccepted,
@@ -116,4 +131,5 @@ module.exports = {
     countDistinctUsersByResource,
     findSharedResourceUids,
     findLeavableUids,
+    findWritableUids,
 };

@@ -1,7 +1,9 @@
 import React, { useEffect, useState, useRef, useMemo } from 'react';
 import { PlusIcon } from '@heroicons/react/24/outline';
 import BlankSlate from './Shared/BlankSlate';
-import { openCapture } from '../utils/captureUi';
+import { onCaptureSaved, openCapture } from '../utils/captureUi';
+import { formatTokenName } from '../utils/inboxTokens';
+import NewItemButton from './Shared/NewItemButton';
 import { formatDate } from '../utils/dateUtils';
 import LoadError from './Shared/LoadError';
 import { Skeleton } from './Shared/Skeleton';
@@ -83,6 +85,8 @@ const Tasks: React.FC = () => {
     const [totalCount, setTotalCount] = useState(0);
     const DEFAULT_LIMIT = 20;
     const [limit, setLimit] = useState(DEFAULT_LIMIT);
+
+    const [reloadKey, setReloadKey] = useState(0);
 
     const dropdownRef = useRef<HTMLDivElement>(null);
     const location = useLocation();
@@ -364,7 +368,14 @@ const Tasks: React.FC = () => {
                   }
                 : undefined
         );
-    }, [location, isMobile, groupBy, isUpcomingView, focusId]);
+    }, [location, isMobile, groupBy, isUpcomingView, focusId, reloadKey]);
+
+    // The upcoming and grouped lists come sorted into groups by the server, so
+    // they are read again once something is added
+    useEffect(() => {
+        if (!isUpcomingView && groupBy !== 'project') return undefined;
+        return onCaptureSaved(() => setReloadKey((key) => key + 1));
+    }, [isUpcomingView, groupBy]);
 
     useEffect(() => {
         const handleResize = () => {
@@ -613,6 +624,15 @@ const Tasks: React.FC = () => {
               ]
             : []),
     ];
+
+    // On a tag's list the new task starts with that tag. There is nothing to
+    // add to a list of finished tasks.
+    const canAdd = status !== 'completed' && status !== 'done';
+    const addTask = {
+        label: t('tasks.addTask', 'Add Task'),
+        onClick: () =>
+            openCapture('task', null, tag ? `#${formatTokenName(tag)} ` : ''),
+    };
 
     const description = getDescription(query, projects, t, location.pathname);
 
@@ -938,6 +958,9 @@ const Tasks: React.FC = () => {
                                 </div>
                             }
                         />
+                        {canAdd && (
+                            <NewItemButton {...addTask} testId="tasks-add" />
+                        )}
                     </div>
                 </div>
 
@@ -1192,13 +1215,11 @@ const Tasks: React.FC = () => {
                                     'tasks.blankSlateHint',
                                     'Tasks that fit your filters show here. Add one, or change the filters.'
                                 )}
-                                actions={[
-                                    {
-                                        label: t('tasks.addTask', 'Add Task'),
-                                        icon: PlusIcon,
-                                        onClick: () => openCapture('task'),
-                                    },
-                                ]}
+                                actions={
+                                    canAdd
+                                        ? [{ ...addTask, icon: PlusIcon }]
+                                        : []
+                                }
                             >
                                 <FocusEmptyHint className="mt-6" />
                             </BlankSlate>

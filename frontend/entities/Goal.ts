@@ -19,6 +19,8 @@ export interface Goal {
     color?: string;
     created_at?: string;
     updated_at?: string;
+    // the viewer may change the goal and add things to it
+    can_edit?: boolean;
     Area?: Area | null;
     Tasks?: Task[];
     Projects?: Project[];

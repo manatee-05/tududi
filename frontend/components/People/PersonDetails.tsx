@@ -1,6 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import BlankSlate from '../Shared/BlankSlate';
-import { QueueListIcon } from '@heroicons/react/24/outline';
+import TabRow from '../Shared/TabRow';
+import { onCaptureSaved, openCapture } from '../../utils/captureUi';
+import { formatTokenName } from '../../utils/inboxTokens';
+import { PlusIcon, QueueListIcon } from '@heroicons/react/24/outline';
 import { Skeleton } from '../Shared/Skeleton';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -72,9 +75,9 @@ const PersonDetails: React.FC = () => {
     const [memberEditOpen, setMemberEditOpen] = useState(false);
     const [memberRemoveOpen, setMemberRemoveOpen] = useState(false);
 
-    const load = async () => {
+    const load = async (silent = false) => {
         if (!uid) return;
-        setLoading(true);
+        if (!silent) setLoading(true);
         try {
             const p = await fetchPersonByUid(uid);
             setPerson(p);
@@ -101,6 +104,8 @@ const PersonDetails: React.FC = () => {
 
     useEffect(() => {
         load();
+        // A task added with the capture box shows up without a reload
+        return onCaptureSaved(() => void load(true));
     }, [uid]);
 
     const handleSave = async (data: Partial<Person>) => {
@@ -203,6 +208,18 @@ const PersonDetails: React.FC = () => {
 
     const pillClass =
         'inline-flex items-center gap-1.5 rounded-lg bg-white px-3 py-1.5 text-sm font-medium text-gray-700 shadow-sm transition-colors hover:bg-gray-50 dark:bg-gray-900 dark:text-gray-200 dark:hover:bg-gray-800';
+
+    const addTask = person.archived
+        ? null
+        : {
+              label: t('tasks.addTask', 'Add Task'),
+              onClick: () =>
+                  openCapture(
+                      'task',
+                      null,
+                      `@${formatTokenName(person.name)} `
+                  ),
+          };
 
     return (
         <div className="w-full px-2 sm:px-4 lg:px-6 pt-4 pb-12">
@@ -401,11 +418,13 @@ const PersonDetails: React.FC = () => {
             />
 
             {/* Tabs */}
-            <div className="mb-4 flex items-center min-h-[2.5rem] gap-4 sm:gap-6 pl-2 sm:pl-3">
-                <span className="relative flex items-center self-stretch py-2.5 text-sm font-medium text-gray-900 dark:text-gray-100 after:absolute after:bottom-0 after:left-px after:right-px after:h-0.5 after:rounded-full after:bg-gray-900 dark:after:bg-gray-100">
-                    {t('tasks.title', 'Tasks')} ({assignedTasks.length})
-                </span>
-            </div>
+            <TabRow add={addTask} testId="person-add">
+                <div className="flex items-center self-stretch pl-2 sm:pl-3">
+                    <span className="relative flex items-center self-stretch py-2.5 text-sm font-medium text-gray-900 dark:text-gray-100 after:absolute after:bottom-0 after:left-px after:right-px after:h-0.5 after:rounded-full after:bg-gray-900 dark:after:bg-gray-100">
+                        {t('tasks.title', 'Tasks')} ({assignedTasks.length})
+                    </span>
+                </div>
+            </TabRow>
 
             {/* Assigned Tasks */}
             <div>
@@ -417,9 +436,12 @@ const PersonDetails: React.FC = () => {
                         })}
                         hint={t(
                             'people.noTasksHint',
-                            'Tasks you assign to this person show here. Assign one from the task itself.'
+                            'Tasks you assign to this person show here.'
                         )}
                         actions={[
+                            ...(addTask
+                                ? [{ ...addTask, icon: PlusIcon }]
+                                : []),
                             {
                                 label: t('goals.openTasks', 'Open All Tasks'),
                                 icon: QueueListIcon,

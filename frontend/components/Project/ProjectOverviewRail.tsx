@@ -3,6 +3,9 @@ import { Link } from 'react-router-dom';
 import { TFunction } from 'i18next';
 import { formatDate } from '../../utils/dateUtils';
 import { PencilIcon, PlusIcon } from '@heroicons/react/24/outline';
+import NewItemButton from '../Shared/NewItemButton';
+import GoalModal from '../Goal/GoalModal';
+import { useCan } from '../../hooks/useCan';
 import { Project } from '../../entities/Project';
 import { Area } from '../../entities/Area';
 import { Goal } from '../../entities/Goal';
@@ -34,7 +37,8 @@ interface ProjectOverviewRailProps {
     t: TFunction;
     onUpdate: (patch: Partial<Project>) => Promise<void>;
     onShareClick: () => void;
-    onCreateNote: () => void;
+    // Left out for someone who can only view the project
+    onCreateNote?: () => void;
     onOpenNote: (note: Note) => void;
 }
 
@@ -94,6 +98,8 @@ const EditableRow: React.FC<{
     editing: boolean;
     onStartEdit: () => void;
     editor: React.ReactNode;
+    // Sits under the editor, or under the row while it has no value
+    action?: React.ReactNode;
     children?: React.ReactNode;
 }> = ({
     label,
@@ -103,6 +109,7 @@ const EditableRow: React.FC<{
     editing,
     onStartEdit,
     editor,
+    action,
     children,
 }) => (
     <div className="group py-2 text-sm">
@@ -133,6 +140,9 @@ const EditableRow: React.FC<{
             </dd>
         </div>
         {editing && <div className="mt-2">{editor}</div>}
+        {action && (editing || !hasValue) && (
+            <div className="mt-2 flex justify-end">{action}</div>
+        )}
     </div>
 );
 
@@ -153,6 +163,8 @@ const ProjectOverviewRail: React.FC<ProjectOverviewRailProps> = ({
     const [editing, setEditing] = useState<EditableField>(null);
     const [goals, setGoals] = useState<Goal[]>([]);
     const [tagDraft, setTagDraft] = useState<string[]>([]);
+    const [isNewGoalOpen, setIsNewGoalOpen] = useState(false);
+    const canCreateGoals = useCan('create_projects');
 
     useEffect(() => {
         if (editing !== 'goal' || goals.length > 0) return;
@@ -376,6 +388,17 @@ const ProjectOverviewRail: React.FC<ProjectOverviewRailProps> = ({
                         hasValue={!!goal?.title || !!project.is_maintenance}
                         editing={editing === 'goal'}
                         onStartEdit={() => setEditing('goal')}
+                        action={
+                            canManageShares &&
+                            canCreateGoals && (
+                                <NewItemButton
+                                    quiet
+                                    label={t('goals.newGoal', 'New Goal')}
+                                    onClick={() => setIsNewGoalOpen(true)}
+                                    testId="project-new-goal"
+                                />
+                            )
+                        }
                         editor={
                             <GoalDropdown
                                 goalId={project.goal_id ?? goal?.id ?? null}
@@ -563,21 +586,21 @@ const ProjectOverviewRail: React.FC<ProjectOverviewRailProps> = ({
                         : undefined
                 }
                 action={
-                    <button
-                        type="button"
-                        onClick={onCreateNote}
-                        className="rounded-md p-1 text-gray-400 hover:bg-gray-100 hover:text-gray-700 dark:hover:bg-gray-800 dark:hover:text-gray-200"
-                        aria-label={t('project.addNote', 'Add Note')}
-                    >
-                        <PlusIcon className="h-4 w-4" />
-                    </button>
+                    onCreateNote && (
+                        <NewItemButton
+                            quiet
+                            label={t('notes.new', 'New Note')}
+                            onClick={onCreateNote}
+                            testId="project-new-note"
+                        />
+                    )
                 }
             >
                 {recentNotes.length === 0 ? (
                     <p className="text-sm text-gray-500 dark:text-gray-400">
                         {t(
                             'project.noNotesYet',
-                            'No notes. Add one with the plus button.'
+                            'Notes you add to this project show here.'
                         )}
                     </p>
                 ) : (
@@ -610,6 +633,29 @@ const ProjectOverviewRail: React.FC<ProjectOverviewRailProps> = ({
                     </ul>
                 )}
             </Panel>
+
+            {isNewGoalOpen && (
+                <GoalModal
+                    isOpen={isNewGoalOpen}
+                    onClose={() => setIsNewGoalOpen(false)}
+                    defaultAreaId={
+                        areas.some(
+                            (entry) =>
+                                entry.id === project.area_id &&
+                                entry.can_edit !== false
+                        )
+                            ? project.area_id
+                            : null
+                    }
+                    onCreated={(created) => {
+                        setGoals([]);
+                        save({
+                            goal_id: created.id,
+                            is_maintenance: false,
+                        });
+                    }}
+                />
+            )}
         </div>
     );
 };
