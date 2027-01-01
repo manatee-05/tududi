@@ -84,6 +84,9 @@ This document explains how recurring tasks work in tududi from a user behavior p
 14. **Each occurrence looks like a separate task in the UI:**
     - But it's really the same task showing at different dates
 
+    - On the Calendar, every later occurrence in the dates in view shows, up to the end date. `GET /api/tasks/repeats?from=&to=` (up to 100 days) returns their days, worked out by `operations/repeats.js` with the same steps as completing. Nothing is created. For a late task, days before today are left out; a completion-based one counts from today
+    - A later occurrence can be opened but not dragged, and its checkbox is locked until the ones before it are done, on the Calendar and in Upcoming (`later_occurrence`). Work time planned for a later occurrence is locked the same way
+
 15. **You can see completion history:**
     - A recurring task's side panel and its full page have a History section, shown once there is something to list
     - Each occurrence shows the date it was scheduled for and the date it was completed, or Skipped

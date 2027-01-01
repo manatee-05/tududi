@@ -62,8 +62,8 @@ export const itemTooltip = (
 ): string =>
     [
         event.title,
-        kindLabel(itemKind(event), t),
         isAllDay(event) ? '' : itemTime(event),
+        kindLabel(itemKind(event), t),
         event.type === 'work' ? dueLabel(event.dueDate, t, language) : '',
         event.repeats ? t('calendar.repeats', 'Repeats') : '',
     ]
@@ -116,6 +116,9 @@ const CalendarItemLabel: React.FC<CalendarItemLabelProps> = ({
             {event.canToggle !== undefined && onComplete && (
                 <TaskCheckbox
                     onItem
+                    // A phone's month cell has room for the icon only; a tap
+                    // there opens the task.
+                    className="[@container(max-width:60px)]:hidden"
                     name={event.title}
                     checked={!!event.done}
                     lockedReason={lockedReason(event, t)}
@@ -130,7 +133,7 @@ const CalendarItemLabel: React.FC<CalendarItemLabelProps> = ({
                         <span className="sr-only">{kindLabel(kind, t)}: </span>
                     )}
                     <span
-                        className={`min-w-0 flex-1 ${
+                        className={`min-w-0 flex-1 [@container(max-width:60px)]:hidden ${
                             height >= 60 && !wide
                                 ? 'line-clamp-2 break-words'
                                 : 'truncate'

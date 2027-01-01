@@ -49,7 +49,7 @@ The brand stays the product's own: the Tasks mark, the blue accent, Outfit and I
 | --- | --- | --- | --- |
 | FEED-1 | meets | `Shared/ToastContext.tsx`, `Shared/Notice.tsx` | Results are toasts. Lasting states, such as offline, a payment problem or a page that did not load, are notices in the page. |
 | FEED-2 to FEED-5 | meets | `Shared/ToastContext.tsx` | Top centre, dark surface, 4, 6 and 8 seconds, up to three. |
-| FEED-6 | meets | `Shared/ToastContext.tsx` | Archiving, unpinning, completing a project, moving to Someday and taking something off a list offer Undo. Deleting is final in this app, so it asks first instead. |
+| FEED-6 | meets | `Shared/ToastContext.tsx`, `Task/useCompleteTask.ts` | Completing a task, archiving, unpinning, completing a project, moving to Someday, removing work time on the calendar and taking something off a list offer Undo. Deleting is final in this app, so it asks first instead. |
 | FEED-7 | meets | `Shared/ToastContext.tsx`, `Shared/Notice.tsx` | Status and alert roles on toasts and notices. |
 | FEED-8 | meets | `utils/errorText.ts`, `public/locales/en` | Errors say what happened and what to do. Errors from the server get a next step when they lack one. |
 

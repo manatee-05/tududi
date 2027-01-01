@@ -19,8 +19,8 @@ import {
     isAllDay,
     isOnDay,
     eventLook,
-    isDraggable,
     itemKind,
+    dragLook,
 } from './calendarLayout';
 import CalendarItemLabel, { itemTooltip } from './CalendarItemLabel';
 import { formatDate } from '../../utils/dateUtils';
@@ -31,10 +31,14 @@ interface CalendarMonthViewProps {
     onDateClick?: (date: Date) => void;
     onEventClick?: (event: CalendarEvent) => void;
     onComplete?: (event: CalendarEvent) => void;
-    onEventDrop?: (eventId: string, newDate: Date) => void;
+    // `events` already holds the dragged item on the day it would land on.
+    draggingId?: string | null;
+    onDragStart?: (e: React.PointerEvent, event: CalendarEvent) => void;
     // Opens a day that has more than fits in its cell.
     onShowDay?: (date: Date) => void;
 }
+
+const SHOWN_PER_DAY = 3;
 
 // Due dates come first, so work time and meetings never push one out of sight.
 const rank = (event: CalendarEvent) => {
@@ -48,12 +52,12 @@ const CalendarMonthView: React.FC<CalendarMonthViewProps> = ({
     onDateClick,
     onEventClick,
     onComplete,
-    onEventDrop,
     onShowDay,
+    draggingId = null,
+    onDragStart,
 }) => {
     const { t, i18n } = useTranslation();
     const [firstDayOfWeek, setFirstDayOfWeek] = useState(1);
-    const [draggedEventId, setDraggedEventId] = useState<string | null>(null);
 
     useEffect(() => {
         const loadFirstDayOfWeek = async () => {
@@ -94,28 +98,6 @@ const CalendarMonthView: React.FC<CalendarMonthViewProps> = ({
         ];
     };
 
-    const handleDragStart = (event: CalendarEvent, e: React.DragEvent) => {
-        e.stopPropagation();
-        setDraggedEventId(event.id);
-        e.dataTransfer.effectAllowed = 'move';
-        e.dataTransfer.setData('text/plain', event.id);
-    };
-
-    const handleDragEnd = () => setDraggedEventId(null);
-
-    const handleDragOver = (e: React.DragEvent) => {
-        e.preventDefault();
-        e.dataTransfer.dropEffect = 'move';
-    };
-
-    const handleDrop = (day: Date, e: React.DragEvent) => {
-        e.preventDefault();
-        e.stopPropagation();
-        const eventId = e.dataTransfer.getData('text/plain');
-        if (eventId && onEventDrop) onEventDrop(eventId, day);
-        setDraggedEventId(null);
-    };
-
     return (
         <div className="h-full bg-white dark:bg-gray-700 rounded-xl shadow-sm overflow-hidden flex flex-col border border-gray-200 dark:border-gray-600">
             {/* Weekday headers */}
@@ -140,6 +122,14 @@ const CalendarMonthView: React.FC<CalendarMonthViewProps> = ({
                                 rank(a) - rank(b) ||
                                 a.start.getTime() - b.start.getTime()
                         );
+                    // The dragged item shows even on a day that is full.
+                    const shown = dayEvents.slice(0, SHOWN_PER_DAY);
+                    const dragged = dayEvents.find(
+                        (event) => event.id === draggingId
+                    );
+                    if (dragged && !shown.includes(dragged)) {
+                        shown[SHOWN_PER_DAY - 1] = dragged;
+                    }
                     const isCurrentMonth = isSameMonth(day, currentDate);
                     const isTodayDate = isToday(day);
 
@@ -147,8 +137,8 @@ const CalendarMonthView: React.FC<CalendarMonthViewProps> = ({
                         <div
                             key={day.toString()}
                             onClick={() => onDateClick?.(day)}
-                            onDragOver={handleDragOver}
-                            onDrop={(e) => handleDrop(day, e)}
+                            data-drop="day"
+                            data-date={format(day, 'yyyy-MM-dd')}
                             className={`p-2 border-b border-gray-100 dark:border-gray-600 cursor-pointer flex flex-col min-h-[90px] transition-colors ${
                                 !isCurrentMonth
                                     ? 'bg-gray-50 dark:bg-gray-800'
@@ -176,23 +166,20 @@ const CalendarMonthView: React.FC<CalendarMonthViewProps> = ({
                             </div>
 
                             <div className="space-y-0.5 overflow-hidden flex-1">
-                                {dayEvents.slice(0, 3).map((event) => (
+                                {shown.map((event) => (
                                     <div
                                         key={event.id}
-                                        draggable={isDraggable(event)}
-                                        onDragStart={(e) =>
-                                            handleDragStart(event, e)
+                                        onPointerDown={(e) =>
+                                            onDragStart?.(e, event)
                                         }
-                                        onDragEnd={handleDragEnd}
                                         onClick={(e) => {
                                             e.stopPropagation();
                                             onEventClick?.(event);
                                         }}
-                                        className={`text-xs px-1.5 py-1 rounded ${eventLook(event).className} truncate font-medium cursor-pointer hover:opacity-90 transition-opacity ${
-                                            draggedEventId === event.id
-                                                ? 'opacity-40'
-                                                : ''
-                                        }`}
+                                        className={`text-xs px-1.5 py-1 rounded ${eventLook(event).className} truncate font-medium cursor-pointer select-none hover:opacity-90 transition-opacity ${dragLook(
+                                            event,
+                                            draggingId
+                                        )}`}
                                         style={{
                                             backgroundColor:
                                                 eventLook(event).color,
@@ -209,7 +196,7 @@ const CalendarMonthView: React.FC<CalendarMonthViewProps> = ({
                                         />
                                     </div>
                                 ))}
-                                {dayEvents.length > 3 && (
+                                {dayEvents.length > SHOWN_PER_DAY && (
                                     <button
                                         type="button"
                                         onClick={(e) => {
@@ -229,7 +216,7 @@ const CalendarMonthView: React.FC<CalendarMonthViewProps> = ({
                                         )}
                                         className="rounded px-1 text-xs font-medium text-gray-600 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:text-gray-300"
                                     >
-                                        +{dayEvents.length - 3}
+                                        +{dayEvents.length - SHOWN_PER_DAY}
                                     </button>
                                 )}
                             </div>

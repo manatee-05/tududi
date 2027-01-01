@@ -19,7 +19,14 @@ A planned task with a start time is a block of work time. The week and day views
 - Clicking an empty slot opens a dialog that adds a new task there (as work time, or due at that time) or gives an existing task work time.
 - A list beside the week and day views holds the open tasks with no work time from today on. Dragging one onto the grid sets when to work on it; its due date does not change. Its estimate gives the length, or 30 minutes.
 - Drops land on the quarter hour. Two blocks cannot overlap, so a block dropped on another one starts right after it. Blocks may overlap events and due dates.
-- Clicking a block changes its start and length, or removes it. The month view does not show blocks.
+- While something is dragged or resized it is drawn in the slot it would land in, at its real length, and moves from quarter hour to quarter hour. Near the top or bottom edge the grid scrolls. Escape puts it back. On touch screens, hold an item still to pick it up. This covers work time, due and deferred dates, and Google events that can be edited, in the month, week and day views (`Calendar/useCalendarDrag.ts`).
+- Dragging a block back to the list removes its work time, with Undo. The task and its due date stay as they are. Done blocks, due dates and events cannot go to the list.
+- A drop shows at once and is saved after (`Calendar/useWorkTime.ts` saves one change at a time, because saving rewrites the whole day). If saving fails the item goes back and a message says so.
+- Making a block longer stops at the next block.
+- Clicking a block changes its start and length, or removes it. The month view shows blocks too, after the due dates.
+- Work time is tinted with a clock; a due date is solid with a flag, drawn short because it is a moment. A task with both shows both, and its work time says when it is due. A deferred date has its own color and a pause icon. The key above the grid names them (`Calendar/CalendarItemLabel.tsx`).
+- Every task has a checkbox that completes it in place, with Undo. Work time and the due date are the same task, so ticking either completes it. Events and habits have none. On a phone the month's cells are too narrow for it; the other views have it.
+- A repeating task shows on every day it falls on in the dates in view, until its end date. See [Recurring tasks](01-recurring-tasks-behavior.md#display-rules) for what the later ones can do.
 - The area menu narrows tasks, work time and the list to one area. Connected calendars stay visible. When a Focus is set the calendar follows it and the menu is hidden.
 
 ---

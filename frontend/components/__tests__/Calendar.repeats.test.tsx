@@ -107,7 +107,9 @@ describe('Repeats and work time on the calendar', () => {
         expect(screen.getAllByTitle(/Water plants, Due, Repeats/)).toHaveLength(
             4
         );
-        expect(screen.getAllByTitle(/Water plants, Work time/)).toHaveLength(1);
+        expect(screen.getAllByTitle(/Water plants, .*Work time/)).toHaveLength(
+            1
+        );
         expect(screen.getAllByText('Due:')).toHaveLength(4);
         expect(screen.getAllByText('Work time:')).toHaveLength(1);
     });

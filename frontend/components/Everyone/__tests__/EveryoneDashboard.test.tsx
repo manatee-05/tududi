@@ -209,7 +209,7 @@ describe('EveryoneDashboard', () => {
         );
 
         await userEvent.click(
-            screen.getByRole('checkbox', { name: /Mate task/ })
+            screen.getByRole('checkbox', { name: /Complete/ })
         );
         expect(toggleTaskCompletion).toHaveBeenCalledWith(
             't2',

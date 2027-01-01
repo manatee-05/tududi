@@ -5,6 +5,7 @@ import { format } from 'date-fns';
 import { MemoryRouter } from 'react-router-dom';
 import Calendar from '../Calendar';
 import { updateTask } from '../../utils/tasksService';
+import { dragTo } from './calendarDrag';
 
 jest.mock('react-i18next', () => {
     const value = {
@@ -15,8 +16,9 @@ jest.mock('react-i18next', () => {
     return { useTranslation: () => value };
 });
 jest.mock('../../i18n', () => ({ __esModule: true, default: {} }));
+const mockToast = jest.fn();
 jest.mock('../Shared/ToastContext', () => ({
-    useToast: () => ({ showErrorToast: jest.fn() }),
+    useToast: () => ({ showErrorToast: mockToast }),
 }));
 jest.mock('../../utils/tasksService', () => ({
     updateTask: jest.fn().mockResolvedValue({}),
@@ -65,8 +67,11 @@ const tasks = [
 ];
 const find = (id: string) => view.events.find((e: any) => e.id === id);
 const stamp = (date: Date) => format(date, 'yyyy-MM-dd HH:mm');
-const drop = (id: string, hour?: number | null) =>
-    act(async () => view.onEventDrop(id, new Date(2026, 8, 26), hour));
+const drop = (id: string, at?: string) =>
+    dragTo((e) => view.onDragStart(e, find(id)), {
+        day: new Date(2026, 8, 26),
+        at,
+    });
 
 describe('Calendar task times', () => {
     beforeEach(async () => {
@@ -91,7 +96,7 @@ describe('Calendar task times', () => {
     });
 
     it('sends the hour a task was dropped on', async () => {
-        await drop('task-2', 15);
+        await drop('task-2', '15:00');
 
         expect(updateTask).toHaveBeenCalledWith('untimed', {
             due_date: '2026-09-26',
@@ -111,13 +116,24 @@ describe('Calendar task times', () => {
     });
 
     it('clears the time when a task is dropped on the all-day row', async () => {
-        await drop('task-1', null);
+        await drop('task-1', 'all-day');
 
         expect(updateTask).toHaveBeenCalledWith('timed', {
             due_date: '2026-09-26',
             due_time: null,
         });
         expect(find('task-1').allDay).toBe(true);
+    });
+
+    it('puts a task back at once when the change is not saved', async () => {
+        (updateTask as jest.Mock).mockRejectedValueOnce(new Error('down'));
+        await drop('task-1', '09:00');
+
+        expect(stamp(find('task-1').start)).toBe('2026-09-24 19:00');
+        expect(mockToast).toHaveBeenCalledWith(
+            "Couldn't save your change. Try again.",
+            expect.any(Error)
+        );
     });
 
     it('keeps the time of a deferred task moved to another day', async () => {

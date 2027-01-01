@@ -30,8 +30,8 @@ const TaskCheckbox: React.FC<TaskCheckboxProps> = ({
     const locked = !!lockedReason;
 
     const size = onItem
-        ? 'w-7 min-h-7 -ml-1.5 -my-1.5'
-        : 'h-8 w-8 -ml-1.5 -my-1 touch:h-10 touch:w-10 touch:-my-2';
+        ? 'w-[32px] min-h-[28px] -ml-1.5 -mr-1 -my-1.5'
+        : 'h-[32px] w-[32px] -ml-1.5 -my-1 touch:h-[40px] touch:w-[40px] touch:-my-2';
     const box = onItem
         ? `h-3.5 w-3.5 rounded-[3px] border-current ${
               locked ? '' : 'group-hover/check:bg-current/20'

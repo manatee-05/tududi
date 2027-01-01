@@ -188,9 +188,7 @@ describe('Calendar view event durations', () => {
 
         const el = await screen.findByTitle(/Two and a half/);
 
-        // The block sits in its 11:00 row, so only the 30 minutes move it down.
-        expect(el.style.top).toContain('36px');
-        expect(el.style.top).toContain('0.25rem');
+        expect(parseFloat(el.style.top)).toBe(11.5 * 72 + 4);
         expect(parseFloat(el.style.height)).toBe(2.5 * 72 - 8);
     });
 
@@ -218,8 +216,11 @@ describe('Calendar view event durations', () => {
         const first = await screen.findByTitle(/Starts first/);
         const second = await screen.findByTitle(/Starts second/);
 
-        expect(first.style.left).toBe('0%');
-        expect(second.style.left).toBe('50%');
+        // Thursday is the fourth of seven columns.
+        const left = (el: HTMLElement) =>
+            parseFloat(el.style.left.replace('calc(', ''));
+        expect(left(first)).toBeCloseTo((3 / 7) * 100, 2);
+        expect(left(second)).toBeCloseTo((3.5 / 7) * 100, 2);
     });
 
     it('puts all-day events in their own row in the week view', async () => {
