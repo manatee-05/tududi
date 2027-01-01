@@ -21,7 +21,11 @@ const openWeek = async (page: Page, baseURL: string, name: string) => {
     // A new account lands on the welcome page first; finish it so the calendar opens.
     await page.goto(`${baseURL}/welcome`);
     const welcomeStart = page.getByTestId('welcome-start');
-    if (await welcomeStart.isVisible().catch(() => false)) {
+    const isNew = await welcomeStart
+        .waitFor({ timeout: 3000 })
+        .then(() => true)
+        .catch(() => false);
+    if (isNew) {
         await welcomeStart.click();
         await page.waitForURL(/\/today/, { timeout: 15000 });
     }
