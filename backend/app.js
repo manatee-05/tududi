@@ -469,6 +469,7 @@ const webhooksModule = require('./modules/webhooks');
 const spreadsheetsModule = require('./modules/spreadsheets');
 const mfaModule = require('./modules/mfa');
 const mobileModule = require('./modules/mobile');
+const connectModule = require('./modules/connect');
 
 // Swagger documentation - enabled by default, protected by authentication
 // Mounted on /api-docs to avoid conflicts with API routes
@@ -569,6 +570,10 @@ registerRateLimiting('/api');
 if (API_VERSION && API_BASE_PATH !== '/api') {
     registerRateLimiting(API_BASE_PATH);
 }
+
+// What other Manatee ID projects may use, with their own token checks. It
+// answers everything under its path, so nothing there reaches requireAuth.
+app.use('/api/connect/v1', connectModule.routes);
 
 const registerApiRoutes = (basePath) => {
     app.use(basePath, authModule.routes);

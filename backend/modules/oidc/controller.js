@@ -6,6 +6,7 @@ const auditService = require('./auditService');
 const { User } = require('../../models');
 const mfaService = require('../mfa/service');
 const mfaSession = require('../mfa/session');
+const { tokenStore } = require('../connect');
 const { OidcUserError, toUserMessage } = require('./errors');
 const {
     isSuspended,
@@ -150,6 +151,8 @@ async function handleCallback(req, res) {
                 result.claims
             );
 
+            await tokenStore.saveFromSignIn(linkUser.id, slug, result);
+
             await auditService.logOidcLinked(linkUser.id, slug, req);
 
             return res.redirect('/profile?section=oidc&success=linked');
@@ -162,6 +165,8 @@ async function handleCallback(req, res) {
         );
 
         if (isSuspended(user)) throw new OidcUserError(SUSPENDED_MESSAGE);
+
+        await tokenStore.saveFromSignIn(user.id, slug, result);
 
         await auditService.logOidcProvision(user.id, slug, req, isNewUser);
 

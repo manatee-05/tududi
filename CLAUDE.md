@@ -396,6 +396,11 @@ See [docs/architecture.md](docs/architecture.md) for full diagrams; the essentia
     - `TUDUDI_PRIVACY_FILE` / `TUDUDI_TERMS_FILE` (Markdown) or `TUDUDI_PRIVACY_URL` / `TUDUDI_TERMS_URL`
     - Which addresses Google asks for when an app links Google accounts
 
+47. **[Connected Projects](docs/38-connected-projects.md)**
+    - `/api/connect/v1`: other Manatee ID projects read or add tasks with OAuth scopes (`tududi:tasks.read`, `tududi:tasks.create`); off until `TUDUDI_CONNECT_*` is set
+    - Every endpoint goes through `requireScope` in `backend/modules/connect/guard.js`; users are matched by `sub` only
+    - Calling other projects: scopes added to sign-in, encrypted refresh tokens, `tokenStore.getAccessToken`
+
 ---
 
 ## Project Overview

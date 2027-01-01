@@ -507,6 +507,14 @@ const config = {
             max: parseInt(process.env.RATE_LIMIT_PASSWORD_CONFIRM_MAX) || 10,
         },
 
+        // Calls from other Manatee ID projects, per project and user
+        connect: {
+            windowMs:
+                parseInt(process.env.RATE_LIMIT_CONNECT_WINDOW_MS) || 60 * 1000,
+            readMax: parseInt(process.env.RATE_LIMIT_CONNECT_READ_MAX) || 60,
+            writeMax: parseInt(process.env.RATE_LIMIT_CONNECT_WRITE_MAX) || 20,
+        },
+
         // Uploaded file requests (avatars, project images, attachments)
         uploads: {
             windowMs:

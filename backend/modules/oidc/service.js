@@ -3,10 +3,11 @@ const { createRemoteJWKSet, jwtVerify } = require('jose');
 const providerConfig = require('./providerConfig');
 const stateManager = require('./stateManager');
 const { OidcUserError } = require('./errors');
+const { tokenStore } = require('../connect');
+const { getSettings } = require('../connect/config');
 
 const issuerCache = new Map();
 let jwksCache = null;
-let warnedAboutAudience = false;
 
 // Asymmetric algorithms only: the JWKS holds public keys, so an HMAC or
 // "none" token must never verify.
@@ -97,7 +98,7 @@ async function initiateAuthFlow(providerSlug, linkMode = false, userId = null) {
     );
 
     const authUrl = client.authorizationUrl({
-        scope: config.scope,
+        scope: tokenStore.signInScope(providerSlug, config.scope),
         state,
         nonce,
         code_challenge: generators.codeChallenge(codeVerifier),
@@ -173,6 +174,7 @@ async function handleCallback(providerSlug, callbackParams, bindingToken) {
         accessToken: tokenSet.access_token,
         refreshToken: tokenSet.refresh_token,
         idToken: tokenSet.id_token,
+        scope: tokenSet.scope,
         linkMode: stateData.redirectUri === 'link',
         linkUserId: stateData.userId,
     };
@@ -214,6 +216,7 @@ async function refreshAccessToken(providerSlug, refreshToken) {
         accessToken: tokenSet.access_token,
         refreshToken: tokenSet.refresh_token,
         expiresAt: tokenSet.expires_at,
+        scope: tokenSet.scope,
     };
 }
 
@@ -228,32 +231,37 @@ async function validateAccessToken(token) {
         throw new Error('OIDC_ISSUER_URL is not configured');
     }
 
+    // Without an audience, any token the provider issued (an ID token, or one
+    // minted for an unrelated app) would open the account. The audience of the
+    // limited API for other apps never counts here, even when set by mistake.
+    const limited = getSettings().audiences;
+    const audience = providerConfig
+        .parseCommaSeparated(process.env.OIDC_ACCESS_TOKEN_AUDIENCE)
+        .filter((name) => !limited.includes(name));
+    if (audience.length === 0) {
+        throw new Error('OIDC_ACCESS_TOKEN_AUDIENCE is not configured');
+    }
+
     if (!jwksCache) {
         const issuer = await Issuer.discover(issuerUrl);
         jwksCache = createRemoteJWKSet(new URL(issuer.jwks_uri));
     }
 
-    const verifyOptions = {
+    const { payload } = await jwtVerify(token, jwksCache, {
         issuer: issuerUrl,
         algorithms: ACCESS_TOKEN_ALGORITHMS,
-    };
+        audience,
+    });
 
-    // Without an audience, any JWT the provider issued to any client (an ID
-    // token, or a token minted for an unrelated app) passes as API access.
-    // Setting OIDC_ACCESS_TOKEN_AUDIENCE restricts tokens to this application.
-    const audience = providerConfig.parseCommaSeparated(
-        process.env.OIDC_ACCESS_TOKEN_AUDIENCE
-    );
-    if (audience.length > 0) {
-        verifyOptions.audience = audience;
-    } else if (!warnedAboutAudience) {
-        warnedAboutAudience = true;
-        console.warn(
-            '[OIDC] OIDC_ACCESS_TOKEN_AUDIENCE is not set: bearer tokens are accepted from any audience. Set it to the audience your OAuth clients request.'
-        );
+    // These tokens open the whole account. One that also names another app was
+    // handed to that app, which must not be able to use it here; limited
+    // access for other apps is modules/connect.
+    const others = [payload.aud]
+        .flat()
+        .filter((name) => !audience.includes(name));
+    if (others.length > 0) {
+        throw new Error('The token is also meant for another application');
     }
-
-    const { payload } = await jwtVerify(token, jwksCache, verifyOptions);
 
     return payload;
 }
@@ -261,7 +269,6 @@ async function validateAccessToken(token) {
 function clearIssuerCache() {
     issuerCache.clear();
     jwksCache = null;
-    warnedAboutAudience = false;
 }
 
 module.exports = {

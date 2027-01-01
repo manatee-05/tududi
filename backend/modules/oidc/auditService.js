@@ -27,6 +27,8 @@ const EVENT_TYPES = {
     ADMIN_EMAIL_SENT: 'admin_email_sent',
     ADMIN_REGISTRATION_CHANGED: 'admin_registration_changed',
     ADMIN_SSO_CHANGED: 'admin_sso_changed',
+    APP_API_CALL: 'app_api_call',
+    APP_API_REFUSED: 'app_api_refused',
 };
 
 const AUTH_METHODS = {
@@ -36,6 +38,7 @@ const AUTH_METHODS = {
     SIGN_IN_LINK: 'sign_in_link',
     MFA: 'mfa',
     ADMIN: 'admin',
+    APP_TOKEN: 'app_token',
 };
 
 async function logEvent({

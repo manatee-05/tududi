@@ -60,6 +60,7 @@ export interface ActivityEvent {
         fields: string[] | null;
         role: RoleId | null;
         name: string | null;
+        action?: string | null;
         enabled: boolean | null;
     };
 }

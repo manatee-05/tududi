@@ -23,6 +23,7 @@ const {
     View,
     ApiToken,
     OAuthGrant,
+    ConnectToken,
     OAuthAuthorizationCode,
     Notification,
     RecurringCompletion,
@@ -376,6 +377,7 @@ async function eraseUserAccount(userId, { beforeErase } = {}) {
         await Notification.destroy(byUser);
         await ApiToken.destroy(byUser);
         await OAuthGrant.destroy(byUser);
+        await ConnectToken.destroy(byUser);
         await OAuthAuthorizationCode.destroy(byUser);
         await Backup.destroy(byUser);
         await OIDCIdentity.destroy(byUser);

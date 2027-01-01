@@ -83,6 +83,7 @@ const CLEANUP_TABLES = [
     'oidc_identities',
     'views',
     'api_tokens',
+    'connect_tokens',
     'oauth_grants',
     'oauth_authorization_codes',
     'oauth_clients',
