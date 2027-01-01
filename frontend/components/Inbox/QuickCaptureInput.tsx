@@ -44,6 +44,7 @@ import {
     PROJECT_QUERY_PATTERN,
     QUOTED_NAME,
     readTokenName,
+    markDatePhrases,
     splitInboxTokens,
     tokenizeInboxText,
 } from '../../utils/inboxTokens';
@@ -90,6 +91,8 @@ import { useStore } from '../../store/useStore';
 import { isUrl, extractUrlTitle } from '../../utils/urlService';
 import InboxSelectedChips from './InboxSelectedChips';
 import SuggestionsDropdown from './SuggestionsDropdown';
+import { analyzeProjectText, datePhrases } from '../../utils/inboxDates';
+import { rankMatches } from '../../utils/rankMatches';
 import SlashItemRow from './SlashItemRow';
 import {
     applySlashItem,
@@ -107,6 +110,16 @@ export interface QuickCaptureInputHandle {
     focus: () => void;
 }
 
+// A #tag at the end of the text, for the tag suggestions
+const TAG_QUERY_PATTERN = /#([a-zA-Z0-9_-]*)$/;
+const MAX_SUGGESTIONS = 5;
+
+// The suggestion row that creates the name as typed
+interface NewName {
+    name: string;
+    isNew: true;
+}
+
 // A +project or ~area token, quoted or not, to take out of a title
 const PROJECT_TOKEN_PATTERN = new RegExp(`\\+(?:${QUOTED_NAME}|\\S+)`, 'g');
 const AREA_TOKEN_PATTERN = new RegExp(`(^|\\s)~(?:${QUOTED_NAME}|\\S+)`, 'g');
@@ -117,6 +130,8 @@ export interface InboxComposerFooterContext {
     hashtags: string[];
     projectRefs: string[];
     analysis: InboxAnalysis | null;
+    // Date words the person chose to keep as plain text
+    keptDatePhrases: string[];
     clearText: () => void;
 }
 
@@ -138,6 +153,11 @@ interface QuickCaptureInputProps {
     // A single-line box with no card, padding, chips, suggestions or footer,
     // for editing a title inside another editor. It inherits the host's font.
     bare?: boolean;
+    // Bare box only
+    placeholder?: string;
+    ariaLabel?: string;
+    // False when an unknown +project stays text instead of being created
+    createMissing?: boolean;
     // Escape in a bare box calls this instead of saving
     onEscape?: () => void;
     renderFooterActions?: (
@@ -235,6 +255,7 @@ const TOKEN_TEXT_CLASS: Record<InboxTokenKind, string> = {
     project: 'text-green-700 dark:text-green-400',
     person: 'text-indigo-600 dark:text-indigo-400',
     area: 'text-purple-600 dark:text-purple-400',
+    date: 'text-amber-700 dark:text-amber-400',
 };
 
 const QuickCaptureInput = React.forwardRef<
@@ -255,6 +276,9 @@ const QuickCaptureInput = React.forwardRef<
             onAfterSubmit,
             onTextChange,
             bare = false,
+            placeholder = '',
+            ariaLabel,
+            createMissing = true,
             onEscape,
             renderFooterActions,
             openTaskModal,
@@ -319,14 +343,14 @@ const QuickCaptureInput = React.forwardRef<
         const { setTags, refreshTags } = tagsStore;
         const tags = tagsStore.getTags();
         const [showTagSuggestions, setShowTagSuggestions] = useState(false);
-        const [filteredTags, setFilteredTags] = useState<Tag[]>([]);
+        const [filteredTags, setFilteredTags] = useState<(Tag | NewName)[]>([]);
         const [showProjectSuggestions, setShowProjectSuggestions] =
             useState(false);
-        const [filteredProjects, setFilteredProjects] = useState<Project[]>([]);
+        const [filteredProjects, setFilteredProjects] = useState<
+            (Project | NewName)[]
+        >([]);
         const projects = propProjects;
         const [cursorPosition, setCursorPosition] = useState(0);
-        const [, setCurrentHashtagQuery] = useState('');
-        const [, setCurrentProjectQuery] = useState('');
         const [dropdownPosition, setDropdownPosition] = useState<{
             left: number;
             top: number;
@@ -414,10 +438,8 @@ const QuickCaptureInput = React.forwardRef<
             if (/\s$/.test(head) && /^\s/.test(after)) head = head.slice(0, -1);
             return { text: head + after, cursor: head.length };
         };
-        // A date phrase the user chose to keep as plain text
-        const [dismissedDateText, setDismissedDateText] = useState<
-            string | null
-        >(null);
+        // Date phrases the user chose to keep as plain text
+        const [keptDatePhrases, setKeptDatePhrases] = useState<string[]>([]);
         const analysisTimeoutRef = useRef<NodeJS.Timeout>();
         const analysisRequestIdRef = useRef(0);
         const [urlPreview, setUrlPreview] = useState<UrlPreviewState | null>(
@@ -685,81 +707,24 @@ const QuickCaptureInput = React.forwardRef<
             setUrlPreviewImageError(false);
         }, [urlPreview?.url]);
 
-        const getCurrentHashtagQuery = (
+        // The #tag or +project being typed at the caret, without its marker.
+        // Null when the caret is not in one, or is in the middle of a word.
+        const queryAtCaret = (
             text: string,
-            position: number
-        ): string => {
-            const beforeCursor = text.substring(0, position);
-            const afterCursor = text.substring(position);
-            const hashtagMatch = beforeCursor.match(/#([a-zA-Z0-9_]*)$/);
-
-            if (!hashtagMatch) return '';
-
-            const hashtagStart = beforeCursor.lastIndexOf('#');
-            const textBeforeHashtag = text.substring(0, hashtagStart).trim();
-            const textAfterCursor = afterCursor.trim();
-
-            if (textAfterCursor === '') {
-                return hashtagMatch[1];
+            position: number,
+            pattern: RegExp
+        ): string | null => {
+            if (/^[\p{L}\p{N}_-]/u.test(text.slice(position))) return null;
+            const before = text.slice(0, position);
+            const match = before.match(pattern);
+            if (!match || (match.index && !/\s/.test(before[match.index - 1])))
+                return null;
+            if (pattern === PROJECT_QUERY_PATTERN && match[1] !== undefined) {
+                return readTokenName(`"${match[1]}"`);
             }
-
-            if (textBeforeHashtag === '') {
-                return hashtagMatch[1];
-            }
-
-            const wordsBeforeHashtag = textBeforeHashtag
-                .split(/\s+/)
-                .filter((word) => word.length > 0);
-            const allWordsAreTagsOrProjects = wordsBeforeHashtag.every(
-                (word) => word.startsWith('#') || word.startsWith('+')
-            );
-
-            if (allWordsAreTagsOrProjects) {
-                return hashtagMatch[1];
-            }
-
-            return '';
-        };
-
-        const getCurrentProjectQuery = (
-            text: string,
-            position: number
-        ): string => {
-            const beforeCursor = text.substring(0, position);
-            const afterCursor = text.substring(position);
-            const projectMatch = beforeCursor.match(PROJECT_QUERY_PATTERN);
-
-            if (!projectMatch) return '';
-
-            const projectQuery =
-                projectMatch[1] !== undefined
-                    ? readTokenName(`"${projectMatch[1]}"`)
-                    : projectMatch[2] || '';
-
-            const projectStart = beforeCursor.lastIndexOf('+');
-            const textBeforeProject = text.substring(0, projectStart).trim();
-            const textAfterCursor = afterCursor.trim();
-
-            if (textAfterCursor === '') {
-                return projectQuery;
-            }
-
-            if (textBeforeProject === '') {
-                return projectQuery;
-            }
-
-            const wordsBeforeProject = textBeforeProject
-                .split(/\s+/)
-                .filter((word) => word.length > 0);
-            const allWordsAreTagsOrProjects = wordsBeforeProject.every(
-                (word) => word.startsWith('#') || word.startsWith('+')
-            );
-
-            if (allWordsAreTagsOrProjects) {
-                return projectQuery;
-            }
-
-            return '';
+            const query = match[match.length - 1] ?? '';
+            // "2 + 2" is not a project
+            return /^\s/.test(query) ? null : query;
         };
 
         // @name or @"Full Name" ending at the caret; null when not in one.
@@ -806,19 +771,11 @@ const QuickCaptureInput = React.forwardRef<
             );
             if (personQueryRequestRef.current !== requestId) return;
 
-            const wanted = query.toLowerCase();
-            const filtered = people
-                .filter((person) => person.name.toLowerCase().includes(wanted))
-                .sort((a, b) =>
-                    a.name.localeCompare(b.name, undefined, {
-                        sensitivity: 'base',
-                    })
-                )
-                .slice(0, 5);
+            const filtered = rankMatches(people, query, MAX_SUGGESTIONS);
             setDropdownPosition(calculateDropdownPosition(input, position));
             setFilteredPeople(filtered);
             setShowPersonSuggestions(true);
-            setSelectedSuggestionIndex(-1);
+            setSelectedSuggestionIndex(0);
         };
 
         const handlePersonSelect = (personName: string) => {
@@ -972,8 +929,8 @@ const QuickCaptureInput = React.forwardRef<
             cursorPos: number
         ) => {
             const beforeCursor = inputText.substring(0, cursorPos);
-            const hashtagMatch = beforeCursor.match(/#([a-zA-Z0-9_]*)$/);
-            const projectMatch = beforeCursor.match(/\+[a-zA-Z0-9_\s]*$/);
+            const hashtagMatch = beforeCursor.match(TAG_QUERY_PATTERN);
+            const projectMatch = beforeCursor.match(PROJECT_QUERY_PATTERN);
             const personMatch = beforeCursor.match(PERSON_QUERY_PATTERN);
 
             if (personMatch) {
@@ -1047,18 +1004,6 @@ const QuickCaptureInput = React.forwardRef<
             }
             if (slash) setSlash(null);
 
-            const hashtagQuery = getCurrentHashtagQuery(
-                newText,
-                newCursorPosition
-            );
-            setCurrentHashtagQuery(hashtagQuery);
-
-            const projectQuery = getCurrentProjectQuery(
-                newText,
-                newCursorPosition
-            );
-            setCurrentProjectQuery(projectQuery);
-
             const personQuery = getCurrentPersonQuery(
                 newText,
                 newCursorPosition
@@ -1080,77 +1025,66 @@ const QuickCaptureInput = React.forwardRef<
             setShowPersonSuggestions(false);
             setFilteredPeople([]);
 
-            if (
-                (newText.charAt(newCursorPosition - 1) === '#' ||
-                    hashtagQuery) &&
-                hashtagQuery !== ''
-            ) {
+            // The best match is highlighted, so Enter completes it. A last row
+            // creates the name as typed; with no match at all the list stays
+            // closed and Enter saves, which creates the name too.
+            const suggest = <T extends { name: string }>(
+                items: T[],
+                query: string,
+                canCreate: boolean
+            ): (T | NewName)[] => {
+                const found = rankMatches(items, query, MAX_SUGGESTIONS);
+                const exact = items.some(
+                    (item) => item.name.toLowerCase() === query.toLowerCase()
+                );
+                return found.length > 0 && query && !exact && canCreate
+                    ? [...found, { name: query, isNew: true }]
+                    : found;
+            };
+            const openSuggestions = () => {
+                setDropdownPosition(
+                    calculateDropdownPosition(e.target, newCursorPosition)
+                );
+                setSelectedSuggestionIndex(0);
+            };
+
+            const tagQuery = queryAtCaret(
+                newText,
+                newCursorPosition,
+                TAG_QUERY_PATTERN
+            );
+            const projectQuery =
+                tagQuery === null
+                    ? queryAtCaret(
+                          newText,
+                          newCursorPosition,
+                          PROJECT_QUERY_PATTERN
+                      )
+                    : null;
+            // One project per item, so a second +name is not completed
+            const otherText =
+                newText
+                    .slice(0, newCursorPosition)
+                    .replace(PROJECT_QUERY_PATTERN, '') +
+                newText.slice(newCursorPosition);
+
+            if (tagQuery !== null) {
                 setShowProjectSuggestions(false);
                 setFilteredProjects([]);
-                setSelectedSuggestionIndex(-1);
-
-                const filtered = tags
-                    .filter((tag) =>
-                        tag.name
-                            .toLowerCase()
-                            .startsWith(hashtagQuery.toLowerCase())
-                    )
-                    .sort((a, b) =>
-                        a.name.localeCompare(b.name, undefined, {
-                            sensitivity: 'base',
-                        })
-                    )
-                    .slice(0, 5);
-
-                const position = calculateDropdownPosition(
-                    e.target,
-                    newCursorPosition
-                );
-                setDropdownPosition(position);
-
-                setFilteredTags(filtered);
+                setFilteredTags(suggest(tags, tagQuery, true));
                 setShowTagSuggestions(true);
-                setSelectedSuggestionIndex(-1);
+                openSuggestions();
             } else if (
-                (newText.charAt(newCursorPosition - 1) === '+' ||
-                    projectQuery) &&
-                projectQuery !== ''
+                projectQuery !== null &&
+                parseProjectRefs(otherText).length === 0
             ) {
                 setShowTagSuggestions(false);
                 setFilteredTags([]);
-                setSelectedSuggestionIndex(-1);
-
-                const alreadyHasProject = parseProjectRefs(newText).some(
-                    (name) => name.toLowerCase() !== projectQuery.toLowerCase()
+                setFilteredProjects(
+                    suggest(projects, projectQuery, createMissing)
                 );
-
-                if (alreadyHasProject) {
-                    setShowProjectSuggestions(false);
-                    setFilteredProjects([]);
-                } else {
-                    const filtered = projects
-                        .filter((project) =>
-                            project.name
-                                .toLowerCase()
-                                .includes(projectQuery.toLowerCase())
-                        )
-                        .sort((a, b) =>
-                            a.name.localeCompare(b.name, undefined, {
-                                sensitivity: 'base',
-                            })
-                        )
-                        .slice(0, 5);
-
-                    const position = calculateDropdownPosition(
-                        e.target,
-                        newCursorPosition
-                    );
-                    setDropdownPosition(position);
-
-                    setFilteredProjects(filtered);
-                    setShowProjectSuggestions(true);
-                    setSelectedSuggestionIndex(-1);
-                }
+                setShowProjectSuggestions(true);
+                openSuggestions();
             } else {
                 setShowTagSuggestions(false);
                 setFilteredTags([]);
@@ -1245,10 +1179,7 @@ const QuickCaptureInput = React.forwardRef<
 
                 try {
                     const result = await analyzeInboxText(text, {
-                        parseDates: !(
-                            dismissedDateText &&
-                            text.includes(dismissedDateText)
-                        ),
+                        ignoreDatePhrases: keptDatePhrases,
                     });
 
                     if (analysisRequestIdRef.current !== requestId) {
@@ -1266,12 +1197,12 @@ const QuickCaptureInput = React.forwardRef<
                     lastAnalyzedTextRef.current = '';
                 }
             },
-            [dismissedDateText]
+            [keptDatePhrases]
         );
 
         useEffect(() => {
             if (!inputText.trim()) {
-                setDismissedDateText(null);
+                setKeptDatePhrases((kept) => (kept.length ? [] : kept));
             }
         }, [inputText]);
 
@@ -1299,14 +1230,14 @@ const QuickCaptureInput = React.forwardRef<
         const handleTagSelect = (tagName: string) => {
             const beforeCursor = inputText.substring(0, cursorPosition);
             const afterCursor = inputText.substring(cursorPosition);
-            const hashtagMatch = beforeCursor.match(/#([a-zA-Z0-9_]*)$/);
+            const hashtagMatch = beforeCursor.match(TAG_QUERY_PATTERN);
 
             if (hashtagMatch && unified) {
                 addPicked('tag', tagName);
                 const dropped = dropTrigger(
                     beforeCursor,
                     afterCursor,
-                    /#([a-zA-Z0-9_]*)$/
+                    TAG_QUERY_PATTERN
                 );
                 setInputText(dropped.text);
                 closeSuggestions();
@@ -1322,7 +1253,7 @@ const QuickCaptureInput = React.forwardRef<
 
             if (hashtagMatch) {
                 const newText =
-                    beforeCursor.replace(/#([a-zA-Z0-9_]*)$/, `#${tagName} `) +
+                    beforeCursor.replace(TAG_QUERY_PATTERN, `#${tagName} `) +
                     afterCursor;
                 setInputText(newText);
                 setShowTagSuggestions(false);
@@ -1333,7 +1264,7 @@ const QuickCaptureInput = React.forwardRef<
                     if (inputRef.current) {
                         inputRef.current.focus();
                         const newCursorPos = beforeCursor.replace(
-                            /#([a-zA-Z0-9_]*)$/,
+                            TAG_QUERY_PATTERN,
                             `#${tagName} `
                         ).length;
                         inputRef.current.setSelectionRange(
@@ -1466,8 +1397,10 @@ const QuickCaptureInput = React.forwardRef<
 
                 try {
                     if (onSubmitOverride) {
-                        await createMissingTags(trimmedText);
-                        await createMissingProjects(trimmedText);
+                        if (createMissing) {
+                            await createMissingTags(trimmedText);
+                            await createMissingProjects(trimmedText);
+                        }
                         await onSubmitOverride(trimmedText);
                         onAfterSubmit?.();
                         setIsSaving(false);
@@ -1833,11 +1766,12 @@ const QuickCaptureInput = React.forwardRef<
             let analysis: InboxAnalysis | null = null;
             if (destination === 'task' || destination === 'project') {
                 try {
-                    analysis = await analyzeInboxText(first, {
-                        parseDates: !(
-                            dismissedDateText &&
-                            first.includes(dismissedDateText)
-                        ),
+                    const analyze =
+                        destination === 'project'
+                            ? analyzeProjectText
+                            : analyzeInboxText;
+                    analysis = await analyze(first, {
+                        ignoreDatePhrases: keptDatePhrases,
                     });
                 } catch (error) {
                     console.error('Error analyzing text:', error);
@@ -2158,6 +2092,7 @@ const QuickCaptureInput = React.forwardRef<
         };
 
         const handleUnifiedSubmit = async () => {
+            closeSuggestions();
             const withFiles = files.length > 0;
             // A pasted screenshot on its own is enough; the file name
             // becomes the title.
@@ -2391,6 +2326,14 @@ const QuickCaptureInput = React.forwardRef<
             setSelectedSuggestionIndex(-1);
         };
 
+        const suggestionLabel = (
+            marker: '#' | '+',
+            item: { name: string } | NewName
+        ) =>
+            'isNew' in item
+                ? slashLabels.create(`${marker}${item.name}`)
+                : `${marker}${item.name}`;
+
         // The open suggestion list, if any, as a count and a picker
         const activeSuggestions: {
             count: number;
@@ -2479,9 +2422,16 @@ const QuickCaptureInput = React.forwardRef<
                     );
                     return;
                 }
-                if (e.key === 'Enter' && selectedSuggestionIndex >= 0) {
+                // Shift+Enter still starts a line and Ctrl+Enter still saves
+                if (
+                    e.key === 'Enter' &&
+                    !e.shiftKey &&
+                    !e.ctrlKey &&
+                    !e.metaKey &&
+                    !e.nativeEvent.isComposing
+                ) {
                     e.preventDefault();
-                    select(selectedSuggestionIndex);
+                    select(Math.max(selectedSuggestionIndex, 0));
                     return;
                 }
                 if (e.key === 'Escape') {
@@ -2504,9 +2454,6 @@ const QuickCaptureInput = React.forwardRef<
             }
 
             if (unified && e.key === 'Enter' && !e.nativeEvent.isComposing) {
-                if (activeSuggestions) {
-                    return;
-                }
                 if (isSaving) {
                     e.preventDefault();
                     return;
@@ -2521,9 +2468,6 @@ const QuickCaptureInput = React.forwardRef<
             }
 
             if (e.key === 'Enter' && !e.shiftKey && !isSaving) {
-                if (activeSuggestions) {
-                    return;
-                }
                 e.preventDefault();
                 handleSubmit();
             }
@@ -2534,17 +2478,31 @@ const QuickCaptureInput = React.forwardRef<
             lastAnalyzedTextRef.current.trim() === analysisSource.trim()
                 ? analysisResult
                 : null;
-        const dateIsDismissed =
-            !!dismissedDateText && analysisSource.includes(dismissedDateText);
+        const foundDatePhrases = datePhrases(currentAnalysis);
+        // Just dismissed, and the new analysis is not back yet
+        const dateIsDismissed = foundDatePhrases.some((phrase) =>
+            keptDatePhrases.includes(phrase)
+        );
         const dateChip =
             currentAnalysis?.parsed_due_date && !dateIsDismissed
                 ? {
                       date: currentAnalysis.parsed_due_date,
-                      time: currentAnalysis.parsed_due_time,
+                      // A project is due on a day, not at a time
+                      time:
+                          unified && target === 'project'
+                              ? null
+                              : currentAnalysis.parsed_due_time,
                       phrase: currentAnalysis.parsed_date_text,
                       recurring: !!currentAnalysis.parsed_recurrence,
                   }
                 : null;
+        // The last reading stays colored while the next one is on its way
+        const highlightedDates =
+            unified && target === 'note'
+                ? []
+                : datePhrases(analysisResult).filter(
+                      (phrase) => !keptDatePhrases.includes(phrase)
+                  );
         const assigneeChip = currentAnalysis?.parsed_assignee
             ? {
                   name: currentAnalysis.parsed_assignee.name,
@@ -2577,10 +2535,11 @@ const QuickCaptureInput = React.forwardRef<
                     lastAnalyzedTextRef.current.trim() === fullText.trim()
                         ? analysisResult
                         : null,
+                keptDatePhrases,
                 clearText: clearComposerText,
                 updateText: (value: string) => setInputText(value),
             }),
-            [fullText, clearComposerText, analysisResult]
+            [fullText, clearComposerText, analysisResult, keptDatePhrases]
         );
 
         const defaultFooterActions =
@@ -3010,17 +2969,29 @@ const QuickCaptureInput = React.forwardRef<
                     dueDate={dateChip}
                     assignee={assigneeChip}
                     onDismissDate={() => {
-                        const phrase = currentAnalysis?.parsed_date_text;
                         // A carried date is not in view, so its badge
                         // removes it instead of keeping it as plain text
-                        if (phrase && carried.includes(phrase)) {
+                        const hidden = foundDatePhrases.filter((phrase) =>
+                            carried.includes(phrase)
+                        );
+                        if (hidden.length > 0) {
                             setCarried(
-                                cleanInputSpacing(carried.replace(phrase, ' '))
+                                cleanInputSpacing(
+                                    hidden.reduce(
+                                        (text, phrase) =>
+                                            text.replace(phrase, ' '),
+                                        carried
+                                    )
+                                )
                             );
                             setAnalysisResult(null);
-                        } else {
-                            setDismissedDateText(phrase ?? null);
                         }
+                        setKeptDatePhrases((kept) => [
+                            ...kept,
+                            ...foundDatePhrases.filter(
+                                (phrase) => !hidden.includes(phrase)
+                            ),
+                        ]);
                     }}
                     onRemovePerson={() => {
                         if (currentAnalysis?.parsed_person) {
@@ -3062,8 +3033,9 @@ const QuickCaptureInput = React.forwardRef<
                                 font: 'inherit',
                                 letterSpacing: 'inherit',
                             }}
-                            className="w-full bg-transparent text-gray-900 dark:text-gray-100 border-0 focus:outline-none focus:ring-0 p-0"
-                            placeholder=""
+                            className="w-full bg-transparent text-gray-900 dark:text-gray-100 placeholder-gray-500 dark:placeholder-gray-400 border-0 focus:outline-none focus:ring-0 p-0"
+                            placeholder={placeholder}
+                            aria-label={ariaLabel}
                             onKeyDown={handleKeyDown}
                         />
                     </div>
@@ -3085,7 +3057,7 @@ const QuickCaptureInput = React.forwardRef<
                         position={dropdownPosition}
                         selectedIndex={selectedSuggestionIndex}
                         onSelect={(tag) => handleTagSelect(tag.name)}
-                        renderLabel={(tag) => <>#{tag.name}</>}
+                        renderLabel={(tag) => suggestionLabel('#', tag)}
                     />
                     <SuggestionsDropdown
                         isVisible={
@@ -3098,7 +3070,7 @@ const QuickCaptureInput = React.forwardRef<
                         onSelect={(project) =>
                             handleProjectSelect(project.name)
                         }
-                        renderLabel={(project) => <>+{project.name}</>}
+                        renderLabel={(project) => suggestionLabel('+', project)}
                     />
                     <SuggestionsDropdown
                         isVisible={slashItemsNow.length > 0}
@@ -3179,8 +3151,11 @@ const QuickCaptureInput = React.forwardRef<
                                                     aria-hidden="true"
                                                     className={`pointer-events-none absolute inset-0 w-full ${compact ? 'text-[17px]' : 'text-[18px]'} leading-relaxed font-normal whitespace-pre-wrap break-words overflow-hidden text-gray-900 dark:text-gray-100 px-0 py-1.5`}
                                                 >
-                                                    {splitInboxTokens(
-                                                        inputText
+                                                    {markDatePhrases(
+                                                        splitInboxTokens(
+                                                            inputText
+                                                        ),
+                                                        highlightedDates
                                                     ).map((segment, index) => (
                                                         <span
                                                             key={index}
@@ -3280,7 +3255,7 @@ const QuickCaptureInput = React.forwardRef<
                                 position={dropdownPosition}
                                 selectedIndex={selectedSuggestionIndex}
                                 onSelect={(tag) => handleTagSelect(tag.name)}
-                                renderLabel={(tag) => <>#{tag.name}</>}
+                                renderLabel={(tag) => suggestionLabel('#', tag)}
                             />
 
                             <SuggestionsDropdown
@@ -3294,7 +3269,9 @@ const QuickCaptureInput = React.forwardRef<
                                 onSelect={(project) =>
                                     handleProjectSelect(project.name)
                                 }
-                                renderLabel={(project) => <>+{project.name}</>}
+                                renderLabel={(project) =>
+                                    suggestionLabel('+', project)
+                                }
                             />
 
                             <SuggestionsDropdown

@@ -21,6 +21,7 @@ import { fetchAttachments } from '../../utils/attachmentsService';
 import { fetchComments } from '../../utils/commentsService';
 import { useStore } from '../../store/useStore';
 import { useToast } from '../Shared/ToastContext';
+import { useCreateTaskFromText } from '../../hooks/useCreateTaskFromText';
 import LoadingScreen from '../Shared/LoadingScreen';
 import TaskTimeline from './TaskTimeline';
 import TaskComments from './TaskComments';
@@ -43,7 +44,13 @@ import {
 } from './TaskDetails/';
 import TaskAIInsights, { TaskAIInsightsHandle } from '../AI/TaskAIInsights';
 import TaskModal from './TaskModal';
-import { resolveTaskTokens, tokenChanges } from '../../utils/taskTokens';
+import {
+    canRepeat,
+    detectedDatesMessage,
+    resolveTaskTokens,
+    tokenChanges,
+    undoDates,
+} from '../../utils/taskTokens';
 import {
     isTaskOverdueInTodayPlan,
     isTaskPastDue,
@@ -71,6 +78,7 @@ const TaskDetails: React.FC = () => {
     }>(null!);
     const hasFetchedRef = useRef<string | null>(null);
     const { showSuccessToast, showErrorToast, showUndoToast } = useToast();
+    const createTaskFromText = useCreateTaskFromText();
 
     // Clear navigation state so refresh/back doesn't re-trigger edit mode
     useEffect(() => {
@@ -958,62 +966,29 @@ const TaskDetails: React.FC = () => {
         }
     };
 
-    const handleQuickAddSubtask = (name: string) => {
-        if (!task?.id) return;
-        const newSubtask = {
-            name,
-            status: 'not_started',
-            today: false,
-            parent_task_id: task.id,
-            _isNew: true,
-            isNew: true,
-            completed_at: null,
-        } as unknown as Task;
-        handleSaveSubtasks([...subtasks, newSubtask]);
-    };
-
-    const handleSaveSubtasks = async (subtasksToSave: Task[]) => {
-        if (!task?.uid) {
-            return;
-        }
-
-        const hasChanges =
-            subtasksToSave.length !== subtasks.length ||
-            subtasksToSave.some(
-                (ps, i) =>
-                    !subtasks[i] ||
-                    ps.name !== subtasks[i].name ||
-                    ps.status !== subtasks[i].status ||
-                    (ps as any)._isNew ||
-                    (ps as any)._isEdited ||
-                    (ps as any)._statusChanged
-            );
-
-        if (!hasChanges) {
-            return;
-        }
-
+    const handleQuickAddSubtask = async (name: string) => {
+        if (!task?.id || !task.uid) return;
+        const parentUid = task.uid;
+        const reload = async () => {
+            const fresh = await fetchTaskByUid(parentUid);
+            lastKnownSubtaskCount.current = fresh.subtasks?.length || 0;
+            useStore.getState().tasksStore.updateTaskInStore(fresh);
+            setTimelineRefreshKey((prev) => prev + 1);
+        };
         try {
             taskModifiedRef.current = true;
-            await updateTask(task.uid, { subtasks: subtasksToSave });
-
-            if (uid) {
-                const updatedTask = await fetchTaskByUid(uid);
-                lastKnownSubtaskCount.current =
-                    updatedTask.subtasks?.length || 0;
-                const existingIndex = tasksStore.tasks.findIndex(
-                    (t: Task) => t.uid === uid
-                );
-                if (existingIndex >= 0) {
-                    const updatedTasks = [...tasksStore.tasks];
-                    updatedTasks[existingIndex] = updatedTask;
-                    tasksStore.setTasks(updatedTasks);
-                }
-            }
-
-            setTimelineRefreshKey((prev) => prev + 1);
+            await createTaskFromText(
+                {
+                    name,
+                    status: 'not_started',
+                    completed_at: null,
+                    parent_task_id: task.id,
+                } as Task,
+                reload
+            );
+            await reload();
         } catch (error) {
-            console.error('Error updating subtasks:', error);
+            console.error('Error adding subtask:', error);
             showErrorToast(
                 t(
                     'task.subtasksUpdateError',
@@ -1305,6 +1280,19 @@ const TaskDetails: React.FC = () => {
         return `/tag/${encodeURIComponent(tag.name)}`;
     };
 
+    const saveAndReload = async (changes: Partial<Task>) => {
+        if (!task?.uid) return;
+        await updateTask(task.uid, changes);
+        const updatedTask = await fetchTaskByUid(task.uid);
+        useStore.getState().tasksStore.updateTaskInStore(updatedTask);
+        setTimelineRefreshKey((prev) => prev + 1);
+    };
+
+    const showTitleError = () =>
+        showErrorToast(
+            t('task.titleUpdateError', "Couldn't update task title. Try again.")
+        );
+
     const handleTitleUpdate = async (newTitle: string) => {
         if (!task?.uid || !newTitle.trim()) {
             return;
@@ -1320,7 +1308,11 @@ const TaskDetails: React.FC = () => {
                 newTitle.trim(),
                 projectsStore.projects,
                 areasStore.areas,
-                task.tags?.map((tag: any) => tag.name) ?? []
+                task.tags?.map((tag: any) => tag.name) ?? [],
+                {
+                    previousName: task.name,
+                    allowRecurrence: canRepeat(task),
+                }
             );
             const { changes, newTags } = tokenChanges(
                 newTitle.trim(),
@@ -1330,29 +1322,18 @@ const TaskDetails: React.FC = () => {
             const existing = tagsStore.tags?.map((tag: any) => tag.name) ?? [];
             const created = newTags.filter((name) => !existing.includes(name));
             if (created.length > 0) tagsStore.addNewTags(created);
-            await updateTask(task.uid, changes as Partial<Task>);
+            await saveAndReload(changes as Partial<Task>);
 
-            if (uid) {
-                const updatedTask = await fetchTaskByUid(uid);
-                const existingIndex = tasksStore.tasks.findIndex(
-                    (t: Task) => t.uid === uid
-                );
-                if (existingIndex >= 0) {
-                    const updatedTasks = [...tasksStore.tasks];
-                    updatedTasks[existingIndex] = updatedTask;
-                    tasksStore.setTasks(updatedTasks);
-                }
+            if (resolved?.dueDate) {
+                showUndoToast(detectedDatesMessage(resolved, t), () => {
+                    undoDates(newTitle.trim(), resolved, task)
+                        .then(saveAndReload)
+                        .catch(showTitleError);
+                });
             }
-
-            setTimelineRefreshKey((prev) => prev + 1);
         } catch (error) {
             console.error('Error updating task title:', error);
-            showErrorToast(
-                t(
-                    'task.titleUpdateError',
-                    "Couldn't update task title. Try again."
-                )
-            );
+            showTitleError();
             throw error;
         }
     };

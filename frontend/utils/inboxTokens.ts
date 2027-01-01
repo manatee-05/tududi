@@ -1,6 +1,6 @@
 // Splits inbox text into plain runs and the tokens the box understands
 // (#tag, +project, @person, ~area), so the edit box can colour them in place.
-export type InboxTokenKind = 'tag' | 'project' | 'person' | 'area';
+export type InboxTokenKind = 'tag' | 'project' | 'person' | 'area' | 'date';
 
 export interface InboxTextSegment {
     text: string;
@@ -88,7 +88,8 @@ export const tokenizeInboxText = (text: string): string[] => {
 // suggestions. Group 1 is the quoted name still escaped (read it with
 // readTokenName(`"${group}"`)), group 2 the plain one.
 export const PROJECT_QUERY_PATTERN = new RegExp(
-    `\\+(?:"(${QUOTED_CHAR}*)"|([a-zA-Z0-9_\\s]*))$`
+    `\\+(?:"(${QUOTED_CHAR}*)"?|([\\p{L}\\p{N}_'&.-][\\p{L}\\p{N}_'&. \\t-]*|))$`,
+    'u'
 );
 
 export const splitInboxTokens = (text: string): InboxTextSegment[] => {
@@ -111,3 +112,36 @@ export const splitInboxTokens = (text: string): InboxTextSegment[] => {
     if (last < text.length) segments.push({ text: text.slice(last) });
     return segments;
 };
+
+// Marks the words that were read as a date on the first line, where dates are
+// read. Of a phrase that is there twice, the last one is the date.
+export const markDatePhrases = (
+    segments: InboxTextSegment[],
+    phrases: string[]
+): InboxTextSegment[] =>
+    phrases.reduce((current, phrase) => {
+        const firstLineEnd = current.findIndex(({ text }) =>
+            text.includes('\n')
+        );
+        for (
+            let i = firstLineEnd < 0 ? current.length - 1 : firstLineEnd;
+            i >= 0;
+            i--
+        ) {
+            const { text, kind } = current[i];
+            if (kind) continue;
+            const at = text.split('\n')[0].lastIndexOf(phrase);
+            if (at < 0) continue;
+            const pieces: InboxTextSegment[] = [
+                { text: text.slice(0, at) },
+                { text: phrase, kind: 'date' },
+                { text: text.slice(at + phrase.length) },
+            ];
+            return [
+                ...current.slice(0, i),
+                ...pieces.filter((piece) => piece.text),
+                ...current.slice(i + 1),
+            ];
+        }
+        return current;
+    }, segments);

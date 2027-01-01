@@ -146,7 +146,7 @@ describe('QuickCaptureInput dates and @people', () => {
         );
     });
 
-    it('re-analyzes without dates after the date chip is dismissed', async () => {
+    it('keeps the date words as text after the date chip is dismissed', async () => {
         render(
             <MemoryRouter>
                 <QuickCaptureInput openTaskModal={jest.fn()} />
@@ -173,7 +173,7 @@ describe('QuickCaptureInput dates and @people', () => {
         const lastCall = analyzeCalls()[analyzeCalls().length - 1];
         expect(JSON.parse(lastCall[1].body)).toMatchObject({
             content: 'Read book tomorrow',
-            parse_dates: false,
+            ignore_date_phrases: ['tomorrow'],
         });
     });
 

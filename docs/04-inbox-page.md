@@ -53,6 +53,8 @@ One box is used everywhere you add something. It is the input at the top of the 
 
 Dates, `@person` and `~area` are read from the first line only, so a date mentioned further down a long note never becomes its due date. `#tags` are read anywhere in the text. An unknown `#tag`, `+Project` or `~Area` is created when you add.
 
+**Completing names.** Typing `#`, `+`, `@` or `~` at the start of a word lists matching tags, projects, people or areas, and each letter narrows the list. The best match is first and highlighted: the whole name, then names that start that way, then a later word of the name. Enter or Tab completes it, the arrows choose another, and the last row creates a new tag or project with the name as typed. With no match the list is closed and Enter saves, which creates the tag, project or area. Escape closes the list; Shift+Enter still starts a line and Ctrl+Enter still saves. The one-line task boxes complete names the same way, but never create a project or area.
+
 **Slash menu.** Type `/` at the start of a word (not inside a URL or `and/or`) to list the tokens, each with an icon and its syntax: Tag, Project, Person, Area, Due date and Repeat. Pick one with the mouse, Up/Down and Enter, or Tab, and a list of values opens (your tags, projects, assignable people, areas, or ready-made dates and repeats). Keep typing to narrow the list; Enter inserts the token, quoting names with spaces, and an unknown tag or project can be created from the list. Escape closes the menu and keeps what you typed. The list follows what you are adding: Task shows everything, Note only Tag and Project, Project Tag, Area and Due date, and Inbox everything, since it reads the tokens when converted. Values are sorted alphabetically. Typing `~` at the start of a word opens the area list directly, and typing the tokens by hand still works. In the Add box a tag, project or area picked from a list (the `/` menu, or the `#`, `+` and `~` suggestions) does not stay in the text: it appears as a badge under the box, is added to the item when you save, and is removed with the X on its badge.
 
 **Several lines.** By default everything you type becomes one item. When the text has more than one line, the box says so in one sentence ("This will be 1 task. The first line is the title and the other 2 lines are its notes.") with a link to switch to **One item per line**, which makes one item per non-empty line and strips list markers such as `-`, `*` and `1.`. If one line fails to save, the lines that were not saved stay in the box.
@@ -165,20 +167,29 @@ The system automatically analyzes your input and extracts metadata:
 - If you don't, system adds it automatically for URLs
 - Applies to both explicit tags and when converting to note
 
-### 4. Due Dates
+### 4. Due Dates and Times
 
-Write a date in plain English and it becomes the task's due date:
+Write a date or a time in plain English and it becomes the task's due date:
 
 - `Call plumber tomorrow`, `Submit form today`
 - `Book table next fri`, `Pay invoice on monday`
 - `Follow up in 3 days`, `Renew passport Oct 12`
+- `Call the dentist tomorrow at 3pm`, `Standup friday 9:30`, `Lunch at noon`, `Check the oven in 2 hours`
 
 **Rules:**
 - Dates are worked out in your timezone. For an item that sat in the inbox, relative dates count from when it was captured: "tomorrow" in an item added on Monday means Tuesday, even if you convert it on Wednesday.
 - Only one date is used. With more than one, the last one wins.
-- The date words are removed from the task name. A phrase with a time (`tomorrow at 3pm`) still sets the date but stays in the name, because due dates have no time.
+- The date and time words are removed from the task name, with the comma, dash or brackets around them.
+- The time can sit apart from the date: `tomorrow call mom at 3pm`. A time with no date is the next time the clock shows it, today or tomorrow.
+- On a 12-hour clock a bare 1 to 6 is the afternoon (`at 3` is 3 PM) unless the text says `03`, `am` or `morning`, and `today at 8` is the evening once 8 AM has passed. On a 24-hour clock `at 3` is 03:00. The clock is the one in Account, or the device's.
+- `12/10` is read in the order the device's region writes dates.
+- `at 5` followed by a plain word is not a time (`look at 5 apartments`), nor is a length of time (`5 min timer`) or a possessive (`tomorrow's agenda`).
+- A range sets the due date from its start and stays in the name, since a due date has no end: `Meeting 3-4pm tomorrow` becomes `Meeting 3-4pm`.
+- A project is due on a day, so a phrase with a time stays in its name.
 - Bare words that are usually just words are ignored: `may`, `march`, `sun`, `sat`, `wed`, and numbers on their own. Nothing inside a `#tag`, `+project`, `@person` or URL is read as a date.
-- A calendar chip under the input shows the date. Its × keeps the words as plain text and nothing is parsed from that phrase.
+- The words turn amber as you type and a calendar chip under the input shows the date and time. Its × keeps those words as plain text; other dates in the text are still read.
+
+**Other places.** Renaming a task (in a list, on its page or in the side panel) and the one-line boxes for a subtask, an Eisenhower category and the weekly review read the same words. They have no chip, so a toast shows the due date with Undo, which puts the words back in the name. A date that was already in the name before the edit is left alone. Subtasks cannot repeat, so `every monday` stays in a subtask's name.
 
 **Other languages:**
 
@@ -248,7 +259,7 @@ After parsing, the system creates "cleaned content":
 - Original: `Review contract tomorrow @Maria +ClientWork #urgent`
 - Cleaned: `Review contract`
 - Tags, projects, the date or recurrence phrase and a matched person are stripped
-- A word that only introduces the date goes with it: `Pay the bill until next thursday` and `Send report by friday` become `Pay the bill` and `Send report` (`until`, `till`, `by`, `before`, `due`, `due by`, `due on`). A phrase with a time stays in the title, and so does its lead word
+- A word that only introduces the date goes with it: `Pay the bill until next thursday` and `Send report by friday` become `Pay the bill` and `Send report` (`until`, `till`, `by`, `before`, `due`, `due by`, `due on`). The same goes for `at` and `@` before a time
 - Cleaned version is used as task name, note title, or project name
 - Opening an inbox item shows the cleaned text in its edit box. The stripped words are carried: they show as chips (date, tags, project, person, area), count when the item is saved as a task, note or project, and are added back to the end of the first line when the edited text is saved. A chip's × removes that word. Saving the box untouched changes nothing
 
@@ -862,10 +873,13 @@ While editing, you see action buttons:
 - `content` (required)
 - `reference_date` (optional, ISO 8601): what "today" means for relative dates. Defaults to now; a future value is capped at now.
 - `parse_dates` (optional): `false` skips dates and recurrence.
+- `ignore_date_phrases` (optional): up to 20 phrases to leave in the text, for dates the person kept as plain words.
+- `time_format` (optional, `12` or `24`): used when the account has no clock setting. Defaults to `12`.
+- `day_first` (optional): `true` reads `12/10` as 12 October.
 
-**Response fields:** `parsed_tags`, `parsed_projects`, `cleaned_content`, `parsed_due_date` (`YYYY-MM-DD`, also the first occurrence of a recurrence), `parsed_date_text` (the matched phrase), `parsed_recurrence` (`recurrence_type` plus the matching `recurrence_*` fields, or `null`), `parsed_person` (the name as typed), `parsed_assignee` (`{ uid, name }` or `null`), `suggested_type`, `suggested_reason`.
+**Response fields:** `parsed_tags`, `parsed_projects`, `cleaned_content`, `parsed_due_date` (`YYYY-MM-DD`, also the first occurrence of a recurrence), `parsed_due_time` (`HH:mm` or `null`), `parsed_date_text` (the matched words), `parsed_date_phrases` (the same words as a list, since the date and the time can sit apart), `parsed_recurrence` (`recurrence_type` plus the matching `recurrence_*` fields, or `null`), `parsed_person` (the name as typed), `parsed_assignee` (`{ uid, name }` or `null`), `suggested_type`, `suggested_reason`.
 
-To create the task, send `parsed_due_date` as `due_date`, the `parsed_recurrence` fields as they are, and `parsed_assignee.uid` as `assigned_to`.
+To create the task, send `parsed_due_date` as `due_date`, `parsed_due_time` as `due_time`, the `parsed_recurrence` fields as they are, and `parsed_assignee.uid` as `assigned_to`.
 
 ---
 
@@ -878,7 +892,8 @@ To create the task, send `parsed_due_date` as `due_date`, the `parsed_recurrence
 
 **Technical Implementation Files:**
 - Inbox processing service: `/backend/modules/inbox/inboxProcessingService.js`
-- Date, recurrence, @person and ~area parsing: `/backend/modules/inbox/nlpParsers.js`
+- Dates and times: `/backend/modules/inbox/dueDateParser.js`
+- Recurrence, @person and ~area parsing: `/backend/modules/inbox/nlpParsers.js`
 - Inbox model: `/backend/models/inbox_item.js`
 - Inbox API routes: `/backend/modules/inbox/routes.js`
 - Inbox controller: `/backend/modules/inbox/controller.js`
@@ -890,5 +905,5 @@ To create the task, send `parsed_due_date` as `due_date`, the `parsed_recurrence
 ---
 
 **Document Version:** 1.0.0
-**Last Updated:** 2026-09-25
+**Last Updated:** 2027-01-01
 **Audience:** Developers, AI assistants, and end users

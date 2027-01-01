@@ -1583,6 +1583,8 @@
     "createError": "Couldn't create note. Try again."
   },
   "task": {
+    "dueSetFromName": "Due {{when}}",
+    "repeatSetFromName": "Repeats from {{when}}",
     "labels": {
       "tags": "Tags",
       "project": "Project",

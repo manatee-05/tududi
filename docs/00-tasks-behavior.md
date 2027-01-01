@@ -96,6 +96,7 @@ This document explains how tasks work in tududi from a user behavior perspective
     - Tasks without due dates are considered "someday/maybe"
     - Due dates are stored with date and time
     - Displayed in user's timezone
+    - A date or time typed in a task's name ("Call the dentist tomorrow at 3pm") becomes the due date, and those words leave the name. A message says what was set and offers Undo. See [Inbox Page](04-inbox-page.md) for what is recognized
 
 13. **Due date behavior:**
     - Tasks become "overdue" if due date passes and status is not "Done"

@@ -3,6 +3,7 @@ import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import TaskModal from '../TaskModal';
 import {
+    createTask,
     updateTask,
     fetchTaskByUid,
     deleteTask,
@@ -55,6 +56,7 @@ jest.mock('../../../utils/inboxService', () => ({
 }));
 
 jest.mock('../../../utils/tasksService', () => ({
+    createTask: jest.fn(),
     updateTask: jest.fn(),
     fetchTaskByUid: jest.fn(),
     fetchSubtasks: jest.fn().mockResolvedValue([]),
@@ -219,14 +221,12 @@ describe('TaskModal', () => {
 
         fireEvent.click(screen.getByTestId('add-subtask'));
         await waitFor(() =>
-            expect(updateTask).toHaveBeenCalledWith('t-1', {
-                subtasks: [
-                    expect.objectContaining({
-                        name: 'Buy hinges',
-                        parent_task_id: 1,
-                    }),
-                ],
-            })
+            expect(createTask).toHaveBeenCalledWith(
+                expect.objectContaining({
+                    name: 'Buy hinges',
+                    parent_task_id: 1,
+                })
+            )
         );
     });
 

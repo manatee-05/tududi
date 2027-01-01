@@ -8,7 +8,7 @@ import {
     TASK_PANEL_SAVED_EVENT,
 } from '../../store/taskPanelStore';
 import { getIntlLocale } from '../../utils/dateUtils';
-import { createTask } from '../../utils/tasksService';
+import { useCreateTaskFromText } from '../../hooks/useCreateTaskFromText';
 import {
     fetchWeeklyReview,
     finishWeeklyReview,
@@ -41,6 +41,7 @@ const WeeklyReviewPage: React.FC = () => {
     const { t } = useTranslation();
     const navigate = useNavigate();
     const { showSuccessToast, showErrorToast } = useToast();
+    const createTaskFromText = useCreateTaskFromText();
     const [searchParams, setSearchParams] = useSearchParams();
     const [review, setReview] = useState<WeeklyReview | null>(null);
     const [failed, setFailed] = useState(false);
@@ -96,12 +97,15 @@ const WeeklyReviewPage: React.FC = () => {
 
     const addTask = async (projectId: number, name: string) => {
         try {
-            await createTask({
-                name,
-                project_id: projectId,
-                status: 'not_started',
-                completed_at: null,
-            });
+            await createTaskFromText(
+                {
+                    name,
+                    project_id: projectId,
+                    status: 'not_started',
+                    completed_at: null,
+                },
+                () => load()
+            );
             await load();
             return true;
         } catch {

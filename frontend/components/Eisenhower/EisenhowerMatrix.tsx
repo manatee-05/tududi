@@ -14,6 +14,8 @@ import { ACCENT, accentVars, resolveColor } from '../../constants/colorPalette';
 import { Task } from '../../entities/Task';
 import { Project } from '../../entities/Project';
 import TaskItem from '../Task/TaskItem';
+import TaskQuickAddInput from '../Task/TaskQuickAddInput';
+import type { QuickCaptureInputHandle } from '../Inbox/QuickCaptureInput';
 import Button from '../Shared/Button';
 import { useToast } from '../Shared/ToastContext';
 import { OfflineQueuedError } from '../../utils/authUtils';
@@ -27,8 +29,9 @@ import {
     quadrantOf,
 } from '../../utils/eisenhower';
 import { fetchProfile, updateUiSettings } from '../../utils/profileService';
-import { createTask, deleteTask, updateTask } from '../../utils/tasksService';
+import { deleteTask, updateTask } from '../../utils/tasksService';
 import { TASK_SHEET_CLASS } from '../Task/taskSheet';
+import { useCreateTaskFromText } from '../../hooks/useCreateTaskFromText';
 import EisenhowerSettingsDialog from './EisenhowerSettingsDialog';
 
 interface Quadrant {
@@ -51,45 +54,34 @@ interface AddTaskRowProps {
 
 const AddTaskRow: React.FC<AddTaskRowProps> = ({ label, onAdd }) => {
     const { t } = useTranslation();
-    const [name, setName] = useState('');
-
-    const handleSubmit = async (event: React.FormEvent) => {
-        event.preventDefault();
-        const taskName = name.trim();
-        if (!taskName) return;
-        setName('');
-        // Keep what was typed when it did not save, unless the next task is
-        // already being written.
-        if (!(await onAdd(taskName))) setName((next) => next || taskName);
-    };
+    const inputRef = useRef<QuickCaptureInputHandle>(null);
 
     return (
-        <form
-            onSubmit={handleSubmit}
-            className="mx-3 mb-2 flex flex-shrink-0 items-center rounded-lg bg-white shadow-sm focus-within:ring-2 focus-within:ring-blue-500 dark:bg-gray-700"
-        >
+        <div className="mx-3 mb-2 flex flex-shrink-0 items-center rounded-lg bg-white shadow-sm focus-within:ring-2 focus-within:ring-blue-500 dark:bg-gray-700">
             <button
-                type="submit"
+                type="button"
+                onClick={() => void inputRef.current?.submit()}
                 aria-label={label}
                 className="flex-shrink-0 rounded-lg p-2.5 text-gray-500 hover:text-gray-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:text-gray-300 dark:hover:text-gray-100"
             >
                 <PlusIcon className="h-4 w-4" />
             </button>
-            <input
-                type="text"
-                value={name}
-                onChange={(event) => setName(event.target.value)}
-                aria-label={label}
-                placeholder={t('tasks.eisenhower.addTask', 'Add a task')}
-                className="w-full min-w-0 bg-transparent py-2 pr-3 text-sm text-gray-900 placeholder-gray-500 focus:outline-none dark:text-gray-100 dark:placeholder-gray-400"
-            />
-        </form>
+            <div className="min-w-0 flex-1 py-2 pr-3 text-sm">
+                <TaskQuickAddInput
+                    ref={inputRef}
+                    ariaLabel={label}
+                    placeholder={t('tasks.eisenhower.addTask', 'Add a task')}
+                    onAdd={onAdd}
+                />
+            </div>
+        </div>
     );
 };
 
 const EisenhowerMatrix: React.FC = () => {
     const { t } = useTranslation();
     const { showErrorToast, showSuccessToast } = useToast();
+    const createTaskFromText = useCreateTaskFromText();
     const projects: Project[] = useStore(
         (state: any) => state.projectsStore.projects
     );
@@ -238,12 +230,16 @@ const EisenhowerMatrix: React.FC = () => {
     ): Promise<boolean> => {
         const { changes } = changesForQuadrant({}, key, settings);
         try {
-            const created = await createTask({
-                name,
-                status: 'not_started',
-                completed_at: null,
-                ...changes,
-            });
+            // A date in the name wins over the one the category would set
+            const created = await createTaskFromText(
+                {
+                    name,
+                    status: 'not_started',
+                    completed_at: null,
+                    ...changes,
+                },
+                handleTaskUpdate
+            );
             rememberTags(changes ?? {});
             setTasks((prev) => [created, ...prev]);
             return true;

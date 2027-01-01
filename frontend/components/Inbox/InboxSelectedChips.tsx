@@ -17,7 +17,7 @@ import {
 import { useTranslation } from 'react-i18next';
 import { Tag } from '../../entities/Tag';
 import { Project } from '../../entities/Project';
-import { parseDateString, formatDate } from '../../utils/dateUtils';
+import { formatDayAndTime } from '../../utils/dateUtils';
 
 export interface InboxDateChip {
     date: string;
@@ -86,17 +86,13 @@ const InboxSelectedChips: React.FC<InboxSelectedChipsProps> = ({
             .replace(/^-|-$/g, '');
 
     const formatDateLabel = (chip: InboxDateChip) => {
-        const parsed = parseDateString(chip.date);
-        const formatted = parsed
-            ? formatDate(parsed, 'weekdayShort')
-            : chip.date;
-        const withTime = chip.time ? `${formatted} ${chip.time}` : formatted;
+        const formatted = formatDayAndTime(chip.date, chip.time);
         return chip.recurring
             ? t('inbox.recurringFrom', '{{phrase}}, from {{date}}', {
                   phrase: chip.phrase,
                   date: formatted,
               })
-            : withTime;
+            : formatted;
     };
 
     const renderTagChip = (tagName: string, index: number) => {

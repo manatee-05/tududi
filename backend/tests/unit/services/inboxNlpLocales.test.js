@@ -40,7 +40,7 @@ describe('inbox natural-language parsing in the user language', () => {
         ])('parses "%s"', (text, date, phrase) => {
             const result = parseDueDate(text, german);
             expect(result).toMatchObject({ date, text: phrase });
-            expect(result.removable).toBe(true);
+            expect(result.cuts).toHaveLength(1);
         });
 
         it.each([
@@ -75,11 +75,11 @@ describe('inbox natural-language parsing in the user language', () => {
             });
         });
 
-        it('parses the time but keeps a phrase with a time in the title', () => {
+        it('takes the time with the phrase', () => {
             const result = parseDueDate('Zahnarzt morgen 15 Uhr', german);
             expect(result.date).toBe('2026-11-11');
             expect(result.time).toBe('15:00');
-            expect(result.removable).toBe(false);
+            expect(result.cuts).toHaveLength(1);
         });
 
         it.each([

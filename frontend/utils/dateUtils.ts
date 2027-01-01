@@ -10,7 +10,7 @@ import {
     isTaskWaiting,
 } from '../constants/taskStatus';
 import { StatusType } from '../entities/Task';
-import { getTimeFormat } from './timeFormat';
+import { formatClock, getTimeFormat } from './timeFormat';
 
 // Check if task is in today's plan (has active status)
 export const isTaskInTodayPlan = (
@@ -153,6 +153,26 @@ export const formatDate = (
         ...DATE_STYLES[style],
         ...(style === 'mediumTime' && { hour12: getTimeFormat() === '12' }),
     }).format(date);
+
+// "Sat, Sep 26" or "Sat, Sep 26, 3:00 PM", from the API's date and time.
+export const formatDayAndTime = (
+    date: string,
+    time?: string | null
+): string => {
+    const parsed = parseDateString(date);
+    const day = parsed ? formatDate(parsed, 'weekdayShort') : date;
+    return time ? `${day}, ${formatClock(time)}` : day;
+};
+
+// Whether the person writes 5 January as 5/1 rather than 1/5.
+export const isDayFirst = (): boolean => {
+    const parts = new Intl.DateTimeFormat(getIntlLocale(), {
+        day: 'numeric',
+        month: 'numeric',
+    }).formatToParts(0);
+    const order = parts.map((part) => part.type);
+    return order.indexOf('day') < order.indexOf('month');
+};
 
 /**
  * Checks if a task is past its due date
