@@ -27,7 +27,7 @@ interface CaptureHostProps {
 // It stays mounted once opened, so half-typed text survives closing it.
 const CaptureHost: React.FC<CaptureHostProps> = ({ sidebarOpen = false }) => {
     const { t } = useTranslation();
-    const { open, target, scope, initialText, project, openCount } =
+    const { open, target, scope, initialText, project, goal, openCount } =
         useCaptureUi();
     const projects = useStore((state) => state.projectsStore.projects);
     const inputRef = useRef<QuickCaptureInputHandle>(null);
@@ -120,15 +120,16 @@ const CaptureHost: React.FC<CaptureHostProps> = ({ sidebarOpen = false }) => {
                             unified
                             compact
                             defaultTarget={target}
-                            lockTarget={scope === 'today'}
+                            lockTarget={scope === 'today' || goal !== null}
                             scopeLabel={
                                 scope === 'today'
                                     ? t('capture.today', 'Today')
-                                    : undefined
+                                    : goal?.title
                             }
                             resetKey={openCount}
                             prefillText={initialText}
                             defaultProject={project}
+                            defaultGoalId={goal?.id ?? null}
                             projects={projects}
                             onClose={closeCapture}
                             onCaptured={(items) =>

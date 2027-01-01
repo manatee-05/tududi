@@ -739,6 +739,9 @@ const ProjectDetails: React.FC = () => {
         </div>
     );
 
+    // Someone who can only view the project gets no way to add to it
+    const canEdit = project.can_edit !== false;
+
     return (
         <div className="w-full px-2 sm:px-4 lg:px-6 pt-4 pb-12">
             <ProjectHero
@@ -813,11 +816,18 @@ const ProjectDetails: React.FC = () => {
 
                             {
                                 <div className="flex items-center justify-end gap-2 sm:gap-4">
-                                    <NewItemButton
-                                        label={t('capture.add', 'Add')}
-                                        onClick={() => openCaptureForProject()}
-                                        testId="project-add-button"
-                                    />
+                                    {canEdit && (
+                                        <NewItemButton
+                                            label={t(
+                                                'tasks.addTask',
+                                                'Add Task'
+                                            )}
+                                            onClick={() =>
+                                                openCaptureForProject()
+                                            }
+                                            testId="project-add-button"
+                                        />
+                                    )}
                                     <button
                                         onClick={() =>
                                             aiInsightsRef.current?.activate()
@@ -949,8 +959,11 @@ const ProjectDetails: React.FC = () => {
                                                 taskStatusFilter !== 'active'
                                             }
                                             taskSearchQuery={taskSearchQuery}
-                                            onAddTask={() =>
-                                                openCaptureForProject()
+                                            onAddTask={
+                                                canEdit
+                                                    ? () =>
+                                                          openCaptureForProject()
+                                                    : undefined
                                             }
                                             onTaskReorder={handleTaskReorder}
                                             t={t}
@@ -967,8 +980,13 @@ const ProjectDetails: React.FC = () => {
                                             onShareClick={() =>
                                                 setIsShareModalOpen(true)
                                             }
-                                            onCreateNote={() =>
-                                                openCaptureForProject('note')
+                                            onCreateNote={
+                                                canEdit
+                                                    ? () =>
+                                                          openCaptureForProject(
+                                                              'note'
+                                                          )
+                                                    : undefined
                                             }
                                             onOpenNote={setPreviewNote}
                                         />

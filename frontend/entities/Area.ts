@@ -11,4 +11,6 @@ export interface Area {
     sort_position?: number | null;
     // shared with the viewer on its own, so they may leave it
     can_leave?: boolean;
+    // the viewer may change the area and add things to it
+    can_edit?: boolean;
 }

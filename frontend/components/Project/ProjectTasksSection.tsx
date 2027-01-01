@@ -15,7 +15,8 @@ interface ProjectTasksSectionProps {
     allProjects: Project[];
     showCompleted: boolean;
     taskSearchQuery: string;
-    onAddTask: () => void;
+    // Left out for someone who can only view the project
+    onAddTask?: () => void;
     onTaskReorder?: (orderedUids: string[]) => void;
     t: TFunction;
 }
@@ -89,13 +90,20 @@ const ProjectTasksSection: React.FC<ProjectTasksSectionProps> = ({
                                               'Add the next step. Tasks you finish count toward its progress.'
                                           )
                                 }
-                                actions={[
-                                    {
-                                        label: t('tasks.addTask', 'Add Task'),
-                                        icon: PlusIcon,
-                                        onClick: onAddTask,
-                                    },
-                                ]}
+                                actions={
+                                    onAddTask && !showCompleted
+                                        ? [
+                                              {
+                                                  label: t(
+                                                      'tasks.addTask',
+                                                      'Add Task'
+                                                  ),
+                                                  icon: PlusIcon,
+                                                  onClick: onAddTask,
+                                              },
+                                          ]
+                                        : []
+                                }
                             />
                         )}
                     </div>

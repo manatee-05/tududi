@@ -105,8 +105,12 @@ class GoalsService {
     }
 
     async getByUid(userId, uid) {
-        const { goal } = await this.findAccessible(userId, uid);
-        return goal;
+        const { goal, access } = await this.findAccessible(userId, uid);
+        return {
+            ...goal.toJSON(),
+            // whether the user may change the goal and add things to it
+            can_edit: access === ACCESS.RW || access === ACCESS.ADMIN,
+        };
     }
 
     async create(userId, data) {

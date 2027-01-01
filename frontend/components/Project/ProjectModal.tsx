@@ -37,6 +37,10 @@ interface ProjectModalProps {
     areas: Area[];
     // Pre-selected area for a new project (the Focus area, when one is set)
     defaultAreaId?: number | null;
+    // The goal and tags a new project starts with, from the page it is
+    // added on
+    defaultGoalId?: number | null;
+    defaultTags?: string[];
 }
 
 const MAX_NAME_LENGTH = 150;
@@ -56,9 +60,16 @@ const emptyProject = (): Project => ({
 // Dates from the API can carry a time part; the date input wants YYYY-MM-DD
 const toFormData = (
     project?: Project | null,
-    defaultAreaId: number | null = null
+    defaultAreaId: number | null = null,
+    defaultGoalId: number | null = null
 ): Project => {
-    if (!project) return { ...emptyProject(), area_id: defaultAreaId };
+    if (!project) {
+        return {
+            ...emptyProject(),
+            area_id: defaultAreaId,
+            goal_id: defaultGoalId,
+        };
+    }
     let dueDateValue = project.due_date_at;
     if (dueDateValue && dueDateValue.includes('T')) {
         dueDateValue = dueDateValue.split('T')[0];
@@ -78,6 +89,8 @@ const ProjectModal: React.FC<ProjectModalProps> = ({
     project,
     areas,
     defaultAreaId = null,
+    defaultGoalId = null,
+    defaultTags = [],
 }) => {
     const { t } = useTranslation();
     const { showSuccessToast, showErrorToast } = useToast();
@@ -87,10 +100,10 @@ const ProjectModal: React.FC<ProjectModalProps> = ({
     const { addNewTags } = tagsStore;
 
     const [formData, setFormData] = useState<Project>(() =>
-        toFormData(project, defaultAreaId)
+        toFormData(project, defaultAreaId, defaultGoalId)
     );
     const [tags, setTags] = useState<string[]>(
-        project?.tags?.map((tag) => tag.name) || []
+        project ? project.tags?.map((tag) => tag.name) || [] : defaultTags
     );
     const [isSaving, setIsSaving] = useState(false);
     const [error, setError] = useState<string | null>(null);
@@ -100,8 +113,10 @@ const ProjectModal: React.FC<ProjectModalProps> = ({
     // Start from the saved project each time the panel opens
     useEffect(() => {
         if (!isOpen) return;
-        setFormData(toFormData(project, defaultAreaId));
-        setTags(project?.tags?.map((tag) => tag.name) || []);
+        setFormData(toFormData(project, defaultAreaId, defaultGoalId));
+        setTags(
+            project ? project.tags?.map((tag) => tag.name) || [] : defaultTags
+        );
         setError(null);
         setShowConfirmDialog(false);
     }, [isOpen, project]);
@@ -238,9 +253,11 @@ const ProjectModal: React.FC<ProjectModalProps> = ({
             return (
                 formData.name.trim() !== '' ||
                 (formData.description?.trim() ?? '') !== '' ||
-                formData.area_id !== null ||
+                formData.area_id !== defaultAreaId ||
+                (formData.goal_id ?? null) !== defaultGoalId ||
+                !!formData.is_maintenance ||
                 formData.status !== 'not_started' ||
-                tags.length > 0 ||
+                tags.join() !== defaultTags.join() ||
                 formData.priority !== null ||
                 formData.due_date_at !== null ||
                 !!formData.start_date ||

@@ -58,6 +58,8 @@ export interface Project {
     can_share?: boolean;
     // shared with the viewer on its own, so they may leave it
     can_leave?: boolean;
+    // the viewer may change the project and add things to it
+    can_edit?: boolean;
     task_status?: ProjectTaskStatus;
     completion_percentage?: number;
     is_stalled?: boolean;

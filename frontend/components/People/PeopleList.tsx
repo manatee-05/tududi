@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import BlankSlate from '../Shared/BlankSlate';
+import NewItemButton from '../Shared/NewItemButton';
 import { Skeleton } from '../Shared/Skeleton';
 import { useSearchParams } from 'react-router-dom';
 import { CakeIcon, PlusIcon } from '@heroicons/react/24/outline';
@@ -211,24 +212,19 @@ const PeopleList: React.FC = () => {
                             </Button>
                         )}
                         {canInvite && (
-                            <button
+                            <NewItemButton
+                                quiet
+                                label={t('people.addMember', 'Add Member')}
                                 onClick={() => openMember()}
-                                data-testid="add-member-button"
-                                className="flex items-center gap-1.5 px-4 py-2 border border-blue-600 text-blue-600 dark:text-blue-400 dark:border-blue-400 text-sm rounded-md hover:bg-blue-50 dark:hover:bg-gray-800 transition-colors"
-                            >
-                                <PlusIcon className="w-4 h-4" />
-                                {t('people.addMember', 'Add Member')}
-                            </button>
+                                testId="add-member-button"
+                            />
                         )}
                         {canCreatePeople && (
-                            <button
+                            <NewItemButton
+                                label={t('people.newContact', 'New Contact')}
                                 onClick={openCreate}
-                                data-testid="add-contact-button"
-                                className="flex items-center gap-1.5 px-4 py-2 bg-blue-600 text-white text-sm rounded-md hover:bg-blue-700 transition-colors"
-                            >
-                                <PlusIcon className="w-4 h-4" />
-                                {t('people.newContact', 'New Contact')}
-                            </button>
+                                testId="add-contact-button"
+                            />
                         )}
                     </div>
                 </div>
@@ -284,13 +280,20 @@ const PeopleList: React.FC = () => {
                             'people.emptyHint',
                             'Add family, colleagues or friends, then assign them tasks and see their birthdays on the calendar.'
                         )}
-                        actions={[
-                            {
-                                label: t('people.newContact', 'New Contact'),
-                                icon: PlusIcon,
-                                onClick: openCreate,
-                            },
-                        ]}
+                        actions={
+                            canCreatePeople
+                                ? [
+                                      {
+                                          label: t(
+                                              'people.newContact',
+                                              'New Contact'
+                                          ),
+                                          icon: PlusIcon,
+                                          onClick: openCreate,
+                                      },
+                                  ]
+                                : []
+                        }
                     />
                 ) : (
                     <div className="space-y-8">

@@ -15,6 +15,7 @@ import {
     openCapture,
     toggleCapture,
 } from '../../../utils/captureUi';
+import { useStore } from '../../../store/useStore';
 
 jest.mock('react-i18next', () => ({
     initReactI18next: { type: '3rdParty', init: jest.fn() },
@@ -122,6 +123,53 @@ describe('CaptureHost', () => {
         act(() => openCapture());
         expect(screen.getByTestId('quick-capture-input')).toHaveValue(
             'half a thought'
+        );
+    });
+
+    it('drops untouched opening text when it opens somewhere else', () => {
+        renderHost();
+        act(() => openCapture('task', null, '~Work '));
+        expect(screen.getByTestId('quick-capture-input')).toHaveValue('~Work ');
+
+        act(() => closeCapture());
+        act(() => openCapture('task'));
+        expect(screen.getByTestId('quick-capture-input')).toHaveValue('');
+    });
+
+    it('saves nothing while the box only holds its opening text', async () => {
+        const { createTask } = useStore.getState().tasksStore;
+        (createTask as jest.Mock).mockClear();
+        renderHost();
+        act(() => openCapture('task', null, '~Work '));
+        await act(async () => {
+            fireEvent.keyDown(screen.getByTestId('quick-capture-input'), {
+                key: 'Enter',
+            });
+        });
+        expect(createTask).not.toHaveBeenCalled();
+    });
+
+    it('links a task to the goal it was opened from', async () => {
+        const { createTask } = useStore.getState().tasksStore;
+        (createTask as jest.Mock).mockClear();
+        renderHost();
+        act(() =>
+            openCapture('task', null, '', null, { id: 7, title: 'Run a race' })
+        );
+        expect(
+            screen.getByTestId('capture-destinations-locked')
+        ).toHaveTextContent('Run a race');
+
+        fireEvent.change(screen.getByTestId('quick-capture-input'), {
+            target: { value: 'Buy shoes' },
+        });
+        fireEvent.keyDown(screen.getByTestId('quick-capture-input'), {
+            key: 'Enter',
+        });
+        await waitFor(() =>
+            expect(createTask).toHaveBeenCalledWith(
+                expect.objectContaining({ goal_id: 7 })
+            )
         );
     });
 

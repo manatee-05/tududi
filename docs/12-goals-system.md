@@ -178,6 +178,10 @@ Each project in an area can be in one of three states relative to goals:
 | Maintenance | null | true | Project keeps something running — not goal-directed |
 | Unlinked | null | false | Project not yet assigned to a goal or maintenance |
 
+### Adding from a goal or a project
+
+The goal page has an **Add Task** and a **New Project** button beside its tabs. What they add is linked to the goal from the start. A project without a goal has a **New Goal** button under its Goal row in Project Info, which creates the goal and links the project to it. The buttons show only to people who can edit the goal, or who own the project.
+
 ### Linking a project to a goal
 
 **From the Area detail page**, unlinked projects show a **link…** button. Clicking it opens an inline picker to select a goal or mark as maintenance.

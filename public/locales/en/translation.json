@@ -1344,7 +1344,7 @@
     "roleView": "Can view",
     "notShared": "Only you can see this project.",
     "addNote": "Add Note",
-    "noNotesYet": "No notes. Add one with the plus button.",
+    "noNotesYet": "Notes you add to this project show here.",
     "allNotes": "All notes",
     "fewerNotes": "Show fewer",
     "fileCount_one": "{{count}} file",

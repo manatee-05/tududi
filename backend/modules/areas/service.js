@@ -34,10 +34,18 @@ class AreasService {
             'area',
             areas.map((area) => area.uid)
         );
+        const writable = await permissionSources.findWritableUids(
+            userId,
+            'area',
+            areas.map((area) => area.uid)
+        );
+        const owned = new Set(await permissionsService.getOwnedAreaIds(userId));
         return areas.map((area) => ({
             ...area,
             sort_position: positions[area.id] ?? null,
             can_leave: leavable.has(area.uid),
+            // whether the user may change the area and add things to it
+            can_edit: owned.has(area.id) || writable.has(area.uid),
         }));
     }
 

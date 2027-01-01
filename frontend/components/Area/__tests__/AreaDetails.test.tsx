@@ -1,9 +1,17 @@
 import React from 'react';
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import {
+    act,
+    fireEvent,
+    render,
+    renderHook,
+    screen,
+    waitFor,
+} from '@testing-library/react';
 import '@testing-library/jest-dom';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import AreaDetails from '../AreaDetails';
 import { ToastProvider } from '../../Shared/ToastContext';
+import { closeCapture, useCaptureUi } from '../../../utils/captureUi';
 
 jest.mock('../../../i18n', () => ({
     __esModule: true,
@@ -120,6 +128,7 @@ jest.mock('../../../store/useStore', () => {
             loadGoals: mockLoadGoals,
             setGoals: jest.fn(),
         },
+        userSettingsStore: { capabilities: null },
     });
     let state: ReturnType<typeof buildState> | undefined;
     const getState = () => (state ??= buildState());
@@ -245,5 +254,50 @@ describe('AreaDetails refreshing', () => {
 
         await waitFor(() => expect(mockFetchProjects).toHaveBeenCalled());
         expect(mockLoadGoals).toHaveBeenCalledWith(true);
+    });
+});
+
+describe('AreaDetails add button', () => {
+    afterEach(() => {
+        delete area.can_edit;
+        act(() => closeCapture());
+    });
+
+    it('adds what the open tab lists, and nothing on the timeline', async () => {
+        renderPage();
+        expect(await screen.findByTestId('area-add')).toHaveTextContent(
+            'New Project'
+        );
+
+        fireEvent.click(screen.getByRole('button', { name: /^Goals/ }));
+        expect(screen.getByTestId('area-add')).toHaveTextContent('New Goal');
+
+        fireEvent.click(screen.getByRole('button', { name: /^Tasks/ }));
+        expect(screen.getByTestId('area-add')).toHaveTextContent('Add Task');
+
+        fireEvent.click(screen.getByRole('button', { name: 'Timeline' }));
+        expect(screen.queryByTestId('area-add')).not.toBeInTheDocument();
+    });
+
+    it('starts a new task in this area', async () => {
+        const { result } = renderHook(() => useCaptureUi());
+        renderPage();
+        fireEvent.click(await screen.findByRole('button', { name: /^Tasks/ }));
+        fireEvent.click(screen.getByTestId('area-add'));
+        expect(result.current).toMatchObject({
+            open: true,
+            target: 'task',
+            initialText: '~Work ',
+        });
+    });
+
+    it('is not there for someone who can only view the area', async () => {
+        area.can_edit = false;
+        renderPage();
+        await screen.findByRole('button', { name: /^Projects \(/ });
+        for (const name of [/^Projects \(/, /^Goals/, /^Tasks/]) {
+            fireEvent.click(screen.getByRole('button', { name }));
+            expect(screen.queryByTestId('area-add')).not.toBeInTheDocument();
+        }
     });
 });

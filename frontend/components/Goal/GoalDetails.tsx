@@ -1,10 +1,18 @@
 import React, { useEffect, useState } from 'react';
 import BlankSlate from '../Shared/BlankSlate';
-import { FolderIcon, QueueListIcon } from '@heroicons/react/24/outline';
+import {
+    FolderIcon,
+    PlusIcon,
+    QueueListIcon,
+} from '@heroicons/react/24/outline';
 import LoadError from '../Shared/LoadError';
 import { Skeleton } from '../Shared/Skeleton';
+import TabRow from '../Shared/TabRow';
+import { useCan } from '../../hooks/useCan';
+import { onCaptureSaved, openCapture } from '../../utils/captureUi';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { Area } from '../../entities/Area';
 import { Goal, GoalStatus } from '../../entities/Goal';
 import { Task } from '../../entities/Task';
 import { Project } from '../../entities/Project';
@@ -13,12 +21,13 @@ import {
     deleteGoal,
     updateGoal,
 } from '../../utils/goalsService';
-import { fetchProjects } from '../../utils/projectsService';
+import { createProject, fetchProjects } from '../../utils/projectsService';
 import { extractUidFromSlug } from '../../utils/slugUtils';
 import ConfirmDialog from '../Shared/ConfirmDialog';
 import ShareModal from '../Shared/ShareModal';
 import TaskList from '../Task/TaskList';
 import ProjectItem from '../Project/ProjectItem';
+import ProjectModal from '../Project/ProjectModal';
 import useProjectCardActions from '../Project/useProjectCardActions';
 import { useStore } from '../../store/useStore';
 import { useToast } from '../Shared/ToastContext';
@@ -41,6 +50,7 @@ const GoalDetails: React.FC = () => {
     const [isEditing, setIsEditing] = useState(false);
     const [isConfirmDeleteOpen, setIsConfirmDeleteOpen] = useState(false);
     const [isShareModalOpen, setIsShareModalOpen] = useState(false);
+    const [isNewProjectOpen, setIsNewProjectOpen] = useState(false);
     const [activeTab, setActiveTab] = useState<GoalTab>('tasks');
     // Full project records (completion, sharing) for the project cards, the
     // same data /projects shows. Goal.Projects only carries a few fields.
@@ -50,6 +60,8 @@ const GoalDetails: React.FC = () => {
     const projects: Project[] = useStore(
         (state: any) => state.projectsStore.projects
     );
+    const areas: Area[] = useStore((state: any) => state.areasStore.areas);
+    const canCreateProjects = useCan('create_projects');
 
     useEffect(() => {
         const uid = extractUidFromSlug(uidSlug ?? '');
@@ -79,11 +91,29 @@ const GoalDetails: React.FC = () => {
             goal?.uid ? fetchGoalByUid(goal.uid) : Promise.resolve(null),
         ]);
         setProjectCards(list);
+        useStore.getState().projectsStore.setProjects(list);
         if (refreshedGoal) {
             setGoal((prev) =>
                 prev ? { ...prev, ...refreshedGoal } : refreshedGoal
             );
         }
+    };
+
+    // A task added with the capture box shows up without a reload
+    useEffect(() => {
+        const uid = goal?.uid;
+        if (!uid) return undefined;
+        return onCaptureSaved(() => {
+            fetchGoalByUid(uid)
+                .then((fresh) => setGoal(fresh))
+                .catch(() => undefined);
+        });
+    }, [goal?.uid]);
+
+    const handleCreateProject = async (project: Project) => {
+        // The form shows the error and stays open when this fails
+        await createProject(project);
+        refreshProjects().catch(() => undefined);
     };
 
     const { cardActions, modals: projectModals } = useProjectCardActions(() =>
@@ -179,6 +209,33 @@ const GoalDetails: React.FC = () => {
         (p) => p.uid && goalUids.has(p.uid)
     );
 
+    // A new project starts in the goal's area, when the viewer may add there
+    const goalArea = areas.find((area) => area.id === goal.area_id);
+    const newProjectAreaId =
+        goalArea && goalArea.can_edit !== false ? goalArea.id : null;
+
+    // Someone who can only view the goal gets no way to add to it
+    const canEdit = goal.can_edit !== false;
+    const addTask = canEdit
+        ? {
+              label: t('tasks.addTask', 'Add Task'),
+              onClick: () =>
+                  openCapture('task', null, '', null, {
+                      id: goal.id!,
+                      title: goal.title,
+                  }),
+          }
+        : null;
+    const addProject =
+        canEdit && canCreateProjects
+            ? {
+                  label: t('projects.newProject', 'New Project'),
+                  onClick: () => setIsNewProjectOpen(true),
+              }
+            : null;
+    const addAction = activeTab === 'tasks' ? addTask : addProject;
+    const emptyAction = addAction ? [{ ...addAction, icon: PlusIcon }] : [];
+
     const tabClass = (tab: GoalTab) =>
         `relative flex items-center self-stretch py-2.5 text-sm font-medium transition-colors ${
             activeTab === tab
@@ -199,29 +256,27 @@ const GoalDetails: React.FC = () => {
                 onDeleteClick={() => setIsConfirmDeleteOpen(true)}
             />
 
-            <div className="mb-4">
-                <div className="flex items-center min-h-[2.5rem]">
-                    <div className="flex items-center gap-4 sm:gap-6 self-stretch pl-2 sm:pl-3">
-                        <button
-                            type="button"
-                            onClick={() => setActiveTab('tasks')}
-                            className={tabClass('tasks')}
-                            aria-pressed={activeTab === 'tasks'}
-                        >
-                            {t('tasks.title', 'Tasks')} ({tasks.length})
-                        </button>
-                        <button
-                            type="button"
-                            onClick={() => setActiveTab('projects')}
-                            className={tabClass('projects')}
-                            aria-pressed={activeTab === 'projects'}
-                        >
-                            {t('projects.title', 'Projects')} (
-                            {goalProjects.length})
-                        </button>
-                    </div>
+            <TabRow add={addAction} testId="goal-add">
+                <div className="flex items-center gap-4 sm:gap-6 self-stretch pl-2 sm:pl-3">
+                    <button
+                        type="button"
+                        onClick={() => setActiveTab('tasks')}
+                        className={tabClass('tasks')}
+                        aria-pressed={activeTab === 'tasks'}
+                    >
+                        {t('tasks.title', 'Tasks')} ({tasks.length})
+                    </button>
+                    <button
+                        type="button"
+                        onClick={() => setActiveTab('projects')}
+                        className={tabClass('projects')}
+                        aria-pressed={activeTab === 'projects'}
+                    >
+                        {t('projects.title', 'Projects')} ({goalProjects.length}
+                        )
+                    </button>
                 </div>
-            </div>
+            </TabRow>
 
             {activeTab === 'tasks' ? (
                 tasks.length === 0 ? (
@@ -230,9 +285,10 @@ const GoalDetails: React.FC = () => {
                         title={t('goals.noTasks', 'No Tasks for This Goal')}
                         hint={t(
                             'goals.noTasksHint',
-                            'Open a task and choose this goal to see it here.'
+                            'Add a task here, or open one you have and choose this goal.'
                         )}
                         actions={[
+                            ...emptyAction,
                             {
                                 label: t('goals.openTasks', 'Open All Tasks'),
                                 icon: QueueListIcon,
@@ -273,9 +329,10 @@ const GoalDetails: React.FC = () => {
                     title={t('goals.noProjects', 'No Projects for This Goal')}
                     hint={t(
                         'goals.noProjectsHint',
-                        'Open a project and choose this goal to see its progress here.'
+                        'Add a project here, or open one you have and choose this goal.'
                     )}
                     actions={[
+                        ...emptyAction,
                         {
                             label: t('goals.openProjects', 'Open Projects'),
                             icon: FolderIcon,
@@ -307,6 +364,17 @@ const GoalDetails: React.FC = () => {
             />
 
             {projectModals}
+
+            {isNewProjectOpen && (
+                <ProjectModal
+                    isOpen={isNewProjectOpen}
+                    onClose={() => setIsNewProjectOpen(false)}
+                    onSave={handleCreateProject}
+                    areas={areas}
+                    defaultAreaId={newProjectAreaId}
+                    defaultGoalId={goal.id}
+                />
+            )}
 
             {isConfirmDeleteOpen && (
                 <ConfirmDialog

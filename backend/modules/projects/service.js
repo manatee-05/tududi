@@ -541,6 +541,16 @@ class ProjectsService {
                           )
                       ).has(project.uid)
                     : false,
+            // whether the viewer may change the project and add things to it
+            can_edit: viewerId
+                ? ['rw', 'admin'].includes(
+                      await permissionsService.getAccess(
+                          viewerId,
+                          'project',
+                          project.uid
+                      )
+                  )
+                : false,
         };
     }
 

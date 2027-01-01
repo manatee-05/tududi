@@ -33,6 +33,10 @@ Notable changes to tududi. Versions match the git tags and the
 
 ### Added
 
+- An Add button on every list: each tab of an area, a goal and a tag, a
+  project's goal and notes, All Tasks, Upcoming, Kanban, Someday, a person and
+  the shared boards. What it adds already belongs to the place it was added
+  from. People who can only view an area, goal or project do not see it.
 - On phones a bar at the bottom holds Today, Calendar, Browse and Account, with
   the button that adds things in the middle. Browse is the sidebar as a page.
 - The Eisenhower matrix has an Edit Categories button: rename the four

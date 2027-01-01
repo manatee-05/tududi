@@ -1,6 +1,8 @@
 import { isSomeday } from '../../utils/someday';
 import { useToast } from '../Shared/ToastContext';
 import LoadError from '../Shared/LoadError';
+import NewItemButton from '../Shared/NewItemButton';
+import { onCaptureSaved, openCapture } from '../../utils/captureUi';
 import { Skeleton } from '../Shared/Skeleton';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -162,8 +164,8 @@ const KanbanBoard: React.FC = () => {
     const settingsRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
-        const fetchTasks = async () => {
-            setLoading(true);
+        const fetchTasks = async (silent = false) => {
+            if (!silent) setLoading(true);
             setError(null);
             try {
                 const res = await fetch(
@@ -181,6 +183,8 @@ const KanbanBoard: React.FC = () => {
             }
         };
         fetchTasks();
+        // A task added with the capture box shows up without a reload
+        return onCaptureSaved(() => void fetchTasks(true));
     }, []);
 
     useEffect(() => {
@@ -356,47 +360,57 @@ const KanbanBoard: React.FC = () => {
                     {t('sidebar.kanban', 'Kanban Board')}
                 </h2>
 
-                <div className="relative" ref={settingsRef}>
-                    <button
-                        onClick={() => setSettingsOpen((o) => !o)}
-                        className="p-1.5 rounded-lg text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
-                        title={t(
-                            'tasks.kanban.customizeColumns',
-                            'Customize Columns'
-                        )}
-                    >
-                        <Cog6ToothIcon className="w-5 h-5" />
-                    </button>
+                <div className="flex items-center gap-2">
+                    <div className="relative" ref={settingsRef}>
+                        <button
+                            onClick={() => setSettingsOpen((o) => !o)}
+                            className="p-1.5 rounded-lg text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+                            title={t(
+                                'tasks.kanban.customizeColumns',
+                                'Customize Columns'
+                            )}
+                        >
+                            <Cog6ToothIcon className="w-5 h-5" />
+                        </button>
 
-                    {settingsOpen && (
-                        <div className="absolute animate-menu-in right-0 top-full mt-1 z-50 w-52 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 shadow-lg py-1">
-                            <p className="px-3 pt-2 pb-1 text-xs font-semibold text-gray-400 dark:text-gray-500">
-                                {t('tasks.kanban.columns', 'Columns')}
-                            </p>
-                            {ALL_COLS.map((col) => {
-                                const cfg = COL_CONFIG[col];
-                                const checked = visibleCols.includes(col);
-                                return (
-                                    <label
-                                        key={col}
-                                        className="flex items-center gap-2.5 px-3 py-1.5 cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800 select-none"
-                                    >
-                                        <input
-                                            type="checkbox"
-                                            checked={checked}
-                                            onChange={() => toggleCol(col)}
-                                            className="w-3.5 h-3.5 rounded accent-gray-600"
-                                        />
-                                        <span
-                                            className={`text-sm font-medium ${cfg.headerColor}`}
+                        {settingsOpen && (
+                            <div className="absolute animate-menu-in right-0 top-full mt-1 z-50 w-52 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 shadow-lg py-1">
+                                <p className="px-3 pt-2 pb-1 text-xs font-semibold text-gray-400 dark:text-gray-500">
+                                    {t('tasks.kanban.columns', 'Columns')}
+                                </p>
+                                {ALL_COLS.map((col) => {
+                                    const cfg = COL_CONFIG[col];
+                                    const checked = visibleCols.includes(col);
+                                    return (
+                                        <label
+                                            key={col}
+                                            className="flex items-center gap-2.5 px-3 py-1.5 cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800 select-none"
                                         >
-                                            {t(cfg.labelKey, cfg.labelDefault)}
-                                        </span>
-                                    </label>
-                                );
-                            })}
-                        </div>
-                    )}
+                                            <input
+                                                type="checkbox"
+                                                checked={checked}
+                                                onChange={() => toggleCol(col)}
+                                                className="w-3.5 h-3.5 rounded accent-gray-600"
+                                            />
+                                            <span
+                                                className={`text-sm font-medium ${cfg.headerColor}`}
+                                            >
+                                                {t(
+                                                    cfg.labelKey,
+                                                    cfg.labelDefault
+                                                )}
+                                            </span>
+                                        </label>
+                                    );
+                                })}
+                            </div>
+                        )}
+                    </div>
+                    <NewItemButton
+                        label={t('tasks.addTask', 'Add Task')}
+                        onClick={() => openCapture('task')}
+                        testId="kanban-add"
+                    />
                 </div>
             </div>
 
